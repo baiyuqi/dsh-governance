@@ -1,0 +1,3 @@
+- insert:
+    - id: opc-governance
+      name: '@solens/dsh-opc-governance'
