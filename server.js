@@ -17,9 +17,10 @@
 //   GET    /skills-allowlist       读所有 agent 的 skill 白名单
 //   PUT    /agents/:id/skills      设置该 agent 的 skill 白名单
 //   GET    /delegation             列委派关系
-//   PUT    /delegation             设置委派关系
+//   PUT    /delegation             设置委派关系（allow_agents 目标态）
 //   GET    /a2a                    读 A2A 目标态（inbound/outbound/sendTargets）
-//   PUT    /a2a                    设置 A2A 目标态（存储，dsh 无 A2A 执行）
+//   PUT    /a2a                    设置 A2A 目标态（sendTargets 白名单）
+//   POST   /delegate               委派执行（sendTargets 白名单校验 + followup 投目标 agent）
 //   GET    /crons                  列 cron
 //   POST   /crons                  建 cron
 //   PUT    /crons/:id              改 cron
@@ -30,7 +31,6 @@ import { existsSync, readFileSync, writeFileSync, readdirSync, rmSync } from 'no
 import { homedir } from 'node:os'
 import { join } from 'node:path'
 import YAML from 'yaml'
-import { createScope } from '@deepseek-ai/dsh-scope'
 
 const DSH_HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
 const PROFILE = process.env.DSH_PROFILE ?? 'web'
@@ -89,7 +89,9 @@ function agentConfig(id, model, cwd) {
     provider: 'deepseek-account',
     model: model ?? 'deepseek-flash',
     maxTokens: 8192,
-    cwd: cwd ?? join(process.cwd(), 'workspaces', id),
+    // Windows 的 process.cwd() 返回反斜杠，dsh web UI 对反斜杠路径匹配失败（拿 / 当
+    // 分隔符），导致新建的 agent 不显示；统一转正斜杠。
+    cwd: cwd ?? join(process.cwd().replace(/\\/g, '/'), 'workspaces', id),
   }
 }
 
@@ -207,6 +209,10 @@ export class Governance {
     if (pathname === '/a2a') {
       if (method === 'GET') return this.send(res, 200, this.a2a)
       if (method === 'PUT') return this.send(res, 200, await this.setA2a(await this.readJson(req)))
+    }
+
+    if (pathname === '/delegate') {
+      if (method === 'POST') return this.send(res, 200, await this.delegate(await this.readJson(req)))
     }
 
     if (pathname === '/crons') {
@@ -386,19 +392,21 @@ export class Governance {
     const old = this.skillDisposers.get(id) ?? []
     for (const d of old) d()
     this.skillDisposers.delete(id)
-    // 用 agent scope 的 ctx 注册白名单里的 skill（agent 专属层）
-    const scope = createScope(this.ctx, agent)
+    // 用 agent scope 注册（agent 层可见）：agent.ctx 上 inject skills 服务再 register。
     const disposers = []
     for (const slug of list) {
       const skill = this.skillStore.get(slug)
       if (!skill) continue
-      const disposer = scope.ctx.skills.register({
-        name: skill.name,
-        description: skill.description,
-        content: skill.content,
-        source: 'opc-governance',
+      let disposer = null
+      agent.ctx.inject(['skills'], (skillCtx) => {
+        disposer = skillCtx.skills.register({
+          name: skill.name,
+          description: skill.description,
+          content: skill.content,
+          source: 'opc-governance',
+        })
       })
-      disposers.push(disposer)
+      if (disposer) disposers.push(disposer)
     }
     this.skillDisposers.set(id, disposers)
     this.skillAllowlist.set(id, list)
@@ -419,6 +427,45 @@ export class Governance {
       sendTargets: body?.sendTargets ?? {},
     }
     return this.a2a
+  }
+
+  // ---- 委派执行（真实逻辑：白名单校验 + followup 投目标 agent 的 Inbox）----
+
+  async delegate(body) {
+    const { from, to, message } = body ?? {}
+    if (!from || !to || !message) throw Object.assign(new Error('missing from/to/message'), { status: 400 })
+    const targets = this.a2a.sendTargets?.[from] ?? []
+    if (!targets.includes(to)) {
+      throw Object.assign(new Error(`delegation denied: ${from} cannot delegate to ${to}`), { status: 403 })
+    }
+    const targetAgent = this.requireAgent(to)
+    targetAgent.followup({
+      role: 'user',
+      id: randomUUID(),
+      content: [{ type: 'text', text: message }],
+      source: { kind: 'coordinator', senderSessionId: from },
+    })
+    return { from, to, accepted: true }
+  }
+
+  // 委派工具执行体（模型调用 send_agent_message 时触发）：from 取当前调用 agent。
+  async delegateForTool(exec, args) {
+    const from = exec?.agent?.id
+    const to = args?.target
+    const message = args?.message
+    if (!from || !to || !message) return { ok: false, reason: 'missing from/target/message' }
+    const targets = this.a2a.sendTargets?.[from] ?? []
+    if (!targets.includes(to)) {
+      return { ok: false, reason: `delegation denied: ${from} cannot delegate to ${to}` }
+    }
+    const targetAgent = this.requireAgent(to)
+    targetAgent.followup({
+      role: 'user',
+      id: randomUUID(),
+      content: [{ type: 'text', text: message }],
+      source: { kind: 'coordinator', senderSessionId: from },
+    })
+    return { ok: true, reason: `已委派给 ${to}` }
   }
 
   // ---- cron（存储，dsh 侧执行后续接入）----
