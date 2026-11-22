@@ -180,17 +180,6 @@ export class Governance {
       if (method === 'PUT') return this.send(res, 200, await this.updateAgent(id, await this.readJson(req)))
     }
 
-    m = pathname.match(/^\/sessions\/([^/]+)\/prompt$/)
-    if (m && method === 'POST') {
-      const id = decodeURIComponent(m[1])
-      const body = await this.readJson(req)
-      return this.send(res, 200, await this.prompt(id, body?.text ?? ''))
-    }
-    m = pathname.match(/^\/sessions\/([^/]+)\/status$/)
-    if (m && method === 'GET') return this.send(res, 200, await this.sessionStatus(decodeURIComponent(m[1])))
-    m = pathname.match(/^\/sessions\/([^/]+)\/messages$/)
-    if (m && method === 'GET') return this.send(res, 200, await this.sessionMessages(decodeURIComponent(m[1])))
-
     if (pathname === '/skills') {
       if (method === 'GET') return this.send(res, 200, { skills: await this.listSkills() })
       if (method === 'POST') return this.send(res, 201, await this.createSkill(await this.readJson(req)))
@@ -211,9 +200,6 @@ export class Governance {
       if (method === 'PUT') return this.send(res, 200, await this.setA2a(await this.readJson(req)))
     }
 
-    if (pathname === '/delegate') {
-      if (method === 'POST') return this.send(res, 200, await this.delegate(await this.readJson(req)))
-    }
 
     if (pathname === '/crons') {
       if (method === 'GET') return this.send(res, 200, { crons: [...this.crons.values()] })
@@ -429,44 +415,6 @@ export class Governance {
     return this.a2a
   }
 
-  // ---- 委派执行（真实逻辑：白名单校验 + followup 投目标 agent 的 Inbox）----
-
-  async delegate(body) {
-    const { from, to, message } = body ?? {}
-    if (!from || !to || !message) throw Object.assign(new Error('missing from/to/message'), { status: 400 })
-    const targets = this.a2a.sendTargets?.[from] ?? []
-    if (!targets.includes(to)) {
-      throw Object.assign(new Error(`delegation denied: ${from} cannot delegate to ${to}`), { status: 403 })
-    }
-    const targetAgent = this.requireAgent(to)
-    targetAgent.followup({
-      role: 'user',
-      id: randomUUID(),
-      content: [{ type: 'text', text: message }],
-      source: { kind: 'coordinator', senderSessionId: from },
-    })
-    return { from, to, accepted: true }
-  }
-
-  // 委派工具执行体（模型调用 send_agent_message 时触发）：from 取当前调用 agent。
-  async delegateForTool(exec, args) {
-    const from = exec?.agent?.id
-    const to = args?.target
-    const message = args?.message
-    if (!from || !to || !message) return { ok: false, reason: 'missing from/target/message' }
-    const targets = this.a2a.sendTargets?.[from] ?? []
-    if (!targets.includes(to)) {
-      return { ok: false, reason: `delegation denied: ${from} cannot delegate to ${to}` }
-    }
-    const targetAgent = this.requireAgent(to)
-    targetAgent.followup({
-      role: 'user',
-      id: randomUUID(),
-      content: [{ type: 'text', text: message }],
-      source: { kind: 'coordinator', senderSessionId: from },
-    })
-    return { ok: true, reason: `已委派给 ${to}` }
-  }
 
   // ---- cron（存储，dsh 侧执行后续接入）----
 
@@ -593,36 +541,6 @@ export class Governance {
     return [...names].sort()
   }
 
-  // ---- 执行面 ----
-
-  async prompt(sessionId, text) {
-    const agent = this.requireAgent(sessionId)
-    const msg = {
-      role: 'user',
-      id: randomUUID(),
-      content: [{ type: 'text', text }],
-      source: { kind: 'user', rpcId: randomUUID() },
-    }
-    agent.followup(msg)
-    return { sessionId, runId: String(Date.now()) }
-  }
-
-  async sessionStatus(sessionId) {
-    const agent = this.requireAgent(sessionId)
-    return { sessionId, status: agent.status }
-  }
-
-  async sessionMessages(sessionId) {
-    const agent = this.requireAgent(sessionId)
-    const messages = agent.session.deriveMessages()
-    return {
-      sessionId,
-      messages: messages.map((m) => ({
-        role: m.role,
-        content: (m.content ?? []).map((c) => (c.type === 'text' ? c.text : `[${c.type}]`)).join(''),
-      })),
-    }
-  }
 
   requireAgent(id) {
     const agent = this.ctx.agents.get(id)

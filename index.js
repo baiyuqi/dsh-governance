@@ -17,28 +17,7 @@ export function apply(ctx) {
 
   const gov = new Governance(ctx)
 
-  // 委派工具：模型可调用，execute 里按 sendTargets 白名单校验 + followup 投目标 agent。
-  ctx.tools.register({
-    name: 'send_agent_message',
-    description: '把任务委派给另一个 agent。先确认目标 agent 在你的委派白名单内，再派。',
-    parameters: {
-      type: 'object',
-      properties: {
-        target: { type: 'string', description: '目标 agent 的 id' },
-        message: { type: 'string', description: '要派的任务内容' },
-      },
-      required: ['target', 'message'],
-    },
-    output: {
-      schema: {
-        type: 'object',
-        properties: { ok: { type: 'boolean' }, reason: { type: 'string' } },
-        required: ['ok', 'reason'],
-      },
-      render: (_args, value) => [{ type: 'text', text: String(value?.reason ?? (value?.ok ? 'ok' : 'failed')) }],
-    },
-    execute: async (args, exec) => gov.delegateForTool(exec, args),
-  })
+
 
   const server = createServer((req, res) => gov.handle(req, res))
 
