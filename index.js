@@ -17,7 +17,11 @@ export function apply(ctx) {
 
   const gov = new Governance(ctx)
 
-
+  // hook：不管 agent 从哪条路建出来（dsh web 旁路 or claw-opc openSession），
+  // 创建时统一注入装配（可见性 / 委派工具）。
+  ctx.on('agent/created', ({ agent }) => {
+    gov.onAgentCreated(agent)
+  })
 
   const server = createServer((req, res) => gov.handle(req, res))
 
