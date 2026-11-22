@@ -36,13 +36,44 @@ const DSH_HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
 const PROFILE = process.env.DSH_PROFILE ?? 'web'
 const PATCH_PATH = join(DSH_HOME, 'profiles', PROFILE, 'cordis.patch.yml')
 
+// dsh/cordis 用 `!!js` 作为 loader 表达式（如 disabled: !!js process.platform === 'win32'）。
+// yaml 库默认不认识这个 tag，会把它降级成普通字符串、序列化时丢掉 `!!js`。这里注册一个
+// 原样保留的 tag，让 readPatch/writePatch 不破坏 cordis.patch.yml 里的 !!js。
+const jsTag = {
+  tag: 'tag:yaml.org,2002:js',
+  resolve: (str) => ({ __js: str }),
+  // stringify 只返回「值」，!!js 前缀由 yaml 库按 tag 自动加。
+  stringify: (item) => String(item.value?.__js ?? item.value),
+}
+const YAML_OPTS = { customTags: [jsTag] }
+
+// standard preset 的核心插件组合（手动列，!!js 的 disabled 按当前平台求值写死）。
+// 高级功能（planning/compaction/delegation/web/office 等）先省略，后续按需补。
+const CORE_PLUGINS = [
+  { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: 'You are a coding agent powered by the {{model}} model.' } },
+  { id: 'agent-instructions', name: '@deepseek-ai/dsh-agent-instructions', config: { maxBytes: 65536 } },
+  { id: 'time-context', name: '@deepseek-ai/dsh-time-context' },
+  { id: 'tool-bash', name: '@deepseek-ai/dsh-tool-bash', disabled: process.platform === 'win32' },
+  { id: 'tool-pwsh', name: '@deepseek-ai/dsh-tool-pwsh', disabled: process.platform !== 'win32' },
+  { id: 'tool-fs', name: '@deepseek-ai/dsh-tool-fs', config: { applyPatch: false } },
+  { id: 'tool-fs-search', name: '@deepseek-ai/dsh-tool-fs-search', config: { sampleOverCapGlobResults: false } },
+  { id: 'tool-jobs', name: '@deepseek-ai/dsh-tool-jobs' },
+  { id: 'tool-schedule', name: '@deepseek-ai/dsh-tool-schedule' },
+  { id: 'skill-filesystem', name: '@deepseek-ai/dsh-skill-filesystem' },
+  { id: 'tool-skill', name: '@deepseek-ai/dsh-tool-skill' },
+  { id: 'command-goal', name: '@deepseek-ai/dsh-command-goal' },
+  { id: 'tool-goal', name: '@deepseek-ai/dsh-tool-goal' },
+  { id: 'tool-ask-user', name: '@deepseek-ai/dsh-tool-ask-user' },
+  { id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo', config: { allowParallelInProgress: true } },
+]
+
 function readPatch() {
   if (!existsSync(PATCH_PATH)) return []
-  return YAML.parse(readFileSync(PATCH_PATH, 'utf8')) ?? []
+  return YAML.parse(readFileSync(PATCH_PATH, 'utf8'), YAML_OPTS) ?? []
 }
 
 function writePatch(patch) {
-  writeFileSync(PATCH_PATH, YAML.stringify(patch), 'utf8')
+  writeFileSync(PATCH_PATH, YAML.stringify(patch, YAML_OPTS), 'utf8')
 }
 
 function mcpConfig(name, server) {
@@ -82,6 +113,19 @@ function writeAgents(agents) {
   writePatch(patch)
 }
 
+// 写一个 agent-preset 条目（config = PresetDefinition { id, plugins }），让 session/create
+// 能用 agentPreset = agent 名。plugins 是这个 preset 的能力组合（插件条目列表）。
+function writeAgentPreset(id, plugins) {
+  const patch = readPatch()
+  let entry = patch.find((e) => e && e.id === `preset-${id}`)
+  if (!entry) {
+    entry = { id: `preset-${id}`, name: '@deepseek-ai/dsh-agent-preset', config: {} }
+    patch.push(entry)
+  }
+  entry.config = { id, plugins }
+  writePatch(patch)
+}
+
 function agentConfig(id, model, cwd) {
   return {
     id,
@@ -107,6 +151,7 @@ export class Governance {
     this.skillStore = new Map() // slug -> { name, content, description }（skill 内容）
     this.skillDisposers = new Map() // agentId -> [disposers]（agent 已注册的 skill disposer）
     this.mcps = new Map() // name -> McpServer 定义（存储，dsh 侧加载后续接入）
+    this.presetDisposers = new Map() // agentId -> agentPreset disposer（register 的返回值）
   }
 
   async handle(req, res) {
@@ -247,6 +292,13 @@ export class Governance {
     }
     agents.push(agentConfig(id, model, cwd))
     writeAgents(agents)
+    // 注册 agent-preset（官方 API）：核心工具组合 + 空 mcp（mcp 后续 setAgentMcp 再补）。
+    try {
+      const disposer = await this.ctx.agentPresets.register({ id, plugins: CORE_PLUGINS })
+      this.presetDisposers.set(id, disposer)
+    } catch (e) {
+      console.error('[opc-governance] 注册 agent-preset 失败:', e?.message ?? e)
+    }
     // 同步等待 HMR reload 完成 + agent 真正出现在 ctx.agents（否则后续 per-agent 操作撞空窗）。
     await this.waitAgentsVisible([id])
     return { code: 'created', id }
@@ -303,6 +355,12 @@ export class Governance {
     if (handle) {
       await handle.dispose()
       this.handles.delete(id)
+    }
+    // agent-preset disposer（register 的返回值）dispose 掉
+    const presetDisposer = this.presetDisposers.get(id)
+    if (presetDisposer) {
+      await presetDisposer().catch(() => {})
+      this.presetDisposers.delete(id)
     }
     const r = this.restrictions.get(id)
     if (r) r.un()

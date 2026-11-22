@@ -4,7 +4,7 @@ import { createServer } from 'node:http'
 import { Governance } from './server.js'
 
 export const name = 'opc-governance'
-export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQuery']
+export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQuery', 'agentPresets']
 
 export function apply(ctx) {
   ctx.on('agent/error', (payload) => {
