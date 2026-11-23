@@ -23,6 +23,13 @@ export function apply(ctx) {
     gov.onAgentCreated(agent)
   })
 
+  // 捕获 blank 阶段切换 preset，可见性跟着新 preset 重新注入。
+  ctx.on('session/event', (session, event) => {
+    if (event?.type === 'agent-preset/selected') {
+      gov.onPresetSelected(session, event.data?.agentPreset)
+    }
+  })
+
   const server = createServer((req, res) => gov.handle(req, res))
 
   server.listen(port, host, () => {

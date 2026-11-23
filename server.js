@@ -31,6 +31,8 @@ import { existsSync, readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync
 import { homedir } from 'node:os'
 import { join, basename } from 'node:path'
 import YAML from 'yaml'
+import * as mcpClient from '@deepseek-ai/dsh-mcp-client'
+import skillRegistry from '@deepseek-ai/dsh-skill'
 
 const DSH_HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
 // Windows 的 homedir/DSH_HOME 是反斜杠，dsh web UI / ctx.fs 拿 / 当分隔符匹配会失败；
@@ -38,6 +40,9 @@ const DSH_HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
 const DSH_HOME_FWD = DSH_HOME.replace(/\\/g, '/')
 const PROFILE = process.env.DSH_PROFILE ?? 'web'
 const PATCH_PATH = join(DSH_HOME, 'profiles', PROFILE, 'cordis.patch.yml')
+// opc 自己的持久化数据（mcp 定义 / agent 清单 / 授权可见性 / 委派）存独立 JSON，
+// 不混进 cordis.patch.yml（那里 `- id: X` 是 cordis 的「覆盖已有 entry」语义，会报 entry not found）。
+const STATE_PATH = join(DSH_HOME, 'opc-state.json')
 
 // dsh/cordis 用 `!!js` 作为 loader 表达式（如 disabled: !!js process.platform === 'win32'）。
 // yaml 库默认不认识这个 tag，会把它降级成普通字符串、序列化时丢掉 `!!js`。这里注册一个
@@ -51,8 +56,8 @@ const jsTag = {
 const YAML_OPTS = { customTags: [jsTag] }
 
 // preset：persona("你是{id}") + agent-instructions（读工作目录下的 provision md）+ 基础工具
-// + 委派工具（tool-subagent，allowedAgentPresets = 该 agent 可委派给的 preset 白名单）。
-// mcp 与 skill 是全局注册的（顶层 insert），不进 preset。
+// + 委派工具（tool-subagent）+ per-agent skill（skill-filesystem customSkillDirs = 该 agent 的 skill 目录）。
+// mcp 全局注册（顶层 insert）不进 preset；skill 每 agent 单独挂（单独设置）。
 function presetPlugins(id, delegation = []) {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
   return [
@@ -69,24 +74,17 @@ function presetPlugins(id, delegation = []) {
     { id: 'tool-goal', name: '@deepseek-ai/dsh-tool-goal' },
     { id: 'tool-ask-user', name: '@deepseek-ai/dsh-tool-ask-user' },
     { id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo', config: { allowParallelInProgress: true } },
+    { id: 'skill-filesystem', name: '@deepseek-ai/dsh-skill-filesystem', config: { customSkillDirs: [agentSkillDir(id)] } },
+    { id: 'tool-skill', name: '@deepseek-ai/dsh-tool-skill' },
     ...(allow.length > 0
       ? [{ id: 'tool-subagent', name: '@deepseek-ai/dsh-tool-subagent', config: { provider: 'spawn', toolName: 'subagent', allowedAgentPresets: allow } }]
       : []),
   ]
 }
 
-// 全局 skill 插件（顶层 insert 一次，所有 agent 共享）：注册表 + filesystem 提供方 + skill 工具。
-function globalSkillPlugins(skillDir) {
-  return [
-    { id: 'skill', name: '@deepseek-ai/dsh-skill' },
-    { id: 'skill-filesystem', name: '@deepseek-ai/dsh-skill-filesystem', config: { customSkillDirs: [skillDir] } },
-    { id: 'tool-skill', name: '@deepseek-ai/dsh-tool-skill' },
-  ]
-}
-
-// 全局 skill 目录（所有 agent 共享的 skill 根）。固定在 DSH_HOME 下，不随 dsh 启动目录漂移。
-function globalSkillDir() {
-  return join(DSH_HOME_FWD, 'skills')
+// agent 的 skill 目录（per-agent 单独设置）：skill 文件写这里，preset 的 skill-filesystem 只扫这里。
+function agentSkillDir(id) {
+  return join(DSH_HOME_FWD, 'skills', id)
 }
 
 function readPatch() {
@@ -96,6 +94,19 @@ function readPatch() {
 
 function writePatch(patch) {
   writeFileSync(PATCH_PATH, YAML.stringify(patch, YAML_OPTS), 'utf8')
+}
+
+function readState() {
+  if (!existsSync(STATE_PATH)) return {}
+  try {
+    return JSON.parse(readFileSync(STATE_PATH, 'utf8'))
+  } catch {
+    return {}
+  }
+}
+
+function writeState(state) {
+  writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf8')
 }
 
 function mcpConfig(name, server) {
@@ -113,64 +124,35 @@ function mcpConfig(name, server) {
   return { ...base, transport: 'streamable-http', url: server?.url ?? '', headers: {} }
 }
 
-// mcp server 定义库持久化在 cordis.patch.yml 的 `opc-mcp` 条目（config.servers = name -> server）。
+// opc 持久化状态存独立 JSON（STATE_PATH），不混进 cordis.patch.yml。
 function readMcpDefs() {
-  const patch = readPatch()
-  for (const entry of patch) {
-    if (entry && entry.id === 'opc-mcp') return entry.config?.servers ?? {}
-  }
-  return {}
+  return readState().mcps ?? {}
 }
 
 function writeMcpDefs(servers) {
-  const patch = readPatch()
-  let entry = patch.find((e) => e && e.id === 'opc-mcp')
-  if (!entry) {
-    entry = { id: 'opc-mcp', config: {} }
-    patch.push(entry)
-  }
-  entry.config = { servers }
-  writePatch(patch)
+  const state = readState()
+  state.mcps = servers
+  writeState(state)
 }
 
-// agent 清单持久化在 cordis.patch.yml 的 `opc-agent` 条目（config.agents = agentId -> { cwd, model }）。
 function readAgentList() {
-  const patch = readPatch()
-  for (const entry of patch) {
-    if (entry && entry.id === 'opc-agent') return entry.config?.agents ?? {}
-  }
-  return {}
+  return readState().agents ?? {}
 }
 
 function writeAgentList(agents) {
-  const patch = readPatch()
-  let entry = patch.find((e) => e && e.id === 'opc-agent')
-  if (!entry) {
-    entry = { id: 'opc-agent', config: {} }
-    patch.push(entry)
-  }
-  entry.config = { agents }
-  writePatch(patch)
+  const state = readState()
+  state.agents = agents
+  writeState(state)
 }
 
-// 授权可见性持久化在 cordis.patch.yml 的 `opc-visibility` 条目（config.agents = agentId -> { mcp, skills }）。
 function readVisibility() {
-  const patch = readPatch()
-  for (const entry of patch) {
-    if (entry && entry.id === 'opc-visibility') return entry.config?.agents ?? {}
-  }
-  return {}
+  return readState().visibility ?? {}
 }
 
 function writeVisibility(vis) {
-  const patch = readPatch()
-  let entry = patch.find((e) => e && e.id === 'opc-visibility')
-  if (!entry) {
-    entry = { id: 'opc-visibility', config: {} }
-    patch.push(entry)
-  }
-  entry.config = { agents: Object.fromEntries(vis) }
-  writePatch(patch)
+  const state = readState()
+  state.visibility = Object.fromEntries(vis)
+  writeState(state)
 }
 
 export class Governance {
@@ -181,19 +163,27 @@ export class Governance {
     this.presetDisposers = new Map() // agentId -> preset disposer（register 的返回值）
     this.restrictDisposers = new Map() // sessionId -> tools.restrict disposer（可见性）
     this.visibility = new Map(Object.entries(readVisibility())) // agentId -> { mcp, skills }（授权可见性，从 cordis.patch.yml 恢复）
-    this.delegation = [] // 委派目标态 [{ from, to }]
+    this.delegation = readState().delegation ?? [] // 委派目标态 [{ from, to }]
     this.a2a = { inbound: [], outbound: {}, sendTargets: {} } // A2A 目标态（存储）
     this.crons = new Map() // id -> cron 定义（存储）
-    this.skillStore = new Map() // slug -> { name, content, description }（skill 内容）
-    this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义（从 cordis.patch.yml 恢复）
-    this.agentList = readAgentList() // agentId -> { cwd, model }（从 cordis.patch.yml 恢复）
-    this.ensureWorkspaceRoot() // 覆盖 fs-sandbox 工作区根 = DSH_HOME/workspaces
-    this.ensureGlobalSkill() // 全局 skill 注册（写一次 cordis.patch.yml）
-    this.restorePresets() // 重启后重新注册 preset + 初始化可见性
+    this.skillStore = new Map(Object.entries(readState().skills ?? {})) // slug -> { name, content, description }（skill 内容）
+    this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
+    this.agentList = readAgentList() // agentId -> { cwd, model }
+    this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
+    this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
+    this.restorePresets() // 重启后重新挂 mcp-client + 重新注册 preset + 初始化可见性
   }
 
-  // 重启恢复：preset 是内存 register 的，重启丢失；读 agentList 重新注册 + 初始化可见性。
+  // 重启恢复：mcp-client 是 ctx.plugin 挂的、preset 是内存 register 的，重启都丢；读清单重建。
   async restorePresets() {
+    for (const [name, server] of this.mcps) {
+      try {
+        const fiber = this.ctx.plugin(mcpClient, mcpConfig(name, server))
+        this.mcpFibers.set(name, fiber)
+      } catch (e) {
+        console.error(`[opc-governance] 恢复 mcp ${name} 失败:`, e?.message ?? e)
+      }
+    }
     for (const id of Object.keys(this.agentList)) {
       try {
         await this.registerPreset(id)
@@ -202,36 +192,6 @@ export class Governance {
       }
       if (!this.visibility.has(id)) this.visibility.set(id, { mcp: [], skills: [] })
     }
-  }
-
-  // 确保全局 skill 插件（skill + skill-filesystem + tool-skill）已顶层 insert（所有 agent 共享）。
-  ensureGlobalSkill() {
-    const dir = globalSkillDir()
-    mkdirSync(dir, { recursive: true })
-    const patch = readPatch()
-    const has = patch.some(
-      (e) => e && e.insert && Array.isArray(e.insert) && e.insert.some((x) => x && x.id === 'skill-filesystem'),
-    )
-    if (!has) {
-      patch.push({ insert: globalSkillPlugins(dir) })
-      writePatch(patch)
-    }
-  }
-
-  // 覆盖 sandbox-policy 的 mode + workspaceRoot。dsh 默认 workspaceRoot 是 process.cwd()
-  // （启动目录），writeAgentFile 在无 session 上下文下回退到部署默认，写 ~/.dsh 会被
-  // workspace-write 沙箱拒绝；且覆盖 config 时 mode 字段必须一起写，否则丢回默认 read-only。
-  ensureWorkspaceRoot() {
-    const root = join(DSH_HOME_FWD, 'workspaces')
-    mkdirSync(root, { recursive: true })
-    const patch = readPatch()
-    let entry = patch.find((e) => e && e.id === 'sandbox-policy')
-    if (!entry) {
-      entry = { id: 'sandbox-policy', config: {} }
-      patch.push(entry)
-    }
-    entry.config = { ...(entry.config ?? {}), mode: 'workspace-write', workspaceRoot: root }
-    writePatch(patch)
   }
 
   async handle(req, res) {
@@ -453,6 +413,16 @@ export class Governance {
     this.applyVisibility(agent.ctx, sid, id)
   }
 
+  // 捕获 blank 阶段切换 preset（agent-preset/selected）：可见性跟着新 preset 走。
+  onPresetSelected(session, agentPreset) {
+    if (!agentPreset || !this.agentList[agentPreset]) return
+    const sid = session?.header?.id
+    const agent = sid ? this.ctx.agents.get(sid) : null
+    if (!agent) return
+    this.sessionAgent.set(sid, agentPreset)
+    this.applyVisibility(agent.ctx, sid, agentPreset)
+  }
+
   async updateAgent(id, body) {
     const info = this.agentList[id]
     if (!info) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
@@ -586,17 +556,32 @@ export class Governance {
     const { slug, content, description } = body ?? {}
     if (!slug) throw Object.assign(new Error('missing slug'), { status: 400 })
     this.skillStore.set(slug, { name: slug, content: content ?? '', description: description ?? '' })
-    // 写全局 skill 目录（所有 agent 共享）。
-    const dir = globalSkillDir()
-    mkdirSync(dir, { recursive: true })
-    const front = `---\nname: ${slug}\ndescription: ${description ?? ''}\n---\n`
-    writeFileSync(join(dir, `${slug}.md`), front + (content ?? ''), 'utf8')
+    // 持久化 skill 内容库（独立 JSON）。
+    const state = readState()
+    state.skills = Object.fromEntries(this.skillStore)
+    writeState(state)
     return { slug }
   }
 
   async setAgentSkills(id, body) {
     if (!this.agentList[id]) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
     const list = body?.skills ?? []
+    // skill 文件写进该 agent 自己的 skill 目录（preset 的 skill-filesystem 只扫这里）。
+    const dir = agentSkillDir(id)
+    mkdirSync(dir, { recursive: true })
+    if (existsSync(dir)) {
+      for (const f of readdirSync(dir)) {
+        if (!f.endsWith('.md')) continue
+        const slug = f.slice(0, -3)
+        if (!list.includes(slug)) rmSync(join(dir, f), { force: true })
+      }
+    }
+    for (const slug of list) {
+      const skill = this.skillStore.get(slug)
+      if (!skill) continue
+      const front = `---\nname: ${slug}\ndescription: ${skill.description ?? ''}\n---\n`
+      writeFileSync(join(dir, `${slug}.md`), front + (skill.content ?? ''), 'utf8')
+    }
     const vis = this.visibility.get(id) ?? { mcp: [], skills: [] }
     vis.skills = list
     this.visibility.set(id, vis)
@@ -609,6 +594,9 @@ export class Governance {
 
   async setDelegation(body) {
     this.delegation = body?.delegation ?? []
+    const state = readState()
+    state.delegation = this.delegation
+    writeState(state)
     // 委派白名单变了，重建所有 preset（tool-subagent 的 allowedAgentPresets 跟着变）。
     for (const id of Object.keys(this.agentList)) {
       await this.registerPreset(id)
@@ -651,43 +639,28 @@ export class Governance {
     const { name, server, remove } = body ?? {}
     if (!name) throw Object.assign(new Error('missing name'), { status: 400 })
     const servers = readMcpDefs()
-    if (remove) delete servers[name]
-    else servers[name] = server ?? {}
+    if (remove) {
+      delete servers[name]
+      // 卸载 mcp-client（ctx.plugin 的 fiber dispose）
+      const fiber = this.mcpFibers.get(name)
+      if (fiber) {
+        fiber.dispose()
+        this.mcpFibers.delete(name)
+      }
+    } else {
+      servers[name] = server ?? {}
+      // 挂 mcp-client（ctx.plugin 程序化，不写 cordis.patch.yml）
+      const fiber = this.ctx.plugin(mcpClient, mcpConfig(name, server))
+      this.mcpFibers.set(name, fiber)
+    }
     writeMcpDefs(servers)
     this.mcps = new Map(Object.entries(servers))
-    // 全局注册/移除 mcp-client 行（cordis.patch.yml 顶层 insert，所有 agent 共享底层注册）。
-    this.writeGlobalMcp(name, server, remove)
     // mcp 增删后，所有已开 session 的可见性白名单重算。
     for (const [sid, aid] of this.sessionAgent) {
       const handle = this.handles.get(sid)
       if (handle) this.applyVisibility(handle.agent.ctx, sid, aid)
     }
     return { name, remove: !!remove }
-  }
-
-  // 写/删 cordis.patch.yml 顶层 insert 的 dsh-mcp-client 行（全局注册）。
-  writeGlobalMcp(name, server, remove) {
-    const entryId = `mcp-${name}`
-    const patch = readPatch()
-    const idx = patch.findIndex(
-      (e) => e && e.insert && Array.isArray(e.insert) && e.insert.some((x) => x && x.id === entryId),
-    )
-    if (remove) {
-      if (idx >= 0) {
-        patch[idx].insert = patch[idx].insert.filter((x) => !(x && x.id === entryId))
-        if (patch[idx].insert.length === 0) patch.splice(idx, 1)
-        writePatch(patch)
-      }
-    } else {
-      const entry = { id: entryId, name: '@deepseek-ai/dsh-mcp-client', config: mcpConfig(name, server) }
-      if (idx >= 0) {
-        const i = patch[idx].insert.findIndex((x) => x && x.id === entryId)
-        patch[idx].insert[i] = entry
-      } else {
-        patch.push({ insert: [entry] })
-      }
-      writePatch(patch)
-    }
   }
 
   // ---- agent 文件（workspace 读写，ctx.fs）----
@@ -710,7 +683,11 @@ export class Governance {
     const cwd = await this.agentCwd(id)
     if (!cwd) throw Object.assign(new Error(`agent ${id} has no workspace`), { status: 404 })
     const target = await this.ctx.fs.resolve(name, { cwd })
-    await this.ctx.fs.writeText(target, body?.content ?? '')
+    // per-call 指定 workspaceRoot = 该 agent 的 cwd（不全局改 sandbox-policy 的 config）。
+    await this.ctx.fs.writeText(target, body?.content ?? '', undefined, undefined, {
+      mode: 'workspace-write',
+      workspaceRoot: cwd,
+    })
     return { id, name }
   }
 
