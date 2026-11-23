@@ -502,13 +502,18 @@ export class Governance {
     const guarded = async (spec) => {
       const parent = spec?.parent
       const target = spec?.agentPreset
-      if (parent && target) {
-        const parentId = this.sessionAgent.get(parent.id)
-        if (parentId) {
-          const allow = this.delegation.filter((d) => d && d.from === parentId).map((d) => d.to)
-          if (allow.length > 0 && !allow.includes(target)) {
-            throw new Error(`委派越界: ${parentId} 不能委派给 ${target}`)
-          }
+      const provider = spec?.provider
+      const parentId = parent ? this.sessionAgent.get(parent.id) : undefined
+      // 只对 opc 管理的 agent 校验（父级是 analyst 等 business agent）。
+      // 只对 spawn 校验：fork / 外部后端（acp/codex/sdk 等）本来就不带 agentPreset，是合法路径，
+      // 一刀切禁「无名」会误伤它们。要堵的空子是「spawn 不带 agent_preset 继承父级分身」。
+      if (parentId && this.agentList[parentId] && provider === 'spawn') {
+        if (target === undefined) {
+          throw new Error(`无名委派禁止: ${parentId} 委派必须带 agent_preset`)
+        }
+        const allow = this.delegation.filter((d) => d && d.from === parentId).map((d) => d.to)
+        if (!allow.includes(target)) {
+          throw new Error(`委派越界: ${parentId} 不能委派给 ${target}`)
         }
       }
       return original(spec)
