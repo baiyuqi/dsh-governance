@@ -87,6 +87,28 @@ function agentSkillDir(id) {
   return join(DSH_HOME_FWD, 'skills', id)
 }
 
+// 复刻 dsh session-persistence-jsonl 的 projectKey：cwd → 存档目录名（--<slug>--）。
+// 规则：/ \ : → -（连续合并），安全字符保留，其余 → ~XXXX，去开头 -，前后包 --，截 251。
+// 这样删 agent 时能按 workspace 精确定位它的存档目录（而不是按 sessionId 前缀瞎猜）。
+function projectKey(cwd) {
+  let readable = ''
+  let separatorRun = false
+  for (const ch of cwd) {
+    if (ch === '/' || ch === '\\' || ch === ':') {
+      if (!separatorRun) readable += '-'
+      separatorRun = true
+    } else if (ch !== '~' && /^[A-Za-z0-9._-]$/.test(ch)) {
+      readable += ch
+      separatorRun = false
+    } else {
+      readable += '~' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')
+      separatorRun = false
+    }
+  }
+  const slug = readable.replace(/^-+/, '') || 'root'
+  return `--${slug.slice(0, 251)}--`
+}
+
 function readPatch() {
   if (!existsSync(PATCH_PATH)) return []
   return YAML.parse(readFileSync(PATCH_PATH, 'utf8'), YAML_OPTS) ?? []
@@ -593,24 +615,12 @@ export class Governance {
         rmSync(cwd, { recursive: true, force: true })
       }
     }
-    // 4. 清 session 存档（sessionId 以 `{id}-` 开头或等于 id）
-    const sessionsDir = join(DSH_HOME, 'sessions')
-    if (existsSync(sessionsDir)) {
-      for (const g of readdirSync(sessionsDir, { withFileTypes: true })) {
-        if (!g.isDirectory()) continue
-        const subdir = join(sessionsDir, g.name)
-        let subs = []
-        try {
-          subs = readdirSync(subdir, { withFileTypes: true })
-        } catch {
-          continue
-        }
-        for (const f of subs) {
-          if (!f.isDirectory()) continue
-          if (f.name === id || f.name.startsWith(`${id}-`)) {
-            rmSync(join(subdir, f.name), { recursive: true, force: true })
-          }
-        }
+    // 4. 清该 agent 的所有 session 历史存档：按 workspace 的 projectKey 定位存档目录，删整个目录。
+    //    不用 handle.dispose（那是停 live agent），也不按 sessionId 前缀瞎猜。
+    if (info?.cwd) {
+      const projDir = join(DSH_HOME, 'sessions', projectKey(info.cwd))
+      if (existsSync(projDir)) {
+        rmSync(projDir, { recursive: true, force: true })
       }
     }
     return { id }
