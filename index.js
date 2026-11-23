@@ -6,7 +6,7 @@ import { createHash, createHmac } from 'node:crypto'
 import { Governance } from './server.js'
 
 export const name = 'opc-governance'
-export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQuery', 'agentPresets', 'connection']
+export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQuery', 'agentPresets', 'connection', 'workingDirectory', 'subagents']
 
 const LOOPBACK = new Set(['127.0.0.1', 'localhost', '::1', '[::1]', '0:0:0:0:0:0:0:1'])
 

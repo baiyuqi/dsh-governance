@@ -29,10 +29,11 @@
 import { randomUUID } from 'node:crypto'
 import { existsSync, readFileSync, writeFileSync, readdirSync, rmSync, mkdirSync } from 'node:fs'
 import { homedir } from 'node:os'
-import { join, basename } from 'node:path'
+import { join, basename, normalize } from 'node:path'
 import YAML from 'yaml'
 import * as mcpClient from '@deepseek-ai/dsh-mcp-client'
 import skillRegistry from '@deepseek-ai/dsh-skill'
+import * as toolSubagent from '@deepseek-ai/dsh-tool-subagent'
 
 const DSH_HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
 // Windows 的 homedir/DSH_HOME 是反斜杠，dsh web UI / ctx.fs 拿 / 当分隔符匹配会失败；
@@ -76,9 +77,8 @@ function presetPlugins(id, delegation = []) {
     { id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo', config: { allowParallelInProgress: true } },
     { id: 'skill-filesystem', name: '@deepseek-ai/dsh-skill-filesystem', config: { customSkillDirs: [agentSkillDir(id)] } },
     { id: 'tool-skill', name: '@deepseek-ai/dsh-tool-skill' },
-    ...(allow.length > 0
-      ? [{ id: 'tool-subagent', name: '@deepseek-ai/dsh-tool-subagent', config: { provider: 'spawn', toolName: 'subagent', allowedAgentPresets: allow } }]
-      : []),
+    // tool-subagent 不挂 preset：preset scope 拿不到 spawn provider，工具注册不上。
+    // 委派工具全局挂（constructor），per-agent 边界由 guardDelegation 拦截 startActivation 硬校验。
   ]
 }
 
@@ -110,7 +110,9 @@ function writeState(state) {
 }
 
 function mcpConfig(name, server) {
-  const base = { serverName: name, toolCallTimeoutMs: 60000, failOnStartupError: false }
+  // startupTimeoutMs：一次连接 + 初始工具同步的预算。不设的话连不上的 server 会挂住
+  // `await connection.ready`，restorePresets 卡住、openSession 跟着卡。5s 够连上正常 server。
+  const base = { serverName: name, toolCallTimeoutMs: 60000, failOnStartupError: false, startupTimeoutMs: 5000 }
   if (server?.transport === 'stdio' || server?.command) {
     return {
       ...base,
@@ -171,19 +173,28 @@ export class Governance {
     this.agentList = readAgentList() // agentId -> { cwd, model }
     this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
     this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
-    this.restorePresets() // 重启后重新挂 mcp-client + 重新注册 preset + 初始化可见性
+    // 委派工具全局挂（preset scope 挂 tool-subagent 拿不到 spawn provider，只有全局挂能注册 subagent 工具）。
+    // allowedAgentPresets = 全部 agent（模型可选白名单），真正的 per-agent 边界在 guardDelegation 里
+    // 拦截 startActivation 做硬校验（parent 只能委派给它 delegation 里的 to）。
+    this.ctx.plugin(toolSubagent, { provider: 'spawn', toolName: 'subagent', allowedAgentPresets: Object.keys(this.agentList) })
+    this.guardDelegation()
+    this.restorePromise = this.restorePresets() // 重启后重新挂 mcp-client + 重新注册 preset + 初始化可见性
   }
 
   // 重启恢复：mcp-client 是 ctx.plugin 挂的、preset 是内存 register 的，重启都丢；读清单重建。
+  // await mcp-client 的 fiber：mcp-client apply 里 `await connection.ready`（初始连接 + 工具同步），
+  // 所以 await 到这里等于等该 server 的工具全部注册完，openSession 时 allow 快照才不会漏。
   async restorePresets() {
-    for (const [name, server] of this.mcps) {
+    // 并行挂 9 个 mcp-client：串行 await 会把每个 server 的 startup 超时累加（连不上的各等 5s，
+    // 9 个串起来就是几十秒）。并行后总耗时 = 最慢那一个，而不是之和。
+    await Promise.all([...this.mcps].map(async ([name, server]) => {
       try {
-        const fiber = this.ctx.plugin(mcpClient, mcpConfig(name, server))
+        const fiber = await this.ctx.plugin(mcpClient, mcpConfig(name, server))
         this.mcpFibers.set(name, fiber)
       } catch (e) {
         console.error(`[opc-governance] 恢复 mcp ${name} 失败:`, e?.message ?? e)
       }
-    }
+    }))
     for (const id of Object.keys(this.agentList)) {
       try {
         await this.registerPreset(id)
@@ -309,6 +320,43 @@ export class Governance {
     if (pathname === '/debug/sessions') {
       if (method === 'GET') return this.send(res, 200, { sessions: await this.debugSessions() })
     }
+    if (pathname === '/debug/presets') {
+      if (method === 'GET') return this.send(res, 200, { presets: this.debugPresets() })
+    }
+    if (pathname === '/debug/subagents') {
+      if (method === 'GET') {
+        const out = {}
+        try {
+          const sp = this.ctx.subagents?.getProvider?.('spawn')
+          out.spawnProvider = sp ? { name: sp.name } : null
+        } catch (e) {
+          out.spawnProviderError = String(e?.message ?? e)
+        }
+        const view = this.ctx.tools.view(undefined)
+        out.globalSubagentLike = [...(view.restrictableNames ?? [])].filter((t) => t.includes('subagent'))
+        out.knownSubagentLike = [...(view.knownNames ?? [])].filter((t) => t.includes('subagent'))
+        return this.send(res, 200, out)
+      }
+    }
+    if (pathname === '/debug/preset-list') {
+      if (method === 'GET') {
+        const list = await this.ctx.agentPresets.list().catch((e) => [{ error: String(e?.message ?? e) }])
+        return this.send(res, 200, { presets: list })
+      }
+    }
+    m = pathname.match(/^\/debug\/session\/([^/]+)\/tools$/)
+    if (m && method === 'GET') {
+      const sid = decodeURIComponent(m[1])
+      const agent = this.ctx.agents.get(sid)
+      if (!agent) return this.send(res, 404, { error: 'agent not found' })
+      // agent 实例本身就是 scope key（createScope(loopCtx, this) 的 key = this = agent），
+      // 不依赖 scopeOf（opc-governance 的 dsh-scope 与宿主 dsh-scope 是不同物理文件，symbol 不匹配）。
+      const view = agent.ctx.tools.view(agent)
+      return this.send(res, 200, {
+        visible: [...(view.visible?.keys() ?? [])].sort(),
+        restrictable: [...(view.restrictableNames ?? [])].sort(),
+      })
+    }
 
     if (pathname === '/mcp') {
       if (method === 'GET') return this.send(res, 200, { mcps: Object.fromEntries(this.mcps) })
@@ -348,6 +396,7 @@ export class Governance {
 
   // 开 session：用 preset + 工作目录 + 可见性 创建 agent 实例。一个 agent（清单）可开多个 session。
   async openSession(id, sessionId) {
+    await this.restorePromise // 等 mcp 工具全部同步完再开 session，allow 快照不漏授权 mcp
     const info = this.agentList[id]
     if (!info) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
     const sid = sessionId ?? `${id}-${randomUUID()}`
@@ -365,35 +414,109 @@ export class Governance {
     return { sessionId: sid }
   }
 
-  // 注册（或复用已注册的）preset。restart 后内存空、重新注册；重复注册直接忽略。
+  // 注册 preset。preset 已存在时 register 会抛 Duplicate，直接忽略会导致定义（含 tool-subagent
+  // 白名单）不更新——setDelegation 之后「重建 preset」就失效了。所以先拆旧的再注册新的。
   async registerPreset(id) {
-    try {
-      const disposer = await this.ctx.agentPresets.register({ id, plugins: presetPlugins(id, this.delegation) })
-      this.presetDisposers.set(id, disposer)
-    } catch (e) {
-      if (!String(e?.message ?? e).includes('Duplicate')) throw e
+    const meta = this.readAgentMeta(id)
+    const old = this.presetDisposers.get(id)
+    if (old) {
+      await old().catch(() => {})
+      this.presetDisposers.delete(id)
     }
+    const disposer = await this.ctx.agentPresets.register({
+      id,
+      ...(meta.name ? { name: meta.name } : {}),
+      ...(meta.description ? { description: meta.description } : {}),
+      plugins: presetPlugins(id, this.delegation),
+    })
+    this.presetDisposers.set(id, disposer)
   }
 
-  // 应用可见性：白名单 = 全部工具 - 未授权 mcp 的工具（mcp__<server>__*）。
+  // 从 agent 的 AGENTS.md 提取 name（第一行标题中文名）和 description（## 职责 摘要），
+  // 供 registerPreset 填进 PresetDefinition，让 subagent 白名单引导带上「谁 + 干嘛」。
+  readAgentMeta(id) {
+    const cwd = this.agentList[id]?.cwd
+    if (!cwd) return { name: '', description: '' }
+    const path = join(cwd, 'AGENTS.md')
+    if (!existsSync(path)) return { name: '', description: '' }
+    const content = readFileSync(path, 'utf8')
+    const nameMatch = content.match(/^#\s*([^\n（(]+)/)
+    const name = nameMatch ? nameMatch[1].trim() : ''
+    const descMatch = content.match(/##\s*职责\s*\n([\s\S]*?)(?=\n##|$)/)
+    const description = descMatch ? descMatch[1].trim() : ''
+    return { name, description }
+  }
+
+  // 应用可见性：用 allow 白名单（fail-closed），不是 deny 黑名单（fail-open）。
+  // mcp 工具是 mcp-client 异步连接 server 后「陆续注册」的：deny 快照会漏掉后来才注册的
+  // 未授权 mcp，agent 就能看到它们（竞态）；allow 快照则把「不在白名单里」的后注册工具
+  // 自动排除，天然 fail-closed。subagent 现在全局挂了（constructor），全局 view 含 subagent。
   applyVisibility(agentCtx, sessionId, agentId) {
     const old = this.restrictDisposers.get(sessionId)
     if (old) old()
-    const disposer = agentCtx.tools.restrict({ allow: this.visibleTools(agentId) })
+    const disposer = agentCtx.tools.restrict({ allow: this.allowedTools(agentId) })
     this.restrictDisposers.set(sessionId, disposer)
   }
 
-  visibleTools(id) {
+  // allow 白名单：非 mcp 工具（含 subagent/基础工具）+ 授权 mcp 工具（mcp__<server>__<tool>）。
+  allowedTools(id) {
     const vis = this.visibility.get(id) ?? { mcp: [] }
+    const allowedMcp = new Set(vis.mcp)
     const view = this.ctx.tools.view(undefined)
     const all = [...(view.restrictableNames ?? [])]
-    const denied = [...this.mcps.keys()].filter((m) => !vis.mcp.includes(m))
-    return all.filter((t) => !denied.some((m) => t.startsWith(`mcp__${m}__`)))
+    return all.filter((t) => {
+      if (!t.startsWith('mcp__')) return true
+      return allowedMcp.has(t.split('__')[1])
+    })
+  }
+
+  // 委派硬边界（学 dsh-agent-teams 的 guardSubagentCreation）：wrap ctx.subagents.startActivation，
+  // 在 spawn 前校验 parent 的 delegation 关系——parent 只能委派给它 delegation 里的 to。
+  // allowedAgentPresets 只是模型可选白名单（全局一套），真正的 per-agent 边界在这里拦截。
+  guardDelegation() {
+    const runtime = this.ctx.subagents
+    if (typeof runtime.startActivation !== 'function') return
+    const original = runtime.startActivation.bind(runtime)
+    const guarded = async (spec) => {
+      const parent = spec?.parent
+      const target = spec?.agentPreset
+      if (parent && target) {
+        const parentId = this.sessionAgent.get(parent.id)
+        if (parentId) {
+          const allow = this.delegation.filter((d) => d && d.from === parentId).map((d) => d.to)
+          if (allow.length > 0 && !allow.includes(target)) {
+            throw new Error(`委派越界: ${parentId} 不能委派给 ${target}`)
+          }
+        }
+      }
+      return original(spec)
+    }
+    runtime.startActivation = guarded
+  }
+
+  // 固定工作目录：不管 session 从哪条路建出来（dsh web 旁路 or openSession），
+  // 一律把 working-directory 钉死到 ~/.dsh/workspaces/<id>，杜绝回落到 dsh 启动目录。
+  async fixWorkingDirectory(agent, agentId) {
+    const info = this.agentList[agentId]
+    if (!info?.cwd) return
+    const wd = this.ctx.workingDirectory
+    if (!wd) return
+    try {
+      const current = normalize(wd.get(agent.session))
+      const target = normalize(info.cwd)
+      if (current !== target) {
+        await wd.set(agent, info.cwd)
+      }
+    } catch (e) {
+      console.error(`[opc-governance] 固定工作目录 ${agentId} 失败:`, e?.message ?? e)
+    }
   }
 
   // agent/created hook：不管 agent 从哪条路建出来（dsh web 旁路 or claw-opc openSession），
   // 在这里统一注入装配——可见性（restrict）是第一步；委派工具后续同样挂这里。
-  onAgentCreated(agent) {
+  // await restorePromise：等 mcp 工具同步完再 applyVisibility，allow 快照不漏授权 mcp。
+  async onAgentCreated(agent) {
+    await this.restorePromise
     const cwd = agent.session?.header?.cwd
     const wsRoot = join(DSH_HOME_FWD, 'workspaces')
     let id = null
@@ -411,16 +534,19 @@ export class Governance {
     const sid = agent.session?.header?.id ?? id
     this.sessionAgent.set(sid, id)
     this.applyVisibility(agent.ctx, sid, id)
+    this.fixWorkingDirectory(agent, id)
   }
 
-  // 捕获 blank 阶段切换 preset（agent-preset/selected）：可见性跟着新 preset 走。
-  onPresetSelected(session, agentPreset) {
+  // 捕获 blank 阶段切换 preset（agent-preset/selected）：可见性 + 委派跟着新 preset 走。
+  async onPresetSelected(session, agentPreset) {
+    await this.restorePromise
     if (!agentPreset || !this.agentList[agentPreset]) return
     const sid = session?.header?.id
     const agent = sid ? this.ctx.agents.get(sid) : null
     if (!agent) return
     this.sessionAgent.set(sid, agentPreset)
     this.applyVisibility(agent.ctx, sid, agentPreset)
+    this.fixWorkingDirectory(agent, agentPreset)
   }
 
   async updateAgent(id, body) {
@@ -688,6 +814,10 @@ export class Governance {
       mode: 'workspace-write',
       workspaceRoot: cwd,
     })
+    // 写 AGENTS.md 后重新注册 preset，让 name/description（职责摘要）带进 subagent 白名单引导。
+    if (name === 'AGENTS.md' && this.agentList[id]) {
+      await this.registerPreset(id)
+    }
     return { id, name }
   }
 
@@ -711,6 +841,20 @@ export class Governance {
         cwd: s.header?.cwd ?? null,
       })),
     }
+  }
+
+  // 调试：列每个 preset 挂的模块（看 tool-subagent 是否挂上）。
+  debugPresets() {
+    const out = []
+    for (const id of Object.keys(this.agentList)) {
+      try {
+        const insp = this.ctx.agentPresets.inspectCompositions?.() ?? []
+        out.push({ id, compositions: insp })
+      } catch (e) {
+        out.push({ id, error: String(e?.message ?? e) })
+      }
+    }
+    return out
   }
 
   // ---- tools catalog ----
