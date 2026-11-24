@@ -281,7 +281,7 @@ export class Governance {
     if (m) {
       const id = decodeURIComponent(m[1])
       if (method === 'GET') return this.send(res, 200, this.getMatrixAccount(id))
-      if (method === 'PUT') return this.send(res, 200, this.saveMatrixAccount(id, await this.readJson(req)))
+      if (method === 'PUT') return this.send(res, 200, await this.saveMatrixAccount(id, await this.readJson(req)))
     }
     m = pathname.match(/^\/agents\/([^/]+)\/skills$/)
     if (m) {
@@ -449,8 +449,8 @@ export class Governance {
     this.dshIm = dshIm
   }
 
-  // 保存 agentId → matrix 账户（开户时 claw-opc 调 PUT /agents/:id/matrix 写入）。
-  saveMatrixAccount(agentId, body) {
+  // 保存 agentId → matrix 账户，并开专门 matrix session + 绑定（provision 时一次完成）。
+  async saveMatrixAccount(agentId, body) {
     const acct = {
       userId: body?.userId,
       password: body?.password,
@@ -460,7 +460,16 @@ export class Governance {
     const state = readState()
     state.matrixAccounts = Object.fromEntries(this.matrixAccounts)
     writeState(state)
-    return { agentId, ...acct }
+    // 专门 matrix session：约定命名（matrix-<agentId>），专供 matrix 聊天，隔离于日常 session。
+    // 先是被 opc 配置的 session（挂 preset + 可见性），再被 di 强化（inject 绑账号）。
+    const sid = `matrix-${agentId}`
+    try {
+      await this.openSession(agentId, sid)
+      await this.injectMatrix(sid, agentId)
+    } catch (e) {
+      console.error(`[opc-governance] provision matrix ${agentId} 失败:`, e?.message ?? e)
+    }
+    return { agentId, sessionId: sid, ...acct }
   }
 
   // 读 agentId 的 matrix 账户（claw-opc 判「是否已 provision」用）。
@@ -469,35 +478,33 @@ export class Governance {
     return acct ? { agentId, ...acct } : null
   }
 
-  // 用 agentId 的 matrix 账户调 dsh-im inject（赋能）。bot 唯一标识 = agentId（preset id），
-  // sessionId 只作为消息桥接目标（fixedSessionId）随 credentials 传下去。
-  async injectMatrix(agentId, sid) {
+  // 用 agentId 的 matrix 账户调 dsh-im inject，把账号绑到专门 session（sid）。
+  async injectMatrix(sid, agentId) {
     if (!this.dshIm || typeof this.dshIm.inject !== 'function') return
     const acct = this.matrixAccounts.get(agentId)
     if (!acct) return
     try {
-      await this.dshIm.inject(agentId, 'matrix', {
+      await this.dshIm.inject(sid, 'matrix', {
         homeserver: acct.homeserver,
         userId: acct.userId,
         password: acct.password,
-        sessionId: sid,
       })
     } catch (e) {
       console.error(`[opc-governance] inject matrix ${agentId} session ${sid} 失败:`, e?.message ?? e)
     }
   }
 
-  // 清理 matrix 接入（删 bot + 拆线），删 agent 时调用。按 agentId（preset id）删。
-  async deleteMatrix(agentId) {
+  // 清理 matrix 接入（删 bot + 拆线），删 agent 时调用。按专门 session 拆线。
+  async deleteMatrix(sid) {
     if (!this.dshIm || typeof this.dshIm.delete !== 'function') {
       console.log('[opc-governance] deleteMatrix 跳过: dshIm=', typeof this.dshIm, 'delete=', typeof this.dshIm?.delete)
       return
     }
     try {
-      const r = await this.dshIm.delete(agentId, 'matrix')
-      console.log('[opc-governance] deleteMatrix', agentId, '结果:', JSON.stringify(r))
+      const r = await this.dshIm.delete(sid, 'matrix')
+      console.log('[opc-governance] deleteMatrix', sid, '结果:', JSON.stringify(r))
     } catch (e) {
-      console.error(`[opc-governance] delete matrix agent ${agentId} 失败:`, e?.message ?? e)
+      console.error(`[opc-governance] delete matrix session ${sid} 失败:`, e?.message ?? e)
     }
   }
 
@@ -627,7 +634,6 @@ export class Governance {
     this.sessionAgent.set(sid, id)
     this.applyVisibility(agent.ctx, sid, id)
     this.fixWorkingDirectory(agent, id)
-    await this.injectMatrix(id, sid)
   }
 
   // 捕获 blank 阶段切换 preset（agent-preset/selected）：可见性 + 委派跟着新 preset 走。
@@ -640,7 +646,6 @@ export class Governance {
     this.sessionAgent.set(sid, agentPreset)
     this.applyVisibility(agent.ctx, sid, agentPreset)
     this.fixWorkingDirectory(agent, agentPreset)
-    await this.injectMatrix(agentPreset, sid)
   }
 
   async updateAgent(id, body) {
@@ -666,9 +671,8 @@ export class Governance {
       this.restrictDisposers.delete(sid)
       this.sessionAgent.delete(sid)
     }
-    // 清理该 agent 的 matrix 接入（删 bot + 拆线）。bot 唯一标识 = preset id（agentId），
-    // 不依赖 session，重启后 sessionAgent 内存丢了也能按 agentId 删掉 di 侧残留 bot。
-    await this.deleteMatrix(id)
+    // 清理该 agent 的 matrix 接入（删 bot + 拆线），按专门 session 拆线。
+    await this.deleteMatrix(`matrix-${id}`)
     // 2. 拆 preset disposer
     const pd = this.presetDisposers.get(id)
     if (pd) {
