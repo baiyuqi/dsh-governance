@@ -75,6 +75,7 @@ export function apply(ctx) {
   // dsh-im 可选依赖：装了才注入，就绪后把 dshIm Service 交给 gov（供 injectMatrix 调 inject）。
   if (typeof ctx.inject === 'function') {
     ctx.inject(['dshIm'], (dshImCtx) => {
+      console.log('[opc-governance] dshIm 就绪:', typeof dshImCtx.dshIm, 'inject=', typeof dshImCtx.dshIm?.inject, 'delete=', typeof dshImCtx.dshIm?.delete)
       gov.setDshIm(dshImCtx.dshIm)
     })
   }
