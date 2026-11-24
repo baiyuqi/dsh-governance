@@ -72,6 +72,13 @@ export function apply(ctx) {
 
   const gov = new Governance(ctx)
 
+  // dsh-im 可选依赖：装了才注入，就绪后把 dshIm Service 交给 gov（供 injectMatrix 调 inject）。
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['dshIm'], (dshImCtx) => {
+      gov.setDshIm(dshImCtx.dshIm)
+    })
+  }
+
   // hook：不管 agent 从哪条路建出来（dsh web 旁路 or claw-opc openSession），
   // 创建时统一注入装配（可见性 / 委派工具）。
   ctx.on('agent/created', ({ agent }) => {

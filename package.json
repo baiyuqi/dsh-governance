@@ -1,6 +1,6 @@
 {
   "name": "@solens/dsh-opc-governance",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "dsh 治理 API 插件：HTTP 无状态治理面（建 agent / agent↔mcp / 委派关系），供 claw-opc 调用",
   "type": "module",

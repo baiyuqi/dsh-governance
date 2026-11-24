@@ -193,6 +193,8 @@ export class Governance {
     this.skillStore = new Map(Object.entries(readState().skills ?? {})) // slug -> { name, content, description }（skill 内容）
     this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
     this.agentList = readAgentList() // agentId -> { cwd, model }
+    this.matrixAccounts = new Map(Object.entries(readState().matrixAccounts ?? {})) // agentId -> { userId, password, homeserver }
+    this.dshIm = null // dsh-im Service（ctx.inject(['dshIm']) 就绪后填充）
     this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
     this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
     // 委派工具全局挂（preset scope 挂 tool-subagent 拿不到 spawn provider，只有全局挂能注册 subagent 工具）。
@@ -274,6 +276,11 @@ export class Governance {
       const id = decodeURIComponent(m[1])
       if (method === 'GET') return this.send(res, 200, await this.listAgentMcp(id))
       if (method === 'PUT') return this.send(res, 200, await this.setAgentMcp(id, await this.readJson(req)))
+    }
+    m = pathname.match(/^\/agents\/([^/]+)\/matrix$/)
+    if (m) {
+      const id = decodeURIComponent(m[1])
+      if (method === 'PUT') return this.send(res, 200, this.saveMatrixAccount(id, await this.readJson(req)))
     }
     m = pathname.match(/^\/agents\/([^/]+)\/skills$/)
     if (m) {
@@ -436,6 +443,41 @@ export class Governance {
     return { sessionId: sid }
   }
 
+  // dsh-im Service 就绪后填充（index.js 里 ctx.inject(['dshIm'], ...) 回调）。
+  setDshIm(dshIm) {
+    this.dshIm = dshIm
+  }
+
+  // 保存 agentId → matrix 账户（开户时 claw-opc 调 PUT /agents/:id/matrix 写入）。
+  saveMatrixAccount(agentId, body) {
+    const acct = {
+      userId: body?.userId,
+      password: body?.password,
+      homeserver: body?.homeserver,
+    }
+    this.matrixAccounts.set(agentId, acct)
+    const state = readState()
+    state.matrixAccounts = Object.fromEntries(this.matrixAccounts)
+    writeState(state)
+    return { agentId, ...acct }
+  }
+
+  // 用 agentId 的 matrix 账户 + sessionId，调 dsh-im 的 inject（赋能）。
+  async injectMatrix(sid, agentId) {
+    if (!this.dshIm || typeof this.dshIm.inject !== 'function') return
+    const acct = this.matrixAccounts.get(agentId)
+    if (!acct) return
+    try {
+      await this.dshIm.inject(sid, 'matrix', {
+        homeserver: acct.homeserver,
+        userId: acct.userId,
+        password: acct.password,
+      })
+    } catch (e) {
+      console.error(`[opc-governance] inject matrix ${agentId} session ${sid} 失败:`, e?.message ?? e)
+    }
+  }
+
   // 注册 preset。preset 已存在时 register 会抛 Duplicate，直接忽略会导致定义（含 tool-subagent
   // 白名单）不更新——setDelegation 之后「重建 preset」就失效了。所以先拆旧的再注册新的。
   async registerPreset(id) {
@@ -562,6 +604,7 @@ export class Governance {
     this.sessionAgent.set(sid, id)
     this.applyVisibility(agent.ctx, sid, id)
     this.fixWorkingDirectory(agent, id)
+    await this.injectMatrix(sid, id)
   }
 
   // 捕获 blank 阶段切换 preset（agent-preset/selected）：可见性 + 委派跟着新 preset 走。
@@ -574,6 +617,7 @@ export class Governance {
     this.sessionAgent.set(sid, agentPreset)
     this.applyVisibility(agent.ctx, sid, agentPreset)
     this.fixWorkingDirectory(agent, agentPreset)
+    await this.injectMatrix(sid, agentPreset)
   }
 
   async updateAgent(id, body) {
