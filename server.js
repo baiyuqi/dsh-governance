@@ -193,7 +193,6 @@ export class Governance {
     this.skillStore = new Map(Object.entries(readState().skills ?? {})) // slug -> { name, content, description }（skill 内容）
     this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
     this.agentList = readAgentList() // agentId -> { cwd, model }
-    this.matrixAccounts = new Map(Object.entries(readState().matrixAccounts ?? {})) // agentId -> { userId, password, homeserver }
     this.dshIm = null // dsh-im Service（ctx.inject(['dshIm']) 就绪后填充）
     this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
     this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
@@ -449,40 +448,32 @@ export class Governance {
     this.dshIm = dshIm
   }
 
-  // 保存 agentId → matrix 账户，并开专门 matrix session + 绑定（provision 时一次完成）。
+  // 开专门 matrix session + 绑定（provision 时一次完成）。无状态：账号从 body 直接注入，不落 opc 侧状态。
   async saveMatrixAccount(agentId, body) {
     const acct = {
       userId: body?.userId,
       password: body?.password,
       homeserver: body?.homeserver,
     }
-    this.matrixAccounts.set(agentId, acct)
-    const state = readState()
-    state.matrixAccounts = Object.fromEntries(this.matrixAccounts)
-    writeState(state)
     // 专门 matrix session：约定命名（matrix-<agentId>），专供 matrix 聊天，隔离于日常 session。
-    // 先是被 opc 配置的 session（挂 preset + 可见性），再被 di 强化（inject 绑账号）。
     const sid = `matrix-${agentId}`
     try {
       await this.openSession(agentId, sid)
-      await this.injectMatrix(sid, agentId)
+      await this.injectMatrix(sid, acct)
     } catch (e) {
       console.error(`[opc-governance] provision matrix ${agentId} 失败:`, e?.message ?? e)
     }
     return { agentId, sessionId: sid, ...acct }
   }
 
-  // 读 agentId 的 matrix 账户（claw-opc 判「是否已 provision」用）。
-  getMatrixAccount(agentId) {
-    const acct = this.matrixAccounts.get(agentId)
-    return acct ? { agentId, ...acct } : null
+  // 无状态：不再维护 opc 侧 matrix 账号状态，恒视为「未 provision」，让实施每次走 provision。
+  getMatrixAccount(_agentId) {
+    return null
   }
 
-  // 用 agentId 的 matrix 账户调 dsh-im inject，把账号绑到专门 session（sid）。
-  async injectMatrix(sid, agentId) {
+  // 用账号调 dsh-im inject，把账号绑到专门 session（sid）。
+  async injectMatrix(sid, acct) {
     if (!this.dshIm || typeof this.dshIm.inject !== 'function') return
-    const acct = this.matrixAccounts.get(agentId)
-    if (!acct) return
     try {
       await this.dshIm.inject(sid, 'matrix', {
         homeserver: acct.homeserver,
@@ -490,7 +481,7 @@ export class Governance {
         password: acct.password,
       })
     } catch (e) {
-      console.error(`[opc-governance] inject matrix ${agentId} session ${sid} 失败:`, e?.message ?? e)
+      console.error(`[opc-governance] inject matrix session ${sid} 失败:`, e?.message ?? e)
     }
   }
 
