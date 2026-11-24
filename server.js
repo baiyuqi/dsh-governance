@@ -193,6 +193,7 @@ export class Governance {
     this.skillStore = new Map(Object.entries(readState().skills ?? {})) // slug -> { name, content, description }（skill 内容）
     this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
     this.agentList = readAgentList() // agentId -> { cwd, model }
+    this.sidebarVisible = readState().sidebarVisible ?? false // 治理拓扑侧边栏入口显示/隐藏
     this.dshIm = null // dsh-im Service（ctx.inject(['dshIm']) 就绪后填充）
     this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
     this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
@@ -231,6 +232,15 @@ export class Governance {
   async handle(req, res) {
     const url = new URL(req.url, 'http://localhost')
     const method = req.method ?? 'GET'
+    // CORS：client 插件在 dsh web（3080）跨域读 18795，放开跨域。
+    res.setHeader('Access-Control-Allow-Origin', '*')
+    res.setHeader('Access-Control-Allow-Methods', 'GET, POST, PUT, DELETE, OPTIONS')
+    res.setHeader('Access-Control-Allow-Headers', 'Content-Type')
+    if (method === 'OPTIONS') {
+      res.writeHead(204)
+      res.end()
+      return
+    }
     try {
       await this.route(method, url.pathname, req, res)
     } catch (e) {
@@ -259,8 +269,53 @@ export class Governance {
     }
   }
 
+  // 治理拓扑（供 UI 可视化）：agent + capability + 委派边 + 授权边 + matrix 专门 session。
+  async topology() {
+    const agents = Object.keys(this.agentList).map((id) => ({
+      id,
+      model: this.agentList[id]?.model,
+      matrixSessionId: `matrix-${id}`,
+    }))
+    const capabilities = [...this.mcps.keys()].map((name) => ({ id: name, kind: 'mcp' }))
+    const delegation = this.delegation.map((d) => ({ from: d.from, to: d.to }))
+    const capabilityAllow = []
+    for (const [agentId, vis] of this.visibility) {
+      for (const mcp of vis.mcp ?? []) {
+        capabilityAllow.push({ agent: agentId, capability: mcp })
+      }
+    }
+    return { agents, capabilities, delegation, capabilityAllow }
+  }
+
+  // 拓扑变化时 emit 事件，client 订阅后实时刷新（替代轮询）。
+  emitTopology() {
+    try { this.ctx?.emit?.('dsh-governance:topology-changed', {}) } catch { /* noop */ }
+  }
+
+  // 侧边栏入口可见性（client 插件读/写）。
+  getSidebarVisible() {
+    return { visible: this.sidebarVisible }
+  }
+
+  setSidebarVisible(body) {
+    this.sidebarVisible = !!body?.visible
+    const state = readState()
+    state.sidebarVisible = this.sidebarVisible
+    writeState(state)
+    return { visible: this.sidebarVisible }
+  }
+
   async route(method, pathname, req, res) {
     if (pathname === '/health') return this.send(res, 200, { ok: true, v: 'reloaded-2' })
+
+    if (pathname === '/topology') {
+      if (method === 'GET') return this.send(res, 200, await this.topology())
+    }
+
+    if (pathname === '/sidebar-visibility') {
+      if (method === 'GET') return this.send(res, 200, this.getSidebarVisible())
+      if (method === 'PUT') return this.send(res, 200, this.setSidebarVisible(await this.readJson(req)))
+    }
 
     if (pathname === '/agents') {
       if (method === 'GET') return this.send(res, 200, { agents: await this.listAgents() })
@@ -420,6 +475,7 @@ export class Governance {
     // 存 agent 清单（preset + 工作目录 的真相源）
     this.agentList[id] = { cwd: dir, model: model ?? 'deepseek-flash' }
     writeAgentList(this.agentList)
+    this.emitTopology()
     return { code: 'created', id }
   }
 
@@ -463,6 +519,7 @@ export class Governance {
     } catch (e) {
       console.error(`[dsh-governance] provision matrix ${agentId} 失败:`, e?.message ?? e)
     }
+    this.emitTopology()
     return { agentId, sessionId: sid, ...acct }
   }
 
@@ -693,6 +750,7 @@ export class Governance {
         rmSync(projDir, { recursive: true, force: true })
       }
     }
+    this.emitTopology()
     return { id }
   }
 
@@ -722,6 +780,7 @@ export class Governance {
     this.visibility.set(id, vis)
     writeVisibility(this.visibility)
     this.restrictAgentSessions(id)
+    this.emitTopology()
     return { id, mcp: names }
   }
 
@@ -807,6 +866,7 @@ export class Governance {
     for (const id of Object.keys(this.agentList)) {
       await this.registerPreset(id)
     }
+    this.emitTopology()
     return this.delegation
   }
 
@@ -866,6 +926,7 @@ export class Governance {
       const handle = this.handles.get(sid)
       if (handle) this.applyVisibility(handle.agent.ctx, sid, aid)
     }
+    this.emitTopology()
     return { name, remove: !!remove }
   }
 
