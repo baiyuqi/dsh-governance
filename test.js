@@ -1,4 +1,4 @@
-// 测试 dsh-opc-governance 的 HTTP 无状态接口（agent / mcp / skill / 委派 / 执行面）。
+// 测试 dsh-governance 的 HTTP 无状态接口（agent / mcp / skill / 委派 / 执行面）。
 // 用法：node test.js  （需 dsh web 已装本插件并跑起来）
 const BASE = process.env.DSH_OPC_GOVERNANCE_URL ?? 'http://127.0.0.1:18795'
 

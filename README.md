@@ -1,4 +1,4 @@
-# dsh-opc-governance
+# dsh-governance
 
 dsh 的治理 API 插件，与 claw-opc 平级的独立项目。它挂在常驻的 `web` profile 里，
 起一个 **HTTP 无状态** server，把 opc 的治理面暴露成普通 HTTP 调用（无长连接）。
@@ -22,7 +22,7 @@ dsh 的治理 API 插件，与 claw-opc 平级的独立项目。它挂在常驻�
 
 ```bash
 cd ~/.dsh/profiles/web
-pnpm add -w 'link:D:\course-space\2026-2027-1\space\dsh-opc-governance'
+pnpm add -w 'link:D:\course-space\2026-2027-1\space\dsh-governance'
 # cordis.patch.yml 里 insert 本插件条目（见 cordis.patch.yml）
 ```
 

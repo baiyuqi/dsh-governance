@@ -1,11 +1,11 @@
-// dsh-opc-governance host 插件入口。
+// dsh-governance host 插件入口。
 // 起一个 HTTP 无状态治理 server（不建 WebSocket/长连接），供 claw-opc 治理调用。
 // 内含 loopback 免认证逻辑（原 no-auth 插件合并进来，不再单独挂一个插件）。
 import { createServer } from 'node:http'
 import { createHash, createHmac } from 'node:crypto'
 import { Governance } from './server.js'
 
-export const name = 'opc-governance'
+export const name = 'dsh-governance'
 export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQuery', 'agentPresets', 'connection', 'workingDirectory', 'subagents']
 
 const LOOPBACK = new Set(['127.0.0.1', 'localhost', '::1', '[::1]', '0:0:0:0:0:0:0:1'])
@@ -75,7 +75,7 @@ export function apply(ctx) {
   // dsh-im 可选依赖：装了才注入，就绪后把 dshIm Service 交给 gov（供 injectMatrix 调 inject）。
   if (typeof ctx.inject === 'function') {
     ctx.inject(['dshIm'], (dshImCtx) => {
-      console.log('[opc-governance] dshIm 就绪:', typeof dshImCtx.dshIm, 'inject=', typeof dshImCtx.dshIm?.inject, 'delete=', typeof dshImCtx.dshIm?.delete)
+      console.log('[dsh-governance] dshIm 就绪:', typeof dshImCtx.dshIm, 'inject=', typeof dshImCtx.dshIm?.inject, 'delete=', typeof dshImCtx.dshIm?.delete)
       gov.setDshIm(dshImCtx.dshIm)
     })
   }
@@ -96,9 +96,9 @@ export function apply(ctx) {
   const server = createServer((req, res) => gov.handle(req, res))
 
   server.listen(port, host, () => {
-    ctx.logger?.info?.(`[opc-governance] http listening on http://${host}:${port}`)
+    ctx.logger?.info?.(`[dsh-governance] http listening on http://${host}:${port}`)
   })
 
   // Cordis 生命周期：插件卸载时关掉 server。
-  ctx.effect(() => () => server.close(), 'opc-governance: http server')
+  ctx.effect(() => () => server.close(), 'dsh-governance: http server')
 }

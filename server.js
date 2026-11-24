@@ -215,14 +215,14 @@ export class Governance {
         const fiber = await this.ctx.plugin(mcpClient, mcpConfig(name, server))
         this.mcpFibers.set(name, fiber)
       } catch (e) {
-        console.error(`[opc-governance] 恢复 mcp ${name} 失败:`, e?.message ?? e)
+        console.error(`[dsh-governance] 恢复 mcp ${name} 失败:`, e?.message ?? e)
       }
     }))
     for (const id of Object.keys(this.agentList)) {
       try {
         await this.registerPreset(id)
       } catch (e) {
-        console.error(`[opc-governance] 恢复 preset ${id} 失败:`, e?.message ?? e)
+        console.error(`[dsh-governance] 恢复 preset ${id} 失败:`, e?.message ?? e)
       }
       if (!this.visibility.has(id)) this.visibility.set(id, { mcp: [], skills: [] })
     }
@@ -379,7 +379,7 @@ export class Governance {
       const agent = this.ctx.agents.get(sid)
       if (!agent) return this.send(res, 404, { error: 'agent not found' })
       // agent 实例本身就是 scope key（createScope(loopCtx, this) 的 key = this = agent），
-      // 不依赖 scopeOf（opc-governance 的 dsh-scope 与宿主 dsh-scope 是不同物理文件，symbol 不匹配）。
+      // 不依赖 scopeOf（dsh-governance 的 dsh-scope 与宿主 dsh-scope 是不同物理文件，symbol 不匹配）。
       const view = agent.ctx.tools.view(agent)
       return this.send(res, 200, {
         visible: [...(view.visible?.keys() ?? [])].sort(),
@@ -461,7 +461,7 @@ export class Governance {
       await this.openSession(agentId, sid)
       await this.injectMatrix(sid, acct)
     } catch (e) {
-      console.error(`[opc-governance] provision matrix ${agentId} 失败:`, e?.message ?? e)
+      console.error(`[dsh-governance] provision matrix ${agentId} 失败:`, e?.message ?? e)
     }
     return { agentId, sessionId: sid, ...acct }
   }
@@ -481,21 +481,21 @@ export class Governance {
         password: acct.password,
       })
     } catch (e) {
-      console.error(`[opc-governance] inject matrix session ${sid} 失败:`, e?.message ?? e)
+      console.error(`[dsh-governance] inject matrix session ${sid} 失败:`, e?.message ?? e)
     }
   }
 
   // 清理 matrix 接入（删 bot + 拆线），删 agent 时调用。按专门 session 拆线。
   async deleteMatrix(sid) {
     if (!this.dshIm || typeof this.dshIm.delete !== 'function') {
-      console.log('[opc-governance] deleteMatrix 跳过: dshIm=', typeof this.dshIm, 'delete=', typeof this.dshIm?.delete)
+      console.log('[dsh-governance] deleteMatrix 跳过: dshIm=', typeof this.dshIm, 'delete=', typeof this.dshIm?.delete)
       return
     }
     try {
       const r = await this.dshIm.delete(sid, 'matrix')
-      console.log('[opc-governance] deleteMatrix', sid, '结果:', JSON.stringify(r))
+      console.log('[dsh-governance] deleteMatrix', sid, '结果:', JSON.stringify(r))
     } catch (e) {
-      console.error(`[opc-governance] delete matrix session ${sid} 失败:`, e?.message ?? e)
+      console.error(`[dsh-governance] delete matrix session ${sid} 失败:`, e?.message ?? e)
     }
   }
 
@@ -598,7 +598,7 @@ export class Governance {
         await wd.set(agent, info.cwd)
       }
     } catch (e) {
-      console.error(`[opc-governance] 固定工作目录 ${agentId} 失败:`, e?.message ?? e)
+      console.error(`[dsh-governance] 固定工作目录 ${agentId} 失败:`, e?.message ?? e)
     }
   }
 
