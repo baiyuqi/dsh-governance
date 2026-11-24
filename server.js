@@ -478,6 +478,16 @@ export class Governance {
     }
   }
 
+  // 清理 matrix 接入（删 bot + 拆线），删 agent 时调用。
+  async deleteMatrix(sid) {
+    if (!this.dshIm || typeof this.dshIm.delete !== 'function') return
+    try {
+      await this.dshIm.delete(sid, 'matrix')
+    } catch (e) {
+      console.error(`[opc-governance] delete matrix session ${sid} 失败:`, e?.message ?? e)
+    }
+  }
+
   // 注册 preset。preset 已存在时 register 会抛 Duplicate，直接忽略会导致定义（含 tool-subagent
   // 白名单）不更新——setDelegation 之后「重建 preset」就失效了。所以先拆旧的再注册新的。
   async registerPreset(id) {
@@ -642,6 +652,8 @@ export class Governance {
       if (r) r()
       this.restrictDisposers.delete(sid)
       this.sessionAgent.delete(sid)
+      // 清理该 session 的 matrix 接入（删 bot + 拆线）
+      await this.deleteMatrix(sid)
     }
     // 2. 拆 preset disposer
     const pd = this.presetDisposers.get(id)
