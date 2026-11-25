@@ -1,0 +1,22 @@
+// dsh-governance host 插件入口。
+// 组装三层：Storage（数据）+ ContextService（dsh 交互/拦截监听）+ Controller（HTTP），
+// 再挂 no-auth（loopback 免认证）。起一个 HTTP 无状态治理 server，供 claw-opc 治理调用。
+import { Storage } from './components/storage.js'
+import { ContextService } from './components/context-service.js'
+import { Controller } from './components/controller.js'
+import { applyNoAuth } from './components/no-auth.js'
+
+export const name = 'dsh-governance'
+export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQuery', 'agentPresets', 'connection', 'workingDirectory', 'subagents']
+
+export function apply(ctx) {
+  applyNoAuth(ctx)
+
+  // 组装三层：Storage（数据）→ ContextService（dsh 交互/拦截监听，持有 ctx）→ Controller（HTTP）。
+  // 拦截监听（agent/error、agent/created、session/event、dshIm）由 ContextService 内部注册。
+  const storage = new Storage()
+  const context = new ContextService(ctx, storage)
+  const controller = new Controller(storage, context)
+
+  controller.start(ctx)
+}

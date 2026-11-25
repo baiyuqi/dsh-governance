@@ -5,14 +5,13 @@
   "description": "dsh 治理 API 插件：HTTP 无状态治理面（建 agent / agent↔mcp / 委派关系），供 claw-opc 调用",
   "type": "module",
   "exports": {
-    ".": "./index.js",
-    "./client": "./lib/client.js"
+    ".": "./host/index.js",
+    "./client": "./bundle/client.js"
   },
   "files": [
-    "index.js",
-    "server.js",
     "cordis.patch.yml",
-    "lib",
+    "host",
+    "bundle",
     "README.md"
   ],
   "dsh": {

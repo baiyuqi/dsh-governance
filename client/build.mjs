@@ -5,8 +5,8 @@ import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 
 const sourceDirectory = dirname(fileURLToPath(import.meta.url));
-const packageRoot = resolve(sourceDirectory, '../..');
-const outputPath = resolve(packageRoot, 'lib/client.js');
+const packageRoot = resolve(sourceDirectory, '..');
+const outputPath = resolve(packageRoot, 'bundle/client.js');
 const loaderId = process.env.DSH_GOVERNANCE_CLIENT_ID ?? '@solens/dsh-governance';
 
 const result = await build({
