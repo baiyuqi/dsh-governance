@@ -5,9 +5,6 @@ import { join } from 'node:path'
 import YAML from 'yaml'
 
 export const DSH_HOME = process.env.DSH_HOME ?? join(homedir(), '.dsh')
-// Windows 的 homedir/DSH_HOME 是反斜杠，dsh web UI / ctx.fs 拿 / 当分隔符匹配会失败；
-// opc 自己的工作目录（workspaces/skills）统一用正斜杠形态。
-export const DSH_HOME_FWD = DSH_HOME.replace(/\\/g, '/')
 const PROFILE = process.env.DSH_PROFILE ?? 'web'
 const PATCH_PATH = join(DSH_HOME, 'profiles', PROFILE, 'cordis.patch.yml')
 // opc 自己的持久化数据（mcp 定义 / agent 清单 / 授权可见性 / 委派）存独立 JSON，
@@ -76,33 +73,6 @@ export function writeVisibility(vis) {
   writeState(state)
 }
 
-// agent 的 skill 目录（per-agent 单独设置）：skill 文件写这里，preset 的 skill-filesystem 只扫这里。
-export function agentSkillDir(id) {
-  return join(DSH_HOME_FWD, 'skills', id)
-}
-
-// 复刻 dsh session-persistence-jsonl 的 projectKey：cwd → 存档目录名（--<slug>--）。
-// 规则：/ \ : → -（连续合并），安全字符保留，其余 → ~XXXX，去开头 -，前后包 --，截 251。
-// 这样删 agent 时能按 workspace 精确定位它的存档目录（而不是按 sessionId 前缀瞎猜）。
-export function projectKey(cwd) {
-  let readable = ''
-  let separatorRun = false
-  for (const ch of cwd) {
-    if (ch === '/' || ch === '\\' || ch === ':') {
-      if (!separatorRun) readable += '-'
-      separatorRun = true
-    } else if (ch !== '~' && /^[A-Za-z0-9._-]$/.test(ch)) {
-      readable += ch
-      separatorRun = false
-    } else {
-      readable += '~' + ch.charCodeAt(0).toString(16).toUpperCase().padStart(4, '0')
-      separatorRun = false
-    }
-  }
-  const slug = readable.replace(/^-+/, '') || 'root'
-  return `--${slug.slice(0, 251)}--`
-}
-
 // 治理状态 + 运行时映射的唯一持有者。constructor 从文件恢复持久化数据。
 export class Storage {
   constructor() {
@@ -115,24 +85,31 @@ export class Storage {
     this.a2a = { inbound: [], outbound: {}, sendTargets: {} } // A2A 目标态
     this.crons = new Map() // id -> cron 定义
     this.skillStore = new Map(Object.entries(readState().skills ?? {})) // slug -> { name, content, description }
+    this.provisionStore = new Map(Object.entries(readState().provision ?? {})) // agentId -> { 'AGENTS.md': content, 'SOUL.md': content, ... }
     this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
     this.agentList = readAgentList() // agentId -> { cwd, model }
     this.sidebarVisible = readState().sidebarVisible ?? false // 治理拓扑侧边栏入口显示/隐藏
     this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
   }
 
-  // 从 agent 的 AGENTS.md 提取 name（第一行标题中文名）和 description（## 职责 摘要），
+  // 从 provisionStore 的 AGENTS.md 提取 name（第一行标题中文名）和 description（## 职责 摘要），
   // 供 registerPreset 填进 PresetDefinition，让 subagent 白名单引导带上「谁 + 干嘛」。
   readAgentMeta(id) {
-    const cwd = this.agentList[id]?.cwd
-    if (!cwd) return { name: '', description: '' }
-    const path = join(cwd, 'AGENTS.md')
-    if (!existsSync(path)) return { name: '', description: '' }
-    const content = readFileSync(path, 'utf8')
+    const content = this.provisionStore.get(id)?.['AGENTS.md']
+    if (!content) return { name: '', description: '' }
     const nameMatch = content.match(/^#\s*([^\n（(]+)/)
     const name = nameMatch ? nameMatch[1].trim() : ''
     const descMatch = content.match(/##\s*职责\s*\n([\s\S]*?)(?=\n##|$)/)
     const description = descMatch ? descMatch[1].trim() : ''
     return { name, description }
+  }
+
+  // 从 provisionStore 取某 agent 的 persona 内容，拼成 persona 插件的 prefix（各文件按固定顺序）。
+  personaPrefix(id) {
+    const files = this.provisionStore.get(id) ?? {}
+    return ['AGENTS.md', 'SOUL.md', 'IDENTITY.md', 'USER.md']
+      .map((name) => files[name])
+      .filter(Boolean)
+      .join('\n\n')
   }
 }

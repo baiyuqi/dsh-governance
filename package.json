@@ -6,7 +6,8 @@
   "type": "module",
   "exports": {
     ".": "./host/index.js",
-    "./client": "./bundle/client.js"
+    "./client": "./bundle/client.js",
+    "./skill-register": "./host/components/skill-register.js"
   },
   "files": [
     "cordis.patch.yml",

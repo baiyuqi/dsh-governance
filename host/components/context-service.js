@@ -1,10 +1,10 @@
 // 与 dsh 引擎交互的唯一入口：持有 Cordis ctx + Storage。封装 dsh API 调用 + 拦截监听
 // （agent/created、agent-preset/selected、guardDelegation）。不碰 HTTP。
-import { basename, join, normalize } from 'node:path'
 import * as mcpClient from '@deepseek-ai/dsh-mcp-client'
 import skillRegistry from '@deepseek-ai/dsh-skill'
 import * as toolSubagent from '@deepseek-ai/dsh-tool-subagent'
-import { DSH_HOME_FWD, agentSkillDir } from './storage.js'
+import { readState, writeState } from './storage.js'
+import { catalog as toolCatalog } from './tool-catalog.js'
 
 // mcp-client 连接配置。startupTimeoutMs：一次连接 + 初始工具同步的预算。不设的话连不上的
 // server 会挂住 `await connection.ready`，restorePresets 卡住、openSession 跟着卡。
@@ -23,14 +23,13 @@ function mcpConfig(name, server) {
   return { ...base, transport: 'streamable-http', url: server?.url ?? '', headers: {} }
 }
 
-// preset：persona("你是{id}") + agent-instructions（读工作目录下的 provision md）+ 基础工具
-// + 委派工具（tool-subagent）+ per-agent skill（skill-filesystem customSkillDirs = 该 agent 的 skill 目录）。
-// mcp 全局注册（顶层 insert）不进 preset；skill 每 agent 单独挂（单独设置）。
-function presetPlugins(id, delegation = []) {
+// preset：persona（prefix = 完整 persona 内容，从 provisionStore 拼）+ 基础工具
+// + 私有 skill（skill-register 按 config.skills 名单注册，落在 preset scope）。
+// mcp 全局注册（顶层 insert）不进 preset；自定义工具全局注册（constructor），不进 preset。
+function presetPlugins(id, delegation = [], skills = [], persona = '') {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
   return [
-    { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: `你是 ${id}` } },
-    { id: 'agent-instructions', name: '@deepseek-ai/dsh-agent-instructions', config: { maxBytes: 65536 } },
+    { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: persona || `你是 ${id}` } },
     { id: 'time-context', name: '@deepseek-ai/dsh-time-context' },
     { id: 'tool-bash', name: '@deepseek-ai/dsh-tool-bash', disabled: process.platform === 'win32' },
     { id: 'tool-pwsh', name: '@deepseek-ai/dsh-tool-pwsh', disabled: process.platform !== 'win32' },
@@ -42,8 +41,8 @@ function presetPlugins(id, delegation = []) {
     { id: 'tool-goal', name: '@deepseek-ai/dsh-tool-goal' },
     { id: 'tool-ask-user', name: '@deepseek-ai/dsh-tool-ask-user' },
     { id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo', config: { allowParallelInProgress: true } },
-    { id: 'skill-filesystem', name: '@deepseek-ai/dsh-skill-filesystem', config: { customSkillDirs: [agentSkillDir(id)] } },
     { id: 'tool-skill', name: '@deepseek-ai/dsh-tool-skill' },
+    { id: 'skill-register', name: '@solens/dsh-governance/skill-register', config: { skills } },
     // tool-subagent 不挂 preset：preset scope 拿不到 spawn provider，工具注册不上。
     // 委派工具全局挂（constructor），per-agent 边界由 guardDelegation 拦截 startActivation 硬校验。
   ]
@@ -55,6 +54,10 @@ export class ContextService {
     this.storage = storage
     this.dshIm = null // dsh-im Service（ctx.inject(['dshIm']) 就绪后填充）
     this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
+    // 全局注册自定义工具（对齐 mcp：全局挂一份，可见性由 allowedTools 按 visibility.tools restrict）。
+    for (const tool of Object.values(toolCatalog)) {
+      this.ctx.tools.register(tool)
+    }
     // 委派工具全局挂（preset scope 挂 tool-subagent 拿不到 spawn provider，只有全局挂能注册 subagent 工具）。
     // allowedAgentPresets = 全部 agent（模型可选白名单），真正的 per-agent 边界在 guardDelegation 里
     // 拦截 startActivation 做硬校验（parent 只能委派给它 delegation 里的 to）。
@@ -107,7 +110,7 @@ export class ContextService {
       } catch (e) {
         console.error(`[dsh-governance] 恢复 preset ${id} 失败:`, e?.message ?? e)
       }
-      if (!this.storage.visibility.has(id)) this.storage.visibility.set(id, { mcp: [], skills: [] })
+      if (!this.storage.visibility.has(id)) this.storage.visibility.set(id, { mcp: [], skills: [], tools: [] })
     }
   }
 
@@ -125,21 +128,25 @@ export class ContextService {
       await old().catch(() => {})
       this.storage.presetDisposers.delete(id)
     }
+    // 从 store 按授权名单取 skill 完整定义（含 content），动态传给 skill-register。
+    const skillNames = this.storage.visibility.get(id)?.skills ?? []
+    const skills = skillNames.map((name) => this.storage.skillStore.get(name)).filter(Boolean)
+    // persona 完整内容从 provisionStore 拼成 prefix。
+    const persona = this.storage.personaPrefix(id)
     const disposer = await this.ctx.agentPresets.register({
       id,
       ...(meta.name ? { name: meta.name } : {}),
       ...(meta.description ? { description: meta.description } : {}),
-      plugins: presetPlugins(id, this.storage.delegation),
+      plugins: presetPlugins(id, this.storage.delegation, skills, persona),
     })
     this.storage.presetDisposers.set(id, disposer)
   }
 
-  // 用 preset + 工作目录创建 agent 实例（编程式 create 持有 handle）。
+  // 用 preset 创建 agent 实例（编程式 create 持有 handle）。不指定 cwd，保持 dsh 原始语义。
   async createSession(id, sid, info) {
     return this.ctx.agents.create({
       sessionId: sid,
       agentOptions: { provider: 'deepseek-account', model: info.model },
-      meta: { cwd: info.cwd },
       setup: async (agentCtx) => {
         await this.ctx.agentPresets.mount(agentCtx, id)
       },
@@ -159,13 +166,16 @@ export class ContextService {
 
   // allow 白名单：非 mcp 工具（含 subagent/基础工具）+ 授权 mcp 工具（mcp__<server>__<tool>）。
   allowedTools(id) {
-    const vis = this.storage.visibility.get(id) ?? { mcp: [] }
+    const vis = this.storage.visibility.get(id) ?? { mcp: [], tools: [] }
     const allowedMcp = new Set(vis.mcp)
+    const allowedTools = new Set(vis.tools)
+    const customToolNames = new Set(Object.keys(toolCatalog))
     const view = this.ctx.tools.view(undefined)
     const all = [...(view.restrictableNames ?? [])]
     return all.filter((t) => {
-      if (!t.startsWith('mcp__')) return true
-      return allowedMcp.has(t.split('__')[1])
+      if (t.startsWith('mcp__')) return allowedMcp.has(t.split('__')[1]) // mcp 按白名单
+      if (customToolNames.has(t)) return allowedTools.has(t) // 自定义工具按白名单
+      return true // 内置工具一律 allow
     })
   }
 
@@ -196,49 +206,23 @@ export class ContextService {
     runtime.startActivation = guarded
   }
 
-  // 固定工作目录：不管 session 从哪条路建出来（dsh web 旁路 or openSession），
-  // 一律把 working-directory 钉死到 ~/.dsh/workspaces/<id>，杜绝回落到 dsh 启动目录。
-  async fixWorkingDirectory(agent, agentId) {
-    const info = this.storage.agentList[agentId]
-    if (!info?.cwd) return
-    const wd = this.ctx.workingDirectory
-    if (!wd) return
-    try {
-      const current = normalize(wd.get(agent.session))
-      const target = normalize(info.cwd)
-      if (current !== target) {
-        await wd.set(agent, info.cwd)
-      }
-    } catch (e) {
-      console.error(`[dsh-governance] 固定工作目录 ${agentId} 失败:`, e?.message ?? e)
-    }
-  }
-
-  // 统一装配入口：不管 agent 从哪条路建出来（mount 或 select），可见性 + 工作目录 +
-  // session→agent 映射都在这收口。onAgentCreated / onPresetSelected 都调它。
+  // 统一装配入口：不管 agent 从哪条路建出来（mount 或 select），可见性 + session→agent 映射
+  // 都在这收口。onAgentCreated / onPresetSelected 都调它。不再动 cwd。
   assemble(agent, id) {
     const sid = agent.session?.header?.id ?? id
     this.storage.sessionAgent.set(sid, id)
     this.applyVisibility(agent.ctx, sid, id)
-    this.fixWorkingDirectory(agent, id)
   }
 
   // agent/created hook：不管 agent 从哪条路建出来（dsh web 旁路 or claw-opc openSession），
-  // 在这里统一触发装配。await restorePromise：等 mcp 工具同步完再 applyVisibility。
+  // 在这里统一触发装配。agent id = 它挂的 preset（composedPreset），不靠 cwd 推断。
   async onAgentCreated(agent) {
     await this.restorePromise
-    const cwd = agent.session?.header?.cwd
-    const wsRoot = join(DSH_HOME_FWD, 'workspaces')
     let id = null
-    if (cwd && cwd.startsWith(wsRoot)) {
-      id = basename(cwd) // openSession：cwd = ~/.dsh/workspaces/<id>
-    } else {
-      // dsh web 旁路：从 session 挂载的 preset 推断 agent id
-      try {
-        id = this.ctx.agentPresets.composedPreset?.(agent.ctx) ?? null
-      } catch {
-        id = null
-      }
+    try {
+      id = this.ctx.agentPresets.composedPreset?.(agent.ctx) ?? null
+    } catch {
+      id = null
     }
     if (!id || !this.storage.agentList[id]) return
     this.assemble(agent, id)
@@ -300,37 +284,27 @@ export class ContextService {
   }
 
   async readAgentFile(id, name) {
-    const cwd = this.storage.agentList[id]?.cwd
-    if (!cwd) throw Object.assign(new Error(`agent ${id} has no workspace`), { status: 404 })
-    const target = await this.ctx.fs.resolve(name, { cwd })
-    const stat = await this.ctx.fs.stat(target)
-    if (!stat) throw Object.assign(new Error(`file ${name} not found`), { status: 404 })
-    const content = await this.ctx.fs.readText(target)
+    const content = this.storage.provisionStore.get(id)?.[name]
+    if (content === undefined) throw Object.assign(new Error(`file ${name} not found`), { status: 404 })
     return { id, name, content }
   }
 
   async writeAgentFile(id, name, body) {
-    const cwd = this.storage.agentList[id]?.cwd
-    if (!cwd) throw Object.assign(new Error(`agent ${id} has no workspace`), { status: 404 })
-    const target = await this.ctx.fs.resolve(name, { cwd })
-    // per-call 指定 workspaceRoot = 该 agent 的 cwd（不全局改 sandbox-policy 的 config）。
-    await this.ctx.fs.writeText(target, body?.content ?? '', undefined, undefined, {
-      mode: 'workspace-write',
-      workspaceRoot: cwd,
-    })
-    // 写 AGENTS.md 后重新注册 preset，让 name/description（职责摘要）带进 subagent 白名单引导。
-    if (name === 'AGENTS.md' && this.storage.agentList[id]) {
-      await this.registerPreset(id)
-    }
+    if (!this.storage.agentList[id]) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
+    // persona 内容写 provisionStore（store），不写 workspace/cwd。
+    const files = { ...(this.storage.provisionStore.get(id) ?? {}), [name]: body?.content ?? '' }
+    this.storage.provisionStore.set(id, files)
+    const state = readState()
+    state.provision = Object.fromEntries(this.storage.provisionStore)
+    writeState(state)
+    // 任何 provision 调用都刷新 preset（persona 内容进 persona 插件 prefix）。
+    await this.registerPreset(id)
     return { id, name }
   }
 
   async listAgentFiles(id) {
-    const cwd = this.storage.agentList[id]?.cwd
-    if (!cwd) return { id, files: [] }
-    const target = await this.ctx.fs.resolve('.', { cwd })
-    const entries = await this.ctx.fs.listDir(target)
-    return { id, files: entries.map((e) => ({ name: e.name, path: e.name })) }
+    const files = this.storage.provisionStore.get(id) ?? {}
+    return { id, files: Object.keys(files).map((name) => ({ name, path: name })) }
   }
 
   async debugSessions() {

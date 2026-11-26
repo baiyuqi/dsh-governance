@@ -2,10 +2,7 @@
 // 只碰 HTTP + 协调 Storage（数据）+ ContextService（dsh），不直接碰 ctx。
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
-import { existsSync, readdirSync, rmSync, mkdirSync, writeFileSync } from 'node:fs'
-import { join } from 'node:path'
 import {
-  DSH_HOME, DSH_HOME_FWD, agentSkillDir, projectKey,
   readState, writeState, readMcpDefs, writeMcpDefs, writeAgentList, writeVisibility,
 } from './storage.js'
 
@@ -135,6 +132,12 @@ export class Controller {
       if (method === 'GET') return this.send(res, 200, await this.listAgentSkills(id))
       if (method === 'PUT') return this.send(res, 200, await this.setAgentSkills(id, await this.readJson(req)))
     }
+    m = pathname.match(/^\/agents\/([^/]+)\/tools$/)
+    if (m) {
+      const id = decodeURIComponent(m[1])
+      if (method === 'GET') return this.send(res, 200, await this.listAgentTools(id))
+      if (method === 'PUT') return this.send(res, 200, await this.setAgentTools(id, await this.readJson(req)))
+    }
     m = pathname.match(/^\/agents\/([^/]+)\/sessions$/)
     if (m && method === 'POST') {
       const id = decodeURIComponent(m[1])
@@ -230,19 +233,16 @@ export class Controller {
   }
 
   async createAgent(body) {
-    const { id, model, cwd } = body ?? {}
+    const { id, model } = body ?? {}
     if (!id) throw Object.assign(new Error('missing id'), { status: 400 })
     if (this.storage.agentList[id]) return { code: 'already_exists', id }
 
-    // 治理两个动作之一：建 preset（persona "你是{id}" + 基础工具）
+    // 建 preset（persona 完整内容进 persona 插件 prefix）
     await this.context.registerPreset(id)
-    // 治理两个动作之二：建工作目录（provision md 放这里，agent-instructions 读）。
-    const dir = cwd ?? join(DSH_HOME_FWD, 'workspaces', id)
-    mkdirSync(dir, { recursive: true })
     // 授权可见性（初始无授权 mcp/skill）
-    this.storage.visibility.set(id, { mcp: [], skills: [] })
-    // 存 agent 清单（preset + 工作目录 的真相源）
-    this.storage.agentList[id] = { cwd: dir, model: model ?? 'deepseek-flash' }
+    this.storage.visibility.set(id, { mcp: [], skills: [], tools: [] })
+    // 存 agent 清单（model 真相源；cwd 不存，由 dsh 自己定）
+    this.storage.agentList[id] = { model: model ?? 'deepseek-flash' }
     writeAgentList(this.storage.agentList)
     this.context.emitTopology()
     return { code: 'created', id }
@@ -314,28 +314,17 @@ export class Controller {
       await pd().catch(() => {})
       this.storage.presetDisposers.delete(id)
     }
-    // 3. 删可见性 + agent 清单
+    // 3. 删可见性 + agent 清单 + persona 内容（provisionStore）
     this.storage.visibility.delete(id)
     writeVisibility(this.storage.visibility)
     if (info) {
       delete this.storage.agentList[id]
       writeAgentList(this.storage.agentList)
-      // 清工作目录。只删 opc 自己的工作目录：DSH_HOME/workspaces 下，或用户显式指定、
-      // 且不在 DSH_HOME 数据区/启动目录的外部目录。
-      const cwd = info.cwd
-      const wsRoot = join(DSH_HOME_FWD, 'workspaces')
-      const safe = cwd && (cwd.startsWith(wsRoot) || (!cwd.startsWith(DSH_HOME_FWD) && cwd !== process.cwd()))
-      if (safe) {
-        rmSync(cwd, { recursive: true, force: true })
-      }
     }
-    // 4. 清该 agent 的所有 session 历史存档：按 workspace 的 projectKey 定位存档目录，删整个目录。
-    if (info?.cwd) {
-      const projDir = join(DSH_HOME, 'sessions', projectKey(info.cwd))
-      if (existsSync(projDir)) {
-        rmSync(projDir, { recursive: true, force: true })
-      }
-    }
+    this.storage.provisionStore.delete(id)
+    const state = readState()
+    state.provision = Object.fromEntries(this.storage.provisionStore)
+    writeState(state)
     this.context.emitTopology()
     return { id }
   }
@@ -360,7 +349,7 @@ export class Controller {
     const names = allow
       .map((r) => (typeof r === 'string' && r.endsWith('__*') ? r.slice(0, -3) : r))
       .filter((n) => this.storage.mcps.has(n))
-    const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [] }
+    const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [], tools: [] }
     vis.mcp = names
     this.storage.visibility.set(id, vis)
     writeVisibility(this.storage.visibility)
@@ -399,28 +388,31 @@ export class Controller {
   async setAgentSkills(id, body) {
     if (!this.storage.agentList[id]) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
     const list = body?.skills ?? []
-    // skill 文件写进该 agent 自己的 skill 目录（preset 的 skill-filesystem 只扫这里）。
-    const dir = agentSkillDir(id)
-    mkdirSync(dir, { recursive: true })
-    if (existsSync(dir)) {
-      for (const f of readdirSync(dir)) {
-        if (!f.endsWith('.md')) continue
-        const slug = f.slice(0, -3)
-        if (!list.includes(slug)) rmSync(join(dir, f), { force: true })
-      }
-    }
-    for (const slug of list) {
-      const skill = this.storage.skillStore.get(slug)
-      if (!skill) continue
-      const front = `---\nname: ${slug}\ndescription: ${skill.description ?? ''}\n---\n`
-      writeFileSync(join(dir, `${slug}.md`), front + (skill.content ?? ''), 'utf8')
-    }
-    const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [] }
+    // 只登记授权名单；skill 内容在 store，preset 挂 skill-register 按名单注册。
+    const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [], tools: [] }
     vis.skills = list
     this.storage.visibility.set(id, vis)
     writeVisibility(this.storage.visibility)
-    this.restrictAgentSessions(id)
+    // skill 名单变了，刷新 preset（skill-register 的 config.skills 跟着变）。
+    await this.context.registerPreset(id)
     return { id, skills: list }
+  }
+
+  async listAgentTools(id) {
+    const tools = this.storage.visibility.get(id)?.tools ?? []
+    return { id, tools }
+  }
+
+  async setAgentTools(id, body) {
+    if (!this.storage.agentList[id]) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
+    const list = body?.tools ?? []
+    // 只登记授权名单；tool 定义硬编码在 catalog、全局注册，这里只改 allow 白名单。
+    const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [], tools: [] }
+    vis.tools = list
+    this.storage.visibility.set(id, vis)
+    writeVisibility(this.storage.visibility)
+    this.restrictAgentSessions(id)
+    return { id, tools: list }
   }
 
   // ---- 委派 + A2A ----
@@ -497,9 +489,5 @@ export class Controller {
     return { name, remove: !!remove }
   }
 
-  // ---- agent 文件（workspace 读写，ctx.fs，委托 ContextService）----
-
-  async agentCwd(id) {
-    return this.storage.agentList[id]?.cwd
-  }
+  // ---- agent 文件（provisionStore 读写，委托 ContextService）----
 }
