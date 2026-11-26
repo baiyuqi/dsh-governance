@@ -17,7 +17,7 @@ export function CmeEdge(props) {
   return (
     <>
       <g onMouseEnter={() => setHovered(true)} onMouseLeave={() => setHovered(false)}>
-        <BaseEdge id={id} path={path} markerEnd={markerEnd} style={{ strokeWidth: selected ? 1.5 : 1, ...style }} />
+        <BaseEdge id={id} path={path} markerEnd={markerEnd} style={{ strokeWidth: selected ? 2 : 1.5, ...style }} />
       </g>
       <EdgeLabelRenderer>
         <button
