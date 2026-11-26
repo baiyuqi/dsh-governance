@@ -6,6 +6,8 @@ import { ReactFlow, Background, Controls, MarkerType, Handle, Position } from '@
 import flowCss from '@xyflow/react/dist/style.css';
 import ELK from 'elkjs/lib/elk.bundled.js';
 import { useDgStore } from './store';
+import { DgEditor } from './editor/DgEditor.jsx';
+import editorCss from './editor/editor.css';
 
 const elk = new ELK();
 const h = React.createElement;
@@ -163,10 +165,11 @@ export function GovernanceFlow({ openSession }) {
   const [sessionsError, setSessionsError] = useState(null);
   const [committing, setCommitting] = useState(false);
   const [commitMsg, setCommitMsg] = useState(null);
+  const [editing, setEditing] = useState(false);
 
   // 注入 React Flow 自带样式 + 本画布样式。
   useEffect(() => {
-    for (const [id, css] of [['dsh-gov-flow', flowCss], ['dsh-gov-theme', govCss]]) {
+    for (const [id, css] of [['dsh-gov-flow', flowCss], ['dsh-gov-theme', govCss], ['dsh-gov-editor', editorCss]]) {
       if (document.getElementById(id)) continue;
       const style = document.createElement('style');
       style.id = id;
@@ -253,6 +256,7 @@ export function GovernanceFlow({ openSession }) {
       h(Controls),
     ),
     h('div', { className: 'gov-commit' },
+      h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, '编辑'),
       h('button', { className: 'gov-commit__btn', onClick: doCommit, disabled: committing },
         committing ? '提交中…' : '提交'),
       commitMsg && h('span', { className: 'gov-commit__msg' }, commitMsg),
@@ -276,5 +280,6 @@ export function GovernanceFlow({ openSession }) {
         )),
       ),
     ),
+    editing && h(DgEditor, { onClose: () => setEditing(false) }),
   );
 }

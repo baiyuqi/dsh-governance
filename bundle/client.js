@@ -53,7 +53,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
             "The result of getSnapshot should be cached to avoid an infinite loop"
           ), didWarnUncachedGetSnapshot = true);
         }
-        cachedValue = useState4({
+        cachedValue = useState7({
           inst: { value: value2, getSnapshot }
         });
         var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
@@ -65,7 +65,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
           },
           [subscribe, value2, getSnapshot]
         );
-        useEffect4(
+        useEffect6(
           function() {
             checkIfSnapshotChanged(inst) && forceUpdate({ inst });
             return subscribe(function() {
@@ -91,7 +91,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return getSnapshot();
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React4 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState4 = React4.useState, useEffect4 = React4.useEffect, useLayoutEffect2 = React4.useLayoutEffect, useDebugValue2 = React4.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+      var React4 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState7 = React4.useState, useEffect6 = React4.useEffect, useLayoutEffect2 = React4.useLayoutEffect, useDebugValue2 = React4.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
       exports.useSyncExternalStore = void 0 !== React4.useSyncExternalStore ? React4.useSyncExternalStore : shim;
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
     })();
@@ -119,14 +119,14 @@ var require_with_selector_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React4 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef2 = React4.useRef, useEffect4 = React4.useEffect, useMemo2 = React4.useMemo, useDebugValue2 = React4.useDebugValue;
+      var React4 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React4.useRef, useEffect6 = React4.useEffect, useMemo4 = React4.useMemo, useDebugValue2 = React4.useDebugValue;
       exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector2, isEqual) {
-        var instRef = useRef2(null);
+        var instRef = useRef4(null);
         if (null === instRef.current) {
           var inst = { hasValue: false, value: null };
           instRef.current = inst;
         } else inst = instRef.current;
-        instRef = useMemo2(
+        instRef = useMemo4(
           function() {
             function memoizedSelector(nextSnapshot) {
               if (!hasMemo) {
@@ -162,7 +162,7 @@ var require_with_selector_development = __commonJS({
           [getSnapshot, getServerSnapshot, selector2, isEqual]
         );
         var value2 = useSyncExternalStore(subscribe, instRef[0], instRef[1]);
-        useEffect4(
+        useEffect6(
           function() {
             inst.hasValue = true;
             inst.value = value2;
@@ -261,11 +261,11 @@ var require_elk_bundled = __commonJS({
             throw new TypeError("Cannot call a class as a function");
           }
         }
-        var ELK2 = (function() {
-          function ELK3() {
+        var ELK3 = (function() {
+          function ELK4() {
             var _this = this;
             var _ref = arguments.length > 0 && arguments[0] !== void 0 ? arguments[0] : {}, _ref$defaultLayoutOpt = _ref.defaultLayoutOptions, defaultLayoutOptions = _ref$defaultLayoutOpt === void 0 ? {} : _ref$defaultLayoutOpt, _ref$algorithms = _ref.algorithms, algorithms = _ref$algorithms === void 0 ? ["layered", "stress", "mrtree", "radial", "force", "disco", "sporeOverlap", "sporeCompaction", "rectpacking"] : _ref$algorithms, workerFactory = _ref.workerFactory, workerUrl = _ref.workerUrl;
-            _classCallCheck(this, ELK3);
+            _classCallCheck(this, ELK4);
             this.defaultLayoutOptions = defaultLayoutOptions;
             this.initialized = false;
             if (typeof workerUrl === "undefined" && typeof workerFactory === "undefined") {
@@ -289,7 +289,7 @@ var require_elk_bundled = __commonJS({
               return _this.initialized = true;
             }).catch(console.err);
           }
-          _createClass(ELK3, [{
+          _createClass(ELK4, [{
             key: "layout",
             value: function layout2(graph) {
               var _ref2 = arguments.length > 1 && arguments[1] !== void 0 ? arguments[1] : {}, _ref2$layoutOptions = _ref2.layoutOptions, layoutOptions = _ref2$layoutOptions === void 0 ? this.defaultLayoutOptions : _ref2$layoutOptions, _ref2$logging = _ref2.logging, logging = _ref2$logging === void 0 ? false : _ref2$logging, _ref2$measureExecutio = _ref2.measureExecutionTime, measureExecutionTime = _ref2$measureExecutio === void 0 ? false : _ref2$measureExecutio;
@@ -327,9 +327,9 @@ var require_elk_bundled = __commonJS({
               if (this.worker) this.worker.terminate();
             }
           }]);
-          return ELK3;
+          return ELK4;
         })();
-        exports3.default = ELK2;
+        exports3.default = ELK3;
         var PromisedWorker = (function() {
           function PromisedWorker2(worker) {
             var _this2 = this;
@@ -16863,7 +16863,7 @@ var require_elk_bundled = __commonJS({
                 }
               }
             }
-            function uid(a) {
+            function uid2(a) {
               tid();
               var b, c, d;
               c = $C(l3, Nve, 8, 2, 0, 1);
@@ -51021,7 +51021,7 @@ var require_elk_bundled = __commonJS({
               w = K3b(b.B);
               A10 = new rjd(e, f);
               B10 = K3b(b.D);
-              c = uid(cD(WC(l3, 1), Nve, 8, 0, [w, A10, B10]));
+              c = uid2(cD(WC(l3, 1), Nve, 8, 0, [w, A10, B10]));
               n = false;
               r = b.B.i;
               if (!!r && !!r.c && h10.d) {
@@ -92384,7 +92384,7 @@ var require_elk_bundled = __commonJS({
           subClass.prototype = Object.create(superClass && superClass.prototype, { constructor: { value: subClass, enumerable: false, writable: true, configurable: true } });
           if (superClass) Object.setPrototypeOf ? Object.setPrototypeOf(subClass, superClass) : subClass.__proto__ = superClass;
         }
-        var ELK2 = require2("./elk-api.js").default;
+        var ELK3 = require2("./elk-api.js").default;
         var ELKNode = (function(_ELK) {
           _inherits(ELKNode2, _ELK);
           function ELKNode2() {
@@ -92416,7 +92416,7 @@ var require_elk_bundled = __commonJS({
             return _possibleConstructorReturn(this, (ELKNode2.__proto__ || Object.getPrototypeOf(ELKNode2)).call(this, optionsClone));
           }
           return ELKNode2;
-        })(ELK2);
+        })(ELK3);
         Object.defineProperty(module4.exports, "__esModule", {
           value: true
         });
@@ -92441,7 +92441,7 @@ var React3 = __toESM(require("react"), 1);
 
 // client/GovernanceFlow.jsx
 var React2 = __toESM(require("react"), 1);
-var import_react4 = require("react");
+var import_react14 = require("react");
 
 // node_modules/.pnpm/@xyflow+react@12.12.1_react_1a3eb35a4ff1289294e28786af769adb/node_modules/@xyflow/react/dist/esm/index.js
 var import_jsx_runtime = require("react/jsx-runtime");
@@ -95709,7 +95709,7 @@ var getNodesInside = (nodes, rect, [tx, ty, tScale] = [0, 0, 1], partially = fal
   const paneY = (rect.y - ty) / tScale;
   const paneWidth = rect.width / tScale;
   const paneHeight = rect.height / tScale;
-  const visibleNodes = [];
+  const visibleNodes2 = [];
   for (const node of nodes.values()) {
     const { measured, selectable = true, hidden = false } = node;
     if (excludeNonSelectableNodes && !selectable || hidden) {
@@ -95724,10 +95724,10 @@ var getNodesInside = (nodes, rect, [tx, ty, tScale] = [0, 0, 1], partially = fal
     const forceInitialRender = !node.internals.handleBounds;
     const isVisible = forceInitialRender || partiallyVisible || overlappingArea >= area;
     if (isVisible || node.dragging) {
-      visibleNodes.push(node);
+      visibleNodes2.push(node);
     }
   }
-  return visibleNodes;
+  return visibleNodes2;
 };
 var getConnectedEdges = (nodes, edges) => {
   const nodeIds = /* @__PURE__ */ new Set();
@@ -97887,6 +97887,8 @@ var ResizeControlVariant;
   ResizeControlVariant2["Line"] = "line";
   ResizeControlVariant2["Handle"] = "handle";
 })(ResizeControlVariant || (ResizeControlVariant = {}));
+var XY_RESIZER_HANDLE_POSITIONS = ["top-left", "top-right", "bottom-left", "bottom-right"];
+var XY_RESIZER_LINE_POSITIONS = ["top", "right", "bottom", "left"];
 function getResizeDirection({ width, prevWidth, height, prevHeight, affectsX, affectsY }) {
   const deltaWidth = width - prevWidth;
   const deltaHeight = height - prevHeight;
@@ -99427,7 +99429,7 @@ function Pane({ isSelecting, selectionKeyPressed, selectionMode = SelectionMode.
     if (!userSelectionRect) {
       return;
     }
-    const { transform: transform2, nodeLookup, edgeLookup, connectionLookup, triggerNodeChanges, triggerEdgeChanges, defaultEdgeOptions } = store.getState();
+    const { transform: transform2, nodeLookup, edgeLookup, connectionLookup, triggerNodeChanges, triggerEdgeChanges, defaultEdgeOptions: defaultEdgeOptions2 } = store.getState();
     const userStartPosition = { x: userSelectionRect.startX, y: userSelectionRect.startY };
     const { x: screenStartX, y: screenStartY } = rendererPointToPoint(userStartPosition, transform2);
     const nextUserSelectRect = {
@@ -99442,7 +99444,7 @@ function Pane({ isSelecting, selectionKeyPressed, selectionMode = SelectionMode.
     const prevSelectedEdgeIds = selectedEdgeIds.current;
     selectedNodeIds.current = new Set(getNodesInside(nodeLookup, nextUserSelectRect, transform2, selectionMode === SelectionMode.Partial, true).map((node) => node.id));
     selectedEdgeIds.current = /* @__PURE__ */ new Set();
-    const edgesSelectable = defaultEdgeOptions?.selectable ?? true;
+    const edgesSelectable = defaultEdgeOptions2?.selectable ?? true;
     for (const nodeId of selectedNodeIds.current) {
       const connections = connectionLookup.get(nodeId);
       if (!connections)
@@ -99706,9 +99708,9 @@ function HandleComponent({ type = "source", position = Position.Top, isValidConn
     store.getState().onError?.("010", errorMessages["error010"]());
   }
   const onConnectExtended = (params) => {
-    const { defaultEdgeOptions, onConnect: onConnectAction, hasDefaultEdges } = store.getState();
+    const { defaultEdgeOptions: defaultEdgeOptions2, onConnect: onConnectAction, hasDefaultEdges } = store.getState();
     const edgeParams = {
-      ...defaultEdgeOptions,
+      ...defaultEdgeOptions2,
       ...params
     };
     if (hasDefaultEdges) {
@@ -99996,7 +99998,7 @@ function useNodeObserver({ node, nodeType, hasDimensions, resizeObserver }) {
   }, [node.id, nodeType, node.sourcePosition, node.targetPosition]);
   return nodeRef;
 }
-function NodeWrapper({ id: id2, onClick, onMouseEnter, onMouseMove, onMouseLeave, onContextMenu, onDoubleClick, nodesDraggable, elementsSelectable, nodesConnectable, nodesFocusable, resizeObserver, noDragClassName, noPanClassName, disableKeyboardA11y, rfId, nodeTypes: nodeTypes2, nodeClickDistance, onError }) {
+function NodeWrapper({ id: id2, onClick, onMouseEnter, onMouseMove, onMouseLeave, onContextMenu, onDoubleClick, nodesDraggable, elementsSelectable, nodesConnectable, nodesFocusable, resizeObserver, noDragClassName, noPanClassName, disableKeyboardA11y, rfId, nodeTypes: nodeTypes3, nodeClickDistance, onError }) {
   const { node, internals, isParent } = useStore((s) => {
     const node2 = s.nodeLookup.get(id2);
     const isParent2 = s.parentLookup.has(id2);
@@ -100007,11 +100009,11 @@ function NodeWrapper({ id: id2, onClick, onMouseEnter, onMouseMove, onMouseLeave
     };
   }, shallow$1);
   let nodeType = node.type || "default";
-  let NodeComponent = nodeTypes2?.[nodeType] || builtinNodeTypes[nodeType];
+  let NodeComponent = nodeTypes3?.[nodeType] || builtinNodeTypes[nodeType];
   if (NodeComponent === void 0) {
     onError?.("003", errorMessages["error003"](nodeType));
     nodeType = "default";
-    NodeComponent = nodeTypes2?.["default"] || builtinNodeTypes.default;
+    NodeComponent = nodeTypes3?.["default"] || builtinNodeTypes.default;
   }
   const isDraggable = !!(node.draggable || nodesDraggable && typeof node.draggable === "undefined");
   const isSelectable = !!(node.selectable || elementsSelectable && typeof node.selectable === "undefined");
@@ -100229,16 +100231,16 @@ var Marker = ({ id: id2, type, color: color2, width = 12.5, height = 12.5, marke
 };
 var MarkerDefinitions = ({ defaultColor, rfId }) => {
   const edges = useStore((s) => s.edges);
-  const defaultEdgeOptions = useStore((s) => s.defaultEdgeOptions);
+  const defaultEdgeOptions2 = useStore((s) => s.defaultEdgeOptions);
   const markers = (0, import_react2.useMemo)(() => {
     const markers2 = createMarkerIds(edges, {
       id: rfId,
       defaultColor,
-      defaultMarkerStart: defaultEdgeOptions?.markerStart,
-      defaultMarkerEnd: defaultEdgeOptions?.markerEnd
+      defaultMarkerStart: defaultEdgeOptions2?.markerStart,
+      defaultMarkerEnd: defaultEdgeOptions2?.markerEnd
     });
     return markers2;
-  }, [edges, defaultEdgeOptions, rfId, defaultColor]);
+  }, [edges, defaultEdgeOptions2, rfId, defaultColor]);
   if (!markers.length) {
     return null;
   }
@@ -100473,16 +100475,16 @@ function EdgeUpdateAnchors({ isReconnectable, reconnectRadius, edge, sourceX, so
   const onReconnectMouseOut = () => setUpdateHover(false);
   return (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [(isReconnectable === true || isReconnectable === "source") && (0, import_jsx_runtime.jsx)(EdgeAnchor, { position: sourcePosition, centerX: sourceX, centerY: sourceY, radius: reconnectRadius, onMouseDown: onReconnectSourceMouseDown, onMouseEnter: onReconnectMouseEnter, onMouseOut: onReconnectMouseOut, type: "source" }), (isReconnectable === true || isReconnectable === "target") && (0, import_jsx_runtime.jsx)(EdgeAnchor, { position: targetPosition, centerX: targetX, centerY: targetY, radius: reconnectRadius, onMouseDown: onReconnectTargetMouseDown, onMouseEnter: onReconnectMouseEnter, onMouseOut: onReconnectMouseOut, type: "target" })] });
 }
-function EdgeWrapper({ id: id2, edgesFocusable, edgesReconnectable, elementsSelectable, onClick, onDoubleClick, onContextMenu, onMouseEnter, onMouseMove, onMouseLeave, reconnectRadius, onReconnect, onReconnectStart, onReconnectEnd, rfId, edgeTypes, noPanClassName, onError, disableKeyboardA11y }) {
+function EdgeWrapper({ id: id2, edgesFocusable, edgesReconnectable, elementsSelectable, onClick, onDoubleClick, onContextMenu, onMouseEnter, onMouseMove, onMouseLeave, reconnectRadius, onReconnect, onReconnectStart, onReconnectEnd, rfId, edgeTypes: edgeTypes2, noPanClassName, onError, disableKeyboardA11y }) {
   let edge = useStore((s) => s.edgeLookup.get(id2));
-  const defaultEdgeOptions = useStore((s) => s.defaultEdgeOptions);
-  edge = defaultEdgeOptions ? { ...defaultEdgeOptions, ...edge } : edge;
+  const defaultEdgeOptions2 = useStore((s) => s.defaultEdgeOptions);
+  edge = defaultEdgeOptions2 ? { ...defaultEdgeOptions2, ...edge } : edge;
   let edgeType = edge.type || "default";
-  let EdgeComponent = edgeTypes?.[edgeType] || builtinEdgeTypes[edgeType];
+  let EdgeComponent = edgeTypes2?.[edgeType] || builtinEdgeTypes[edgeType];
   if (EdgeComponent === void 0) {
     onError?.("011", errorMessages["error011"](edgeType));
     edgeType = "default";
-    EdgeComponent = edgeTypes?.["default"] || builtinEdgeTypes.default;
+    EdgeComponent = edgeTypes2?.["default"] || builtinEdgeTypes.default;
   }
   const isFocusable = !!(edge.focusable || edgesFocusable && typeof edge.focusable === "undefined");
   const isReconnectable = typeof onReconnect !== "undefined" && (edge.reconnectable || edgesReconnectable && typeof edge.reconnectable === "undefined");
@@ -100588,11 +100590,11 @@ var selector$9 = (s) => ({
   connectionMode: s.connectionMode,
   onError: s.onError
 });
-function EdgeRendererComponent({ defaultMarkerColor, onlyRenderVisibleElements, rfId, edgeTypes, noPanClassName, onReconnect, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, onEdgeClick, reconnectRadius, onEdgeDoubleClick, onReconnectStart, onReconnectEnd, disableKeyboardA11y }) {
+function EdgeRendererComponent({ defaultMarkerColor, onlyRenderVisibleElements, rfId, edgeTypes: edgeTypes2, noPanClassName, onReconnect, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, onEdgeClick, reconnectRadius, onEdgeDoubleClick, onReconnectStart, onReconnectEnd, disableKeyboardA11y }) {
   const { edgesFocusable, edgesReconnectable, elementsSelectable, onError } = useStore(selector$9, shallow$1);
   const edgeIds = useVisibleEdgeIds(onlyRenderVisibleElements);
   return (0, import_jsx_runtime.jsxs)("div", { className: "react-flow__edges", children: [(0, import_jsx_runtime.jsx)(MarkerDefinitions$1, { defaultColor: defaultMarkerColor, rfId }), edgeIds.map((id2) => {
-    return (0, import_jsx_runtime.jsx)(EdgeWrapper$1, { id: id2, edgesFocusable, edgesReconnectable, elementsSelectable, noPanClassName, onReconnect, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onClick: onEdgeClick, reconnectRadius, onDoubleClick: onEdgeDoubleClick, onReconnectStart, onReconnectEnd, rfId, onError, edgeTypes, disableKeyboardA11y }, id2);
+    return (0, import_jsx_runtime.jsx)(EdgeWrapper$1, { id: id2, edgesFocusable, edgesReconnectable, elementsSelectable, noPanClassName, onReconnect, onContextMenu: onEdgeContextMenu, onMouseEnter: onEdgeMouseEnter, onMouseMove: onEdgeMouseMove, onMouseLeave: onEdgeMouseLeave, onClick: onEdgeClick, reconnectRadius, onDoubleClick: onEdgeDoubleClick, onReconnectStart, onReconnectEnd, rfId, onError, edgeTypes: edgeTypes2, disableKeyboardA11y }, id2);
   })] });
 }
 EdgeRendererComponent.displayName = "EdgeRenderer";
@@ -100744,13 +100746,13 @@ function useStylesLoadedWarning() {
     }
   }, []);
 }
-function GraphViewComponent({ nodeTypes: nodeTypes2, edgeTypes, onInit, onNodeClick, onEdgeClick, onNodeDoubleClick, onEdgeDoubleClick, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, onSelectionContextMenu, onSelectionStart, onSelectionEnd, connectionLineType, connectionLineStyle, connectionLineComponent, connectionLineContainerStyle, selectionKeyCode, selectionOnDrag, selectionMode, multiSelectionKeyCode, panActivationKeyCode, zoomActivationKeyCode, deleteKeyCode, onlyRenderVisibleElements, elementsSelectable, defaultViewport: defaultViewport2, translateExtent, minZoom, maxZoom, preventScrolling, defaultMarkerColor, zoomOnScroll, zoomOnPinch, panOnScroll, panOnScrollSpeed, panOnScrollMode, zoomOnDoubleClick, panOnDrag, autoPanOnSelection, onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneScroll, onPaneContextMenu, paneClickDistance, nodeClickDistance, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius, onReconnect, onReconnectStart, onReconnectEnd, noDragClassName, noWheelClassName, noPanClassName, disableKeyboardA11y, nodeExtent, rfId, viewport, onViewportChange, nodesDraggable }) {
-  useNodeOrEdgeTypesWarning(nodeTypes2);
-  useNodeOrEdgeTypesWarning(edgeTypes);
+function GraphViewComponent({ nodeTypes: nodeTypes3, edgeTypes: edgeTypes2, onInit, onNodeClick, onEdgeClick, onNodeDoubleClick, onEdgeDoubleClick, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, onSelectionContextMenu, onSelectionStart, onSelectionEnd, connectionLineType, connectionLineStyle, connectionLineComponent, connectionLineContainerStyle, selectionKeyCode, selectionOnDrag, selectionMode, multiSelectionKeyCode, panActivationKeyCode, zoomActivationKeyCode, deleteKeyCode, onlyRenderVisibleElements, elementsSelectable, defaultViewport: defaultViewport2, translateExtent, minZoom, maxZoom, preventScrolling, defaultMarkerColor, zoomOnScroll, zoomOnPinch, panOnScroll, panOnScrollSpeed, panOnScrollMode, zoomOnDoubleClick, panOnDrag, autoPanOnSelection, onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneScroll, onPaneContextMenu, paneClickDistance, nodeClickDistance, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius, onReconnect, onReconnectStart, onReconnectEnd, noDragClassName, noWheelClassName, noPanClassName, disableKeyboardA11y, nodeExtent, rfId, viewport, onViewportChange, nodesDraggable }) {
+  useNodeOrEdgeTypesWarning(nodeTypes3);
+  useNodeOrEdgeTypesWarning(edgeTypes2);
   useStylesLoadedWarning();
   useOnInitHandler(onInit);
   useViewportSync(viewport);
-  return (0, import_jsx_runtime.jsx)(FlowRenderer, { onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneContextMenu, onPaneScroll, paneClickDistance, deleteKeyCode, selectionKeyCode, selectionOnDrag, selectionMode, onSelectionStart, onSelectionEnd, multiSelectionKeyCode, panActivationKeyCode, zoomActivationKeyCode, elementsSelectable, zoomOnScroll, zoomOnPinch, zoomOnDoubleClick, panOnScroll, panOnScrollSpeed, panOnScrollMode, panOnDrag, autoPanOnSelection, defaultViewport: defaultViewport2, translateExtent, minZoom, maxZoom, onSelectionContextMenu, preventScrolling, noDragClassName, noWheelClassName, noPanClassName, disableKeyboardA11y, onViewportChange, isControlledViewport: !!viewport, children: (0, import_jsx_runtime.jsxs)(Viewport, { children: [(0, import_jsx_runtime.jsx)(EdgeRenderer, { edgeTypes, onEdgeClick, onEdgeDoubleClick, onReconnect, onReconnectStart, onReconnectEnd, onlyRenderVisibleElements, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius, defaultMarkerColor, noPanClassName, disableKeyboardA11y, rfId }), (0, import_jsx_runtime.jsx)(ConnectionLineWrapper, { style: connectionLineStyle, type: connectionLineType, component: connectionLineComponent, containerStyle: connectionLineContainerStyle }), (0, import_jsx_runtime.jsx)("div", { className: "react-flow__edgelabel-renderer" }), (0, import_jsx_runtime.jsx)(NodeRenderer, { nodeTypes: nodeTypes2, onNodeClick, onNodeDoubleClick, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, nodeClickDistance, onlyRenderVisibleElements, noPanClassName, noDragClassName, disableKeyboardA11y, nodeExtent, rfId, nodesDraggable }), (0, import_jsx_runtime.jsx)("div", { className: "react-flow__viewport-portal" })] }) });
+  return (0, import_jsx_runtime.jsx)(FlowRenderer, { onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneContextMenu, onPaneScroll, paneClickDistance, deleteKeyCode, selectionKeyCode, selectionOnDrag, selectionMode, onSelectionStart, onSelectionEnd, multiSelectionKeyCode, panActivationKeyCode, zoomActivationKeyCode, elementsSelectable, zoomOnScroll, zoomOnPinch, zoomOnDoubleClick, panOnScroll, panOnScrollSpeed, panOnScrollMode, panOnDrag, autoPanOnSelection, defaultViewport: defaultViewport2, translateExtent, minZoom, maxZoom, onSelectionContextMenu, preventScrolling, noDragClassName, noWheelClassName, noPanClassName, disableKeyboardA11y, onViewportChange, isControlledViewport: !!viewport, children: (0, import_jsx_runtime.jsxs)(Viewport, { children: [(0, import_jsx_runtime.jsx)(EdgeRenderer, { edgeTypes: edgeTypes2, onEdgeClick, onEdgeDoubleClick, onReconnect, onReconnectStart, onReconnectEnd, onlyRenderVisibleElements, onEdgeContextMenu, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius, defaultMarkerColor, noPanClassName, disableKeyboardA11y, rfId }), (0, import_jsx_runtime.jsx)(ConnectionLineWrapper, { style: connectionLineStyle, type: connectionLineType, component: connectionLineComponent, containerStyle: connectionLineContainerStyle }), (0, import_jsx_runtime.jsx)("div", { className: "react-flow__edgelabel-renderer" }), (0, import_jsx_runtime.jsx)(NodeRenderer, { nodeTypes: nodeTypes3, onNodeClick, onNodeDoubleClick, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, nodeClickDistance, onlyRenderVisibleElements, noPanClassName, noDragClassName, disableKeyboardA11y, nodeExtent, rfId, nodesDraggable }), (0, import_jsx_runtime.jsx)("div", { className: "react-flow__viewport-portal" })] }) });
 }
 GraphViewComponent.displayName = "GraphView";
 var GraphView = (0, import_react2.memo)(GraphViewComponent);
@@ -101172,16 +101174,24 @@ var wrapperStyle = {
   position: "relative",
   zIndex: 0
 };
-function ReactFlow({ nodes, edges, defaultNodes, defaultEdges, className, nodeTypes: nodeTypes2, edgeTypes, onNodeClick, onEdgeClick, onInit, onMove, onMoveStart, onMoveEnd, onConnect, onConnectStart, onConnectEnd, onClickConnectStart, onClickConnectEnd, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, onNodeDoubleClick, onNodeDragStart, onNodeDrag, onNodeDragStop, onNodesDelete, onEdgesDelete, onDelete, onSelectionChange, onSelectionDragStart, onSelectionDrag, onSelectionDragStop, onSelectionContextMenu, onSelectionStart, onSelectionEnd, onBeforeDelete, connectionMode, connectionLineType = ConnectionLineType.Bezier, connectionLineStyle, connectionLineComponent, connectionLineContainerStyle, deleteKeyCode = "Backspace", selectionKeyCode = "Shift", selectionOnDrag = false, selectionMode = SelectionMode.Full, panActivationKeyCode = "Space", multiSelectionKeyCode = isMacOs() ? "Meta" : "Control", zoomActivationKeyCode = isMacOs() ? "Meta" : "Control", snapToGrid, snapGrid, onlyRenderVisibleElements = false, selectNodesOnDrag, nodesDraggable, autoPanOnNodeFocus, nodesConnectable, nodesFocusable, nodeOrigin = defaultNodeOrigin, edgesFocusable, edgesReconnectable, elementsSelectable = true, defaultViewport: defaultViewport$1 = defaultViewport, minZoom = 0.5, maxZoom = 2, translateExtent = infiniteExtent, preventScrolling = true, nodeExtent, defaultMarkerColor = "#b1b1b7", zoomOnScroll = true, zoomOnPinch = true, panOnScroll = false, panOnScrollSpeed = 0.5, panOnScrollMode = PanOnScrollMode.Free, zoomOnDoubleClick = true, panOnDrag = true, onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneScroll, onPaneContextMenu, paneClickDistance = 1, nodeClickDistance = 0, children: children2, onReconnect, onReconnectStart, onReconnectEnd, onEdgeContextMenu, onEdgeDoubleClick, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius = 10, onNodesChange, onEdgesChange, noDragClassName = "nodrag", noWheelClassName = "nowheel", noPanClassName = "nopan", fitView, fitViewOptions, connectOnClick, attributionPosition, proOptions, defaultEdgeOptions, elevateNodesOnSelect = true, elevateEdgesOnSelect = false, disableKeyboardA11y = false, autoPanOnConnect, autoPanOnNodeDrag, autoPanOnSelection = true, autoPanSpeed, connectionRadius, isValidConnection, onError, style: style2, id: id2, nodeDragThreshold, connectionDragThreshold, viewport, onViewportChange, width, height, colorMode = "light", debug, onScroll, ariaLabelConfig, zIndexMode = "basic", ...rest }, ref) {
+function ReactFlow({ nodes, edges, defaultNodes, defaultEdges, className, nodeTypes: nodeTypes3, edgeTypes: edgeTypes2, onNodeClick, onEdgeClick, onInit, onMove, onMoveStart, onMoveEnd, onConnect, onConnectStart, onConnectEnd, onClickConnectStart, onClickConnectEnd, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, onNodeDoubleClick, onNodeDragStart, onNodeDrag, onNodeDragStop, onNodesDelete, onEdgesDelete, onDelete, onSelectionChange, onSelectionDragStart, onSelectionDrag, onSelectionDragStop, onSelectionContextMenu, onSelectionStart, onSelectionEnd, onBeforeDelete, connectionMode, connectionLineType = ConnectionLineType.Bezier, connectionLineStyle, connectionLineComponent, connectionLineContainerStyle, deleteKeyCode = "Backspace", selectionKeyCode = "Shift", selectionOnDrag = false, selectionMode = SelectionMode.Full, panActivationKeyCode = "Space", multiSelectionKeyCode = isMacOs() ? "Meta" : "Control", zoomActivationKeyCode = isMacOs() ? "Meta" : "Control", snapToGrid, snapGrid, onlyRenderVisibleElements = false, selectNodesOnDrag, nodesDraggable, autoPanOnNodeFocus, nodesConnectable, nodesFocusable, nodeOrigin = defaultNodeOrigin, edgesFocusable, edgesReconnectable, elementsSelectable = true, defaultViewport: defaultViewport$1 = defaultViewport, minZoom = 0.5, maxZoom = 2, translateExtent = infiniteExtent, preventScrolling = true, nodeExtent, defaultMarkerColor = "#b1b1b7", zoomOnScroll = true, zoomOnPinch = true, panOnScroll = false, panOnScrollSpeed = 0.5, panOnScrollMode = PanOnScrollMode.Free, zoomOnDoubleClick = true, panOnDrag = true, onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneScroll, onPaneContextMenu, paneClickDistance = 1, nodeClickDistance = 0, children: children2, onReconnect, onReconnectStart, onReconnectEnd, onEdgeContextMenu, onEdgeDoubleClick, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius = 10, onNodesChange, onEdgesChange, noDragClassName = "nodrag", noWheelClassName = "nowheel", noPanClassName = "nopan", fitView, fitViewOptions, connectOnClick, attributionPosition, proOptions, defaultEdgeOptions: defaultEdgeOptions2, elevateNodesOnSelect = true, elevateEdgesOnSelect = false, disableKeyboardA11y = false, autoPanOnConnect, autoPanOnNodeDrag, autoPanOnSelection = true, autoPanSpeed, connectionRadius, isValidConnection, onError, style: style2, id: id2, nodeDragThreshold, connectionDragThreshold, viewport, onViewportChange, width, height, colorMode = "light", debug, onScroll, ariaLabelConfig, zIndexMode = "basic", ...rest }, ref) {
   const rfId = id2 || "1";
   const colorModeClassName = useColorModeClass(colorMode);
   const wrapperOnScroll = (0, import_react2.useCallback)((e) => {
     e.currentTarget.scrollTo({ top: 0, left: 0, behavior: "instant" });
     onScroll?.(e);
   }, [onScroll]);
-  return (0, import_jsx_runtime.jsx)("div", { "data-testid": "rf__wrapper", ...rest, onScroll: wrapperOnScroll, style: { ...style2, ...wrapperStyle }, ref, className: cc(["react-flow", className, colorModeClassName]), id: id2, role: "application", children: (0, import_jsx_runtime.jsxs)(Wrapper, { nodes, edges, width, height, fitView, fitViewOptions, minZoom, maxZoom, nodeOrigin, nodeExtent, zIndexMode, children: [(0, import_jsx_runtime.jsx)(StoreUpdater, { nodes, edges, defaultNodes, defaultEdges, onConnect, onConnectStart, onConnectEnd, onClickConnectStart, onClickConnectEnd, nodesDraggable, autoPanOnNodeFocus, nodesConnectable, nodesFocusable, edgesFocusable, edgesReconnectable, elementsSelectable, elevateNodesOnSelect, elevateEdgesOnSelect, minZoom, maxZoom, nodeExtent, onNodesChange, onEdgesChange, snapToGrid, snapGrid, connectionMode, translateExtent, connectOnClick, defaultEdgeOptions, fitView, fitViewOptions, onNodesDelete, onEdgesDelete, onDelete, onNodeDragStart, onNodeDrag, onNodeDragStop, onSelectionDrag, onSelectionDragStart, onSelectionDragStop, onMove, onMoveStart, onMoveEnd, noPanClassName, nodeOrigin, rfId, autoPanOnConnect, autoPanOnNodeDrag, autoPanSpeed, onError, connectionRadius, isValidConnection, selectNodesOnDrag, nodeDragThreshold, connectionDragThreshold, onBeforeDelete, debug, ariaLabelConfig, zIndexMode }), (0, import_jsx_runtime.jsx)(GraphView, { onInit, onNodeClick, onEdgeClick, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, onNodeDoubleClick, nodeTypes: nodeTypes2, edgeTypes, connectionLineType, connectionLineStyle, connectionLineComponent, connectionLineContainerStyle, selectionKeyCode, selectionOnDrag, selectionMode, deleteKeyCode, multiSelectionKeyCode, panActivationKeyCode, zoomActivationKeyCode, onlyRenderVisibleElements, defaultViewport: defaultViewport$1, translateExtent, minZoom, maxZoom, preventScrolling, zoomOnScroll, zoomOnPinch, zoomOnDoubleClick, panOnScroll, panOnScrollSpeed, panOnScrollMode, panOnDrag, autoPanOnSelection, onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneScroll, onPaneContextMenu, paneClickDistance, nodeClickDistance, onSelectionContextMenu, onSelectionStart, onSelectionEnd, onReconnect, onReconnectStart, onReconnectEnd, onEdgeContextMenu, onEdgeDoubleClick, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius, defaultMarkerColor, noDragClassName, noWheelClassName, noPanClassName, rfId, disableKeyboardA11y, nodeExtent, viewport, onViewportChange, nodesDraggable }), (0, import_jsx_runtime.jsx)(SelectionListener, { onSelectionChange }), children2, (0, import_jsx_runtime.jsx)(Attribution, { proOptions, position: attributionPosition }), (0, import_jsx_runtime.jsx)(A11yDescriptions, { rfId, disableKeyboardA11y })] }) });
+  return (0, import_jsx_runtime.jsx)("div", { "data-testid": "rf__wrapper", ...rest, onScroll: wrapperOnScroll, style: { ...style2, ...wrapperStyle }, ref, className: cc(["react-flow", className, colorModeClassName]), id: id2, role: "application", children: (0, import_jsx_runtime.jsxs)(Wrapper, { nodes, edges, width, height, fitView, fitViewOptions, minZoom, maxZoom, nodeOrigin, nodeExtent, zIndexMode, children: [(0, import_jsx_runtime.jsx)(StoreUpdater, { nodes, edges, defaultNodes, defaultEdges, onConnect, onConnectStart, onConnectEnd, onClickConnectStart, onClickConnectEnd, nodesDraggable, autoPanOnNodeFocus, nodesConnectable, nodesFocusable, edgesFocusable, edgesReconnectable, elementsSelectable, elevateNodesOnSelect, elevateEdgesOnSelect, minZoom, maxZoom, nodeExtent, onNodesChange, onEdgesChange, snapToGrid, snapGrid, connectionMode, translateExtent, connectOnClick, defaultEdgeOptions: defaultEdgeOptions2, fitView, fitViewOptions, onNodesDelete, onEdgesDelete, onDelete, onNodeDragStart, onNodeDrag, onNodeDragStop, onSelectionDrag, onSelectionDragStart, onSelectionDragStop, onMove, onMoveStart, onMoveEnd, noPanClassName, nodeOrigin, rfId, autoPanOnConnect, autoPanOnNodeDrag, autoPanSpeed, onError, connectionRadius, isValidConnection, selectNodesOnDrag, nodeDragThreshold, connectionDragThreshold, onBeforeDelete, debug, ariaLabelConfig, zIndexMode }), (0, import_jsx_runtime.jsx)(GraphView, { onInit, onNodeClick, onEdgeClick, onNodeMouseEnter, onNodeMouseMove, onNodeMouseLeave, onNodeContextMenu, onNodeDoubleClick, nodeTypes: nodeTypes3, edgeTypes: edgeTypes2, connectionLineType, connectionLineStyle, connectionLineComponent, connectionLineContainerStyle, selectionKeyCode, selectionOnDrag, selectionMode, deleteKeyCode, multiSelectionKeyCode, panActivationKeyCode, zoomActivationKeyCode, onlyRenderVisibleElements, defaultViewport: defaultViewport$1, translateExtent, minZoom, maxZoom, preventScrolling, zoomOnScroll, zoomOnPinch, zoomOnDoubleClick, panOnScroll, panOnScrollSpeed, panOnScrollMode, panOnDrag, autoPanOnSelection, onPaneClick, onPaneMouseEnter, onPaneMouseMove, onPaneMouseLeave, onPaneScroll, onPaneContextMenu, paneClickDistance, nodeClickDistance, onSelectionContextMenu, onSelectionStart, onSelectionEnd, onReconnect, onReconnectStart, onReconnectEnd, onEdgeContextMenu, onEdgeDoubleClick, onEdgeMouseEnter, onEdgeMouseMove, onEdgeMouseLeave, reconnectRadius, defaultMarkerColor, noDragClassName, noWheelClassName, noPanClassName, rfId, disableKeyboardA11y, nodeExtent, viewport, onViewportChange, nodesDraggable }), (0, import_jsx_runtime.jsx)(SelectionListener, { onSelectionChange }), children2, (0, import_jsx_runtime.jsx)(Attribution, { proOptions, position: attributionPosition }), (0, import_jsx_runtime.jsx)(A11yDescriptions, { rfId, disableKeyboardA11y })] }) });
 }
 var index = fixedForwardRef(ReactFlow);
+var selector$6 = (s) => s.domNode?.querySelector(".react-flow__edgelabel-renderer");
+function EdgeLabelRenderer({ children: children2 }) {
+  const edgeLabelRenderer = useStore(selector$6);
+  if (!edgeLabelRenderer) {
+    return null;
+  }
+  return (0, import_react_dom.createPortal)(children2, edgeLabelRenderer);
+}
 var error014 = errorMessages["error014"]();
 function LinePattern({ dimensions, lineWidth, variant, className }) {
   return (0, import_jsx_runtime.jsx)("path", { strokeWidth: lineWidth, d: `M${dimensions[0] / 2} 0 V${dimensions[1]} M0 ${dimensions[1] / 2} H${dimensions[0]}`, className: cc(["react-flow__background-pattern", variant, className]) });
@@ -101626,12 +101636,18 @@ function ResizeControl({ nodeId, position, variant = ResizeControlVariant.Handle
   }, children: children2 });
 }
 var NodeResizeControl = (0, import_react2.memo)(ResizeControl);
+function NodeResizer({ nodeId, isVisible = true, handleClassName, handleStyle, lineClassName, lineStyle, color: color2, minWidth = 10, minHeight = 10, maxWidth = Number.MAX_VALUE, maxHeight = Number.MAX_VALUE, keepAspectRatio = false, autoScale = true, shouldResize, onResizeStart, onResize, onResizeEnd }) {
+  if (!isVisible) {
+    return null;
+  }
+  return (0, import_jsx_runtime.jsxs)(import_jsx_runtime.Fragment, { children: [XY_RESIZER_LINE_POSITIONS.map((position) => (0, import_jsx_runtime.jsx)(NodeResizeControl, { className: lineClassName, style: lineStyle, nodeId, position, variant: ResizeControlVariant.Line, color: color2, minWidth, minHeight, maxWidth, maxHeight, onResizeStart, keepAspectRatio, autoScale, shouldResize, onResize, onResizeEnd }, position)), XY_RESIZER_HANDLE_POSITIONS.map((position) => (0, import_jsx_runtime.jsx)(NodeResizeControl, { className: handleClassName, style: handleStyle, nodeId, position, color: color2, minWidth, minHeight, maxWidth, maxHeight, onResizeStart, keepAspectRatio, autoScale, shouldResize, onResize, onResizeEnd }, position))] });
+}
 
 // node_modules/.pnpm/@xyflow+react@12.12.1_react_1a3eb35a4ff1289294e28786af769adb/node_modules/@xyflow/react/dist/style.css
 var style_default = "/* this gets exported as style.css and can be used for the default theming */\n/* these are the necessary styles for React/Svelte Flow, they get used by base.css and style.css */\n.react-flow {\n  direction: ltr;\n\n  --xy-edge-stroke-default: #b1b1b7;\n  --xy-edge-stroke-width-default: 1;\n  --xy-edge-stroke-selected-default: #555;\n\n  --xy-connectionline-stroke-default: #b1b1b7;\n  --xy-connectionline-stroke-width-default: 1;\n\n  --xy-attribution-background-color-default: rgba(255, 255, 255, 0.5);\n\n  --xy-minimap-background-color-default: #fff;\n  --xy-minimap-mask-background-color-default: rgba(240, 240, 240, 0.6);\n  --xy-minimap-mask-stroke-color-default: transparent;\n  --xy-minimap-mask-stroke-width-default: 1;\n  --xy-minimap-node-background-color-default: #e2e2e2;\n  --xy-minimap-node-stroke-color-default: transparent;\n  --xy-minimap-node-stroke-width-default: 2;\n\n  --xy-background-color-default: transparent;\n  --xy-background-pattern-dots-color-default: #91919a;\n  --xy-background-pattern-lines-color-default: #eee;\n  --xy-background-pattern-cross-color-default: #e2e2e2;\n  background-color: var(--xy-background-color, var(--xy-background-color-default));\n  --xy-node-color-default: inherit;\n  --xy-node-border-default: 1px solid #1a192b;\n  --xy-node-background-color-default: #fff;\n  --xy-node-group-background-color-default: rgba(240, 240, 240, 0.25);\n  --xy-node-boxshadow-hover-default: 0 1px 4px 1px rgba(0, 0, 0, 0.08);\n  --xy-node-boxshadow-selected-default: 0 0 0 0.5px #1a192b;\n  --xy-node-border-radius-default: 3px;\n\n  --xy-handle-background-color-default: #1a192b;\n  --xy-handle-border-color-default: #fff;\n\n  --xy-selection-background-color-default: rgba(0, 89, 220, 0.08);\n  --xy-selection-border-default: 1px dotted rgba(0, 89, 220, 0.8);\n\n  --xy-controls-button-background-color-default: #fefefe;\n  --xy-controls-button-background-color-hover-default: #f4f4f4;\n  --xy-controls-button-color-default: inherit;\n  --xy-controls-button-color-hover-default: inherit;\n  --xy-controls-button-border-color-default: #eee;\n  --xy-controls-box-shadow-default: 0 0 2px 1px rgba(0, 0, 0, 0.08);\n\n  --xy-edge-label-background-color-default: #ffffff;\n  --xy-edge-label-color-default: inherit;\n  --xy-resize-background-color-default: #3367d9;\n}\n.react-flow.dark {\n  --xy-edge-stroke-default: #3e3e3e;\n  --xy-edge-stroke-width-default: 1;\n  --xy-edge-stroke-selected-default: #727272;\n\n  --xy-connectionline-stroke-default: #b1b1b7;\n  --xy-connectionline-stroke-width-default: 1;\n\n  --xy-attribution-background-color-default: rgba(150, 150, 150, 0.25);\n\n  --xy-minimap-background-color-default: #141414;\n  --xy-minimap-mask-background-color-default: rgba(60, 60, 60, 0.6);\n  --xy-minimap-mask-stroke-color-default: transparent;\n  --xy-minimap-mask-stroke-width-default: 1;\n  --xy-minimap-node-background-color-default: #2b2b2b;\n  --xy-minimap-node-stroke-color-default: transparent;\n  --xy-minimap-node-stroke-width-default: 2;\n\n  --xy-background-color-default: #141414;\n  --xy-background-pattern-dots-color-default: #555;\n  --xy-background-pattern-lines-color-default: #333;\n  --xy-background-pattern-cross-color-default: #333;\n  --xy-node-color-default: #f8f8f8;\n  --xy-node-border-default: 1px solid #3c3c3c;\n  --xy-node-background-color-default: #1e1e1e;\n  --xy-node-group-background-color-default: rgba(240, 240, 240, 0.25);\n  --xy-node-boxshadow-hover-default: 0 1px 4px 1px rgba(255, 255, 255, 0.08);\n  --xy-node-boxshadow-selected-default: 0 0 0 0.5px #999;\n\n  --xy-handle-background-color-default: #bebebe;\n  --xy-handle-border-color-default: #1e1e1e;\n\n  --xy-selection-background-color-default: rgba(200, 200, 220, 0.08);\n  --xy-selection-border-default: 1px dotted rgba(200, 200, 220, 0.8);\n\n  --xy-controls-button-background-color-default: #2b2b2b;\n  --xy-controls-button-background-color-hover-default: #3e3e3e;\n  --xy-controls-button-color-default: #f8f8f8;\n  --xy-controls-button-color-hover-default: #fff;\n  --xy-controls-button-border-color-default: #5b5b5b;\n  --xy-controls-box-shadow-default: 0 0 2px 1px rgba(0, 0, 0, 0.08);\n\n  --xy-edge-label-background-color-default: #141414;\n  --xy-edge-label-color-default: #f8f8f8;\n}\n.react-flow__background {\n  background-color: var(--xy-background-color-props, var(--xy-background-color, var(--xy-background-color-default)));\n  pointer-events: none;\n  z-index: -1;\n}\n.react-flow__container {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  top: 0;\n  left: 0;\n}\n.react-flow__pane {\n  z-index: 1;\n  touch-action: none;\n}\n.react-flow__pane.draggable {\n    cursor: grab;\n  }\n.react-flow__pane.dragging {\n    cursor: grabbing;\n  }\n.react-flow__pane.selection {\n    cursor: pointer;\n  }\n.react-flow__viewport {\n  transform-origin: 0 0;\n  z-index: 2;\n  pointer-events: none;\n}\n.react-flow__renderer {\n  z-index: 4;\n}\n.react-flow__selection {\n  z-index: 6;\n}\n.react-flow__nodesselection-rect:focus,\n.react-flow__nodesselection-rect:focus-visible {\n  outline: none;\n}\n.react-flow__edge-path {\n  stroke: var(--xy-edge-stroke, var(--xy-edge-stroke-default));\n  stroke-width: var(--xy-edge-stroke-width, var(--xy-edge-stroke-width-default));\n  fill: none;\n}\n.react-flow__connection-path {\n  stroke: var(--xy-connectionline-stroke, var(--xy-connectionline-stroke-default));\n  stroke-width: var(--xy-connectionline-stroke-width, var(--xy-connectionline-stroke-width-default));\n  fill: none;\n}\n.react-flow .react-flow__edges {\n  position: absolute;\n}\n.react-flow .react-flow__edges svg {\n    overflow: visible;\n    position: absolute;\n    pointer-events: none;\n  }\n.react-flow__edge {\n  pointer-events: visibleStroke;\n}\n.react-flow__edge.selectable {\n    cursor: pointer;\n  }\n.react-flow__edge.animated path {\n    stroke-dasharray: 5;\n    animation: dashdraw 0.5s linear infinite;\n  }\n.react-flow__edge.animated path.react-flow__edge-interaction {\n    stroke-dasharray: none;\n    animation: none;\n  }\n.react-flow__edge.inactive {\n    pointer-events: none;\n  }\n.react-flow__edge.selected,\n  .react-flow__edge:focus,\n  .react-flow__edge:focus-visible {\n    outline: none;\n  }\n.react-flow__edge.selected .react-flow__edge-path,\n  .react-flow__edge.selectable:focus .react-flow__edge-path,\n  .react-flow__edge.selectable:focus-visible .react-flow__edge-path {\n    stroke: var(--xy-edge-stroke-selected, var(--xy-edge-stroke-selected-default));\n  }\n.react-flow__edge-textwrapper {\n    pointer-events: all;\n  }\n.react-flow__edge .react-flow__edge-text {\n    pointer-events: none;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n            user-select: none;\n  }\n/* Arrowhead marker styles - use CSS custom properties as default */\n.react-flow__arrowhead polyline {\n  stroke: var(--xy-edge-stroke, var(--xy-edge-stroke-default));\n}\n.react-flow__arrowhead polyline.arrowclosed {\n  fill: var(--xy-edge-stroke, var(--xy-edge-stroke-default));\n}\n.react-flow__connection {\n  pointer-events: none;\n}\n.react-flow__connection .animated {\n    stroke-dasharray: 5;\n    animation: dashdraw 0.5s linear infinite;\n  }\nsvg.react-flow__connectionline {\n  z-index: 1001;\n  overflow: visible;\n  position: absolute;\n}\n.react-flow__nodes {\n  pointer-events: none;\n  transform-origin: 0 0;\n}\n.react-flow__node {\n  position: absolute;\n  -webkit-user-select: none;\n     -moz-user-select: none;\n          user-select: none;\n  pointer-events: all;\n  transform-origin: 0 0;\n  box-sizing: border-box;\n  cursor: default;\n}\n.react-flow__node.selectable {\n    cursor: pointer;\n  }\n.react-flow__node.draggable {\n    cursor: grab;\n    pointer-events: all;\n  }\n.react-flow__node.draggable.dragging {\n      cursor: grabbing;\n    }\n.react-flow__nodesselection {\n  z-index: 3;\n  transform-origin: left top;\n  pointer-events: none;\n}\n.react-flow__nodesselection-rect {\n    position: absolute;\n    pointer-events: all;\n    cursor: grab;\n  }\n.react-flow__handle {\n  position: absolute;\n  pointer-events: none;\n  min-width: 5px;\n  min-height: 5px;\n  width: 6px;\n  height: 6px;\n  background-color: var(--xy-handle-background-color, var(--xy-handle-background-color-default));\n  border: 1px solid var(--xy-handle-border-color, var(--xy-handle-border-color-default));\n  border-radius: 100%;\n}\n.react-flow__handle.connectingfrom {\n    pointer-events: all;\n  }\n.react-flow__handle.connectionindicator {\n    pointer-events: all;\n    cursor: crosshair;\n  }\n.react-flow__handle-bottom {\n    top: auto;\n    left: 50%;\n    bottom: 0;\n    transform: translate(-50%, 50%);\n  }\n.react-flow__handle-top {\n    top: 0;\n    left: 50%;\n    transform: translate(-50%, -50%);\n  }\n.react-flow__handle-left {\n    top: 50%;\n    left: 0;\n    transform: translate(-50%, -50%);\n  }\n.react-flow__handle-right {\n    top: 50%;\n    right: 0;\n    transform: translate(50%, -50%);\n  }\n.react-flow__edgeupdater {\n  cursor: move;\n  pointer-events: all;\n}\n.react-flow__pane.selection .react-flow__panel {\n  pointer-events: none;\n}\n.react-flow__panel {\n  position: absolute;\n  z-index: 5;\n  margin: 15px;\n}\n.react-flow__panel.top {\n    top: 0;\n  }\n.react-flow__panel.bottom {\n    bottom: 0;\n  }\n.react-flow__panel.top.center, .react-flow__panel.bottom.center {\n      left: 50%;\n      transform: translateX(-15px) translateX(-50%);\n    }\n.react-flow__panel.left {\n    left: 0;\n  }\n.react-flow__panel.right {\n    right: 0;\n  }\n.react-flow__panel.left.center, .react-flow__panel.right.center {\n      top: 50%;\n      transform: translateY(-15px) translateY(-50%);\n    }\n.react-flow__attribution {\n  font-size: 10px;\n  background: var(--xy-attribution-background-color, var(--xy-attribution-background-color-default));\n  padding: 2px 3px;\n  margin: 0;\n}\n.react-flow__attribution a {\n    text-decoration: none;\n    color: #999;\n  }\n@keyframes dashdraw {\n  from {\n    stroke-dashoffset: 10;\n  }\n}\n.react-flow__edgelabel-renderer {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  pointer-events: none;\n  -webkit-user-select: none;\n     -moz-user-select: none;\n          user-select: none;\n  left: 0;\n  top: 0;\n}\n.react-flow__viewport-portal {\n  position: absolute;\n  width: 100%;\n  height: 100%;\n  left: 0;\n  top: 0;\n  -webkit-user-select: none;\n     -moz-user-select: none;\n          user-select: none;\n}\n.react-flow__minimap {\n  background: var(\n    --xy-minimap-background-color-props,\n    var(--xy-minimap-background-color, var(--xy-minimap-background-color-default))\n  );\n}\n.react-flow__minimap-svg {\n    display: block;\n  }\n.react-flow__minimap-mask {\n    fill: var(\n      --xy-minimap-mask-background-color-props,\n      var(--xy-minimap-mask-background-color, var(--xy-minimap-mask-background-color-default))\n    );\n    stroke: var(\n      --xy-minimap-mask-stroke-color-props,\n      var(--xy-minimap-mask-stroke-color, var(--xy-minimap-mask-stroke-color-default))\n    );\n    stroke-width: var(\n      --xy-minimap-mask-stroke-width-props,\n      var(--xy-minimap-mask-stroke-width, var(--xy-minimap-mask-stroke-width-default))\n    );\n  }\n.react-flow__minimap-node {\n    fill: var(\n      --xy-minimap-node-background-color-props,\n      var(--xy-minimap-node-background-color, var(--xy-minimap-node-background-color-default))\n    );\n    stroke: var(\n      --xy-minimap-node-stroke-color-props,\n      var(--xy-minimap-node-stroke-color, var(--xy-minimap-node-stroke-color-default))\n    );\n    stroke-width: var(\n      --xy-minimap-node-stroke-width-props,\n      var(--xy-minimap-node-stroke-width, var(--xy-minimap-node-stroke-width-default))\n    );\n  }\n.react-flow__background-pattern.dots {\n    fill: var(\n      --xy-background-pattern-color-props,\n      var(--xy-background-pattern-color, var(--xy-background-pattern-dots-color-default))\n    );\n  }\n.react-flow__background-pattern.lines {\n    stroke: var(\n      --xy-background-pattern-color-props,\n      var(--xy-background-pattern-color, var(--xy-background-pattern-lines-color-default))\n    );\n  }\n.react-flow__background-pattern.cross {\n    stroke: var(\n      --xy-background-pattern-color-props,\n      var(--xy-background-pattern-color, var(--xy-background-pattern-cross-color-default))\n    );\n  }\n.react-flow__controls {\n  display: flex;\n  flex-direction: column;\n  box-shadow: var(--xy-controls-box-shadow, var(--xy-controls-box-shadow-default));\n}\n.react-flow__controls.horizontal {\n    flex-direction: row;\n  }\n.react-flow__controls-button {\n    display: flex;\n    justify-content: center;\n    align-items: center;\n    height: 26px;\n    width: 26px;\n    padding: 4px;\n    border: none;\n    background: var(--xy-controls-button-background-color, var(--xy-controls-button-background-color-default));\n    border-bottom: 1px solid\n      var(\n        --xy-controls-button-border-color-props,\n        var(--xy-controls-button-border-color, var(--xy-controls-button-border-color-default))\n      );\n    color: var(\n      --xy-controls-button-color-props,\n      var(--xy-controls-button-color, var(--xy-controls-button-color-default))\n    );\n    cursor: pointer;\n    -webkit-user-select: none;\n       -moz-user-select: none;\n            user-select: none;\n  }\n.react-flow__controls-button svg {\n      width: 100%;\n      max-width: 12px;\n      max-height: 12px;\n      fill: currentColor;\n    }\n.react-flow__edge.updating .react-flow__edge-path {\n      stroke: #777;\n    }\n.react-flow__edge-text {\n    font-size: 10px;\n  }\n.react-flow__node.selectable:focus,\n  .react-flow__node.selectable:focus-visible {\n    outline: none;\n  }\n.react-flow__node-input,\n.react-flow__node-default,\n.react-flow__node-output,\n.react-flow__node-group {\n  padding: 10px;\n  border-radius: var(--xy-node-border-radius, var(--xy-node-border-radius-default));\n  width: 150px;\n  font-size: 12px;\n  color: var(--xy-node-color, var(--xy-node-color-default));\n  text-align: center;\n  border: var(--xy-node-border, var(--xy-node-border-default));\n  background-color: var(--xy-node-background-color, var(--xy-node-background-color-default));\n}\n.react-flow__node-input.selectable:hover, .react-flow__node-default.selectable:hover, .react-flow__node-output.selectable:hover, .react-flow__node-group.selectable:hover {\n      box-shadow: var(--xy-node-boxshadow-hover, var(--xy-node-boxshadow-hover-default));\n    }\n.react-flow__node-input.selectable.selected,\n    .react-flow__node-input.selectable:focus,\n    .react-flow__node-input.selectable:focus-visible,\n    .react-flow__node-default.selectable.selected,\n    .react-flow__node-default.selectable:focus,\n    .react-flow__node-default.selectable:focus-visible,\n    .react-flow__node-output.selectable.selected,\n    .react-flow__node-output.selectable:focus,\n    .react-flow__node-output.selectable:focus-visible,\n    .react-flow__node-group.selectable.selected,\n    .react-flow__node-group.selectable:focus,\n    .react-flow__node-group.selectable:focus-visible {\n      box-shadow: var(--xy-node-boxshadow-selected, var(--xy-node-boxshadow-selected-default));\n    }\n.react-flow__node-group {\n  background-color: var(--xy-node-group-background-color, var(--xy-node-group-background-color-default));\n}\n.react-flow__nodesselection-rect,\n.react-flow__selection {\n  background: var(--xy-selection-background-color, var(--xy-selection-background-color-default));\n  border: var(--xy-selection-border, var(--xy-selection-border-default));\n}\n.react-flow__nodesselection-rect:focus,\n  .react-flow__nodesselection-rect:focus-visible,\n  .react-flow__selection:focus,\n  .react-flow__selection:focus-visible {\n    outline: none;\n  }\n.react-flow__controls-button:hover {\n      background: var(\n        --xy-controls-button-background-color-hover-props,\n        var(--xy-controls-button-background-color-hover, var(--xy-controls-button-background-color-hover-default))\n      );\n      color: var(\n        --xy-controls-button-color-hover-props,\n        var(--xy-controls-button-color-hover, var(--xy-controls-button-color-hover-default))\n      );\n    }\n.react-flow__controls-button:disabled {\n      pointer-events: none;\n    }\n.react-flow__controls-button:disabled svg {\n        fill-opacity: 0.4;\n      }\n.react-flow__controls-button:last-child {\n    border-bottom: none;\n  }\n.react-flow__controls.horizontal .react-flow__controls-button {\n    border-bottom: none;\n    border-right: 1px solid\n      var(\n        --xy-controls-button-border-color-props,\n        var(--xy-controls-button-border-color, var(--xy-controls-button-border-color-default))\n      );\n  }\n.react-flow__controls.horizontal .react-flow__controls-button:last-child {\n    border-right: none;\n  }\n.react-flow__resize-control {\n  position: absolute;\n}\n.react-flow__resize-control.left,\n.react-flow__resize-control.right {\n  cursor: ew-resize;\n}\n.react-flow__resize-control.top,\n.react-flow__resize-control.bottom {\n  cursor: ns-resize;\n}\n.react-flow__resize-control.top.left,\n.react-flow__resize-control.bottom.right {\n  cursor: nwse-resize;\n}\n.react-flow__resize-control.bottom.left,\n.react-flow__resize-control.top.right {\n  cursor: nesw-resize;\n}\n/* handle styles */\n.react-flow__resize-control.handle {\n  width: 5px;\n  height: 5px;\n  border: 1px solid #fff;\n  border-radius: 1px;\n  background-color: var(--xy-resize-background-color, var(--xy-resize-background-color-default));\n  translate: -50% -50%;\n}\n.react-flow__resize-control.handle.left {\n  left: 0;\n  top: 50%;\n}\n.react-flow__resize-control.handle.right {\n  left: 100%;\n  top: 50%;\n}\n.react-flow__resize-control.handle.top {\n  left: 50%;\n  top: 0;\n}\n.react-flow__resize-control.handle.bottom {\n  left: 50%;\n  top: 100%;\n}\n.react-flow__resize-control.handle.top.left {\n  left: 0;\n}\n.react-flow__resize-control.handle.bottom.left {\n  left: 0;\n}\n.react-flow__resize-control.handle.top.right {\n  left: 100%;\n}\n.react-flow__resize-control.handle.bottom.right {\n  left: 100%;\n}\n/* line styles */\n.react-flow__resize-control.line {\n  border-color: var(--xy-resize-background-color, var(--xy-resize-background-color-default));\n  border-width: 0;\n  border-style: solid;\n}\n.react-flow__resize-control.line.left,\n.react-flow__resize-control.line.right {\n  width: 1px;\n  transform: translate(-50%, 0);\n  top: 0;\n  height: 100%;\n}\n.react-flow__resize-control.line.left {\n  left: 0;\n  border-left-width: 1px;\n}\n.react-flow__resize-control.line.right {\n  left: 100%;\n  border-right-width: 1px;\n}\n.react-flow__resize-control.line.top,\n.react-flow__resize-control.line.bottom {\n  height: 1px;\n  transform: translate(0, -50%);\n  left: 0;\n  width: 100%;\n}\n.react-flow__resize-control.line.top {\n  top: 0;\n  border-top-width: 1px;\n}\n.react-flow__resize-control.line.bottom {\n  border-bottom-width: 1px;\n  top: 100%;\n}\n.react-flow__edge-textbg {\n  fill: var(--xy-edge-label-background-color, var(--xy-edge-label-background-color-default));\n}\n.react-flow__edge-text {\n  fill: var(--xy-edge-label-color, var(--xy-edge-label-color-default));\n}\n";
 
 // client/GovernanceFlow.jsx
-var import_elk_bundled = __toESM(require_elk_bundled(), 1);
+var import_elk_bundled2 = __toESM(require_elk_bundled(), 1);
 
 // node_modules/.pnpm/zustand@5.1.0_react@18.3.1__ccd52f466b574e3aa252f052e0617ebe/node_modules/zustand/esm/vanilla.mjs
 var createStoreImpl2 = (createState) => {
@@ -101777,8 +101793,1309 @@ var useDgStore = create2((set3, get3) => ({
   }
 }));
 
-// client/GovernanceFlow.jsx
+// client/editor/DgEditor.jsx
+var import_react13 = require("react");
+
+// client/editor/FlowCanvas.jsx
+var import_react9 = require("react");
+
+// client/editor/nodes.jsx
+var import_react4 = require("react");
+var import_jsx_runtime2 = require("react/jsx-runtime");
+var QUAD = [Position.Left, Position.Right, Position.Top, Position.Bottom];
+var SOURCE_OFFSET = 8;
+function QuadHandles() {
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(import_jsx_runtime2.Fragment, { children: [
+    QUAD.map((p) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Handle, { id: `in-${p}`, type: "target", position: p, className: "cme-port cme-port--in" }, `in-${p}`)),
+    QUAD.map((p) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(
+      Handle,
+      {
+        id: `out-${p}`,
+        type: "source",
+        position: p,
+        className: "cme-port cme-port--out",
+        style: p === Position.Top || p === Position.Bottom ? { left: `calc(50% + ${SOURCE_OFFSET}px)` } : { top: `calc(50% + ${SOURCE_OFFSET}px)` }
+      },
+      `out-${p}`
+    ))
+  ] });
+}
+var ICON = { agent: "\u{1F916}", capability: "\u{1F50C}", skill: "\u{1F9E9}", cron: "\u23F0" };
+var AgentNode = (0, import_react4.memo)(function AgentNode2({ id: id2, data, selected: selected2 }) {
+  const d = data ?? {};
+  const label = d.name || d.id || "agent";
+  const hasChildren = useStore((s) => {
+    for (const n of s.nodeLookup.values()) if (n.parentId === id2) return true;
+    return false;
+  });
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)(
+    "div",
+    {
+      className: `cme-node cme-node--agent${hasChildren ? " cme-node--group" : ""}${selected2 ? " is-selected" : ""}`,
+      style: hasChildren ? { width: "100%", height: "100%" } : void 0,
+      children: [
+        hasChildren && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(NodeResizer, { minWidth: 180, minHeight: 64, isVisible: selected2 }),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(QuadHandles, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cme-node__head", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__icon", children: ICON.agent }),
+          /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__title", children: label })
+        ] }),
+        d.model && /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "cme-node__sub", children: d.model })
+      ]
+    }
+  );
+});
+var CapabilityNode = (0, import_react4.memo)(function CapabilityNode2({ data, selected: selected2 }) {
+  const d = data ?? {};
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `cme-node cme-node--capability${selected2 ? " is-selected" : ""}`, title: d.url ?? d.name, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cme-node__head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__icon", children: ICON.capability }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__title", children: d.name })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "cme-node__sub", children: "mcp" }),
+    QUAD.map((p) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Handle, { id: `out-${p}`, type: "source", position: p, className: "cme-port cme-port--out" }, `out-${p}`))
+  ] });
+});
+var SkillNode = (0, import_react4.memo)(function SkillNode2({ data, selected: selected2 }) {
+  const d = data ?? {};
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `cme-node cme-node--skill${selected2 ? " is-selected" : ""}`, title: d.name, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cme-node__head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__icon", children: ICON.skill }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__title", children: d.name })
+    ] }),
+    QUAD.map((p) => /* @__PURE__ */ (0, import_jsx_runtime2.jsx)(Handle, { id: `out-${p}`, type: "source", position: p, className: "cme-port cme-port--out" }, `out-${p}`))
+  ] });
+});
+var CronNode = (0, import_react4.memo)(function CronNode2({ data, selected: selected2 }) {
+  const d = data ?? {};
+  return /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: `cme-node cme-node--cron${selected2 ? " is-selected" : ""}`, title: d.message || d.name, children: [
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsxs)("div", { className: "cme-node__head", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__icon", children: ICON.cron }),
+      /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("span", { className: "cme-node__title", children: d.name || "cron" })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime2.jsx)("div", { className: "cme-node__sub", children: d.cronExpr })
+  ] });
+});
+
+// client/editor/edges.jsx
+var import_react6 = require("react");
+var import_jsx_runtime3 = require("react/jsx-runtime");
+function CmeEdge(props) {
+  const { id: id2, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, selected: selected2, markerEnd, style: style2 } = props;
+  const { deleteElements } = useReactFlow();
+  const [hovered, setHovered] = (0, import_react6.useState)(false);
+  const [path, labelX, labelY] = getBezierPath({ sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition });
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)(import_jsx_runtime3.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("g", { onMouseEnter: () => setHovered(true), onMouseLeave: () => setHovered(false), children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(BaseEdge, { id: id2, path, markerEnd, style: { strokeWidth: selected2 ? 1.5 : 1, ...style2 } }) }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(EdgeLabelRenderer, { children: /* @__PURE__ */ (0, import_jsx_runtime3.jsx)(
+      "button",
+      {
+        className: "cme-edge-del",
+        style: { position: "absolute", transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`, opacity: hovered || selected2 ? 1 : 0 },
+        title: "\u5220\u9664",
+        onClick: (e) => {
+          e.stopPropagation();
+          deleteElements({ edges: [{ id: id2 }] });
+        },
+        children: "\xD7"
+      }
+    ) })
+  ] });
+}
+function CmeConnectionLine({ fromX, fromY, toX, toY }) {
+  const [path] = getStraightPath({ sourceX: fromX, sourceY: fromY, targetX: toX, targetY: toY });
+  return /* @__PURE__ */ (0, import_jsx_runtime3.jsxs)("g", { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("path", { d: path, fill: "none", stroke: "var(--muted, #71717a)", strokeWidth: 1 }),
+    /* @__PURE__ */ (0, import_jsx_runtime3.jsx)("circle", { cx: toX, cy: toY, r: 2, fill: "var(--muted, #71717a)" })
+  ] });
+}
+
+// client/editor/mapping.js
+var PERSONA_FILES = ["AGENTS.md", "IDENTITY.md", "SOUL.md", "USER.md"];
+function capabilityNodeId(name2) {
+  return `capability:mcp:${name2}`;
+}
+function skillNodeId(id2) {
+  return `skill:${id2}`;
+}
+function cronNodeId(id2) {
+  return `cron:${id2}`;
+}
+function extractName2(agentsMd) {
+  if (!agentsMd) return null;
+  const m = agentsMd.match(/^#\s*([^\n（(]+)/);
+  return m ? m[1].trim() : null;
+}
+function coremodelToFlow2(state) {
+  const nodes = [];
+  for (const [id2, info] of Object.entries(state.agents ?? {})) {
+    const provision = state.provision?.[id2] ?? {};
+    const files = PERSONA_FILES.map((name2) => ({ name: name2, content: provision[name2] ?? "" }));
+    const authorizedSlugs = state.visibility?.[id2]?.skills ?? [];
+    const skills = authorizedSlugs.map((slug) => ({
+      name: slug,
+      content: state.skills?.[slug]?.content ?? ""
+    }));
+    nodes.push({
+      id: `agent:${id2}`,
+      type: "agent",
+      position: { x: 0, y: 0 },
+      data: {
+        id: id2,
+        name: extractName2(provision["AGENTS.md"]) ?? id2,
+        model: info?.model ?? null,
+        files,
+        skills
+      }
+    });
+  }
+  for (const [name2, server] of Object.entries(state.mcps ?? {})) {
+    nodes.push({
+      id: capabilityNodeId(name2),
+      type: "capability",
+      position: { x: 0, y: 0 },
+      data: {
+        name: name2,
+        kind: "mcp",
+        url: server?.url ?? null,
+        transport: server?.transport ?? (server?.command ? "stdio" : "streamable-http"),
+        command: server?.command ?? null,
+        args: server?.args ?? [],
+        cwd: server?.cwd ?? null
+      }
+    });
+  }
+  for (const [slug, s] of Object.entries(state.skills ?? {})) {
+    nodes.push({
+      id: skillNodeId(slug),
+      type: "skill",
+      position: { x: 0, y: 0 },
+      data: {
+        id: slug,
+        name: s?.name ?? slug,
+        content: s?.content ?? "",
+        description: s?.description ?? ""
+      }
+    });
+  }
+  for (const [id2, c] of Object.entries(state.crons ?? {})) {
+    nodes.push({
+      id: cronNodeId(id2),
+      type: "cron",
+      position: { x: 0, y: 0 },
+      parentId: c?.agentId ? `agent:${c.agentId}` : void 0,
+      extent: c?.agentId ? "parent" : void 0,
+      data: {
+        id: id2,
+        name: c?.name ?? "",
+        cronExpr: c?.cronExpr ?? "* * * * *",
+        message: c?.message ?? "",
+        enabled: c?.enabled ?? true
+      }
+    });
+  }
+  const edges = [];
+  let n = 0;
+  const eid = () => `cme-e${n++}`;
+  for (const d of state.delegation ?? []) {
+    edges.push({ id: eid(), source: `agent:${d.from}`, target: `agent:${d.to}`, type: "delegation" });
+  }
+  for (const name2 of Object.keys(state.mcps ?? {})) {
+    for (const [aid, vis] of Object.entries(state.visibility ?? {})) {
+      if ((vis?.mcp ?? []).includes(name2)) {
+        edges.push({ id: eid(), source: capabilityNodeId(name2), target: `agent:${aid}`, type: "capabilityAllow" });
+      }
+    }
+  }
+  for (const slug of Object.keys(state.skills ?? {})) {
+    for (const [aid, vis] of Object.entries(state.visibility ?? {})) {
+      if ((vis?.skills ?? []).includes(slug)) {
+        edges.push({ id: eid(), source: skillNodeId(slug), target: `agent:${aid}`, type: "skillAllow" });
+      }
+    }
+  }
+  return { nodes, edges };
+}
+function flowToCoremodel(nodes, edges, base = {}) {
+  const agents = {};
+  const provision = {};
+  const skills = {};
+  const agentSkillAllow = {};
+  for (const n of nodes) {
+    if (n.type !== "agent") continue;
+    const d = n.data ?? {};
+    const id2 = d.id ?? n.id.slice("agent:".length);
+    agents[id2] = { model: d.model ?? null };
+    const files = {};
+    for (const f of d.files ?? []) {
+      if (f?.name && f.content?.trim()) files[f.name] = f.content;
+    }
+    provision[id2] = files;
+    const allow = [];
+    for (const s of d.skills ?? []) {
+      if (s?.name && s.content?.trim()) {
+        skills[s.name] = { name: s.name, content: s.content, description: "" };
+        allow.push(s.name);
+      }
+    }
+    if (allow.length) agentSkillAllow[id2] = allow;
+  }
+  const mcps = {};
+  for (const n of nodes) {
+    if (n.type !== "capability") continue;
+    const d = n.data ?? {};
+    const name2 = d.name ?? n.id.slice("capability:mcp:".length);
+    mcps[name2] = {
+      transport: d.transport ?? "streamable-http",
+      url: d.url ?? null,
+      command: d.command ?? null,
+      args: d.args ?? [],
+      cwd: d.cwd ?? null
+    };
+  }
+  for (const n of nodes) {
+    if (n.type !== "skill") continue;
+    const d = n.data ?? {};
+    const id2 = d.id ?? n.id.slice("skill:".length);
+    skills[id2] = { name: d.name ?? id2, content: d.content ?? "", description: d.description ?? "" };
+  }
+  const crons = {};
+  for (const n of nodes) {
+    if (n.type !== "cron") continue;
+    const d = n.data ?? {};
+    const id2 = d.id ?? n.id.slice("cron:".length);
+    const agentId = n.parentId ? n.parentId.slice("agent:".length) : null;
+    crons[id2] = {
+      agentId,
+      name: d.name ?? "",
+      scheduleKind: "cron",
+      cronExpr: d.cronExpr ?? "* * * * *",
+      message: d.message ?? "",
+      enabled: d.enabled ?? true
+    };
+  }
+  const delegation = edges.filter((e) => e.type === "delegation").map((e) => ({ from: e.source.slice("agent:".length), to: e.target.slice("agent:".length) }));
+  const visibility = {};
+  for (const n of nodes) {
+    if (n.type !== "agent") continue;
+    const id2 = n.data?.id ?? n.id.slice("agent:".length);
+    visibility[id2] = { mcp: [], skills: [...agentSkillAllow[id2] ?? []], tools: [] };
+  }
+  for (const e of edges) {
+    if (e.type === "capabilityAllow") {
+      const aid = e.target.slice("agent:".length);
+      const name2 = e.source.slice("capability:mcp:".length);
+      if (visibility[aid] && !visibility[aid].mcp.includes(name2)) visibility[aid].mcp.push(name2);
+    } else if (e.type === "skillAllow") {
+      const aid = e.target.slice("agent:".length);
+      const slug = e.source.slice("skill:".length);
+      if (visibility[aid] && !visibility[aid].skills.includes(slug)) visibility[aid].skills.push(slug);
+    }
+  }
+  return {
+    agents,
+    provision,
+    skills,
+    visibility,
+    delegation,
+    mcps,
+    crons,
+    matrix: base.matrix ?? {},
+    a2a: base.a2a ?? { inbound: [], outbound: {}, sendTargets: {} },
+    sidebarVisible: base.sidebarVisible ?? false
+  };
+}
+function edgeTypeFor(conn, nodes) {
+  if (!conn || conn.source === conn.target) return null;
+  const src = nodes.find((n) => n.id === conn.source);
+  const tgt = nodes.find((n) => n.id === conn.target);
+  if (!src || !tgt) return null;
+  if (src.type === "agent" && tgt.type === "agent") return "delegation";
+  if (src.type === "capability" && tgt.type === "agent") return "capabilityAllow";
+  if (src.type === "skill" && tgt.type === "agent") return "skillAllow";
+  return null;
+}
+var defaultLayers = {
+  agent: true,
+  capability: true,
+  skill: true,
+  cron: true,
+  delegation: true
+};
+function edgeLayerVisible(type, layers) {
+  switch (type) {
+    case "delegation":
+      return layers.delegation;
+    case "capabilityAllow":
+      return layers.capability;
+    case "skillAllow":
+      return layers.skill;
+    default:
+      return false;
+  }
+}
+function visibleNodes(nodes, layers) {
+  return nodes.filter((n) => {
+    if (n.type === "agent") return true;
+    if (n.type === "capability") return layers.capability;
+    if (n.type === "skill") return layers.skill;
+    if (n.type === "cron") return layers.cron;
+    return false;
+  });
+}
+function visibleEdges(edges, layers) {
+  return edges.filter((e) => edgeLayerVisible(e.type, layers));
+}
+
+// client/editor/layout.js
+var import_elk_bundled = __toESM(require_elk_bundled(), 1);
 var elk = new import_elk_bundled.default();
+var AGENT_WIDTH = 220;
+var AGENT_HEADER = 36;
+var AGENT_PAD = 12;
+var CRON_STEP = 64;
+var AGENT_MIN_HEIGHT = 76;
+function agentSizeFor(cronCount) {
+  return {
+    width: AGENT_WIDTH,
+    height: Math.max(AGENT_MIN_HEIGHT, AGENT_HEADER + cronCount * CRON_STEP + AGENT_PAD * 2)
+  };
+}
+function nodeSize(n) {
+  switch (n.type) {
+    case "agent":
+      return { width: 180, height: 44 };
+    case "capability":
+      return { width: 180, height: 60 };
+    case "skill":
+      return { width: 180, height: 44 };
+    case "cron":
+      return { width: 180, height: 60 };
+    default:
+      return { width: 180, height: 44 };
+  }
+}
+var ALGO_OPTIONS = {
+  "layered-right": {
+    "elk.algorithm": "layered",
+    "elk.direction": "RIGHT",
+    "elk.spacing.nodeNode": "64",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "120"
+  },
+  "layered-down": {
+    "elk.algorithm": "layered",
+    "elk.direction": "DOWN",
+    "elk.spacing.nodeNode": "64",
+    "elk.layered.spacing.nodeNodeBetweenLayers": "120"
+  },
+  force: {
+    "elk.algorithm": "force",
+    "elk.spacing.nodeNode": "80"
+  },
+  radial: {
+    "elk.algorithm": "radial",
+    "elk.spacing.nodeNode": "40"
+  }
+};
+async function computeFlowLayout(nodes, edges, algorithm = "layered-right") {
+  const top = nodes.filter((n) => !n.parentId);
+  const nodeIds = new Set(nodes.map((n) => n.id));
+  const agentClusterIds = /* @__PURE__ */ new Set();
+  const buildNode = (n) => {
+    if (n.type === "agent") {
+      const crons = nodes.filter((m) => m.parentId === n.id);
+      if (crons.length === 0) {
+        const s2 = nodeSize(n);
+        return { id: n.id, width: s2.width, height: s2.height };
+      }
+      agentClusterIds.add(n.id);
+      return {
+        id: n.id,
+        layoutOptions: {
+          "elk.algorithm": "layered",
+          "elk.direction": "DOWN",
+          "elk.spacing.nodeNode": "8",
+          "elk.padding": `[top=${AGENT_HEADER},left=${AGENT_PAD},bottom=${AGENT_PAD},right=${AGENT_PAD}]`
+        },
+        children: crons.map(buildNode)
+      };
+    }
+    const s = nodeSize(n);
+    return { id: n.id, width: s.width, height: s.height };
+  };
+  const children2 = top.map(buildNode);
+  const elkEdges = edges.filter((e) => nodeIds.has(e.source) && nodeIds.has(e.target) && e.source !== e.target).map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] }));
+  const graph = {
+    id: "root",
+    layoutOptions: {
+      ...ALGO_OPTIONS[algorithm],
+      "elk.spacing.edgeNode": "24",
+      "elk.padding": "[top=40,left=40,bottom=40,right=40]"
+    },
+    children: children2,
+    edges: elkEdges
+  };
+  const result = await elk.layout(graph);
+  const positions = {};
+  const agentSizes = {};
+  const centers = {};
+  const walk = (list, ox, oy) => {
+    for (const c of list) {
+      const ax = (c.x ?? 0) + ox;
+      const ay = (c.y ?? 0) + oy;
+      positions[c.id] = { x: c.x ?? 0, y: c.y ?? 0 };
+      centers[c.id] = { x: ax + (c.width ?? 0) / 2, y: ay + (c.height ?? 0) / 2 };
+      if (agentClusterIds.has(c.id) && c.width !== void 0 && c.height !== void 0) {
+        agentSizes[c.id] = { width: c.width, height: c.height };
+      }
+      if (c.children) walk(c.children, ax, ay);
+    }
+  };
+  walk(result.children ?? [], 0, 0);
+  const edgeHandles = {};
+  for (const e of edges) {
+    const s = centers[e.source];
+    const t = centers[e.target];
+    if (!s || !t) continue;
+    const dx = t.x - s.x;
+    const dy = t.y - s.y;
+    let sourcePos;
+    let targetPos;
+    if (Math.abs(dx) >= Math.abs(dy)) {
+      sourcePos = dx >= 0 ? "right" : "left";
+      targetPos = dx >= 0 ? "left" : "right";
+    } else {
+      sourcePos = dy >= 0 ? "bottom" : "top";
+      targetPos = dy >= 0 ? "top" : "bottom";
+    }
+    edgeHandles[e.id] = { sourceHandle: `out-${sourcePos}`, targetHandle: `in-${targetPos}` };
+  }
+  return { positions, agentSizes, edgeHandles };
+}
+
+// client/editor/history.js
+var cloneNodes = (nodes) => nodes.map((n) => ({ ...n, position: { ...n.position }, data: { ...n.data } }));
+var cloneEdges = (edges) => edges.map((e) => ({ ...e, data: e.data ? { ...e.data } : void 0 }));
+function snapshot(nodes, edges) {
+  return { nodes: cloneNodes(nodes), edges: cloneEdges(edges) };
+}
+var emptyHistory = (nodes, edges) => ({
+  past: [],
+  present: snapshot(nodes, edges),
+  future: []
+});
+function commit(history, next, max = 50) {
+  const past = [...history.past, history.present];
+  if (past.length > max) past.shift();
+  return { past, present: next, future: [] };
+}
+function undo(history) {
+  if (history.past.length === 0) return history;
+  const prev = history.past[history.past.length - 1];
+  return {
+    past: history.past.slice(0, -1),
+    present: prev,
+    future: [history.present, ...history.future]
+  };
+}
+function redo(history) {
+  if (history.future.length === 0) return history;
+  const next = history.future[0];
+  return {
+    past: [...history.past, history.present],
+    present: next,
+    future: history.future.slice(1)
+  };
+}
+
+// client/editor/store.js
+var GETMODEL_URL2 = "http://127.0.0.1:18795/getmodel";
+var COMMITMODEL_URL2 = "http://127.0.0.1:18795/commitmodel";
+var edgeDefaults = { markerEnd: { type: MarkerType.ArrowClosed, width: 12, height: 12 } };
+var PERSONA_FILES2 = ["AGENTS.md", "IDENTITY.md", "SOUL.md", "USER.md"];
+var uid = (prefix) => `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
+function placeNode(nodes, n) {
+  const maxX = nodes.reduce((m, x) => Math.max(m, x.position.x + (typeof x.width === "number" ? x.width : 180)), 0);
+  return { ...n, position: { x: maxX + 40, y: 60 } };
+}
+function syncContainerSizes(nodes) {
+  const cronCount = /* @__PURE__ */ new Map();
+  for (const n of nodes) {
+    if (n.type === "cron" && n.parentId) cronCount.set(n.parentId, (cronCount.get(n.parentId) ?? 0) + 1);
+  }
+  return nodes.map((n) => {
+    if (n.type !== "agent") return n;
+    const count = cronCount.get(n.id) ?? 0;
+    if (count === 0) {
+      if (n.width === void 0 && n.height === void 0 && n.style === void 0) return n;
+      const { width, height, style: style2, ...rest } = n;
+      return rest;
+    }
+    const size = agentSizeFor(count);
+    return { ...n, width: size.width, height: size.height, style: { width: size.width, height: size.height } };
+  });
+}
+var useEditorStore = create2((set3, get3) => ({
+  coremodel: null,
+  nodes: [],
+  edges: [],
+  layers: { ...defaultLayers },
+  history: emptyHistory([], []),
+  loading: false,
+  error: null,
+  commitMsg: null,
+  async load() {
+    set3({ loading: true, error: null });
+    try {
+      const resp = await fetch(GETMODEL_URL2);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const state = await resp.json();
+      const { nodes, edges } = coremodelToFlow2(state);
+      const { positions, agentSizes, edgeHandles } = await computeFlowLayout(nodes, edges);
+      const routedEdges = edges.map((e) => edgeHandles[e.id] ? { ...e, ...edgeHandles[e.id] } : e);
+      const positioned = nodes.map((n) => ({
+        ...n,
+        position: positions[n.id] ?? n.position,
+        ...n.type === "agent" && agentSizes[n.id] ? { width: agentSizes[n.id].width, height: agentSizes[n.id].height, style: { width: agentSizes[n.id].width, height: agentSizes[n.id].height } } : {}
+      }));
+      set3({
+        coremodel: state,
+        nodes: positioned,
+        edges: routedEdges,
+        history: emptyHistory(positioned, routedEdges),
+        loading: false
+      });
+    } catch (e) {
+      set3({ loading: false, error: String(e?.message ?? e) });
+    }
+  },
+  // 提交：flowToCoremodel 生成完整 state → commitmodel（reset → 存 → construct）→ 刷新。
+  async commitModel() {
+    const { nodes, edges, coremodel } = get3();
+    const cm = flowToCoremodel(nodes, edges, coremodel ?? {});
+    const resp = await fetch(COMMITMODEL_URL2, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cm)
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    await get3().load();
+  },
+  onNodesChange(changes) {
+    const current = get3().nodes;
+    const nodes = applyNodeChanges(changes, current);
+    const structural = changes.some((c) => c.type === "remove");
+    set3((s) => ({
+      nodes,
+      history: structural ? commit(s.history, snapshot(nodes, s.edges)) : s.history
+    }));
+  },
+  onEdgesChange(changes) {
+    const edges = applyEdgeChanges(changes, get3().edges);
+    const structural = changes.some((c) => c.type === "remove");
+    set3((s) => ({
+      edges,
+      history: structural ? commit(s.history, snapshot(s.nodes, edges)) : s.history
+    }));
+  },
+  onConnect(conn) {
+    const { nodes, edges, layers } = get3();
+    const type = edgeTypeFor(conn, nodes);
+    if (!type || !edgeLayerVisible(type, layers)) return;
+    if (edges.some((e) => e.source === conn.source && e.target === conn.target && e.type === type)) return;
+    const next = addEdge2({ ...conn, type, ...edgeDefaults }, edges);
+    set3((s) => ({ edges: next, history: commit(s.history, snapshot(s.nodes, next)) }));
+  },
+  onNodeDragStop() {
+    set3((s) => ({ history: commit(s.history, snapshot(s.nodes, s.edges)) }));
+  },
+  addNode(type, opts) {
+    const { nodes, layers } = get3();
+    if (type === "capability" && !layers.capability) return null;
+    if (type === "skill" && !layers.skill) return null;
+    if (type === "cron" && !layers.cron) return null;
+    if (opts?.id && nodes.some((n) => n.id === opts.id)) return null;
+    let node;
+    if (type === "agent") {
+      const id2 = uid("agent");
+      node = {
+        id: `agent:${id2}`,
+        type,
+        position: { x: 0, y: 0 },
+        data: { id: id2, name: null, model: "deepseek-flash", files: PERSONA_FILES2.map((name2) => ({ name: name2, content: "" })) }
+      };
+    } else if (type === "capability") {
+      const name2 = uid("mcp");
+      node = {
+        id: capabilityNodeId(name2),
+        type,
+        position: { x: 0, y: 0 },
+        data: { name: name2, kind: "mcp", url: null, transport: "streamable-http", command: null, args: [], cwd: null }
+      };
+    } else if (type === "skill") {
+      const id2 = uid("skill");
+      node = {
+        id: skillNodeId(id2),
+        type,
+        position: { x: 0, y: 0 },
+        data: { id: id2, name: id2, content: "", description: "" }
+      };
+    } else {
+      const id2 = uid("cron");
+      const agentId = opts?.agentId;
+      const siblingCount = agentId ? nodes.filter((n) => n.type === "cron" && n.parentId === agentId).length : 0;
+      node = {
+        id: cronNodeId(id2),
+        type,
+        position: agentId ? { x: 12, y: 36 + siblingCount * 64 } : { x: 0, y: 0 },
+        parentId: agentId ?? void 0,
+        extent: agentId ? "parent" : void 0,
+        data: { id: id2, name: "", cronExpr: "* * * * *", message: "", enabled: true }
+      };
+    }
+    const placed = node.parentId ? node : placeNode(nodes, node);
+    const next = syncContainerSizes([...nodes, placed]);
+    set3((s) => ({ nodes: next, history: commit(s.history, snapshot(next, s.edges)) }));
+    return node.id;
+  },
+  toggleLayer(layer) {
+    if (layer === "agent") return;
+    set3((s) => ({ layers: { ...s.layers, [layer]: !s.layers[layer] } }));
+  },
+  updateNodeData(id2, patch) {
+    const next = get3().nodes.map(
+      (n) => n.id === id2 ? { ...n, data: { ...n.data, ...patch } } : n
+    );
+    set3((s) => ({ nodes: next, history: commit(s.history, snapshot(next, s.edges)) }));
+  },
+  updateEdgeData(id2, patch) {
+    const next = get3().edges.map(
+      (e) => e.id === id2 ? { ...e, data: { ...e.data, ...patch } } : e
+    );
+    set3((s) => ({ edges: next, history: commit(s.history, snapshot(s.nodes, next)) }));
+  },
+  removeNodes(ids) {
+    const idSet = new Set(ids);
+    let changed = true;
+    while (changed) {
+      changed = false;
+      for (const n of get3().nodes) {
+        if (n.parentId && idSet.has(n.parentId) && !idSet.has(n.id)) {
+          idSet.add(n.id);
+          changed = true;
+        }
+      }
+    }
+    const { nodes, edges } = get3();
+    const nextNodes = syncContainerSizes(nodes.filter((n) => !idSet.has(n.id)));
+    const nextEdges = edges.filter((e) => !idSet.has(e.source) && !idSet.has(e.target));
+    set3((s) => ({ nodes: nextNodes, edges: nextEdges, history: commit(s.history, snapshot(nextNodes, nextEdges)) }));
+  },
+  removeEdges(ids) {
+    const idSet = new Set(ids);
+    const nextEdges = get3().edges.filter((e) => !idSet.has(e.id));
+    set3((s) => ({ edges: nextEdges, history: commit(s.history, snapshot(s.nodes, nextEdges)) }));
+  },
+  setCronAgent(cronId, agentId) {
+    const { nodes } = get3();
+    let next = nodes.map((n) => {
+      if (n.id !== cronId) return n;
+      if (!agentId) {
+        return { ...n, parentId: void 0, extent: void 0, position: { x: 60, y: 60 } };
+      }
+      const siblingCount = nodes.filter((m) => m.type === "cron" && m.parentId === agentId && m.id !== cronId).length;
+      return { ...n, parentId: agentId, extent: "parent", position: { x: 12, y: 36 + siblingCount * 64 } };
+    });
+    next = syncContainerSizes(next);
+    set3((s) => ({ nodes: next, history: commit(s.history, snapshot(next, s.edges)) }));
+  },
+  renameSkill(id2, newName) {
+    const name2 = newName.trim();
+    const { nodes, edges } = get3();
+    if (!name2) return;
+    if (!nodes.some((n) => n.id === id2 && n.type === "skill")) return;
+    const newId2 = skillNodeId(name2);
+    if (newId2 === id2) return;
+    if (nodes.some((n) => n.id === newId2)) return;
+    const next = nodes.map(
+      (n) => n.id === id2 ? { ...n, id: newId2, data: { ...n.data, id: name2, name: name2 } } : n
+    );
+    const nextEdges = edges.map((e) => e.source === id2 ? { ...e, source: newId2 } : e);
+    set3((s) => ({ nodes: next, edges: nextEdges, history: commit(s.history, snapshot(next, nextEdges)) }));
+  },
+  renameCapability(id2, newName) {
+    const name2 = newName.trim();
+    const { nodes, edges } = get3();
+    if (!name2) return;
+    const node = nodes.find((n) => n.id === id2 && n.type === "capability");
+    if (!node) return;
+    const newId2 = capabilityNodeId(name2);
+    if (newId2 === id2) return;
+    if (nodes.some((n) => n.id === newId2)) return;
+    const next = nodes.map(
+      (n) => n.id === id2 ? { ...n, id: newId2, data: { ...n.data, name: name2 } } : n
+    );
+    const nextEdges = edges.map((e) => e.source === id2 ? { ...e, source: newId2 } : e);
+    set3((s) => ({ nodes: next, edges: nextEdges, history: commit(s.history, snapshot(next, nextEdges)) }));
+  },
+  undo() {
+    const h3 = undo(get3().history);
+    set3({ history: h3, nodes: h3.present.nodes, edges: h3.present.edges });
+  },
+  redo() {
+    const h3 = redo(get3().history);
+    set3({ history: h3, nodes: h3.present.nodes, edges: h3.present.edges });
+  },
+  async autoLayout(algorithm) {
+    const { nodes, edges, layers } = get3();
+    const visNodes = visibleNodes(nodes, layers);
+    const visEdges = visibleEdges(edges, layers);
+    const { positions, agentSizes, edgeHandles } = await computeFlowLayout(visNodes, visEdges, algorithm);
+    const routedEdges = edges.map((e) => edgeHandles[e.id] ? { ...e, ...edgeHandles[e.id] } : e);
+    const positioned = nodes.map((n) => {
+      const p = positions[n.id];
+      if (!p) return n;
+      return {
+        ...n,
+        position: p,
+        ...n.type === "agent" && agentSizes[n.id] ? { width: agentSizes[n.id].width, height: agentSizes[n.id].height, style: { width: agentSizes[n.id].width, height: agentSizes[n.id].height } } : {}
+      };
+    });
+    set3((s) => ({ nodes: positioned, edges: routedEdges, history: commit(s.history, snapshot(positioned, routedEdges)) }));
+  }
+}));
+
+// client/editor/FlowCanvas.jsx
+var import_jsx_runtime4 = require("react/jsx-runtime");
+var nodeTypes = { agent: AgentNode, capability: CapabilityNode, skill: SkillNode, cron: CronNode };
+var edgeTypes = { delegation: CmeEdge, capabilityAllow: CmeEdge, skillAllow: CmeEdge };
+var defaultEdgeOptions = { markerEnd: { type: MarkerType.ArrowClosed, width: 12, height: 12 } };
+var FlowCanvas = (0, import_react9.forwardRef)(function FlowCanvas2({ onSelectionChange, onNodeDoubleClick, onEdgeDoubleClick }, ref) {
+  const rfRef = (0, import_react9.useRef)(null);
+  const nodes = useEditorStore((s) => s.nodes);
+  const edges = useEditorStore((s) => s.edges);
+  const layers = useEditorStore((s) => s.layers);
+  const onNodesChange = useEditorStore((s) => s.onNodesChange);
+  const onEdgesChange = useEditorStore((s) => s.onEdgesChange);
+  const onConnect = useEditorStore((s) => s.onConnect);
+  const onNodeDragStop = useEditorStore((s) => s.onNodeDragStop);
+  const undo2 = useEditorStore((s) => s.undo);
+  const redo2 = useEditorStore((s) => s.redo);
+  const visible = visibleNodes(nodes, layers);
+  const visibleEs = visibleEdges(edges, layers);
+  const fitView = (0, import_react9.useCallback)(() => {
+    rfRef.current?.fitView({ padding: 0.2, duration: 300 });
+  }, []);
+  (0, import_react9.useImperativeHandle)(ref, () => ({ fitView }), [fitView]);
+  const isValidConnection = (0, import_react9.useCallback)((conn) => {
+    const state = useEditorStore.getState();
+    const type = edgeTypeFor(conn, state.nodes);
+    if (!type || !edgeLayerVisible(type, state.layers)) return false;
+    return !state.edges.some((e) => e.source === conn.source && e.target === conn.target && e.type === type);
+  }, []);
+  (0, import_react9.useEffect)(() => {
+    const onKey = (e) => {
+      const t = e.target;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      const mod = e.ctrlKey || e.metaKey;
+      if (!mod) return;
+      const k = e.key.toLowerCase();
+      if (k === "z" && e.shiftKey) {
+        e.preventDefault();
+        redo2();
+      } else if (k === "z") {
+        e.preventDefault();
+        undo2();
+      } else if (k === "y") {
+        e.preventDefault();
+        redo2();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [undo2, redo2]);
+  return /* @__PURE__ */ (0, import_jsx_runtime4.jsx)("div", { className: "cme-flow", children: /* @__PURE__ */ (0, import_jsx_runtime4.jsxs)(
+    index,
+    {
+      nodes: visible,
+      edges: visibleEs,
+      onNodesChange,
+      onEdgesChange,
+      onConnect,
+      onNodeDragStop,
+      onSelectionChange,
+      onNodeDoubleClick: (_, node) => onNodeDoubleClick?.(node),
+      onEdgeDoubleClick: (_, edge) => onEdgeDoubleClick?.(edge),
+      nodeTypes,
+      edgeTypes,
+      defaultEdgeOptions,
+      connectionLineComponent: CmeConnectionLine,
+      isValidConnection,
+      connectionRadius: 160,
+      deleteKeyCode: ["Backspace", "Delete"],
+      onInit: (inst) => {
+        rfRef.current = inst;
+      },
+      fitView: true,
+      children: [
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Background, {}),
+        /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Controls, {})
+      ]
+    }
+  ) });
+});
+
+// client/editor/panels.jsx
+var import_react11 = require("react");
+var import_jsx_runtime5 = require("react/jsx-runtime");
+function PropertyPanel({ selected: selected2 }) {
+  const nodes = useEditorStore((s) => s.nodes);
+  const updateNodeData = useEditorStore((s) => s.updateNodeData);
+  const setCronAgent = useEditorStore((s) => s.setCronAgent);
+  const agents = (0, import_react11.useMemo)(() => nodes.filter((n) => n.type === "agent"), [nodes]);
+  if (!selected2) {
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "\u7EC4\u7EC7" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-muted cme-small", children: "\u9009\u4E2D\u8282\u70B9\u4EE5\u7F16\u8F91" })
+    ] });
+  }
+  if (selected2.type === "agent") {
+    const d = selected2.data ?? {};
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Agent" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel__rows", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u540D\u79F0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.name ?? "", onChange: (e) => updateNodeData(selected2.id, { name: e.target.value }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u6A21\u578B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.model ?? "", onChange: (e) => updateNodeData(selected2.id, { model: e.target.value }) })
+        ] })
+      ] })
+    ] });
+  }
+  if (selected2.type === "capability") {
+    const d = selected2.data ?? {};
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Capability" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__rows", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u540D\u79F0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.name ?? "", onChange: (e) => updateNodeData(selected2.id, { name: e.target.value }) })
+      ] }) })
+    ] });
+  }
+  if (selected2.type === "skill") {
+    const d = selected2.data ?? {};
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Skill" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel__rows", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "id" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.id ?? "", readOnly: true })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-muted cme-small", children: "\u5728\u753B\u5E03\u6216\u5C5E\u6027\u6846\u91CC\u7F16\u8F91 SKILL.md \u6B63\u6587" })
+      ] })
+    ] });
+  }
+  if (selected2.type === "cron") {
+    const d = selected2.data ?? {};
+    return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Cron" }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel__rows", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u6240\u5C5E agent" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("select", { value: selected2.parentId ?? "", onChange: (e) => setCronAgent(selected2.id, e.target.value || null), children: [
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "", children: "\u672A\u6307\u5B9A" }),
+            agents.map((a) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: a.id, children: (a.data ?? {}).name ?? a.id }, a.id))
+          ] })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u540D\u79F0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.name ?? "", onChange: (e) => updateNodeData(selected2.id, { name: e.target.value }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "cron \u8868\u8FBE\u5F0F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.cronExpr ?? "", onChange: (e) => updateNodeData(selected2.id, { cronExpr: e.target.value }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u5907\u6CE8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("textarea", { value: d.message ?? "", onChange: (e) => updateNodeData(selected2.id, { message: e.target.value }) })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-check", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", checked: d.enabled ?? true, onChange: (e) => updateNodeData(selected2.id, { enabled: e.target.checked }) }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u542F\u7528" })
+        ] })
+      ] })
+    ] });
+  }
+  return null;
+}
+
+// client/editor/PropertyDialog.jsx
+var import_react12 = require("react");
+var import_jsx_runtime6 = require("react/jsx-runtime");
+var PERSONA_FILES3 = ["AGENTS.md", "IDENTITY.md", "SOUL.md", "USER.md"];
+var ICON2 = { agent: "\u{1F916}", capability: "\u{1F50C}", skill: "\u{1F9E9}", cron: "\u23F0" };
+var TITLES = { agent: "Agent", capability: "Capability", skill: "Skill", cron: "Cron" };
+function PropertyDialog({ node, onClose }) {
+  const nodes = useEditorStore((s) => s.nodes);
+  const updateNodeData = useEditorStore((s) => s.updateNodeData);
+  const setCronAgent = useEditorStore((s) => s.setCronAgent);
+  const renameSkill = useEditorStore((s) => s.renameSkill);
+  const agents = (0, import_react12.useMemo)(() => nodes.filter((n) => n.type === "agent"), [nodes]);
+  const d0 = node.data ?? {};
+  const [name2, setName] = (0, import_react12.useState)(d0.name ?? "");
+  const [model, setModel] = (0, import_react12.useState)(d0.model ?? "");
+  const [files, setFiles] = (0, import_react12.useState)(() => {
+    const base = PERSONA_FILES3.map((fname) => ({ name: fname, content: "" }));
+    for (const f of d0.files ?? []) {
+      const slot = base.find((b) => b.name === f.name);
+      if (slot) slot.content = f.content;
+      else base.push({ name: f.name, content: f.content });
+    }
+    return base;
+  });
+  const [activeFile, setActiveFile] = (0, import_react12.useState)(PERSONA_FILES3[0]);
+  const [skills, setSkills] = (0, import_react12.useState)(() => [...d0.skills ?? []]);
+  const [kind, setKind] = (0, import_react12.useState)(d0.kind ?? "mcp");
+  const [transport, setTransport] = (0, import_react12.useState)(() => {
+    const t = d0.transport;
+    if (t === "stdio" || t === "streamable-http" || t === "sse") return t;
+    return d0.command ? "stdio" : "streamable-http";
+  });
+  const [url, setUrl] = (0, import_react12.useState)(d0.url ?? "");
+  const [command, setCommand] = (0, import_react12.useState)(d0.command ?? "");
+  const [args, setArgs] = (0, import_react12.useState)((d0.args ?? []).join(", "));
+  const [cwd, setCwd] = (0, import_react12.useState)(d0.cwd ?? "");
+  const [skillId, setSkillId] = (0, import_react12.useState)(d0.id ?? "");
+  const [skillContent, setSkillContent] = (0, import_react12.useState)(d0.content ?? "");
+  const [skillDesc, setSkillDesc] = (0, import_react12.useState)(d0.description ?? "");
+  const [cronAgentId, setCronAgentId] = (0, import_react12.useState)(node.parentId ?? "");
+  const [cronName, setCronName] = (0, import_react12.useState)(d0.name ?? "");
+  const [cronExpr, setCronExpr] = (0, import_react12.useState)(d0.cronExpr ?? "* * * * *");
+  const [cronMessage, setCronMessage] = (0, import_react12.useState)(d0.message ?? "");
+  const [cronEnabled, setCronEnabled] = (0, import_react12.useState)(d0.enabled ?? true);
+  const row = (label, control) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-property-row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "cme-property-row__label", children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-property-row__control", children: control })
+  ] });
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-dialog cme-property-dialog", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-property-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: `cme-property-head__icon cme-property-head__icon--${node.type}`, children: ICON2[node.type] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "cme-property-head__title", children: TITLES[node.type] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "cme-badge", children: [
+          "ID: ",
+          node.id
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-panel", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-property-body", children: [
+        node.type === "agent" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
+            setName(e.target.value);
+            updateNodeData(node.id, { name: e.target.value });
+          } })),
+          row("\u6A21\u578B", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: model, onChange: (e) => {
+            setModel(e.target.value);
+            updateNodeData(node.id, { model: e.target.value });
+          } })),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-section-title", children: "persona \u6587\u4EF6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-tabs", children: files.map((f) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: `cme-tab${activeFile === f.name ? " is-active" : ""}`, onClick: () => setActiveFile(f.name), children: f.name }, f.name)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-tab-panel", children: files.map(
+            (f, i) => f.name === activeFile ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "textarea",
+              {
+                value: f.content,
+                spellCheck: false,
+                rows: 10,
+                onChange: (e) => {
+                  const next = files.map((x, j) => j === i ? { ...x, content: e.target.value } : x);
+                  setFiles(next);
+                  updateNodeData(node.id, { files: next });
+                }
+              },
+              f.name
+            ) : null
+          ) }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-section-title", children: "\u79C1\u6709 Skill" }),
+          skills.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "input",
+              {
+                value: s.name,
+                placeholder: "skill slug",
+                onChange: (e) => {
+                  const next = skills.map((x, j) => j === i ? { ...x, name: e.target.value } : x);
+                  setSkills(next);
+                  updateNodeData(node.id, { skills: next });
+                }
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "textarea",
+              {
+                value: s.content,
+                spellCheck: false,
+                rows: 4,
+                placeholder: "SKILL.md",
+                onChange: (e) => {
+                  const next = skills.map((x, j) => j === i ? { ...x, content: e.target.value } : x);
+                  setSkills(next);
+                  updateNodeData(node.id, { skills: next });
+                }
+              }
+            ),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+              "button",
+              {
+                type: "button",
+                onClick: () => {
+                  const next = skills.filter((_, j) => j !== i);
+                  setSkills(next);
+                  updateNodeData(node.id, { skills: next });
+                },
+                style: { alignSelf: "flex-start", background: "none", border: "none", color: "#f87171", fontSize: 12, cursor: "pointer", padding: 0 },
+                children: "\u5220\u9664"
+              }
+            )
+          ] }, i)),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+            "button",
+            {
+              type: "button",
+              onClick: () => {
+                const next = [...skills, { name: "", content: "" }];
+                setSkills(next);
+                updateNodeData(node.id, { skills: next });
+              },
+              style: { alignSelf: "flex-start", background: "none", border: "1px dashed #3f3f46", color: "#a1a1aa", padding: "4px 10px", borderRadius: 4, fontSize: 12, cursor: "pointer" },
+              children: "+ \u6DFB\u52A0 skill"
+            }
+          )
+        ] }),
+        node.type === "capability" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
+            setName(e.target.value);
+            updateNodeData(node.id, { name: e.target.value });
+          } })),
+          row("\u4F20\u8F93", /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("select", { value: transport, onChange: (e) => {
+            const v = e.target.value;
+            setTransport(v);
+            if (v === "stdio") {
+              setUrl("");
+              updateNodeData(node.id, { transport: v, url: null });
+            } else {
+              setCommand("");
+              setArgs("");
+              setCwd("");
+              updateNodeData(node.id, { transport: v, command: null, args: [], cwd: null });
+            }
+          }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "stdio", children: "stdio\uFF08\u672C\u5730\uFF09" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "streamable-http", children: "streamable-http\uFF08\u8FDC\u7A0B\uFF09" }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "sse", children: "sse\uFF08\u8FDC\u7A0B\uFF09" })
+          ] })),
+          transport !== "stdio" && row("URL", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: url, onChange: (e) => {
+            setUrl(e.target.value);
+            updateNodeData(node.id, { url: e.target.value || null });
+          } })),
+          transport === "stdio" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+            row("\u547D\u4EE4", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: command, onChange: (e) => {
+              setCommand(e.target.value);
+              updateNodeData(node.id, { command: e.target.value || null });
+            } })),
+            row("\u53C2\u6570", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: args, placeholder: "\u9017\u53F7\u5206\u9694", onChange: (e) => {
+              setArgs(e.target.value);
+              updateNodeData(node.id, { args: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) });
+            } })),
+            row("\u5DE5\u4F5C\u76EE\u5F55", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: cwd, onChange: (e) => {
+              setCwd(e.target.value);
+              updateNodeData(node.id, { cwd: e.target.value || null });
+            } }))
+          ] })
+        ] }),
+        node.type === "skill" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+          row("id", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: skillId, autoFocus: true, onChange: (e) => setSkillId(e.target.value), onBlur: () => renameSkill(node.id, skillId), onKeyDown: (e) => {
+            if (e.key === "Enter") e.target.blur();
+          } })),
+          row("\u63CF\u8FF0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: skillDesc, onChange: (e) => {
+            setSkillDesc(e.target.value);
+            updateNodeData(node.id, { description: e.target.value });
+          } })),
+          row("SKILL.md", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("textarea", { value: skillContent, spellCheck: false, rows: 8, onChange: (e) => {
+            setSkillContent(e.target.value);
+            updateNodeData(node.id, { content: e.target.value });
+          } }))
+        ] }),
+        node.type === "cron" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
+          row("\u6240\u5C5E agent", /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("select", { value: cronAgentId, onChange: (e) => {
+            const v = e.target.value;
+            setCronAgentId(v);
+            setCronAgent(node.id, v || null);
+          }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "", children: "\u672A\u6307\u5B9A" }),
+            agents.map((a) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: a.id, children: (a.data ?? {}).name ?? a.id }, a.id))
+          ] })),
+          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: cronName, autoFocus: true, onChange: (e) => {
+            setCronName(e.target.value);
+            updateNodeData(node.id, { name: e.target.value });
+          } })),
+          row("cron \u8868\u8FBE\u5F0F", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: cronExpr, onChange: (e) => {
+            setCronExpr(e.target.value);
+            updateNodeData(node.id, { cronExpr: e.target.value });
+          } })),
+          row("\u5907\u6CE8", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("textarea", { value: cronMessage, rows: 3, onChange: (e) => {
+            setCronMessage(e.target.value);
+            updateNodeData(node.id, { message: e.target.value });
+          } })),
+          row("\u542F\u7528", /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-check cme-check--inline", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { type: "checkbox", checked: cronEnabled, onChange: (e) => {
+              setCronEnabled(e.target.checked);
+              updateNodeData(node.id, { enabled: e.target.checked });
+            } }),
+            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u542F\u7528" })
+          ] }))
+        ] })
+      ] }) }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-modal-actions", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "cme-btn-primary", onClick: onClose, children: "\u5B8C\u6210" }) })
+    ] })
+  ] });
+}
+
+// client/editor/DgEditor.jsx
+var import_jsx_runtime7 = require("react/jsx-runtime");
+var LAYER_ITEMS = [
+  { layer: "agent", label: "Agent" },
+  { layer: "capability", label: "Capability" },
+  { layer: "skill", label: "Skill" },
+  { layer: "cron", label: "Cron" },
+  { layer: "delegation", label: "\u59D4\u6D3E" }
+];
+var ADD_ITEMS = [
+  { type: "agent", icon: "\u{1F916}", label: "Agent" },
+  { type: "capability", icon: "\u{1F50C}", label: "Capability" },
+  { type: "skill", icon: "\u{1F9E9}", label: "Skill" },
+  { type: "cron", icon: "\u23F0", label: "Cron" }
+];
+function DgEditor({ onClose }) {
+  const canvasRef = (0, import_react13.useRef)(null);
+  const [selectedId, setSelectedId] = (0, import_react13.useState)(null);
+  const [editingNode, setEditingNode] = (0, import_react13.useState)(null);
+  const [layoutAlgo, setLayoutAlgo] = (0, import_react13.useState)("layered-right");
+  const [committing, setCommitting] = (0, import_react13.useState)(false);
+  const [commitMsg, setCommitMsg] = (0, import_react13.useState)(null);
+  const nodes = useEditorStore((s) => s.nodes);
+  const loading = useEditorStore((s) => s.loading);
+  const error = useEditorStore((s) => s.error);
+  const layers = useEditorStore((s) => s.layers);
+  const load = useEditorStore((s) => s.load);
+  const commitModel = useEditorStore((s) => s.commitModel);
+  const undo2 = useEditorStore((s) => s.undo);
+  const redo2 = useEditorStore((s) => s.redo);
+  const autoLayout = useEditorStore((s) => s.autoLayout);
+  const addNode = useEditorStore((s) => s.addNode);
+  const toggleLayer = useEditorStore((s) => s.toggleLayer);
+  (0, import_react13.useEffect)(() => {
+    load();
+  }, [load]);
+  const selected2 = nodes.find((n) => n.id === selectedId) ?? null;
+  const doCommit = async () => {
+    setCommitting(true);
+    setCommitMsg(null);
+    try {
+      await commitModel();
+      setCommitMsg("\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D");
+    } catch (e) {
+      setCommitMsg(`\u63D0\u4EA4\u5931\u8D25\uFF1A${e?.message ?? e}`);
+    } finally {
+      setCommitting(false);
+    }
+  };
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-dialog cme-dialog--main", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-modal-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "cme-modal-title", children: "\u7EC4\u7EC7\u7F16\u8F91\u5668" }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-editor", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-editor__side", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-panel", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel__title", children: "\u6DFB\u52A0\u8282\u70B9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-add", children: ADD_ITEMS.map((it) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { className: `cme-add__item cme-add--${it.type}`, onClick: () => addNode(it.type), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-add__icon", children: it.icon }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-add__label", children: it.label })
+            ] }, it.type)) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-panel", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel__title", children: "\u56FE\u5C42" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel__rows", children: LAYER_ITEMS.map((it) => {
+              const on = layers[it.layer];
+              const locked = it.layer === "agent";
+              return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+                "button",
+                {
+                  className: `cme-layer${on ? "" : " is-off"}`,
+                  disabled: locked,
+                  onClick: () => toggleLayer(it.layer),
+                  title: locked ? "agent \u6052\u663E" : void 0,
+                  children: [
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `cme-layer__dot cme-layer__dot--${it.layer}` }),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-layer__name", children: it.label }),
+                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-layer__toggle", children: locked ? "\u{1F512}" : on ? "\u{1F441}" : "\u2014" })
+                  ]
+                },
+                it.layer
+              );
+            }) })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PropertyPanel, { selected: selected2 })
+        ] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-editor__canvas", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-state", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-spinner" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u4E2D\u2026" })
+        ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-err", children: error }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-canvasbar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: undo2, title: "\u64A4\u9500", children: "\u21A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: redo2, title: "\u91CD\u505A", children: "\u21AA" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: () => autoLayout(layoutAlgo), title: "\u81EA\u52A8\u5E03\u5C40", children: "\u25A6" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { className: "cme-layout-select", value: layoutAlgo, onChange: (e) => {
+              const v = e.target.value;
+              setLayoutAlgo(v);
+              autoLayout(v);
+            }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "layered-right", children: "\u6A2A\u5411\u5C42\u6B21" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "layered-down", children: "\u7EB5\u5411\u5C42\u6B21" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "force", children: "\u529B\u5BFC\u5411" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "radial", children: "\u5F84\u5411" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { style: { flex: 1 } }),
+            commitMsg && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-small cme-muted", children: commitMsg }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-btn-primary", onClick: doCommit, disabled: committing, children: committing ? "\u63D0\u4EA4\u4E2D\u2026" : "\u63D0\u4EA4" })
+          ] }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+            FlowCanvas,
+            {
+              ref: canvasRef,
+              onSelectionChange: ({ nodes: sel }) => setSelectedId(sel.length === 1 ? sel[0].id : null),
+              onNodeDoubleClick: (node) => setEditingNode(node)
+            }
+          )
+        ] }) })
+      ] }),
+      editingNode && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PropertyDialog, { node: editingNode, onClose: () => setEditingNode(null) })
+    ] })
+  ] });
+}
+
+// client/editor/editor.css
+var editor_default = "/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1Azinc \u6697\u8272\u4E3B\u9898\u3002 */\n.cme-flow { width: 100%; height: 100%; }\n.cme-flow .react-flow { background: #18181b; }\n.cme-flow .react-flow__background { color: #2d2d33; }\n.cme-flow .react-flow__controls { background: #18181b; border: 1px solid #3f3f46; box-shadow: none; border-radius: 8px; overflow: hidden; }\n.cme-flow .react-flow__controls button { background: #27272a; color: #d4d4d8; border-bottom: 1px solid #3f3f46; }\n.cme-flow .react-flow__controls button:hover { background: #3f3f46; }\n\n.cme-node {\n  min-width: 140px; max-width: 260px; padding: 7px 12px; border-radius: 9px;\n  border: 1px solid #3f3f46; background: #27272a; color: #e4e4e7; font-size: 12px;\n  box-shadow: 0 2px 8px rgba(0,0,0,.45);\n}\n.cme-node--agent { border-color: #60a5fa; }\n.cme-node--capability { border-color: #fbbf24; }\n.cme-node--skill { border-color: #34d399; }\n.cme-node--cron { border-color: #a78bfa; }\n.cme-node.is-selected { border-color: #fff; }\n.cme-node__head { display: flex; align-items: center; gap: 7px; }\n.cme-node__icon { flex: none; }\n.cme-node__title { font-weight: 500; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node__sub { font-size: 10px; color: #a1a1aa; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node--group { padding: 0; }\n\n.cme-port { width: 8px; height: 8px; border-radius: 50%; border: none; background: #71717a; }\n\n.cme-edge-del {\n  width: 18px; height: 18px; border: 1px solid #52525b; border-radius: 50%;\n  background: #27272a; color: #f87171; font-size: 12px; line-height: 1; cursor: pointer;\n  transition: opacity .1s;\n}\n\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; }\n.cme-dialog {\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: #18181b; border: 1px solid #3f3f46;\n  border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; overflow: hidden;\n}\n.cme-dialog--main { width: min(1100px, 96vw); height: min(760px, 92vh); }\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\n.cme-modal-title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: 6px; background: #27272a; color: #a1a1aa; cursor: pointer; }\n.cme-modal-close:hover { background: #3f3f46; color: #e4e4e7; }\n.cme-modal-actions { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #3f3f46; }\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 12px; cursor: pointer; }\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\n\n.cme-editor { flex: 1; display: flex; min-height: 0; }\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid #3f3f46; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; }\n\n.cme-panel { background: #1c1c1f; border: 1px solid #3f3f46; border-radius: 9px; padding: 10px; }\n.cme-panel__title { font-size: 11px; font-weight: 600; color: #a1a1aa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\n.cme-panel__subtitle { font-size: 11px; color: #a1a1aa; margin: 6px 0 2px; }\n\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\n.cme-field > span { font-size: 11px; color: #a1a1aa; }\n.cme-field input, .cme-field textarea, .cme-field select {\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-field textarea { resize: vertical; min-height: 56px; }\n.cme-check { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #d4d4d8; }\n.cme-check--inline { display: inline-flex; }\n\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\n.cme-add__item {\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid #3f3f46;\n  border-radius: 7px; background: #27272a; color: #e4e4e7; font-size: 12px; cursor: pointer;\n}\n.cme-add__item:hover { background: #3f3f46; }\n.cme-add__icon { flex: none; }\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\n\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: 7px; background: transparent; color: #d4d4d8; font-size: 12px; cursor: pointer; width: 100%; }\n.cme-layer:hover { background: #27272a; }\n.cme-layer.is-off { color: #71717a; }\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\n.cme-layer__dot--agent { background: #60a5fa; }\n.cme-layer__dot--capability { background: #fbbf24; }\n.cme-layer__dot--skill { background: #34d399; }\n.cme-layer__dot--cron { background: #a78bfa; }\n.cme-layer__dot--delegation { background: #71717a; }\n.cme-layer__name { flex: 1; text-align: left; }\n.cme-layer__toggle { flex: none; font-size: 11px; }\n\n.cme-canvasbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #3f3f46; background: #1c1c1f; }\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; cursor: pointer; font-size: 13px; }\n.cme-toolbtn:hover { background: #3f3f46; }\n.cme-layout-select { background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #d4d4d8; font-size: 12px; padding: 5px 8px; }\n\n.cme-property-dialog { width: min(560px, 94vw); height: min(640px, 90vh); }\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\n.cme-property-head__icon { font-size: 16px; }\n.cme-property-head__title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\n.cme-badge { font-size: 11px; color: #a1a1aa; background: #27272a; border: 1px solid #3f3f46; border-radius: 5px; padding: 2px 7px; }\n.cme-property-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\n.cme-property-row__label { width: 90px; flex: none; font-size: 12px; color: #a1a1aa; padding-top: 6px; }\n.cme-property-row__control { flex: 1; }\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-property-row__control textarea { resize: vertical; }\n\n.cme-section-title { font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\n.cme-tab { padding: 5px 10px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; font-size: 12px; cursor: pointer; }\n.cme-tab.is-active { background: #3f3f46; color: #fff; }\n.cme-tab-panel textarea { width: 100%; min-height: 180px; background: #111113; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7; font-size: 12px; padding: 8px; font-family: monospace; }\n\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\n.cme-spinner { width: 16px; height: 16px; border: 2px solid #3f3f46; border-top-color: #60a5fa; border-radius: 50%; animation: cme-spin .8s linear infinite; }\n@keyframes cme-spin { to { transform: rotate(360deg); } }\n.cme-muted { color: #a1a1aa; }\n.cme-small { font-size: 11px; }\n.cme-err { padding: 16px; color: #f87171; }\n";
+
+// client/GovernanceFlow.jsx
+var elk2 = new import_elk_bundled2.default();
 var h = React2.createElement;
 var AGENT_SESSIONS_URL = (id2) => `http://127.0.0.1:18795/agents/${encodeURIComponent(id2)}/sessions`;
 var govCss = `
@@ -101860,7 +103177,7 @@ var govCss = `
 .gov-session__title { display: block; font-size: 12px; color: #e4e4e7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gov-session__time { display: block; font-size: 10px; color: #71717a; margin-top: 3px; }
 `;
-function AgentNode({ data }) {
+function AgentNode3({ data }) {
   return h(
     "div",
     { className: "gov-node gov-node--agent", title: data.model ?? "" },
@@ -101875,7 +103192,7 @@ function AgentNode({ data }) {
     h("div", { className: "gov-node__sub" }, data.model ?? "")
   );
 }
-function CapabilityNode({ data }) {
+function CapabilityNode3({ data }) {
   return h(
     "div",
     { className: "gov-node gov-node--cap", title: data.label },
@@ -101890,7 +103207,7 @@ function CapabilityNode({ data }) {
     h("div", { className: "gov-node__sub" }, "mcp")
   );
 }
-function SkillNode({ data }) {
+function SkillNode3({ data }) {
   return h(
     "div",
     { className: "gov-node gov-node--skill", title: data.label },
@@ -101905,7 +103222,7 @@ function SkillNode({ data }) {
     h("div", { className: "gov-node__sub" }, "skill")
   );
 }
-var nodeTypes = { agent: AgentNode, capability: CapabilityNode, skill: SkillNode };
+var nodeTypes2 = { agent: AgentNode3, capability: CapabilityNode3, skill: SkillNode3 };
 async function layout(nodes, edges) {
   const elkNodes = nodes.map((n) => ({ id: n.id, width: 180, height: 56 }));
   const elkEdges = edges.map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] }));
@@ -101920,7 +103237,7 @@ async function layout(nodes, edges) {
     children: elkNodes,
     edges: elkEdges
   };
-  const result = await elk.layout(graph);
+  const result = await elk2.layout(graph);
   const positioned = nodes.map((n) => {
     const p = result.children?.find((c) => c.id === n.id);
     return { ...n, position: { x: p?.x ?? 0, y: p?.y ?? 0 } };
@@ -101933,16 +103250,17 @@ function GovernanceFlow({ openSession }) {
   const loading = useDgStore((s) => s.loading);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
-  const commit = useDgStore((s) => s.commit);
-  const [laidNodes, setLaidNodes] = (0, import_react4.useState)([]);
-  const [selectedAgent, setSelectedAgent] = (0, import_react4.useState)(null);
-  const [sessions, setSessions] = (0, import_react4.useState)([]);
-  const [sessionsLoading, setSessionsLoading] = (0, import_react4.useState)(false);
-  const [sessionsError, setSessionsError] = (0, import_react4.useState)(null);
-  const [committing, setCommitting] = (0, import_react4.useState)(false);
-  const [commitMsg, setCommitMsg] = (0, import_react4.useState)(null);
-  (0, import_react4.useEffect)(() => {
-    for (const [id2, css] of [["dsh-gov-flow", style_default], ["dsh-gov-theme", govCss]]) {
+  const commit2 = useDgStore((s) => s.commit);
+  const [laidNodes, setLaidNodes] = (0, import_react14.useState)([]);
+  const [selectedAgent, setSelectedAgent] = (0, import_react14.useState)(null);
+  const [sessions, setSessions] = (0, import_react14.useState)([]);
+  const [sessionsLoading, setSessionsLoading] = (0, import_react14.useState)(false);
+  const [sessionsError, setSessionsError] = (0, import_react14.useState)(null);
+  const [committing, setCommitting] = (0, import_react14.useState)(false);
+  const [commitMsg, setCommitMsg] = (0, import_react14.useState)(null);
+  const [editing, setEditing] = (0, import_react14.useState)(false);
+  (0, import_react14.useEffect)(() => {
+    for (const [id2, css] of [["dsh-gov-flow", style_default], ["dsh-gov-theme", govCss], ["dsh-gov-editor", editor_default]]) {
       if (document.getElementById(id2)) continue;
       const style2 = document.createElement("style");
       style2.id = id2;
@@ -101950,7 +103268,7 @@ function GovernanceFlow({ openSession }) {
       document.head.appendChild(style2);
     }
   }, []);
-  (0, import_react4.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     let cancelled = false;
     layout(nodes, edges).then(({ nodes: ns }) => {
       if (!cancelled) setLaidNodes(ns);
@@ -101959,7 +103277,7 @@ function GovernanceFlow({ openSession }) {
       cancelled = true;
     };
   }, [nodes, edges]);
-  const openSessions = (0, import_react4.useCallback)(async (agentId) => {
+  const openSessions = (0, import_react14.useCallback)(async (agentId) => {
     setSelectedAgent(agentId);
     setSessions([]);
     setSessionsLoading(true);
@@ -101975,24 +103293,24 @@ function GovernanceFlow({ openSession }) {
       setSessionsLoading(false);
     }
   }, []);
-  const onNodeClick = (0, import_react4.useCallback)((_event, node) => {
+  const onNodeClick = (0, import_react14.useCallback)((_event, node) => {
     if (node.type !== "agent") return;
     const agentId = node.id.replace(/^agent:/, "");
     openSessions(agentId);
   }, [openSessions]);
-  const doCommit = (0, import_react4.useCallback)(async () => {
+  const doCommit = (0, import_react14.useCallback)(async () => {
     setCommitting(true);
     setCommitMsg(null);
     try {
-      await commit();
+      await commit2();
       setCommitMsg("\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D");
     } catch (e) {
       setCommitMsg(`\u63D0\u4EA4\u5931\u8D25\uFF1A${e?.message ?? e}`);
     } finally {
       setCommitting(false);
     }
-  }, [commit]);
-  (0, import_react4.useEffect)(() => {
+  }, [commit2]);
+  (0, import_react14.useEffect)(() => {
     load();
     const onChanged = () => load();
     window.addEventListener("dsh-governance:topology-changed", onChanged);
@@ -102024,7 +103342,7 @@ function GovernanceFlow({ openSession }) {
       {
         nodes: laidNodes,
         edges,
-        nodeTypes,
+        nodeTypes: nodeTypes2,
         fitView: true,
         onNodeClick,
         defaultEdgeOptions: { markerEnd: { type: MarkerType.ArrowClosed, width: 12, height: 12 } }
@@ -102035,6 +103353,7 @@ function GovernanceFlow({ openSession }) {
     h(
       "div",
       { className: "gov-commit" },
+      h("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, "\u7F16\u8F91"),
       h(
         "button",
         { className: "gov-commit__btn", onClick: doCommit, disabled: committing },
@@ -102068,7 +103387,8 @@ function GovernanceFlow({ openSession }) {
           h("span", { className: "gov-session__time" }, s.createdAt ? new Date(s.createdAt).toLocaleString() : "")
         ))
       )
-    )
+    ),
+    editing && h(DgEditor, { onClose: () => setEditing(false) })
   );
 }
 
