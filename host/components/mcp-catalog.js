@@ -1,34 +1,107 @@
-// MCP 目录组件：内置 curated MCP catalog（host/data/mcp-catalog.json，2065 条），
-// 提供 search / getByName / categories 供 editor MCP 的搜索工具调用。
-// 独立组件：只读 JSON + 内存检索，不碰 Storage / ContextService。
-import { readFileSync } from 'node:fs';
+// MCP 目录组件：优先读 db（DSH_OPC_CATALOG_DB 指向 catalog ui 正在编辑的 db，实时反映加工），
+// 找不到 db 就 fallback 到打包进去的 json 快照。两种数据格式都支持，共用同一套字段形状。
+// 独立组件：node:sqlite 只读 + 内存 JSON 检索，不碰 Storage / ContextService。
+import { DatabaseSync } from 'node:sqlite';
+import { existsSync, readFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DATA_PATH = join(dirname(fileURLToPath(import.meta.url)), '..', 'data', 'mcp-catalog.json');
+const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
+const DB_PATH = process.env.DSH_OPC_CATALOG_DB ?? join(DATA_DIR, 'curated-catalog.db');
+const JSON_PATH = join(DATA_DIR, 'mcp-catalog.json');
 
-function lower(v) {
-  return typeof v === 'string' ? v.toLowerCase() : '';
+// 归一化（Unicode 保留）：去除非字母数字，用于 JSON 内存匹配（common-paper ↔ commonpaper）。
+function norm(v) {
+  return String(v ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 }
+
+// LIKE 通配版：非字母数字替换成 %，用于 SQLite LIKE（common-paper ↔ %common%paper%）。
+function normLike(v) {
+  return '%' + String(v ?? '').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '%') + '%';
+}
+
+// curated 库 stars 全 0，星级用 glama_score（A=5/B=4/C=3）顶替。
+const STAR_SQL = "CASE glama_score WHEN 'A' THEN 5 WHEN 'B' THEN 4 WHEN 'C' THEN 3 ELSE stars END";
 
 export class McpCatalog {
   constructor() {
-    this.records = JSON.parse(readFileSync(DATA_PATH, 'utf8'));
+    this.db = null;
+    this.records = null;
+    if (existsSync(DB_PATH)) {
+      try {
+        this.db = new DatabaseSync(DB_PATH, { readOnly: true });
+      } catch {
+        this.db = null;
+      }
+    }
+    if (!this.db && existsSync(JSON_PATH)) {
+      try {
+        this.records = JSON.parse(readFileSync(JSON_PATH, 'utf8'));
+      } catch {
+        this.records = null;
+      }
+    }
   }
 
-  // 关键词检索：LIKE 匹配 name/description/descriptionZh/scenes/url，
-  // 始终过滤 probe failed，可选 probedOnly / category，按 stars/official/name 排序。
+  mapRow(r) {
+    return {
+      id: r.id,
+      name: r.name,
+      kind: r.kind,
+      url: r.url,
+      transport: r.transport,
+      remotes: r.remotes,
+      description: r.description,
+      descriptionZh: r.description_zh,
+      category: r.category,
+      scenes: r.scenes,
+      authType: r.auth_type,
+      signupUrl: r.signup_url,
+      docsUrl: r.docs_url,
+      official: !!r.official,
+      stars: r.stars,
+      toolCount: r.tool_count,
+      probeStatus: r.probe_status,
+    };
+  }
+
+  // 关键词检索：归一化后匹配 id/name/description/description_zh/scenes/url，
+  // 始终过滤 probe failed，可选 probedOnly / category，按 星级/official/name 排序。
   search(query, opts = {}) {
-    const kw = lower(query).trim();
+    if (this.db) return this.searchDb(query, opts);
+    if (this.records) return this.searchJson(query, opts);
+    return [];
+  }
+
+  searchDb(query, opts = {}) {
+    const { category, probedOnly = false } = opts;
+    const limit = Math.max(1, Math.min(200, opts.limit ?? 10));
+    const like = normLike(query);
+    const sql = `SELECT * FROM mcp_catalog
+      WHERE probe_status IS NOT 'failed'
+        AND (? IS NULL OR category = ?)
+        AND (? = 0 OR probe_status = 'ok')
+        AND (id LIKE ? OR name LIKE ? OR description LIKE ? OR description_zh LIKE ? OR scenes LIKE ? OR url LIKE ?)
+      ORDER BY ${STAR_SQL} DESC, official DESC, name
+      LIMIT ?`;
+    const rows = this.db.prepare(sql).all(
+      category ?? null, category ?? null, probedOnly ? 1 : 0,
+      like, like, like, like, like, like, limit,
+    );
+    return rows.map((r) => this.mapRow(r));
+  }
+
+  searchJson(query, opts = {}) {
+    const nkw = norm(query);
     const { category, probedOnly = false } = opts;
     const limit = Math.max(1, Math.min(200, opts.limit ?? 10));
     const out = this.records.filter((r) => {
       if (r.probeStatus === 'failed') return false;
       if (category && r.category !== category) return false;
       if (probedOnly && r.probeStatus !== 'ok') return false;
-      if (kw) {
-        const hay = [r.name, r.description, r.descriptionZh, r.scenes, r.url].map(lower).join(' ');
-        if (!hay.includes(kw)) return false;
+      if (nkw) {
+        const hay = [r.id, r.name, r.description, r.descriptionZh, r.scenes, r.url].map(norm).join('');
+        if (!hay.includes(nkw)) return false;
       }
       return true;
     });
@@ -42,19 +115,33 @@ export class McpCatalog {
 
   // 按名称精确取一条。
   getByName(name) {
-    return this.records.find((r) => r.name === name) ?? null;
+    if (this.db) {
+      const r = this.db.prepare('SELECT * FROM mcp_catalog WHERE name = ?').get(name);
+      return r ? this.mapRow(r) : null;
+    }
+    if (this.records) return this.records.find((r) => r.name === name) ?? null;
+    return null;
   }
 
   // 分类导航（按条目数降序）。
   categories() {
-    const map = new Map();
-    for (const r of this.records) {
-      const c = r.category || '';
-      if (!c) continue;
-      map.set(c, (map.get(c) ?? 0) + 1);
+    if (this.db) {
+      const rows = this.db.prepare(
+        "SELECT category, COUNT(*) AS count FROM mcp_catalog WHERE category IS NOT NULL AND category != '' GROUP BY category ORDER BY count DESC, category",
+      ).all();
+      return rows.map((r) => ({ category: r.category, count: r.count }));
     }
-    return [...map.entries()]
-      .map(([category, count]) => ({ category, count }))
-      .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category));
+    if (this.records) {
+      const map = new Map();
+      for (const r of this.records) {
+        const c = r.category || '';
+        if (!c) continue;
+        map.set(c, (map.get(c) ?? 0) + 1);
+      }
+      return [...map.entries()]
+        .map(([category, count]) => ({ category, count }))
+        .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category));
+    }
+    return [];
   }
 }
