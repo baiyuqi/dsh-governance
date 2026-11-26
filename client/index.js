@@ -2,9 +2,10 @@
 // 双入口：设置页（settings.section）+ 侧边栏（sidebar.panellist，可显示/隐藏）。
 import * as React from 'react';
 import { GovernanceFlow } from './GovernanceFlow.jsx';
+import { EditorChatPanel } from './editor/EditorChat.jsx';
 
 export const name = 'dsh-governance-client';
-export const inject = ['slots', 'connection', 'locale'];
+export const inject = ['slots', 'connection', 'locale', 'sessions'];
 
 const h = React.createElement;
 const GOV_MAIN_PANEL_ID = 'dsh-governance';
@@ -20,11 +21,12 @@ function GovIcon() {
   );
 }
 
-function GovPage({ renderPanel }) {
-  return h('div', { className: 'gov-page' }, renderPanel());
+function GovPage({ renderPanel, renderSlot, SessionProvider }) {
+  return h('div', { className: 'gov-page' }, renderPanel({ renderSlot, SessionProvider }));
 }
 
 // 注册侧边栏入口 + 主面板，sidebarVisible 控制侧边栏入口是否显示。
+// main 槽声明一个 session 域子槽 dsh-governance.chat，供编辑器右侧嵌入 dsh 聊天（renderSlot + SessionProvider）。
 function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
   let visible = sidebarVisible;
   let updateSidebar = null;
@@ -40,6 +42,7 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
     pageCtx.slots.inject('main', () => {
       const unregisterPage = pageCtx.slots.register({
         name: 'main', key: GOV_MAIN_PANEL_ID,
+        children: { 'dsh-governance.chat': { kind: 'single', scope: 'session' } },
         inject: () => ({ renderPanel }),
       }, GovPage);
       let stopSidebar = null;
@@ -75,8 +78,15 @@ export function apply(ctx) {
     ctx.inject(['uiWorkspace'], (c) => { uiWorkspace = c?.uiWorkspace ?? null; });
   }
   const openSession = (sessionId) => { uiWorkspace?.openSession?.(sessionId); };
-  const renderPanel = () => h(GovernanceFlow, { openSession });
+  const sessionService = ctx.sessions;
+  // renderPanel 接收 chat 插槽接线（renderSlot + SessionProvider），转发给 GovernanceFlow。
+  const renderPanel = (chatProps) => h(GovernanceFlow, { openSession, sessionService, ...chatProps });
   const pluginPage = installGovPage(ctx, { renderPanel });
+
+  // 编辑器右侧聊天：槽声明在 installGovPage 的 main 注册 children 里（scope:session），
+  // 这里等声明就绪后把嵌入式聊天面板组件注册进去。
+  ctx.slots.inject('dsh-governance.chat', () =>
+    ctx.slots.register({ name: 'dsh-governance.chat' }, EditorChatPanel));
 
   // host 拓扑变化事件 → window 事件 → GovernanceFlow 刷新（事件推送，替代轮询）。
   ctx.on('dsh-governance:topology-changed', () => {

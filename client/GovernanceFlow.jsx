@@ -18,79 +18,79 @@ const govCss = `
   position: relative;
   width: 100%;
   height: 100%;
-  --gov-agent: #60a5fa;
-  --gov-cap: #fbbf24;
-  --gov-skill: #34d399;
+  --gov-agent: oklch(55% 0.09 230);
+  --gov-cap: oklch(60% 0.07 85.875);
+  --gov-skill: oklch(60% 0.12 160);
 }
-.gov-flow .react-flow { background: #18181b; }
-.gov-flow .react-flow__background { color: #2d2d33; }
+.gov-flow .react-flow { background: var(--bg); }
+.gov-flow .react-flow__background { color: var(--border); }
 .gov-flow .react-flow__controls {
-  background: #18181b; border: 1px solid #3f3f46; box-shadow: none; border-radius: 8px; overflow: hidden;
+  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none; border-radius: var(--radius-md); overflow: hidden;
 }
 .gov-flow .react-flow__controls button {
-  background: #27272a; color: #d4d4d8; border-bottom: 1px solid #3f3f46;
+  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);
 }
-.gov-flow .react-flow__controls button:hover { background: #3f3f46; }
-.gov-flow .react-flow__minimap { background: #18181b; border: 1px solid #3f3f46; }
+.gov-flow .react-flow__controls button:hover { background: var(--bg-hover); }
+.gov-flow .react-flow__minimap { background: var(--panel); border: 1px solid var(--border); }
 .gov-node {
   position: relative; min-width: 140px; max-width: 240px;
-  padding: 7px 12px; border-radius: 9px;
-  border: 1px solid #3f3f46; background: #27272a; color: #e4e4e7;
-  font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.45);
+  padding: 7px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--panel-strong); color: var(--text);
+  font-size: 14px; box-shadow: var(--shadow-md);
 }
 .gov-node--agent { border-color: var(--gov-agent); }
 .gov-node--cap { border-color: var(--gov-cap); }
 .gov-node--skill { border-color: var(--gov-skill); }
 .gov-node__head { display: flex; align-items: center; gap: 7px; }
-.gov-node__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+.gov-node__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(0,0,0,.06); }
 .gov-node--agent .gov-node__dot { background: var(--gov-agent); }
 .gov-node--cap .gov-node__dot { background: var(--gov-cap); }
 .gov-node--skill .gov-node__dot { background: var(--gov-skill); }
-.gov-node__title { font-weight: 500; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gov-node__sub { font-size: 10px; color: #a1a1aa; margin-top: 3px; padding-left: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gov-flow .react-flow__handle { width: 7px; height: 7px; border-radius: 50%; border: none; background: #71717a; }
-.gov-flow .react-flow__edge-path { stroke: #71717a; stroke-width: 1.4; }
-.gov-flow .react-flow__edge.gov-edge--allow .react-flow__edge-path { stroke: #52525b; stroke-dasharray: 5 4; }
-.gov-flow .react-flow__edge.gov-edge--skill .react-flow__edge-path { stroke: #34d399; stroke-dasharray: 5 4; }
-.gov-flow .react-flow__arrowhead path, .gov-flow .react-flow__arrowhead polyline { stroke: #71717a; fill: #71717a; }
+.gov-node__title { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-node__sub { font-size: 12px; color: var(--muted); margin-top: 3px; padding-left: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-flow .react-flow__handle { width: 7px; height: 7px; border-radius: 50%; border: none; background: var(--muted); }
+.gov-flow .react-flow__edge-path { stroke: var(--muted); stroke-width: 1.4; }
+.gov-flow .react-flow__edge.gov-edge--allow .react-flow__edge-path { stroke: var(--border-strong); stroke-dasharray: 5 4; }
+.gov-flow .react-flow__edge.gov-edge--skill .react-flow__edge-path { stroke: var(--gov-skill); stroke-dasharray: 5 4; }
+.gov-flow .react-flow__arrowhead path, .gov-flow .react-flow__arrowhead polyline { stroke: var(--muted); fill: var(--muted); }
 .gov-page { width: 100%; height: 100%; }
 .gov-commit {
   position: absolute; top: 12px; left: 12px; z-index: 6;
   display: flex; align-items: center; gap: 8px;
 }
 .gov-commit__btn {
-  padding: 5px 12px; border: 1px solid #3f3f46; border-radius: 7px;
-  background: #27272a; color: #e4e4e7; font-size: 12px; cursor: pointer;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;
 }
-.gov-commit__btn:hover:not(:disabled) { background: #3f3f46; }
+.gov-commit__btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
 .gov-commit__btn:disabled { opacity: .5; cursor: default; }
-.gov-commit__msg { font-size: 12px; color: #a1a1aa; }
+.gov-commit__msg { font-size: 14px; color: var(--muted); }
 .gov-sessions {
   position: absolute; top: 12px; right: 12px; bottom: 12px; width: 280px;
   display: flex; flex-direction: column;
-  background: #18181b; border: 1px solid #3f3f46; border-radius: 10px;
-  box-shadow: 0 8px 30px rgba(0,0,0,.5); overflow: hidden; z-index: 5;
+  background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); overflow: hidden; z-index: 5;
 }
 .gov-sessions__head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 12px; border-bottom: 1px solid #3f3f46;
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
 }
-.gov-sessions__title { font-size: 12px; font-weight: 600; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-sessions__title { font-size: 14px; font-weight: 600; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gov-sessions__close {
-  flex: none; width: 22px; height: 22px; border: none; border-radius: 6px;
-  background: #27272a; color: #a1a1aa; font-size: 14px; line-height: 1; cursor: pointer;
+  flex: none; width: 22px; height: 22px; border: none; border-radius: var(--radius-sm);
+  background: var(--bg-hover); color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer;
 }
-.gov-sessions__close:hover { background: #3f3f46; color: #e4e4e7; }
-.gov-sessions__msg { padding: 14px 12px; font-size: 12px; color: #a1a1aa; }
-.gov-sessions__msg--err { color: #f87171; }
+.gov-sessions__close:hover { background: var(--border); color: var(--text); }
+.gov-sessions__msg { padding: 14px 12px; font-size: 14px; color: var(--muted); }
+.gov-sessions__msg--err { color: var(--danger); }
 .gov-sessions__list { flex: 1; overflow-y: auto; padding: 6px; }
 .gov-session {
   display: block; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 4px;
-  border: 1px solid #27272a; border-radius: 8px; background: #27272a; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); cursor: pointer;
 }
-.gov-session:hover { border-color: #52525b; background: #303036; }
-.gov-session__title { display: block; font-size: 12px; color: #e4e4e7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gov-session__time { display: block; font-size: 10px; color: #71717a; margin-top: 3px; }
+.gov-session:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+.gov-session__title { display: block; font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-session__time { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
 `;
 
 function AgentNode({ data }) {
@@ -150,7 +150,7 @@ async function layout(nodes, edges) {
   return { nodes: positioned, edges };
 }
 
-export function GovernanceFlow({ openSession }) {
+export function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvider }) {
   const nodes = useDgStore((s) => s.nodes);
   const edges = useDgStore((s) => s.edges);
   const loading = useDgStore((s) => s.loading);
@@ -280,6 +280,6 @@ export function GovernanceFlow({ openSession }) {
         )),
       ),
     ),
-    editing && h(DgEditor, { onClose: () => setEditing(false) }),
+    editing && h(DgEditor, { onClose: () => setEditing(false), sessionService, renderSlot, SessionProvider }),
   );
 }

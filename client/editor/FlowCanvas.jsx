@@ -33,6 +33,16 @@ export const FlowCanvas = forwardRef(function FlowCanvas(
   }, []);
   useImperativeHandle(ref, () => ({ fitView }), [fitView]);
 
+  // load 是异步的，ReactFlow 初始 fitView 时 nodes 还没加载；首次 nodes 非空时补一次 fitView。
+  const firstFit = useRef(true);
+  useEffect(() => {
+    if (nodes.length > 0 && firstFit.current) {
+      firstFit.current = false;
+      const t = setTimeout(() => fitView(), 200);
+      return () => clearTimeout(t);
+    }
+  }, [nodes, fitView]);
+
   const isValidConnection = useCallback((conn) => {
     const state = useEditorStore.getState();
     const type = edgeTypeFor(conn, state.nodes);
@@ -75,6 +85,9 @@ export const FlowCanvas = forwardRef(function FlowCanvas(
         connectionRadius={160}
         deleteKeyCode={['Backspace', 'Delete']}
         onInit={(inst) => { rfRef.current = inst; }}
+        // 无 domain 的宽布局（如 layered-down 横排 13 agent ≈3100px）fitView 需缩到 ~0.45，
+        // React Flow 默认 minZoom=0.5 会卡住导致横向出框；fitView 的 minZoom/maxZoom 只从组件 props 读，传参无效。
+        minZoom={0.1}
         fitView
         fitViewOptions={{ padding: 0.2 }}
       >

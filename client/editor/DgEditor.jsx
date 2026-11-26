@@ -21,13 +21,16 @@ const ADD_ITEMS = [
   { type: 'cron', icon: '⏰', label: 'Cron' },
 ];
 
-export function DgEditor({ onClose }) {
+export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
   const canvasRef = useRef(null);
   const [selectedId, setSelectedId] = useState(null);
   const [editingNode, setEditingNode] = useState(null);
   const [layoutAlgo, setLayoutAlgo] = useState('layered-right');
   const [committing, setCommitting] = useState(false);
   const [commitMsg, setCommitMsg] = useState(null);
+  const [chatRef, setChatRef] = useState(null);
+  const [chatOpen, setChatOpen] = useState(true);
+  const [chatWidth, setChatWidth] = useState(380);
 
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
@@ -49,6 +52,27 @@ export function DgEditor({ onClose }) {
     return stop;
   }, []);
 
+  // 打开编辑器时创建/复用编辑器助手 session，并 retain 供 SessionProvider 绑 session 域。
+  useEffect(() => {
+    if (!sessionService) return undefined;
+    let disposed = false;
+    let ref = null;
+    (async () => {
+      try {
+        const sid = await sessionService.create({ agentPreset: 'opc-editor' });
+        if (disposed) return;
+        ref = sessionService.retain(sid, { source: 'dsh-governance' });
+        if (!disposed) setChatRef(ref);
+      } catch (e) {
+        console.error('[dg] 创建编辑器助手会话失败', e);
+      }
+    })();
+    return () => {
+      disposed = true;
+      if (ref) ref.release();
+    };
+  }, [sessionService]);
+
   const selected = nodes.find((n) => n.id === selectedId) ?? null;
 
   const doCommit = async () => {
@@ -62,6 +86,29 @@ export function DgEditor({ onClose }) {
     } finally {
       setCommitting(false);
     }
+  };
+
+  // 自动布局后自动 fitView（等 React 把新 position 提交到画布再适配）。
+  const doAutoLayout = async (algo) => {
+    await autoLayout(algo);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    canvasRef.current?.fitView();
+  };
+
+  // 拖动聊天面板与画布之间的分隔条，调整聊天宽度（280~700px）。
+  const startChatResize = (e) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startWidth = chatWidth;
+    const onMove = (ev) => {
+      setChatWidth(Math.max(280, Math.min(700, startWidth - (ev.clientX - startX))));
+    };
+    const onUp = () => {
+      window.removeEventListener('mousemove', onMove);
+      window.removeEventListener('mouseup', onUp);
+    };
+    window.addEventListener('mousemove', onMove);
+    window.addEventListener('mouseup', onUp);
   };
 
   return (
@@ -123,8 +170,8 @@ export function DgEditor({ onClose }) {
                 <div className="cme-canvasbar">
                   <button className="cme-toolbtn" onClick={undo} title="撤销">↩</button>
                   <button className="cme-toolbtn" onClick={redo} title="重做">↪</button>
-                  <button className="cme-toolbtn" onClick={() => autoLayout(layoutAlgo)} title="自动布局">▦</button>
-                  <select className="cme-layout-select" value={layoutAlgo} onChange={(e) => { const v = e.target.value; setLayoutAlgo(v); autoLayout(v); }}>
+                  <button className="cme-toolbtn" onClick={() => doAutoLayout(layoutAlgo)} title="自动布局">▦</button>
+                  <select className="cme-layout-select" value={layoutAlgo} onChange={(e) => { const v = e.target.value; setLayoutAlgo(v); doAutoLayout(v); }}>
                     <option value="layered-right">横向层次</option>
                     <option value="layered-down">纵向层次</option>
                     <option value="force">力导向</option>
@@ -144,6 +191,30 @@ export function DgEditor({ onClose }) {
               </>
             )}
           </div>
+
+          {chatOpen && (
+            <>
+              <div className="cme-chat-resizer" onMouseDown={startChatResize} />
+              <div className="cme-editor__chat" style={{ width: chatWidth }}>
+                <div className="cme-chat-head">
+                  <span className="cme-chat-title">组织助手</span>
+                  <button className="cme-chat-collapse" onClick={() => setChatOpen(false)} title="收起聊天">≫</button>
+                </div>
+                <div className="cme-chat-body">
+                  {chatRef && SessionProvider && renderSlot ? (
+                    <SessionProvider session={chatRef}>
+                      {renderSlot('dsh-governance.chat', {})}
+                    </SessionProvider>
+                  ) : (
+                    <div className="cme-state"><span className="cme-muted">加载聊天…</span></div>
+                  )}
+                </div>
+              </div>
+            </>
+          )}
+          {!chatOpen && (
+            <button className="cme-chat-expand" onClick={() => setChatOpen(true)} title="展开聊天">≪</button>
+          )}
         </div>
 
         {editingNode && <PropertyDialog node={editingNode} onClose={() => setEditingNode(null)} />}

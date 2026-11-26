@@ -126,7 +126,7 @@ export function PropertyDialog({ node, onClose }) {
                         setSkills(next);
                         updateNodeData(node.id, { skills: next });
                       }}
-                      style={{ alignSelf: 'flex-start', background: 'none', border: 'none', color: '#f87171', fontSize: 12, cursor: 'pointer', padding: 0 }}
+                      style={{ alignSelf: 'flex-start', background: 'none', border: 'none', color: 'var(--danger)', fontSize: 14, cursor: 'pointer', padding: 0 }}
                     >
                       删除
                     </button>
@@ -139,7 +139,7 @@ export function PropertyDialog({ node, onClose }) {
                     setSkills(next);
                     updateNodeData(node.id, { skills: next });
                   }}
-                  style={{ alignSelf: 'flex-start', background: 'none', border: '1px dashed #3f3f46', color: '#a1a1aa', padding: '4px 10px', borderRadius: 4, fontSize: 12, cursor: 'pointer' }}
+                  style={{ alignSelf: 'flex-start', background: 'none', border: '1px dashed var(--border-strong)', color: 'var(--muted)', padding: '4px 10px', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}
                 >
                   + 添加 skill
                 </button>

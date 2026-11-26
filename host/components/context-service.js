@@ -7,7 +7,7 @@ import { readState, writeState } from './storage.js'
 
 // mcp-client 连接配置。startupTimeoutMs：一次连接 + 初始工具同步的预算。不设的话连不上的
 // server 会挂住 `await connection.ready`，restorePresets 卡住、openSession 跟着卡。
-function mcpConfig(name, server) {
+export function mcpConfig(name, server) {
   const base = { serverName: name, toolCallTimeoutMs: 60000, failOnStartupError: false, startupTimeoutMs: 5000 }
   if (server?.transport === 'stdio' || server?.command) {
     return {
@@ -25,7 +25,7 @@ function mcpConfig(name, server) {
 // preset：persona（prefix = 完整 persona 内容，从 provisionStore 拼）+ 基础工具
 // + 私有 skill（skill-register 按 config.skills 名单注册，落在 preset scope）。
 // mcp 全局注册（顶层 insert）不进 preset。
-function presetPlugins(id, delegation = [], skills = [], persona = '') {
+export function presetPlugins(id, delegation = [], skills = [], persona = '') {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
   return [
     { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: persona || `你是 ${id}` } },

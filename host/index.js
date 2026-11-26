@@ -5,6 +5,7 @@ import { Storage } from './components/storage.js'
 import { ContextService } from './components/context-service.js'
 import { BatchService } from './components/batch-service.js'
 import { EditorMcp } from './components/editor-mcp.js'
+import { EditorPreset } from './components/editor-preset.js'
 import { Controller } from './components/controller.js'
 import { applyNoAuth } from './components/no-auth.js'
 
@@ -22,7 +23,10 @@ export function apply(ctx) {
   // editor MCP server（独立组件）：HTTP MCP（snapshot/edit）+ mirror + SSE 推前端。
   const editorMcp = new EditorMcp()
   const controller = new Controller(storage, context, batch, editorMcp)
+  // 组织编辑器助手 preset：挂 editor MCP + mcp-search，注册专用 preset 供编辑器右侧聊天驱动。
+  const editorPreset = new EditorPreset(ctx)
 
   controller.start(ctx)
   editorMcp.start(ctx)
+  editorPreset.start()
 }

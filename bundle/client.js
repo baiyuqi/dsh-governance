@@ -102590,6 +102590,14 @@ var FlowCanvas = (0, import_react9.forwardRef)(function FlowCanvas2({ onSelectio
     rfRef.current?.fitView({ padding: 0.2, duration: 300 });
   }, []);
   (0, import_react9.useImperativeHandle)(ref, () => ({ fitView }), [fitView]);
+  const firstFit = (0, import_react9.useRef)(true);
+  (0, import_react9.useEffect)(() => {
+    if (nodes.length > 0 && firstFit.current) {
+      firstFit.current = false;
+      const t = setTimeout(() => fitView(), 200);
+      return () => clearTimeout(t);
+    }
+  }, [nodes, fitView]);
   const isValidConnection = (0, import_react9.useCallback)((conn) => {
     const state = useEditorStore.getState();
     const type = edgeTypeFor(conn, state.nodes);
@@ -102639,6 +102647,7 @@ var FlowCanvas = (0, import_react9.forwardRef)(function FlowCanvas2({ onSelectio
       onInit: (inst) => {
         rfRef.current = inst;
       },
+      minZoom: 0.1,
       fitView: true,
       fitViewOptions: { padding: 0.2 },
       children: [
@@ -102861,7 +102870,7 @@ function PropertyDialog({ node, onClose }) {
                   setSkills(next);
                   updateNodeData(node.id, { skills: next });
                 },
-                style: { alignSelf: "flex-start", background: "none", border: "none", color: "#f87171", fontSize: 12, cursor: "pointer", padding: 0 },
+                style: { alignSelf: "flex-start", background: "none", border: "none", color: "var(--danger)", fontSize: 14, cursor: "pointer", padding: 0 },
                 children: "\u5220\u9664"
               }
             )
@@ -102875,7 +102884,7 @@ function PropertyDialog({ node, onClose }) {
                 setSkills(next);
                 updateNodeData(node.id, { skills: next });
               },
-              style: { alignSelf: "flex-start", background: "none", border: "1px dashed #3f3f46", color: "#a1a1aa", padding: "4px 10px", borderRadius: 4, fontSize: 12, cursor: "pointer" },
+              style: { alignSelf: "flex-start", background: "none", border: "1px dashed var(--border-strong)", color: "var(--muted)", padding: "4px 10px", borderRadius: 4, fontSize: 14, cursor: "pointer" },
               children: "+ \u6DFB\u52A0 skill"
             }
           )
@@ -103217,13 +103226,16 @@ var ADD_ITEMS = [
   { type: "skill", icon: "\u{1F9E9}", label: "Skill" },
   { type: "cron", icon: "\u23F0", label: "Cron" }
 ];
-function DgEditor({ onClose }) {
+function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
   const canvasRef = (0, import_react13.useRef)(null);
   const [selectedId, setSelectedId] = (0, import_react13.useState)(null);
   const [editingNode, setEditingNode] = (0, import_react13.useState)(null);
   const [layoutAlgo, setLayoutAlgo] = (0, import_react13.useState)("layered-right");
   const [committing, setCommitting] = (0, import_react13.useState)(false);
   const [commitMsg, setCommitMsg] = (0, import_react13.useState)(null);
+  const [chatRef, setChatRef] = (0, import_react13.useState)(null);
+  const [chatOpen, setChatOpen] = (0, import_react13.useState)(true);
+  const [chatWidth, setChatWidth] = (0, import_react13.useState)(380);
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
   const error = useEditorStore((s) => s.error);
@@ -103242,6 +103254,25 @@ function DgEditor({ onClose }) {
     const stop = startEditorMcpSync();
     return stop;
   }, []);
+  (0, import_react13.useEffect)(() => {
+    if (!sessionService) return void 0;
+    let disposed = false;
+    let ref = null;
+    (async () => {
+      try {
+        const sid = await sessionService.create({ agentPreset: "opc-editor" });
+        if (disposed) return;
+        ref = sessionService.retain(sid, { source: "dsh-governance" });
+        if (!disposed) setChatRef(ref);
+      } catch (e) {
+        console.error("[dg] \u521B\u5EFA\u7F16\u8F91\u5668\u52A9\u624B\u4F1A\u8BDD\u5931\u8D25", e);
+      }
+    })();
+    return () => {
+      disposed = true;
+      if (ref) ref.release();
+    };
+  }, [sessionService]);
   const selected2 = nodes.find((n) => n.id === selectedId) ?? null;
   const doCommit = async () => {
     setCommitting(true);
@@ -103254,6 +103285,25 @@ function DgEditor({ onClose }) {
     } finally {
       setCommitting(false);
     }
+  };
+  const doAutoLayout = async (algo) => {
+    await autoLayout(algo);
+    await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+    canvasRef.current?.fitView();
+  };
+  const startChatResize = (e) => {
+    e.preventDefault();
+    const startX = e.clientX;
+    const startWidth = chatWidth;
+    const onMove = (ev) => {
+      setChatWidth(Math.max(280, Math.min(700, startWidth - (ev.clientX - startX))));
+    };
+    const onUp = () => {
+      window.removeEventListener("mousemove", onMove);
+      window.removeEventListener("mouseup", onUp);
+    };
+    window.addEventListener("mousemove", onMove);
+    window.addEventListener("mouseup", onUp);
   };
   return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
@@ -103302,11 +103352,11 @@ function DgEditor({ onClose }) {
           /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-canvasbar", children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: undo2, title: "\u64A4\u9500", children: "\u21A9" }),
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: redo2, title: "\u91CD\u505A", children: "\u21AA" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: () => autoLayout(layoutAlgo), title: "\u81EA\u52A8\u5E03\u5C40", children: "\u25A6" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: () => doAutoLayout(layoutAlgo), title: "\u81EA\u52A8\u5E03\u5C40", children: "\u25A6" }),
             /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { className: "cme-layout-select", value: layoutAlgo, onChange: (e) => {
               const v = e.target.value;
               setLayoutAlgo(v);
-              autoLayout(v);
+              doAutoLayout(v);
             }, children: [
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "layered-right", children: "\u6A2A\u5411\u5C42\u6B21" }),
               /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "layered-down", children: "\u7EB5\u5411\u5C42\u6B21" }),
@@ -103325,7 +103375,18 @@ function DgEditor({ onClose }) {
               onNodeDoubleClick: (node) => setEditingNode(node)
             }
           )
-        ] }) })
+        ] }) }),
+        chatOpen && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-chat-resizer", onMouseDown: startChatResize }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-editor__chat", style: { width: chatWidth }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-chat-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-chat-title", children: "\u7EC4\u7EC7\u52A9\u624B" }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-chat-collapse", onClick: () => setChatOpen(false), title: "\u6536\u8D77\u804A\u5929", children: "\u226B" })
+            ] }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-chat-body", children: chatRef && SessionProvider && renderSlot ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SessionProvider, { session: chatRef, children: renderSlot("dsh-governance.chat", {}) }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-state", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u804A\u5929\u2026" }) }) })
+          ] })
+        ] }),
+        !chatOpen && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-chat-expand", onClick: () => setChatOpen(true), title: "\u5C55\u5F00\u804A\u5929", children: "\u226A" })
       ] }),
       editingNode && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PropertyDialog, { node: editingNode, onClose: () => setEditingNode(null) })
     ] })
@@ -103333,7 +103394,7 @@ function DgEditor({ onClose }) {
 }
 
 // client/editor/editor.css
-var editor_default = "/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1Azinc \u6697\u8272\u4E3B\u9898\u3002 */\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: #18181b; }\r\n.cme-flow .react-flow__background { color: #2d2d33; }\r\n.cme-flow .react-flow__controls { background: #18181b; border: 1px solid #3f3f46; box-shadow: none; border-radius: 8px; overflow: hidden; }\r\n.cme-flow .react-flow__controls button { background: #27272a; color: #d4d4d8; border-bottom: 1px solid #3f3f46; }\r\n.cme-flow .react-flow__controls button:hover { background: #3f3f46; }\r\n\r\n.cme-node {\r\n  min-width: 140px; max-width: 260px; padding: 7px 12px; border-radius: 9px;\r\n  border: 1px solid #3f3f46; background: #27272a; color: #e4e4e7; font-size: 12px;\r\n  box-shadow: 0 2px 8px rgba(0,0,0,.45);\r\n}\r\n.cme-node--agent { border-color: #60a5fa; }\r\n.cme-node--capability { border-color: #fbbf24; }\r\n.cme-node--skill { border-color: #34d399; }\r\n.cme-node--cron { border-color: #a78bfa; }\r\n.cme-node.is-selected { border-color: #fff; }\r\n.cme-node__head { display: flex; align-items: center; gap: 7px; }\r\n.cme-node__icon { flex: none; }\r\n.cme-node__title { font-weight: 500; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 10px; color: #a1a1aa; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { padding: 0; }\r\n\r\n.cme-port { width: 8px; height: 8px; border-radius: 50%; border: none; background: #71717a; }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid #52525b; border-radius: 50%;\r\n  background: #27272a; color: #f87171; font-size: 12px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: #18181b; border: 1px solid #3f3f46;\r\n  border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\r\n.cme-modal-title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\r\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: 6px; background: #27272a; color: #a1a1aa; cursor: pointer; }\r\n.cme-modal-close:hover { background: #3f3f46; color: #e4e4e7; }\r\n.cme-modal-actions { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #3f3f46; }\r\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 12px; cursor: pointer; }\r\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid #3f3f46; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; }\r\n\r\n.cme-panel { background: #1c1c1f; border: 1px solid #3f3f46; border-radius: 9px; padding: 10px; }\r\n.cme-panel__title { font-size: 11px; font-weight: 600; color: #a1a1aa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 11px; color: #a1a1aa; margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 11px; color: #a1a1aa; }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\r\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; }\r\n.cme-check { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #d4d4d8; }\r\n.cme-check--inline { display: inline-flex; }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid #3f3f46;\r\n  border-radius: 7px; background: #27272a; color: #e4e4e7; font-size: 12px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: #3f3f46; }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: 7px; background: transparent; color: #d4d4d8; font-size: 12px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: #27272a; }\r\n.cme-layer.is-off { color: #71717a; }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: #60a5fa; }\r\n.cme-layer__dot--capability { background: #fbbf24; }\r\n.cme-layer__dot--skill { background: #34d399; }\r\n.cme-layer__dot--cron { background: #a78bfa; }\r\n.cme-layer__dot--delegation { background: #71717a; }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 11px; }\r\n\r\n.cme-canvasbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #3f3f46; background: #1c1c1f; }\r\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; cursor: pointer; font-size: 13px; }\r\n.cme-toolbtn:hover { background: #3f3f46; }\r\n.cme-layout-select { background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #d4d4d8; font-size: 12px; padding: 5px 8px; }\r\n\r\n.cme-property-dialog { width: min(560px, 94vw); height: min(640px, 90vh); }\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\r\n.cme-badge { font-size: 11px; color: #a1a1aa; background: #27272a; border: 1px solid #3f3f46; border-radius: 5px; padding: 2px 7px; }\r\n.cme-property-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 12px; color: #a1a1aa; padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\r\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; }\r\n\r\n.cme-section-title { font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { padding: 5px 10px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; font-size: 12px; cursor: pointer; }\r\n.cme-tab.is-active { background: #3f3f46; color: #fff; }\r\n.cme-tab-panel textarea { width: 100%; min-height: 180px; background: #111113; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7; font-size: 12px; padding: 8px; font-family: monospace; }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid #3f3f46; border-top-color: #60a5fa; border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: #a1a1aa; }\r\n.cme-small { font-size: 11px; }\r\n.cme-err { padding: 16px; color: #f87171; }\r\n";
+var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u523B claw-opc coremodel \u7F16\u8F91\u5668\u7684 zinc \u4E3B\u9898\uFF08\u6D45\u8272 token\uFF09\u3002\n   token \u503C\u7167\u642C claw-opc App.css \u7684\u6D45\u8272\u6863\uFF0C\u8282\u70B9\u8272\u7528 oklch\u3002 */\n\n:root {\n  --bg: oklch(1 0 0);\n  --bg-elevated: oklch(1 0 0);\n  --bg-hover: oklch(0.97 0 0);\n  --card: oklch(1 0 0);\n  --panel: oklch(1 0 0);\n  --panel-strong: oklch(0.97 0 0);\n  --text: oklch(0.145 0 0);\n  --text-strong: oklch(0.09 0 0);\n  --muted: oklch(0.556 0 0);\n  --muted-strong: oklch(0.439 0 0);\n  --border: oklch(0.922 0 0);\n  --border-strong: oklch(0.871 0 0);\n  --ring: oklch(0.708 0 0);\n  --accent: oklch(0.97 0 0);\n  --primary: oklch(0.205 0 0);\n  --primary-foreground: oklch(0.985 0 0);\n  --primary-hover: oklch(0.269 0 0);\n  --danger: #dc2626;\n  --danger-subtle: rgba(220, 38, 38, 0.12);\n  --ok: #16a34a;\n  --radius-sm: 6px;\n  --radius-md: 8px;\n  --radius-lg: 10px;\n  --radius-xl: 12px;\n  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);\n  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);\n  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;\n\n  --cme-agent: oklch(55% 0.09 230);\n  --cme-capability: oklch(60% 0.07 85.875);\n  --cme-skill: oklch(60% 0.12 160);\n  --cme-cron: oklch(60% 0.13 60);\n}\n\n.cme-flow { width: 100%; height: 100%; }\n.cme-flow .react-flow { background: var(--bg); }\n.cme-flow .react-flow__background { color: var(--border); }\n.cme-flow .react-flow__controls {\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\n  border-radius: var(--radius-md); overflow: hidden;\n}\n.cme-flow .react-flow__controls button {\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\n}\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\n\n.cme-node {\n  min-width: 140px; max-width: 260px; padding: 7px 12px; border-radius: var(--radius-md);\n  border: 1px solid var(--border); background: var(--panel-strong); color: var(--text); font-size: 14px;\n  box-shadow: var(--shadow-md);\n}\n.cme-node--agent { border-color: var(--cme-agent); }\n.cme-node--capability { border-color: var(--cme-capability); }\n.cme-node--skill { border-color: var(--cme-skill); }\n.cme-node--cron { border-color: var(--cme-cron); }\n.cme-node.is-selected { border-color: var(--text-strong); }\n.cme-node__head { display: flex; align-items: center; gap: 7px; }\n.cme-node__icon { flex: none; }\n.cme-node__title { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node__sub { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node--group { padding: 0; }\n\n.cme-port { width: 8px; height: 8px; border-radius: 50%; border: none; background: var(--muted); }\n\n.cme-edge-del {\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\n  transition: opacity .1s;\n}\n\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\n.cme-dialog {\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 1px solid var(--border);\n  border-radius: var(--radius-xl); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\n}\n.cme-dialog--main { width: 100vw; height: 100vh; }\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; }\n.cme-modal-close:hover { background: var(--border); color: var(--text); }\n.cme-modal-actions { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; cursor: pointer; }\n.cme-btn-primary:hover { background: var(--primary-hover); }\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\n\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s; }\n.cme-chat-resizer:hover { background: var(--ring); }\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\n.cme-chat-collapse { width: 24px; height: 24px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; }\n.cme-chat-collapse:hover { background: var(--border); color: var(--text); }\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\n.cme-chat-expand { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 6; width: 28px; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel-strong); color: var(--muted); cursor: pointer; font-size: 14px; box-shadow: var(--shadow-sm); }\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\n\n.cme-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; }\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\n\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\n.cme-field > span { font-size: 12px; color: var(--muted); }\n.cme-field input, .cme-field textarea, .cme-field select {\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-field textarea { resize: vertical; min-height: 56px; }\n.cme-check { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--text); }\n.cme-check--inline { display: inline-flex; }\n\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\n.cme-add__item {\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--border);\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\n}\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--border-strong); }\n.cme-add__icon { flex: none; }\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\n\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\n.cme-layer:hover { background: var(--bg-hover); }\n.cme-layer.is-off { color: var(--muted); }\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\n.cme-layer__dot--agent { background: var(--cme-agent); }\n.cme-layer__dot--capability { background: var(--cme-capability); }\n.cme-layer__dot--skill { background: var(--cme-skill); }\n.cme-layer__dot--cron { background: var(--cme-cron); }\n.cme-layer__dot--delegation { background: var(--muted); }\n.cme-layer__name { flex: 1; text-align: left; }\n.cme-layer__toggle { flex: none; font-size: 12px; }\n\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel-strong); }\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); cursor: pointer; font-size: 14px; }\n.cme-toolbtn:hover { background: var(--bg-hover); border-color: var(--border-strong); }\n.cme-layout-select { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; padding: 5px 8px; }\n\n.cme-property-dialog { width: min(560px, 94vw); height: min(640px, 90vh); }\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\n.cme-property-head__icon { font-size: 16px; }\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\n.cme-badge { font-size: 12px; color: var(--muted); background: var(--bg-hover); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 7px; }\n.cme-property-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\n.cme-property-row__control { flex: 1; }\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-property-row__control textarea { resize: vertical; }\n\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\n.cme-tab { padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--muted); font-size: 14px; cursor: pointer; }\n.cme-tab.is-active { background: var(--bg-hover); color: var(--text-strong); border-color: var(--border-strong); }\n.cme-tab-panel textarea { width: 100%; min-height: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); font-size: 14px; padding: 8px; font-family: var(--mono); }\n\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\n@keyframes cme-spin { to { transform: rotate(360deg); } }\n.cme-muted { color: var(--muted); }\n.cme-small { font-size: 12px; }\n.cme-err { padding: 16px; color: var(--danger); }\n';
 
 // client/GovernanceFlow.jsx
 var elk2 = new import_elk_bundled2.default();
@@ -103344,79 +103405,79 @@ var govCss = `
   position: relative;
   width: 100%;
   height: 100%;
-  --gov-agent: #60a5fa;
-  --gov-cap: #fbbf24;
-  --gov-skill: #34d399;
+  --gov-agent: oklch(55% 0.09 230);
+  --gov-cap: oklch(60% 0.07 85.875);
+  --gov-skill: oklch(60% 0.12 160);
 }
-.gov-flow .react-flow { background: #18181b; }
-.gov-flow .react-flow__background { color: #2d2d33; }
+.gov-flow .react-flow { background: var(--bg); }
+.gov-flow .react-flow__background { color: var(--border); }
 .gov-flow .react-flow__controls {
-  background: #18181b; border: 1px solid #3f3f46; box-shadow: none; border-radius: 8px; overflow: hidden;
+  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none; border-radius: var(--radius-md); overflow: hidden;
 }
 .gov-flow .react-flow__controls button {
-  background: #27272a; color: #d4d4d8; border-bottom: 1px solid #3f3f46;
+  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);
 }
-.gov-flow .react-flow__controls button:hover { background: #3f3f46; }
-.gov-flow .react-flow__minimap { background: #18181b; border: 1px solid #3f3f46; }
+.gov-flow .react-flow__controls button:hover { background: var(--bg-hover); }
+.gov-flow .react-flow__minimap { background: var(--panel); border: 1px solid var(--border); }
 .gov-node {
   position: relative; min-width: 140px; max-width: 240px;
-  padding: 7px 12px; border-radius: 9px;
-  border: 1px solid #3f3f46; background: #27272a; color: #e4e4e7;
-  font-size: 12px; box-shadow: 0 2px 8px rgba(0,0,0,.45);
+  padding: 7px 12px; border-radius: var(--radius-md);
+  border: 1px solid var(--border); background: var(--panel-strong); color: var(--text);
+  font-size: 14px; box-shadow: var(--shadow-md);
 }
 .gov-node--agent { border-color: var(--gov-agent); }
 .gov-node--cap { border-color: var(--gov-cap); }
 .gov-node--skill { border-color: var(--gov-skill); }
 .gov-node__head { display: flex; align-items: center; gap: 7px; }
-.gov-node__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
+.gov-node__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(0,0,0,.06); }
 .gov-node--agent .gov-node__dot { background: var(--gov-agent); }
 .gov-node--cap .gov-node__dot { background: var(--gov-cap); }
 .gov-node--skill .gov-node__dot { background: var(--gov-skill); }
-.gov-node__title { font-weight: 500; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gov-node__sub { font-size: 10px; color: #a1a1aa; margin-top: 3px; padding-left: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gov-flow .react-flow__handle { width: 7px; height: 7px; border-radius: 50%; border: none; background: #71717a; }
-.gov-flow .react-flow__edge-path { stroke: #71717a; stroke-width: 1.4; }
-.gov-flow .react-flow__edge.gov-edge--allow .react-flow__edge-path { stroke: #52525b; stroke-dasharray: 5 4; }
-.gov-flow .react-flow__edge.gov-edge--skill .react-flow__edge-path { stroke: #34d399; stroke-dasharray: 5 4; }
-.gov-flow .react-flow__arrowhead path, .gov-flow .react-flow__arrowhead polyline { stroke: #71717a; fill: #71717a; }
+.gov-node__title { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-node__sub { font-size: 12px; color: var(--muted); margin-top: 3px; padding-left: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-flow .react-flow__handle { width: 7px; height: 7px; border-radius: 50%; border: none; background: var(--muted); }
+.gov-flow .react-flow__edge-path { stroke: var(--muted); stroke-width: 1.4; }
+.gov-flow .react-flow__edge.gov-edge--allow .react-flow__edge-path { stroke: var(--border-strong); stroke-dasharray: 5 4; }
+.gov-flow .react-flow__edge.gov-edge--skill .react-flow__edge-path { stroke: var(--gov-skill); stroke-dasharray: 5 4; }
+.gov-flow .react-flow__arrowhead path, .gov-flow .react-flow__arrowhead polyline { stroke: var(--muted); fill: var(--muted); }
 .gov-page { width: 100%; height: 100%; }
 .gov-commit {
   position: absolute; top: 12px; left: 12px; z-index: 6;
   display: flex; align-items: center; gap: 8px;
 }
 .gov-commit__btn {
-  padding: 5px 12px; border: 1px solid #3f3f46; border-radius: 7px;
-  background: #27272a; color: #e4e4e7; font-size: 12px; cursor: pointer;
+  padding: 5px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm);
+  background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;
 }
-.gov-commit__btn:hover:not(:disabled) { background: #3f3f46; }
+.gov-commit__btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
 .gov-commit__btn:disabled { opacity: .5; cursor: default; }
-.gov-commit__msg { font-size: 12px; color: #a1a1aa; }
+.gov-commit__msg { font-size: 14px; color: var(--muted); }
 .gov-sessions {
   position: absolute; top: 12px; right: 12px; bottom: 12px; width: 280px;
   display: flex; flex-direction: column;
-  background: #18181b; border: 1px solid #3f3f46; border-radius: 10px;
-  box-shadow: 0 8px 30px rgba(0,0,0,.5); overflow: hidden; z-index: 5;
+  background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); overflow: hidden; z-index: 5;
 }
 .gov-sessions__head {
   display: flex; align-items: center; justify-content: space-between;
-  padding: 10px 12px; border-bottom: 1px solid #3f3f46;
+  padding: 10px 12px; border-bottom: 1px solid var(--border);
 }
-.gov-sessions__title { font-size: 12px; font-weight: 600; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-sessions__title { font-size: 14px; font-weight: 600; color: var(--text-strong); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gov-sessions__close {
-  flex: none; width: 22px; height: 22px; border: none; border-radius: 6px;
-  background: #27272a; color: #a1a1aa; font-size: 14px; line-height: 1; cursor: pointer;
+  flex: none; width: 22px; height: 22px; border: none; border-radius: var(--radius-sm);
+  background: var(--bg-hover); color: var(--muted); font-size: 14px; line-height: 1; cursor: pointer;
 }
-.gov-sessions__close:hover { background: #3f3f46; color: #e4e4e7; }
-.gov-sessions__msg { padding: 14px 12px; font-size: 12px; color: #a1a1aa; }
-.gov-sessions__msg--err { color: #f87171; }
+.gov-sessions__close:hover { background: var(--border); color: var(--text); }
+.gov-sessions__msg { padding: 14px 12px; font-size: 14px; color: var(--muted); }
+.gov-sessions__msg--err { color: var(--danger); }
 .gov-sessions__list { flex: 1; overflow-y: auto; padding: 6px; }
 .gov-session {
   display: block; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 4px;
-  border: 1px solid #27272a; border-radius: 8px; background: #27272a; cursor: pointer;
+  border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); cursor: pointer;
 }
-.gov-session:hover { border-color: #52525b; background: #303036; }
-.gov-session__title { display: block; font-size: 12px; color: #e4e4e7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-.gov-session__time { display: block; font-size: 10px; color: #71717a; margin-top: 3px; }
+.gov-session:hover { border-color: var(--border-strong); background: var(--bg-hover); }
+.gov-session__title { display: block; font-size: 14px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-session__time { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
 `;
 function AgentNode3({ data }) {
   return h(
@@ -103485,7 +103546,7 @@ async function layout(nodes, edges) {
   });
   return { nodes: positioned, edges };
 }
-function GovernanceFlow({ openSession }) {
+function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvider }) {
   const nodes = useDgStore((s) => s.nodes);
   const edges = useDgStore((s) => s.edges);
   const loading = useDgStore((s) => s.loading);
@@ -103629,13 +103690,27 @@ function GovernanceFlow({ openSession }) {
         ))
       )
     ),
-    editing && h(DgEditor, { onClose: () => setEditing(false) })
+    editing && h(DgEditor, { onClose: () => setEditing(false), sessionService, renderSlot, SessionProvider })
+  );
+}
+
+// client/editor/EditorChat.jsx
+var import_react16 = require("react");
+var import_jsx_runtime8 = require("react/jsx-runtime");
+function FixedChatConversationView(props) {
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_react16.Fragment, { children: props.renderSlot("conversation.session", { view: "chat" }) });
+}
+function EditorChatPanel({ renderFactorySlot }) {
+  return renderFactorySlot(
+    "conversation.content",
+    { variant: "embedded", phase: "active", hero: false },
+    { slots: { views: FixedChatConversationView } }
   );
 }
 
 // client/index.js
 var name = "dsh-governance-client";
-var inject = ["slots", "connection", "locale"];
+var inject = ["slots", "connection", "locale", "sessions"];
 var h2 = React3.createElement;
 var GOV_MAIN_PANEL_ID = "dsh-governance";
 var VISIBILITY_URL = "http://127.0.0.1:18795/sidebar-visibility";
@@ -103659,8 +103734,8 @@ function GovIcon() {
     h2("path", { d: "M5.8 5l4.4 5M6.2 4.4l4.4-0M10.2 4.4l-1 2.6" })
   );
 }
-function GovPage({ renderPanel }) {
-  return h2("div", { className: "gov-page" }, renderPanel());
+function GovPage({ renderPanel, renderSlot, SessionProvider }) {
+  return h2("div", { className: "gov-page" }, renderPanel({ renderSlot, SessionProvider }));
 }
 function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
   let visible = sidebarVisible;
@@ -103677,6 +103752,7 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
     const unregisterPage = pageCtx.slots.register({
       name: "main",
       key: GOV_MAIN_PANEL_ID,
+      children: { "dsh-governance.chat": { kind: "single", scope: "session" } },
       inject: () => ({ renderPanel })
     }, GovPage);
     let stopSidebar = null;
@@ -103715,8 +103791,10 @@ function apply(ctx) {
   const openSession = (sessionId) => {
     uiWorkspace?.openSession?.(sessionId);
   };
-  const renderPanel = () => h2(GovernanceFlow, { openSession });
+  const sessionService = ctx.sessions;
+  const renderPanel = (chatProps) => h2(GovernanceFlow, { openSession, sessionService, ...chatProps });
   const pluginPage = installGovPage(ctx, { renderPanel });
+  ctx.slots.inject("dsh-governance.chat", () => ctx.slots.register({ name: "dsh-governance.chat" }, EditorChatPanel));
   ctx.on("dsh-governance:topology-changed", () => {
     window.dispatchEvent(new CustomEvent("dsh-governance:topology-changed"));
   });
