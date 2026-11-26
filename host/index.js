@@ -4,6 +4,7 @@
 import { Storage } from './components/storage.js'
 import { ContextService } from './components/context-service.js'
 import { BatchService } from './components/batch-service.js'
+import { EditorMcp } from './components/editor-mcp.js'
 import { Controller } from './components/controller.js'
 import { applyNoAuth } from './components/no-auth.js'
 
@@ -18,7 +19,10 @@ export function apply(ctx) {
   const storage = new Storage()
   const context = new ContextService(ctx, storage)
   const batch = new BatchService(storage, context)
-  const controller = new Controller(storage, context, batch)
+  // editor MCP server（独立组件）：HTTP MCP（snapshot/edit）+ mirror + SSE 推前端。
+  const editorMcp = new EditorMcp()
+  const controller = new Controller(storage, context, batch, editorMcp)
 
   controller.start(ctx)
+  editorMcp.start(ctx)
 }

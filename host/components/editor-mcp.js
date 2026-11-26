@@ -1,0 +1,208 @@
+// dg editor MCP server：HTTP MCP（streamable-http）暴露 snapshot / edit 工具给外部 agent，
+// 内部维持无损 coremodel mirror；edit 命令通过 SSE 推给前端（前端唯一权威），前端回执后更新 mirror。
+// 独立组件，不碰 Storage / ContextService，只自持 mirror + pending + SSE 连接。
+import { randomUUID } from 'node:crypto';
+import { createServer } from 'node:http';
+import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
+import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { z } from 'zod';
+
+export class EditorMcp {
+  constructor() {
+    this.mirror = null; // 无损 coremodel（state），前端回写
+    this.pending = new Map(); // commandId -> { resolve, reject, timer }
+    this.sseClients = new Set(); // SSE 连接的 ServerResponse
+  }
+
+  setMirror(state) {
+    this.mirror = state;
+  }
+
+  // 推 edit 命令给前端，等前端回执（resolve 快照 / reject 错误）。
+  pushEdit(edit) {
+    // 前端编辑器没打开（无 SSE 连接）：立即返回错误，不空等 30 秒超时。
+    if (this.sseClients.size === 0) {
+      return Promise.reject(new Error('编辑器未打开，无法编辑（请先在 dsh web 打开组织编辑器）'));
+    }
+    const commandId = randomUUID();
+    const promise = new Promise((resolve, reject) => {
+      const timer = setTimeout(() => {
+        this.pending.delete(commandId);
+        reject(new Error('edit 超时：前端未回执'));
+      }, 30000);
+      this.pending.set(commandId, { resolve, reject, timer });
+    });
+    const msg = `data: ${JSON.stringify({ type: 'edit', commandId, edit })}\n\n`;
+    for (const res of this.sseClients) res.write(msg);
+    return promise;
+  }
+
+  // 前端回执：resolve pending 的 edit，成功时更新 mirror。
+  completeEdit(commandId, snapshot, error) {
+    const p = this.pending.get(commandId);
+    if (!p) return false;
+    clearTimeout(p.timer);
+    this.pending.delete(commandId);
+    if (error) p.reject(new Error(error));
+    else {
+      this.mirror = snapshot;
+      p.resolve(snapshot);
+    }
+    return true;
+  }
+
+  async start(ctx) {
+    const mcpPort = Number(process.env.DSH_OPC_EDITOR_MCP_PORT ?? 18793);
+    const host = process.env.DSH_OPC_EDITOR_MCP_HOST ?? '127.0.0.1';
+
+    const mcpServer = createServer((req, res) => {
+      this.routeMcp(req, res);
+    });
+    mcpServer.listen(mcpPort, host, () => {
+      ctx.logger?.info?.(`[editor-mcp] mcp listening on http://${host}:${mcpPort}`);
+    });
+    ctx.effect(() => () => mcpServer.close(), 'editor-mcp: http server');
+  }
+
+  // 注册工具（每个请求新建 McpServer 时调用）。对齐 claw-opc：每个编辑操作一个工具，
+  // 工具参数 → 单 key 的 edit 命令 → pushEdit 推给前端。dg 版去掉 domain/organization/matrix/llm。
+  registerTools(mcp) {
+    mcp.registerTool('coremodel.snapshot', {
+      description: '返回当前打开的 coremodel 的完整结构（agent/capability/skill/关系/cron）与 provision 正文（agent persona md / skill SKILL.md / agent 私有 skill）。',
+      inputSchema: {},
+    }, async () => ({
+      content: [{ type: 'text', text: JSON.stringify(this.mirror ?? {}) }],
+    }));
+
+    const edit = (name, editKey, desc, schema) => {
+      mcp.registerTool(name, { description: desc, inputSchema: schema }, async (args) => {
+        try {
+          await this.pushEdit({ [editKey]: args });
+          return { content: [{ type: 'text', text: JSON.stringify({ ok: true }) }] };
+        } catch (e) {
+          return {
+            content: [{ type: 'text', text: JSON.stringify({ ok: false, error: e?.message ?? String(e) }) }],
+            isError: true,
+          };
+        }
+      });
+    };
+
+    edit('coremodel.add_agent', 'addAgent', '新增一个 agent（id 由调用方显式提供，确定性），并可一次性写入 persona md 文件。',
+      { id: z.string(), name: z.string(), files: z.array(z.object({ name: z.string(), content: z.string() })).optional() });
+    edit('coremodel.add_capability', 'addCapability', '新增一个 MCP capability。远程服务填 url + transport（streamable-http / sse），本地进程填 command + args + cwd（stdio）。',
+      { name: z.string(), url: z.string().optional(), transport: z.string().optional(), command: z.string().optional(), args: z.array(z.string()).optional(), cwd: z.string().optional() });
+    edit('coremodel.add_skill', 'addSkill', '新增一个 skill（id 即名称），可带 SKILL.md 正文。',
+      { name: z.string(), content: z.string().optional() });
+    edit('coremodel.remove_node', 'removeNode', '删除一个节点（agent/skill/capability/cron），并清理所有相关引用。id 语义：capability 用名称、cron 用 declarationKey，其余用自身 id。',
+      { id: z.string() });
+    edit('coremodel.connect', 'connect', '建立一条关系：agent→agent 委派、capability→agent 授权、skill→agent 授权（类型由两端自动推断）。',
+      { source: z.string(), target: z.string() });
+    edit('coremodel.disconnect', 'disconnect', '断开一条关系（类型由两端自动推断）。',
+      { source: z.string(), target: z.string() });
+    edit('coremodel.set_agent_files', 'setAgentFiles', '整体替换某个 agent 的 persona md 文件列表。',
+      { agentId: z.string(), files: z.array(z.object({ name: z.string(), content: z.string() })) });
+    edit('coremodel.set_skill_content', 'setSkillContent', '设置某个 skill 的 SKILL.md 正文。',
+      { skillId: z.string(), content: z.string() });
+    edit('coremodel.set_capability_url', 'setCapabilityUrl', '设置某个 capability 的连接 url（url 省略或空串则清空）。',
+      { name: z.string(), url: z.string().optional() });
+    edit('coremodel.rename_node', 'renameNode', '重命名节点；skill 的 id 会随之改变。',
+      { id: z.string(), name: z.string() });
+    edit('coremodel.set_node_position', 'setNodePosition', '设置画布节点的位置（x/y，flow 坐标），用于调整布局。id 为节点 id（capability 用 `capability:mcp:<name>`，skill 用 `skill:<id>`，agent 用 `agent:<id>`）。',
+      { id: z.string(), x: z.number(), y: z.number() });
+    edit('coremodel.add_cron', 'addCron', '新增一个 cron 调度，挂到指定 agent。declarationKey 是 cron 的确定性唯一标识，agentId 是目标 agent id。cronExpr 是 5 段 cron 表达式（`分 时 日 月 周`），省略默认 `* * * * *`。',
+      { declarationKey: z.string(), agentId: z.string(), name: z.string().optional(), cronExpr: z.string().optional(), message: z.string().optional(), enabled: z.boolean().optional() });
+    edit('coremodel.set_cron', 'setCron', '编辑某个 cron（按 declarationKey 定位）。只更新传入的字段。',
+      { declarationKey: z.string(), name: z.string().optional(), cronExpr: z.string().optional(), message: z.string().optional(), enabled: z.boolean().optional() });
+    edit('coremodel.add_agent_skill', 'addAgentSkill', '为某个 agent 新增一个私有 skill（name + SKILL.md 正文）。name 该 agent 内唯一，content 非空。',
+      { agentId: z.string(), name: z.string(), content: z.string() });
+    edit('coremodel.remove_agent_skill', 'removeAgentSkill', '删除某个 agent 的一个私有 skill（按 name 定位）。',
+      { agentId: z.string(), name: z.string() });
+  }
+
+  // MCP 路由（18793）：stateless——每个请求新建 McpServer + transport，initialize 可重复。
+  async routeMcp(req, res) {
+    const url = new URL(req.url ?? '/', 'http://localhost');
+    if (req.method === 'OPTIONS') {
+      res.writeHead(204);
+      res.end();
+      return;
+    }
+    if (url.pathname === '/mcp') {
+      try {
+        const mcp = new McpServer({ name: 'dg-editor', version: '1.0.0' });
+        this.registerTools(mcp);
+        const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
+        await mcp.connect(transport);
+        await this.handleMcp(req, res, transport);
+      } catch (e) {
+        this.send(res, 500, { error: String(e?.message ?? e) });
+      }
+      return;
+    }
+    this.send(res, 404, { error: 'not found' });
+  }
+
+  // ---- 前端同步（复用 controller 的 18795 端口，端点由 Controller 暴露）----
+
+  // SSE：登记前端连接，pushEdit 时向这些连接推 edit 命令。
+  attachSse(req, res) {
+    res.writeHead(200, {
+      'Content-Type': 'text/event-stream',
+      'Cache-Control': 'no-cache',
+      Connection: 'keep-alive',
+    });
+    res.write(': connected\n\n');
+    this.sseClients.add(res);
+    req.on('close', () => this.sseClients.delete(res));
+  }
+
+  // 前端 load 时回写 mirror（一次）+ 画布改动 debounce 回写。
+  setMirrorFromJson(body) {
+    this.setMirror(body);
+    return { ok: true };
+  }
+
+  // 前端回执（edit 命令的结果）。
+  completeFromJson(body) {
+    const ok = this.completeEdit(body?.commandId, body?.snapshot, body?.error);
+    return { ok };
+  }
+
+  // MCP streamable-http：parse body 后交给 transport。
+  async handleMcp(req, res, transport) {
+    const raw = await this.readRaw(req);
+    let body;
+    try {
+      body = raw ? JSON.parse(raw) : undefined;
+    } catch {
+      body = undefined;
+    }
+    await transport.handleRequest(req, res, body);
+  }
+
+  readRaw(req) {
+    return new Promise((resolve, reject) => {
+      let raw = '';
+      req.setEncoding('utf8');
+      req.on('data', (c) => { raw += c; });
+      req.on('end', () => resolve(raw));
+      req.on('error', reject);
+    });
+  }
+
+  async readJson(req) {
+    const raw = await this.readRaw(req);
+    if (!raw) return {};
+    return JSON.parse(raw);
+  }
+
+  send(res, code, body) {
+    const data = JSON.stringify(body);
+    res.writeHead(code, {
+      'Content-Type': 'application/json; charset=utf-8',
+      'Content-Length': Buffer.byteLength(data),
+    });
+    res.end(data);
+  }
+}

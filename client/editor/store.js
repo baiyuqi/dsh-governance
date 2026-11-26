@@ -24,6 +24,7 @@ import { commit, emptyHistory, redo, snapshot, undo } from './history.js';
 
 const GETMODEL_URL = 'http://127.0.0.1:18795/getmodel';
 const COMMITMODEL_URL = 'http://127.0.0.1:18795/commitmodel';
+const MIRROR_URL = 'http://127.0.0.1:18795/editor/mirror';
 
 const edgeDefaults = { markerEnd: { type: MarkerType.ArrowClosed, width: 12, height: 12 } };
 const PERSONA_FILES = ['AGENTS.md', 'IDENTITY.md', 'SOUL.md', 'USER.md'];
@@ -87,6 +88,12 @@ export const useEditorStore = create((set, get) => ({
         history: emptyHistory(positioned, routedEdges),
         loading: false,
       });
+      // 回写 editor MCP mirror（一次，初始镜像）。
+      fetch(MIRROR_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(state),
+      }).catch(() => {});
     } catch (e) {
       set({ loading: false, error: String(e?.message ?? e) });
     }
@@ -142,43 +149,37 @@ export const useEditorStore = create((set, get) => ({
     if (type === 'capability' && !layers.capability) return null;
     if (type === 'skill' && !layers.skill) return null;
     if (type === 'cron' && !layers.cron) return null;
-    if (opts?.id && nodes.some((n) => n.id === opts.id)) return null;
+    const rawId = opts?.id ?? uid(type === 'capability' ? 'mcp' : type);
+    const nodeId = type === 'agent' ? `agent:${rawId}`
+      : type === 'capability' ? capabilityNodeId(rawId)
+      : type === 'skill' ? skillNodeId(rawId)
+      : cronNodeId(rawId);
+    if (nodes.some((n) => n.id === nodeId)) return null;
     let node;
     if (type === 'agent') {
-      const id = uid('agent');
       node = {
-        id: `agent:${id}`,
-        type,
-        position: { x: 0, y: 0 },
-        data: { id, name: null, model: 'deepseek-flash', files: PERSONA_FILES.map((name) => ({ name, content: '' })) },
+        id: nodeId, type, position: { x: 0, y: 0 },
+        data: { id: rawId, name: null, model: 'deepseek-flash', files: PERSONA_FILES.map((name) => ({ name, content: '' })) },
       };
     } else if (type === 'capability') {
-      const name = uid('mcp');
       node = {
-        id: capabilityNodeId(name),
-        type,
-        position: { x: 0, y: 0 },
-        data: { name, kind: 'mcp', url: null, transport: 'streamable-http', command: null, args: [], cwd: null },
+        id: nodeId, type, position: { x: 0, y: 0 },
+        data: { name: rawId, kind: 'mcp', url: null, transport: 'streamable-http', command: null, args: [], cwd: null },
       };
     } else if (type === 'skill') {
-      const id = uid('skill');
       node = {
-        id: skillNodeId(id),
-        type,
-        position: { x: 0, y: 0 },
-        data: { id, name: id, content: '', description: '' },
+        id: nodeId, type, position: { x: 0, y: 0 },
+        data: { id: rawId, name: rawId, content: '', description: '' },
       };
     } else {
-      const id = uid('cron');
       const agentId = opts?.agentId;
       const siblingCount = agentId ? nodes.filter((n) => n.type === 'cron' && n.parentId === agentId).length : 0;
       node = {
-        id: cronNodeId(id),
-        type,
+        id: nodeId, type,
         position: agentId ? { x: 12, y: 36 + siblingCount * 64 } : { x: 0, y: 0 },
         parentId: agentId ?? undefined,
         extent: agentId ? 'parent' : undefined,
-        data: { id, name: '', cronExpr: '* * * * *', message: '', enabled: true },
+        data: { id: rawId, name: '', cronExpr: '* * * * *', message: '', enabled: true },
       };
     }
     const placed = node.parentId ? node : placeNode(nodes, node);

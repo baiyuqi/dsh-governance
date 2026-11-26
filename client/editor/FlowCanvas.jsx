@@ -76,6 +76,7 @@ export const FlowCanvas = forwardRef(function FlowCanvas(
         deleteKeyCode={['Backspace', 'Delete']}
         onInit={(inst) => { rfRef.current = inst; }}
         fitView
+        fitViewOptions={{ padding: 0.2 }}
       >
         <Background />
         <Controls />

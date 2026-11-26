@@ -38,14 +38,14 @@ export function coremodelToFlow(cm) {
   let n = 0;
   const eid = () => `cme-e${n++}`;
   for (const d of cm.delegation ?? []) {
-    edges.push({ id: eid(), source: `agent:${d.from}`, target: `agent:${d.to}`, type: 'delegation' });
+    edges.push({ id: eid(), source: `agent:${d.from}`, target: `agent:${d.to}` });
   }
   for (const name of Object.keys(cm.mcps ?? {})) {
     for (const [aid, vis] of Object.entries(cm.visibility ?? {})) {
       if ((vis?.mcp ?? []).includes(name)) {
         edges.push({
           id: eid(), source: `capability:mcp:${name}`, target: `agent:${aid}`,
-          type: 'capabilityAllow', className: 'gov-edge--allow',
+          className: 'gov-edge--allow',
         });
       }
     }
@@ -55,7 +55,7 @@ export function coremodelToFlow(cm) {
       if ((vis?.skills ?? []).includes(id)) {
         edges.push({
           id: eid(), source: `skill:${id}`, target: `agent:${aid}`,
-          type: 'skillAllow', className: 'gov-edge--skill',
+          className: 'gov-edge--skill',
         });
       }
     }

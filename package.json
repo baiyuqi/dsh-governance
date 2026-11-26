@@ -36,14 +36,16 @@
     "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
     "@deepseek-ai/dsh-subagent-spawn-in-process": "0.2.2-rc.5",
     "@deepseek-ai/dsh-tool-subagent": "0.2.2-rc.5",
-    "yaml": "^2"
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "yaml": "^2",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "@xyflow/react": "^12.8.0",
     "elkjs": "^0.9.3",
-    "zustand": "^5.0.0",
+    "esbuild": "^0.25.0",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
-    "esbuild": "^0.25.0"
+    "zustand": "^5.0.0"
   }
 }

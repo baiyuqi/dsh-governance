@@ -101731,7 +101731,7 @@ function coremodelToFlow(cm) {
   let n = 0;
   const eid = () => `cme-e${n++}`;
   for (const d of cm.delegation ?? []) {
-    edges.push({ id: eid(), source: `agent:${d.from}`, target: `agent:${d.to}`, type: "delegation" });
+    edges.push({ id: eid(), source: `agent:${d.from}`, target: `agent:${d.to}` });
   }
   for (const name2 of Object.keys(cm.mcps ?? {})) {
     for (const [aid, vis] of Object.entries(cm.visibility ?? {})) {
@@ -101740,7 +101740,6 @@ function coremodelToFlow(cm) {
           id: eid(),
           source: `capability:mcp:${name2}`,
           target: `agent:${aid}`,
-          type: "capabilityAllow",
           className: "gov-edge--allow"
         });
       }
@@ -101753,7 +101752,6 @@ function coremodelToFlow(cm) {
           id: eid(),
           source: `skill:${id2}`,
           target: `agent:${aid}`,
-          type: "skillAllow",
           className: "gov-edge--skill"
         });
       }
@@ -102311,6 +102309,7 @@ function redo(history) {
 // client/editor/store.js
 var GETMODEL_URL2 = "http://127.0.0.1:18795/getmodel";
 var COMMITMODEL_URL2 = "http://127.0.0.1:18795/commitmodel";
+var MIRROR_URL = "http://127.0.0.1:18795/editor/mirror";
 var edgeDefaults = { markerEnd: { type: MarkerType.ArrowClosed, width: 12, height: 12 } };
 var PERSONA_FILES2 = ["AGENTS.md", "IDENTITY.md", "SOUL.md", "USER.md"];
 var uid = (prefix) => `${prefix}-${Math.random().toString(36).slice(2, 8)}`;
@@ -102365,6 +102364,12 @@ var useEditorStore = create2((set3, get3) => ({
         history: emptyHistory(positioned, routedEdges),
         loading: false
       });
+      fetch(MIRROR_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(state)
+      }).catch(() => {
+      });
     } catch (e) {
       set3({ loading: false, error: String(e?.message ?? e) });
     }
@@ -102414,43 +102419,41 @@ var useEditorStore = create2((set3, get3) => ({
     if (type === "capability" && !layers.capability) return null;
     if (type === "skill" && !layers.skill) return null;
     if (type === "cron" && !layers.cron) return null;
-    if (opts?.id && nodes.some((n) => n.id === opts.id)) return null;
+    const rawId = opts?.id ?? uid(type === "capability" ? "mcp" : type);
+    const nodeId = type === "agent" ? `agent:${rawId}` : type === "capability" ? capabilityNodeId(rawId) : type === "skill" ? skillNodeId(rawId) : cronNodeId(rawId);
+    if (nodes.some((n) => n.id === nodeId)) return null;
     let node;
     if (type === "agent") {
-      const id2 = uid("agent");
       node = {
-        id: `agent:${id2}`,
+        id: nodeId,
         type,
         position: { x: 0, y: 0 },
-        data: { id: id2, name: null, model: "deepseek-flash", files: PERSONA_FILES2.map((name2) => ({ name: name2, content: "" })) }
+        data: { id: rawId, name: null, model: "deepseek-flash", files: PERSONA_FILES2.map((name2) => ({ name: name2, content: "" })) }
       };
     } else if (type === "capability") {
-      const name2 = uid("mcp");
       node = {
-        id: capabilityNodeId(name2),
+        id: nodeId,
         type,
         position: { x: 0, y: 0 },
-        data: { name: name2, kind: "mcp", url: null, transport: "streamable-http", command: null, args: [], cwd: null }
+        data: { name: rawId, kind: "mcp", url: null, transport: "streamable-http", command: null, args: [], cwd: null }
       };
     } else if (type === "skill") {
-      const id2 = uid("skill");
       node = {
-        id: skillNodeId(id2),
+        id: nodeId,
         type,
         position: { x: 0, y: 0 },
-        data: { id: id2, name: id2, content: "", description: "" }
+        data: { id: rawId, name: rawId, content: "", description: "" }
       };
     } else {
-      const id2 = uid("cron");
       const agentId = opts?.agentId;
       const siblingCount = agentId ? nodes.filter((n) => n.type === "cron" && n.parentId === agentId).length : 0;
       node = {
-        id: cronNodeId(id2),
+        id: nodeId,
         type,
         position: agentId ? { x: 12, y: 36 + siblingCount * 64 } : { x: 0, y: 0 },
         parentId: agentId ?? void 0,
         extent: agentId ? "parent" : void 0,
-        data: { id: id2, name: "", cronExpr: "* * * * *", message: "", enabled: true }
+        data: { id: rawId, name: "", cronExpr: "* * * * *", message: "", enabled: true }
       };
     }
     const placed = node.parentId ? node : placeNode(nodes, node);
@@ -102637,6 +102640,7 @@ var FlowCanvas = (0, import_react9.forwardRef)(function FlowCanvas2({ onSelectio
         rfRef.current = inst;
       },
       fitView: true,
+      fitViewOptions: { padding: 0.2 },
       children: [
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Background, {}),
         /* @__PURE__ */ (0, import_jsx_runtime4.jsx)(Controls, {})
@@ -102965,6 +102969,239 @@ function PropertyDialog({ node, onClose }) {
   ] });
 }
 
+// client/editor/mcpTranslate.js
+function applyEditToStore(edit) {
+  const st = useEditorStore.getState();
+  const { nodes, edges } = st;
+  const keys = Object.keys(edit ?? {});
+  if (keys.length !== 1) return "\u65E0\u6548\u7F16\u8F91\u547D\u4EE4";
+  const key = keys[0];
+  const v = edit[key] ?? {};
+  const nodeById = (id2) => nodes.find((n) => n.id === id2);
+  const capabilityByName = (name2) => nodes.find((n) => n.type === "capability" && n.data?.name === name2);
+  const resolveNode = (id2) => nodes.find((n) => n.type === "agent" && n.data?.id === id2) ?? nodes.find((n) => n.type === "skill" && n.data?.id === id2) ?? nodes.find((n) => n.type === "capability" && n.data?.name === id2) ?? nodes.find((n) => n.type === "cron" && n.data?.id === id2);
+  switch (key) {
+    case "addAgent": {
+      const id2 = String(v.id ?? "").trim();
+      if (!id2) return "agent id \u4E0D\u80FD\u4E3A\u7A7A";
+      const name2 = String(v.name ?? "").trim();
+      if (!name2) return "agent name \u4E0D\u80FD\u4E3A\u7A7A";
+      if (nodes.some((n) => n.type === "agent" && n.data?.id === id2)) return `agent id \u5DF2\u5B58\u5728\uFF1A${id2}`;
+      const nid = st.addNode("agent", { id: id2 });
+      if (!nid) return "\u65E0\u6CD5\u65B0\u5EFA agent";
+      st.updateNodeData(nid, { name: name2, model: v.model ?? "deepseek-flash", files: v.files ?? [] });
+      return null;
+    }
+    case "addCapability": {
+      const name2 = String(v.name ?? "").trim();
+      if (!name2) return "capability name \u4E0D\u80FD\u4E3A\u7A7A";
+      if (nodes.some((n) => n.type === "capability" && n.data?.name === name2)) return `capability \u5DF2\u5B58\u5728\uFF1A${name2}`;
+      const id2 = st.addNode("capability", { id: name2 });
+      if (!id2) return "capability \u5C42\u672A\u5F00\u542F";
+      st.updateNodeData(id2, {
+        name: name2,
+        url: v.url ?? null,
+        transport: v.transport ?? null,
+        command: v.command ?? null,
+        args: Array.isArray(v.args) ? v.args : [],
+        cwd: v.cwd ?? null
+      });
+      return null;
+    }
+    case "addSkill": {
+      const name2 = String(v.name ?? "").trim();
+      if (!name2) return "skill name \u4E0D\u80FD\u4E3A\u7A7A";
+      if (nodes.some((n) => n.id === skillNodeId(name2))) return `skill \u5DF2\u5B58\u5728\uFF1A${name2}`;
+      const id2 = st.addNode("skill", { id: name2 });
+      if (!id2) return "skill \u5C42\u672A\u5F00\u542F";
+      st.updateNodeData(id2, { content: v.content ?? "" });
+      return null;
+    }
+    case "removeNode": {
+      const id2 = String(v.id ?? "").trim();
+      const node = resolveNode(id2);
+      if (!node) return `\u8282\u70B9\u4E0D\u5B58\u5728\uFF1A${id2}`;
+      st.removeNodes([node.id]);
+      return null;
+    }
+    case "connect": {
+      const source = String(v.source ?? "").trim();
+      const target = String(v.target ?? "").trim();
+      if (source === target) return "source \u4E0E target \u4E0D\u80FD\u76F8\u540C";
+      const srcNode = resolveNode(source);
+      const tgtNode = resolveNode(target);
+      if (!srcNode) return `source \u4E0D\u5B58\u5728\uFF1A${source}`;
+      if (!tgtNode) return `target \u4E0D\u5B58\u5728\uFF1A${target}`;
+      const srcId = srcNode.id;
+      const tgtId = tgtNode.id;
+      const type = edgeTypeFor({ source: srcId, target: tgtId }, nodes);
+      if (!type) return `\u4E0D\u5141\u8BB8\u7684\u8FDE\u63A5\uFF1A${source} \u2192 ${target}`;
+      if (!edgeLayerVisible(type, st.layers)) return `\u56FE\u5C42\u672A\u5F00\u542F\uFF1A${type}`;
+      if (edges.some((e) => e.source === srcId && e.target === tgtId && e.type === type)) return "\u8FB9\u5DF2\u5B58\u5728";
+      st.onConnect({ source: srcId, target: tgtId, sourceHandle: null, targetHandle: null });
+      return null;
+    }
+    case "disconnect": {
+      const source = String(v.source ?? "").trim();
+      const target = String(v.target ?? "").trim();
+      const srcNode = resolveNode(source);
+      const tgtNode = resolveNode(target);
+      if (!srcNode || !tgtNode) return `\u8FB9\u4E0D\u5B58\u5728\uFF1A${source} \u2192 ${target}`;
+      const e = edges.find((x) => x.source === srcNode.id && x.target === tgtNode.id);
+      if (!e) return `\u8FB9\u4E0D\u5B58\u5728\uFF1A${source} \u2192 ${target}`;
+      st.removeEdges([e.id]);
+      return null;
+    }
+    case "setAgentFiles": {
+      const agentId = String(v.agentId ?? "").trim();
+      const node = resolveNode(agentId);
+      if (!node || node.type !== "agent") return `agent \u4E0D\u5B58\u5728\uFF1A${agentId}`;
+      st.updateNodeData(node.id, { files: v.files ?? [] });
+      return null;
+    }
+    case "setSkillContent": {
+      const skillId = String(v.skillId ?? "").trim();
+      const node = resolveNode(skillId);
+      if (!node || node.type !== "skill") return `skill \u4E0D\u5B58\u5728\uFF1A${skillId}`;
+      st.updateNodeData(node.id, { content: v.content ?? "" });
+      return null;
+    }
+    case "setCapabilityUrl": {
+      const name2 = String(v.name ?? "").trim();
+      const p = capabilityByName(name2);
+      if (!p) return `capability \u4E0D\u5B58\u5728\uFF1A${name2}`;
+      const url = String(v.url ?? "").trim();
+      st.updateNodeData(p.id, { url: url || null });
+      return null;
+    }
+    case "renameNode": {
+      const name2 = String(v.name ?? "").trim();
+      if (!name2) return "name \u4E0D\u80FD\u4E3A\u7A7A";
+      const id2 = String(v.id ?? "").trim();
+      const node = resolveNode(id2);
+      if (!node) return `\u8282\u70B9\u4E0D\u5B58\u5728\uFF1A${id2}`;
+      if (node.type === "skill") {
+        if (nodes.some((n) => n.id === skillNodeId(name2))) return `skill \u5DF2\u5B58\u5728\uFF1A${name2}`;
+        st.renameSkill(node.id, name2);
+      } else if (node.type === "capability") {
+        if (nodes.some((n) => n.type === "capability" && n.id !== node.id && n.data?.name === name2)) {
+          return `capability \u5DF2\u5B58\u5728\uFF1A${name2}`;
+        }
+        st.renameCapability(node.id, name2);
+      } else {
+        st.updateNodeData(node.id, { name: name2 });
+      }
+      return null;
+    }
+    case "setNodePosition": {
+      const id2 = String(v.id ?? "").trim();
+      if (!nodeById(id2)) return `\u8282\u70B9\u4E0D\u5B58\u5728\uFF1A${id2}`;
+      st.setNodePosition(id2, Number(v.x), Number(v.y));
+      return null;
+    }
+    case "addCron": {
+      const declarationKey = String(v.declarationKey ?? "").trim();
+      if (!declarationKey) return "cron declarationKey \u4E0D\u80FD\u4E3A\u7A7A";
+      const agentId = String(v.agentId ?? "").trim();
+      if (!agentId) return "cron \u5FC5\u987B\u5F52\u5C5E agent";
+      const agentNode = resolveNode(agentId);
+      if (!agentNode || agentNode.type !== "agent") return `agent \u4E0D\u5B58\u5728\uFF1A${agentId}`;
+      const nid = `cron:${declarationKey}`;
+      if (nodes.some((n) => n.id === nid)) return `cron declarationKey \u5DF2\u5B58\u5728\uFF1A${declarationKey}`;
+      const name2 = (v.name != null ? String(v.name).trim() : "") || declarationKey;
+      const cronExpr = (v.cronExpr != null ? String(v.cronExpr).trim() : "") || "* * * * *";
+      const message = v.message != null ? String(v.message).trim() : "";
+      const enabled = v.enabled != null ? Boolean(v.enabled) : true;
+      const created = st.addNode("cron", { id: declarationKey, agentId: agentNode.id });
+      if (!created) return "cron \u5C42\u672A\u5F00\u542F";
+      st.updateNodeData(nid, { name: name2, cronExpr, message, enabled });
+      return null;
+    }
+    case "setCron": {
+      const declarationKey = String(v.declarationKey ?? "").trim();
+      const nid = `cron:${declarationKey}`;
+      if (!nodes.some((n) => n.id === nid && n.type === "cron")) return `cron \u4E0D\u5B58\u5728\uFF1A${declarationKey}`;
+      const patch = {};
+      if (v.name != null) {
+        const n = String(v.name).trim();
+        if (n) patch.name = n;
+      }
+      if (v.cronExpr != null) {
+        const e = String(v.cronExpr).trim();
+        if (e) patch.cronExpr = e;
+      }
+      if (v.message != null) patch.message = String(v.message);
+      if (v.enabled != null) patch.enabled = Boolean(v.enabled);
+      st.updateNodeData(nid, patch);
+      return null;
+    }
+    case "addAgentSkill": {
+      const agentId = String(v.agentId ?? "").trim();
+      const node = resolveNode(agentId);
+      if (!node || node.type !== "agent") return `agent \u4E0D\u5B58\u5728\uFF1A${agentId}`;
+      const name2 = String(v.name ?? "").trim();
+      if (!name2) return "skill name \u4E0D\u80FD\u4E3A\u7A7A";
+      const content = String(v.content ?? "").trim();
+      if (!content) return "skill content \u4E0D\u80FD\u4E3A\u7A7A";
+      const skills = node.data?.skills ?? [];
+      if (skills.some((s) => s.name === name2)) return `agent skill \u5DF2\u5B58\u5728\uFF1A${name2}`;
+      st.updateNodeData(node.id, { skills: [...skills, { name: name2, content }] });
+      return null;
+    }
+    case "removeAgentSkill": {
+      const agentId = String(v.agentId ?? "").trim();
+      const node = resolveNode(agentId);
+      if (!node || node.type !== "agent") return `agent \u4E0D\u5B58\u5728\uFF1A${agentId}`;
+      const name2 = String(v.name ?? "").trim();
+      const skills = node.data?.skills ?? [];
+      st.updateNodeData(node.id, { skills: skills.filter((s) => s.name !== name2) });
+      return null;
+    }
+    default:
+      return `\u672A\u77E5\u7F16\u8F91\u547D\u4EE4\uFF1A${key}`;
+  }
+}
+
+// client/editor/mcp.js
+var MCP_BASE = "http://127.0.0.1:18795";
+function postJson(path, body) {
+  return fetch(`${MCP_BASE}${path}`, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  }).catch(() => {
+  });
+}
+function deriveSnapshot() {
+  const { nodes, edges, coremodel } = useEditorStore.getState();
+  return flowToCoremodel(nodes, edges, coremodel ?? {});
+}
+function startEditorMcpSync() {
+  const es = new EventSource(`${MCP_BASE}/editor/events`);
+  es.onmessage = (ev) => {
+    try {
+      const { type, commandId, edit } = JSON.parse(ev.data);
+      if (type !== "edit") return;
+      const err = applyEditToStore(edit);
+      if (err) postJson("/editor/complete", { commandId, error: err });
+      else postJson("/editor/complete", { commandId, snapshot: deriveSnapshot() });
+    } catch (e) {
+      console.error("[dg-editor-mcp] SSE \u5904\u7406\u5931\u8D25:", e?.message ?? e);
+    }
+  };
+  let timer2 = null;
+  const unsub = useEditorStore.subscribe((s) => {
+    if (!s.coremodel) return;
+    if (timer2) clearTimeout(timer2);
+    timer2 = setTimeout(() => postJson("/editor/mirror", deriveSnapshot()), 300);
+  });
+  return () => {
+    es.close();
+    unsub();
+    if (timer2) clearTimeout(timer2);
+  };
+}
+
 // client/editor/DgEditor.jsx
 var import_jsx_runtime7 = require("react/jsx-runtime");
 var LAYER_ITEMS = [
@@ -103001,6 +103238,10 @@ function DgEditor({ onClose }) {
   (0, import_react13.useEffect)(() => {
     load();
   }, [load]);
+  (0, import_react13.useEffect)(() => {
+    const stop = startEditorMcpSync();
+    return stop;
+  }, []);
   const selected2 = nodes.find((n) => n.id === selectedId) ?? null;
   const doCommit = async () => {
     setCommitting(true);
@@ -103092,7 +103333,7 @@ function DgEditor({ onClose }) {
 }
 
 // client/editor/editor.css
-var editor_default = "/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1Azinc \u6697\u8272\u4E3B\u9898\u3002 */\n.cme-flow { width: 100%; height: 100%; }\n.cme-flow .react-flow { background: #18181b; }\n.cme-flow .react-flow__background { color: #2d2d33; }\n.cme-flow .react-flow__controls { background: #18181b; border: 1px solid #3f3f46; box-shadow: none; border-radius: 8px; overflow: hidden; }\n.cme-flow .react-flow__controls button { background: #27272a; color: #d4d4d8; border-bottom: 1px solid #3f3f46; }\n.cme-flow .react-flow__controls button:hover { background: #3f3f46; }\n\n.cme-node {\n  min-width: 140px; max-width: 260px; padding: 7px 12px; border-radius: 9px;\n  border: 1px solid #3f3f46; background: #27272a; color: #e4e4e7; font-size: 12px;\n  box-shadow: 0 2px 8px rgba(0,0,0,.45);\n}\n.cme-node--agent { border-color: #60a5fa; }\n.cme-node--capability { border-color: #fbbf24; }\n.cme-node--skill { border-color: #34d399; }\n.cme-node--cron { border-color: #a78bfa; }\n.cme-node.is-selected { border-color: #fff; }\n.cme-node__head { display: flex; align-items: center; gap: 7px; }\n.cme-node__icon { flex: none; }\n.cme-node__title { font-weight: 500; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node__sub { font-size: 10px; color: #a1a1aa; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node--group { padding: 0; }\n\n.cme-port { width: 8px; height: 8px; border-radius: 50%; border: none; background: #71717a; }\n\n.cme-edge-del {\n  width: 18px; height: 18px; border: 1px solid #52525b; border-radius: 50%;\n  background: #27272a; color: #f87171; font-size: 12px; line-height: 1; cursor: pointer;\n  transition: opacity .1s;\n}\n\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; }\n.cme-dialog {\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: #18181b; border: 1px solid #3f3f46;\n  border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; overflow: hidden;\n}\n.cme-dialog--main { width: min(1100px, 96vw); height: min(760px, 92vh); }\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\n.cme-modal-title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: 6px; background: #27272a; color: #a1a1aa; cursor: pointer; }\n.cme-modal-close:hover { background: #3f3f46; color: #e4e4e7; }\n.cme-modal-actions { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #3f3f46; }\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 12px; cursor: pointer; }\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\n\n.cme-editor { flex: 1; display: flex; min-height: 0; }\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid #3f3f46; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; }\n\n.cme-panel { background: #1c1c1f; border: 1px solid #3f3f46; border-radius: 9px; padding: 10px; }\n.cme-panel__title { font-size: 11px; font-weight: 600; color: #a1a1aa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\n.cme-panel__subtitle { font-size: 11px; color: #a1a1aa; margin: 6px 0 2px; }\n\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\n.cme-field > span { font-size: 11px; color: #a1a1aa; }\n.cme-field input, .cme-field textarea, .cme-field select {\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-field textarea { resize: vertical; min-height: 56px; }\n.cme-check { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #d4d4d8; }\n.cme-check--inline { display: inline-flex; }\n\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\n.cme-add__item {\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid #3f3f46;\n  border-radius: 7px; background: #27272a; color: #e4e4e7; font-size: 12px; cursor: pointer;\n}\n.cme-add__item:hover { background: #3f3f46; }\n.cme-add__icon { flex: none; }\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\n\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: 7px; background: transparent; color: #d4d4d8; font-size: 12px; cursor: pointer; width: 100%; }\n.cme-layer:hover { background: #27272a; }\n.cme-layer.is-off { color: #71717a; }\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\n.cme-layer__dot--agent { background: #60a5fa; }\n.cme-layer__dot--capability { background: #fbbf24; }\n.cme-layer__dot--skill { background: #34d399; }\n.cme-layer__dot--cron { background: #a78bfa; }\n.cme-layer__dot--delegation { background: #71717a; }\n.cme-layer__name { flex: 1; text-align: left; }\n.cme-layer__toggle { flex: none; font-size: 11px; }\n\n.cme-canvasbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #3f3f46; background: #1c1c1f; }\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; cursor: pointer; font-size: 13px; }\n.cme-toolbtn:hover { background: #3f3f46; }\n.cme-layout-select { background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #d4d4d8; font-size: 12px; padding: 5px 8px; }\n\n.cme-property-dialog { width: min(560px, 94vw); height: min(640px, 90vh); }\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\n.cme-property-head__icon { font-size: 16px; }\n.cme-property-head__title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\n.cme-badge { font-size: 11px; color: #a1a1aa; background: #27272a; border: 1px solid #3f3f46; border-radius: 5px; padding: 2px 7px; }\n.cme-property-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\n.cme-property-row__label { width: 90px; flex: none; font-size: 12px; color: #a1a1aa; padding-top: 6px; }\n.cme-property-row__control { flex: 1; }\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-property-row__control textarea { resize: vertical; }\n\n.cme-section-title { font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\n.cme-tab { padding: 5px 10px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; font-size: 12px; cursor: pointer; }\n.cme-tab.is-active { background: #3f3f46; color: #fff; }\n.cme-tab-panel textarea { width: 100%; min-height: 180px; background: #111113; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7; font-size: 12px; padding: 8px; font-family: monospace; }\n\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\n.cme-spinner { width: 16px; height: 16px; border: 2px solid #3f3f46; border-top-color: #60a5fa; border-radius: 50%; animation: cme-spin .8s linear infinite; }\n@keyframes cme-spin { to { transform: rotate(360deg); } }\n.cme-muted { color: #a1a1aa; }\n.cme-small { font-size: 11px; }\n.cme-err { padding: 16px; color: #f87171; }\n";
+var editor_default = "/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1Azinc \u6697\u8272\u4E3B\u9898\u3002 */\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: #18181b; }\r\n.cme-flow .react-flow__background { color: #2d2d33; }\r\n.cme-flow .react-flow__controls { background: #18181b; border: 1px solid #3f3f46; box-shadow: none; border-radius: 8px; overflow: hidden; }\r\n.cme-flow .react-flow__controls button { background: #27272a; color: #d4d4d8; border-bottom: 1px solid #3f3f46; }\r\n.cme-flow .react-flow__controls button:hover { background: #3f3f46; }\r\n\r\n.cme-node {\r\n  min-width: 140px; max-width: 260px; padding: 7px 12px; border-radius: 9px;\r\n  border: 1px solid #3f3f46; background: #27272a; color: #e4e4e7; font-size: 12px;\r\n  box-shadow: 0 2px 8px rgba(0,0,0,.45);\r\n}\r\n.cme-node--agent { border-color: #60a5fa; }\r\n.cme-node--capability { border-color: #fbbf24; }\r\n.cme-node--skill { border-color: #34d399; }\r\n.cme-node--cron { border-color: #a78bfa; }\r\n.cme-node.is-selected { border-color: #fff; }\r\n.cme-node__head { display: flex; align-items: center; gap: 7px; }\r\n.cme-node__icon { flex: none; }\r\n.cme-node__title { font-weight: 500; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 10px; color: #a1a1aa; margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { padding: 0; }\r\n\r\n.cme-port { width: 8px; height: 8px; border-radius: 50%; border: none; background: #71717a; }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid #52525b; border-radius: 50%;\r\n  background: #27272a; color: #f87171; font-size: 12px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.55); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: #18181b; border: 1px solid #3f3f46;\r\n  border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.6); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\r\n.cme-modal-title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\r\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: 6px; background: #27272a; color: #a1a1aa; cursor: pointer; }\r\n.cme-modal-close:hover { background: #3f3f46; color: #e4e4e7; }\r\n.cme-modal-actions { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid #3f3f46; }\r\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: 7px; background: #2563eb; color: #fff; font-size: 12px; cursor: pointer; }\r\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid #3f3f46; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; }\r\n\r\n.cme-panel { background: #1c1c1f; border: 1px solid #3f3f46; border-radius: 9px; padding: 10px; }\r\n.cme-panel__title { font-size: 11px; font-weight: 600; color: #a1a1aa; margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 11px; color: #a1a1aa; margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 11px; color: #a1a1aa; }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\r\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; }\r\n.cme-check { display: flex; align-items: center; gap: 7px; font-size: 12px; color: #d4d4d8; }\r\n.cme-check--inline { display: inline-flex; }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid #3f3f46;\r\n  border-radius: 7px; background: #27272a; color: #e4e4e7; font-size: 12px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: #3f3f46; }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: 7px; background: transparent; color: #d4d4d8; font-size: 12px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: #27272a; }\r\n.cme-layer.is-off { color: #71717a; }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: #60a5fa; }\r\n.cme-layer__dot--capability { background: #fbbf24; }\r\n.cme-layer__dot--skill { background: #34d399; }\r\n.cme-layer__dot--cron { background: #a78bfa; }\r\n.cme-layer__dot--delegation { background: #71717a; }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 11px; }\r\n\r\n.cme-canvasbar { display: flex; align-items: center; gap: 6px; padding: 8px 12px; border-bottom: 1px solid #3f3f46; background: #1c1c1f; }\r\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; cursor: pointer; font-size: 13px; }\r\n.cme-toolbtn:hover { background: #3f3f46; }\r\n.cme-layout-select { background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #d4d4d8; font-size: 12px; padding: 5px 8px; }\r\n\r\n.cme-property-dialog { width: min(560px, 94vw); height: min(640px, 90vh); }\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid #3f3f46; }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 14px; font-weight: 600; color: #f4f4f5; flex: 1; }\r\n.cme-badge { font-size: 11px; color: #a1a1aa; background: #27272a; border: 1px solid #3f3f46; border-radius: 5px; padding: 2px 7px; }\r\n.cme-property-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 12px; color: #a1a1aa; padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: #27272a; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7;\r\n  font-size: 12px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; }\r\n\r\n.cme-section-title { font-size: 11px; font-weight: 600; color: #a1a1aa; text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { padding: 5px 10px; border: 1px solid #3f3f46; border-radius: 6px; background: #27272a; color: #d4d4d8; font-size: 12px; cursor: pointer; }\r\n.cme-tab.is-active { background: #3f3f46; color: #fff; }\r\n.cme-tab-panel textarea { width: 100%; min-height: 180px; background: #111113; border: 1px solid #3f3f46; border-radius: 6px; color: #e4e4e7; font-size: 12px; padding: 8px; font-family: monospace; }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid #3f3f46; border-top-color: #60a5fa; border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: #a1a1aa; }\r\n.cme-small { font-size: 11px; }\r\n.cme-err { padding: 16px; color: #f87171; }\r\n";
 
 // client/GovernanceFlow.jsx
 var elk2 = new import_elk_bundled2.default();

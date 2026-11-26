@@ -4,6 +4,7 @@ import { FlowCanvas } from './FlowCanvas.jsx';
 import { PropertyPanel } from './panels.jsx';
 import { PropertyDialog } from './PropertyDialog.jsx';
 import { useEditorStore } from './store.js';
+import { startEditorMcpSync } from './mcp.js';
 
 const LAYER_ITEMS = [
   { layer: 'agent', label: 'Agent' },
@@ -41,6 +42,12 @@ export function DgEditor({ onClose }) {
   const toggleLayer = useEditorStore((s) => s.toggleLayer);
 
   useEffect(() => { load(); }, [load]);
+
+  // 启动 editor MCP 同步（SSE 收 edit 命令 + store 变化 debounce 回写 mirror）。
+  useEffect(() => {
+    const stop = startEditorMcpSync();
+    return stop;
+  }, []);
 
   const selected = nodes.find((n) => n.id === selectedId) ?? null;
 

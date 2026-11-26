@@ -7,10 +7,11 @@ import {
 } from './storage.js'
 
 export class Controller {
-  constructor(storage, context, batch) {
+  constructor(storage, context, batch, editorMcp) {
     this.storage = storage
     this.context = context
     this.batch = batch
+    this.editorMcp = editorMcp
   }
 
   // 起 HTTP server 并监听。ctx 只用于生命周期（卸载时关 server）+ 日志。
@@ -119,6 +120,11 @@ export class Controller {
     if (pathname === '/commitmodel') {
       if (method === 'POST') return this.send(res, 200, await this.commitmodel(await this.readJson(req)))
     }
+
+    // editor MCP 前端同步（复用 18795）：SSE 收 edit 命令 + mirror 回写 + 回执。
+    if (pathname === '/editor/events' && method === 'GET') return this.editorMcp.attachSse(req, res)
+    if (pathname === '/editor/mirror' && method === 'POST') return this.send(res, 200, this.editorMcp.setMirrorFromJson(await this.readJson(req)))
+    if (pathname === '/editor/complete' && method === 'POST') return this.send(res, 200, this.editorMcp.completeFromJson(await this.readJson(req)))
 
     if (pathname === '/sidebar-visibility') {
       if (method === 'GET') return this.send(res, 200, this.getSidebarVisible())
