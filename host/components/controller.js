@@ -139,9 +139,10 @@ export class Controller {
       if (method === 'PUT') return this.send(res, 200, await this.setAgentTools(id, await this.readJson(req)))
     }
     m = pathname.match(/^\/agents\/([^/]+)\/sessions$/)
-    if (m && method === 'POST') {
+    if (m) {
       const id = decodeURIComponent(m[1])
-      return this.send(res, 201, await this.openSession(id))
+      if (method === 'GET') return this.send(res, 200, await this.context.listAgentSessions(id))
+      if (method === 'POST') return this.send(res, 201, await this.openSession(id))
     }
     m = pathname.match(/^\/agents\/([^/]+)\/files\/(.+)$/)
     if (m) {

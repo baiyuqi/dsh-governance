@@ -69,7 +69,14 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
 }
 
 export function apply(ctx) {
-  const pluginPage = installGovPage(ctx, { renderPanel: () => h(GovernanceFlow) });
+  // uiWorkspace.openSession 跳转到 dsh 正常会话窗口（双击 agent → 列 session → 点 session 跳转）。
+  let uiWorkspace = null;
+  if (typeof ctx.inject === 'function') {
+    ctx.inject(['uiWorkspace'], (c) => { uiWorkspace = c?.uiWorkspace ?? null; });
+  }
+  const openSession = (sessionId) => { uiWorkspace?.openSession?.(sessionId); };
+  const renderPanel = () => h(GovernanceFlow, { openSession });
+  const pluginPage = installGovPage(ctx, { renderPanel });
 
   // host 拓扑变化事件 → window 事件 → GovernanceFlow 刷新（事件推送，替代轮询）。
   ctx.on('dsh-governance:topology-changed', () => {

@@ -143,9 +143,11 @@ export class ContextService {
   }
 
   // 用 preset 创建 agent 实例（编程式 create 持有 handle）。不指定 cwd，保持 dsh 原始语义。
+  // meta.agentPreset 写进 session header，持久化后 listAgentSessions 才能按 preset 归属过滤。
   async createSession(id, sid, info) {
     return this.ctx.agents.create({
       sessionId: sid,
+      meta: { agentPreset: id },
       agentOptions: { provider: 'deepseek-account', model: info.model },
       setup: async (agentCtx) => {
         await this.ctx.agentPresets.mount(agentCtx, id)
@@ -305,6 +307,33 @@ export class ContextService {
   async listAgentFiles(id) {
     const files = this.storage.provisionStore.get(id) ?? {}
     return { id, files: Object.keys(files).map((name) => ({ name, path: name })) }
+  }
+
+  // 列某 agent 的所有 session，供 UI 单击 agent 跳转到 dsh 会话窗口。
+  // 归属判断：内存 sessionAgent（实时准确）优先，其次 header.agentPreset（持久化）。
+  async listAgentSessions(agentId) {
+    const sessions = await this.ctx.sessionQuery.listSessions()
+    const out = []
+    for (const s of sessions) {
+      const sid = s.header.id
+      const owner = this.storage.sessionAgent.get(sid) ?? s.header?.agentPreset ?? null
+      if (owner !== agentId) continue
+      let title
+      try {
+        title = (await this.ctx.sessionQuery.readTitle(sid))?.title
+      } catch {
+        title = undefined
+      }
+      out.push({
+        id: sid,
+        createdAt: s.header.createdAt ?? null,
+        live: s.live,
+        persisted: s.persisted,
+        title: title ?? null,
+      })
+    }
+    out.sort((a, b) => (b.createdAt ?? 0) - (a.createdAt ?? 0))
+    return { agentId, sessions: out }
   }
 
   async debugSessions() {

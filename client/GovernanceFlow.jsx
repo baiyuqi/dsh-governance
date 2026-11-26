@@ -9,9 +9,11 @@ import ELK from 'elkjs/lib/elk.bundled.js';
 const elk = new ELK();
 const h = React.createElement;
 const TOPOLOGY_URL = 'http://127.0.0.1:18795/topology';
+const AGENT_SESSIONS_URL = (id) => `http://127.0.0.1:18795/agents/${encodeURIComponent(id)}/sessions`;
 
 const govCss = `
 .gov-flow {
+  position: relative;
   width: 100%;
   height: 100%;
   --gov-agent: #60a5fa;
@@ -46,6 +48,32 @@ const govCss = `
 .gov-flow .react-flow__edge.gov-edge--allow .react-flow__edge-path { stroke: #52525b; stroke-dasharray: 5 4; }
 .gov-flow .react-flow__arrowhead path, .gov-flow .react-flow__arrowhead polyline { stroke: #71717a; fill: #71717a; }
 .gov-page { width: 100%; height: 100%; }
+.gov-sessions {
+  position: absolute; top: 12px; right: 12px; bottom: 12px; width: 280px;
+  display: flex; flex-direction: column;
+  background: #18181b; border: 1px solid #3f3f46; border-radius: 10px;
+  box-shadow: 0 8px 30px rgba(0,0,0,.5); overflow: hidden; z-index: 5;
+}
+.gov-sessions__head {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 12px; border-bottom: 1px solid #3f3f46;
+}
+.gov-sessions__title { font-size: 12px; font-weight: 600; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-sessions__close {
+  flex: none; width: 22px; height: 22px; border: none; border-radius: 6px;
+  background: #27272a; color: #a1a1aa; font-size: 14px; line-height: 1; cursor: pointer;
+}
+.gov-sessions__close:hover { background: #3f3f46; color: #e4e4e7; }
+.gov-sessions__msg { padding: 14px 12px; font-size: 12px; color: #a1a1aa; }
+.gov-sessions__msg--err { color: #f87171; }
+.gov-sessions__list { flex: 1; overflow-y: auto; padding: 6px; }
+.gov-session {
+  display: block; width: 100%; text-align: left; padding: 8px 10px; margin-bottom: 4px;
+  border: 1px solid #27272a; border-radius: 8px; background: #27272a; cursor: pointer;
+}
+.gov-session:hover { border-color: #52525b; background: #303036; }
+.gov-session__title { display: block; font-size: 12px; color: #e4e4e7; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-session__time { display: block; font-size: 10px; color: #71717a; margin-top: 3px; }
 `;
 
 function AgentNode({ data }) {
@@ -93,10 +121,14 @@ async function layout(nodes, edges) {
   return { nodes: positioned, edges };
 }
 
-export function GovernanceFlow() {
+export function GovernanceFlow({ openSession }) {
   const [nodes, setNodes] = useState([]);
   const [edges, setEdges] = useState([]);
   const [error, setError] = useState(null);
+  const [selectedAgent, setSelectedAgent] = useState(null);
+  const [sessions, setSessions] = useState([]);
+  const [sessionsLoading, setSessionsLoading] = useState(false);
+  const [sessionsError, setSessionsError] = useState(null);
 
   // 注入 React Flow 自带样式 + 本画布样式。
   useEffect(() => {
@@ -138,6 +170,30 @@ export function GovernanceFlow() {
     }
   }, []);
 
+  // 单击 agent 节点 → 拉该 agent 的所有 session，右侧面板列出。
+  const openSessions = useCallback(async (agentId) => {
+    setSelectedAgent(agentId);
+    setSessions([]);
+    setSessionsLoading(true);
+    setSessionsError(null);
+    try {
+      const resp = await fetch(AGENT_SESSIONS_URL(agentId));
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      setSessions(data.sessions ?? []);
+    } catch (e) {
+      setSessionsError(String(e?.message ?? e));
+    } finally {
+      setSessionsLoading(false);
+    }
+  }, []);
+
+  const onNodeClick = useCallback((_event, node) => {
+    if (node.type !== 'agent') return;
+    const agentId = node.data?.label ?? node.id.replace(/^agent:/, '');
+    openSessions(agentId);
+  }, [openSessions]);
+
   useEffect(() => {
     load();
     const onChanged = () => load();
@@ -158,10 +214,30 @@ export function GovernanceFlow() {
   return h('div', { className: 'gov-flow' },
     h(ReactFlow, {
       nodes, edges, nodeTypes, fitView: true,
+      onNodeClick,
       defaultEdgeOptions: { markerEnd: { type: MarkerType.ArrowClosed, width: 12, height: 12 } },
     },
       h(Background, { variant: 'dots', gap: 20, size: 1 }),
       h(Controls),
+    ),
+    selectedAgent && h('div', { className: 'gov-sessions' },
+      h('div', { className: 'gov-sessions__head' },
+        h('span', { className: 'gov-sessions__title' }, `${selectedAgent} 的会话`),
+        h('button', { className: 'gov-sessions__close', onClick: () => setSelectedAgent(null) }, '×'),
+      ),
+      sessionsLoading && h('div', { className: 'gov-sessions__msg' }, '加载中…'),
+      sessionsError && h('div', { className: 'gov-sessions__msg gov-sessions__msg--err' }, sessionsError),
+      !sessionsLoading && !sessionsError && sessions.length === 0 && h('div', { className: 'gov-sessions__msg' }, '无会话'),
+      h('div', { className: 'gov-sessions__list' },
+        sessions.map((s) => h('button', {
+          key: s.id,
+          className: 'gov-session',
+          onClick: () => openSession?.(s.id),
+        },
+          h('span', { className: 'gov-session__title' }, s.title ?? s.id),
+          h('span', { className: 'gov-session__time' }, s.createdAt ? new Date(s.createdAt).toLocaleString() : ''),
+        )),
+      ),
     ),
   );
 }
