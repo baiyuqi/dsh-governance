@@ -78,7 +78,10 @@ export class ContextService {
         this.setDshIm(dshImCtx.dshIm)
       })
     }
-    this.restorePromise = this.restorePresets() // 重启后重新挂 mcp-client + 重新注册 preset + 初始化可见性
+    // 启动时恢复失败只日志，不阻断插件；commit 路径（construct 里再次调 restorePresets）才会把错误抛给前端。
+    this.restorePromise = this.restorePresets().catch((e) => {
+      console.error('[dsh-governance] 启动恢复 preset 失败:', e?.message ?? e)
+    })
   }
 
   // dsh-im Service 就绪后填充（index.js 里 ctx.inject(['dshIm'], ...) 回调）。
@@ -99,14 +102,22 @@ export class ContextService {
         console.error(`[dsh-governance] 恢复 mcp ${name} 失败:`, e?.message ?? e)
       }
     }))
+    const errors = []
     for (const id of Object.keys(this.storage.agentList)) {
       try {
         await this.registerPreset(id)
       } catch (e) {
-        console.error(`[dsh-governance] 恢复 preset ${id} 失败:`, e?.message ?? e)
+        const msg = e?.message ?? e
+        console.error(`[dsh-governance] 恢复 preset ${id} 失败:`, msg)
+        errors.push(`${id}: ${msg}`)
       }
       if (!this.storage.visibility.has(id)) this.storage.visibility.set(id, { mcp: [], skills: [], tools: [] })
     }
+    // 程序化 register 不触发 dsh 远端 preset roster 的同步，commit 后下拉会漏；
+    // 注册完手动 emit tools/change 通知 dsh 重拉 roster。
+    this.emitToolsChange()
+    // 有 broken preset 就抛出，让 commit 返回错误给前端，别静默吞掉。
+    if (errors.length) throw new Error(`preset 恢复失败: ${errors.join('; ')}`)
   }
 
   // 挂 mcp-client（ctx.plugin 程序化，不写 cordis.patch.yml）。返回 fiber（可能是 Promise）。
@@ -135,6 +146,11 @@ export class ContextService {
       plugins: presetPlugins(id, this.storage.delegation, skills, persona),
     })
     this.storage.presetDisposers.set(id, disposer)
+    // dsh 的 register 激活失败只标记 broken 不抛错，会静默吞掉（下拉看不到、日志也不报）；
+    // 这里主动查 broken 并抛出，让调用方（restorePresets）打印出真实原因。
+    const list = await this.ctx.agentPresets.list().catch(() => [])
+    const mine = list.find((p) => p.id === id)
+    if (mine?.broken) throw new Error(`preset ${id} 激活失败: ${mine.broken}`)
   }
 
   // 用 preset 创建 agent 实例（编程式 create 持有 handle）。不指定 cwd，保持 dsh 原始语义。
@@ -378,6 +394,11 @@ export class ContextService {
   // 拓扑变化时 emit 事件，client 订阅后实时刷新（替代轮询）。
   emitTopology() {
     try { this.ctx?.emit?.('dsh-governance:topology-changed', {}) } catch { /* noop */ }
+  }
+
+  // 通知 dsh 重拉 preset roster（程序化 register 不自动同步，commit 后下拉会漏新 preset）。
+  emitToolsChange() {
+    try { this.ctx?.emit?.('tools/change') } catch { /* noop */ }
   }
 
   // debug：subagents provider / 全局 subagent 类工具名。

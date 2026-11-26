@@ -156,15 +156,12 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
   const loading = useDgStore((s) => s.loading);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
-  const commit = useDgStore((s) => s.commit);
 
   const [laidNodes, setLaidNodes] = useState([]);
   const [selectedAgent, setSelectedAgent] = useState(null);
   const [sessions, setSessions] = useState([]);
   const [sessionsLoading, setSessionsLoading] = useState(false);
   const [sessionsError, setSessionsError] = useState(null);
-  const [committing, setCommitting] = useState(false);
-  const [commitMsg, setCommitMsg] = useState(null);
   const [editing, setEditing] = useState(false);
 
   // 注入 React Flow 自带样式 + 本画布样式。
@@ -211,19 +208,6 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     openSessions(agentId);
   }, [openSessions]);
 
-  const doCommit = useCallback(async () => {
-    setCommitting(true);
-    setCommitMsg(null);
-    try {
-      await commit();
-      setCommitMsg('已提交并恢复');
-    } catch (e) {
-      setCommitMsg(`提交失败：${e?.message ?? e}`);
-    } finally {
-      setCommitting(false);
-    }
-  }, [commit]);
-
   useEffect(() => {
     load();
     const onChanged = () => load();
@@ -257,9 +241,6 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     ),
     h('div', { className: 'gov-commit' },
       h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, '编辑'),
-      h('button', { className: 'gov-commit__btn', onClick: doCommit, disabled: committing },
-        committing ? '提交中…' : '提交'),
-      commitMsg && h('span', { className: 'gov-commit__msg' }, commitMsg),
     ),
     selectedAgent && h('div', { className: 'gov-sessions' },
       h('div', { className: 'gov-sessions__head' },

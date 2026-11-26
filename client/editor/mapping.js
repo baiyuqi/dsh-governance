@@ -37,7 +37,7 @@ export function coremodelToFlow(state) {
       position: { x: 0, y: 0 },
       data: {
         id,
-        name: extractName(provision['AGENTS.md']) ?? id,
+        name: info?.name || extractName(provision['AGENTS.md']) || id,
         model: info?.model ?? null,
         files,
         skills,
@@ -124,7 +124,7 @@ export function flowToCoremodel(nodes, edges, base = {}) {
     if (n.type !== 'agent') continue;
     const d = n.data ?? {};
     const id = d.id ?? n.id.slice('agent:'.length);
-    agents[id] = { model: d.model ?? null };
+    agents[id] = { name: d.name?.trim() || null, model: d.model ?? null };
     const files = {};
     for (const f of d.files ?? []) {
       if (f?.name && f.content?.trim()) files[f.name] = f.content;

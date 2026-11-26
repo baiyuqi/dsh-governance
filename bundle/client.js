@@ -101708,7 +101708,7 @@ function coremodelToFlow(cm) {
       id: `agent:${id2}`,
       type: "agent",
       position: { x: 0, y: 0 },
-      data: { label: extractName(cm.provision?.[id2]?.["AGENTS.md"]) ?? id2, model: info?.model ?? null }
+      data: { label: info?.name || extractName(cm.provision?.[id2]?.["AGENTS.md"]) || id2, model: info?.model ?? null }
     });
   }
   for (const name2 of Object.keys(cm.mcps ?? {})) {
@@ -101940,7 +101940,7 @@ function coremodelToFlow2(state) {
       position: { x: 0, y: 0 },
       data: {
         id: id2,
-        name: extractName2(provision["AGENTS.md"]) ?? id2,
+        name: info?.name || extractName2(provision["AGENTS.md"]) || id2,
         model: info?.model ?? null,
         files,
         skills
@@ -102023,7 +102023,7 @@ function flowToCoremodel(nodes, edges, base = {}) {
     if (n.type !== "agent") continue;
     const d = n.data ?? {};
     const id2 = d.id ?? n.id.slice("agent:".length);
-    agents[id2] = { model: d.model ?? null };
+    agents[id2] = { name: d.name?.trim() || null, model: d.model ?? null };
     const files = {};
     for (const f of d.files ?? []) {
       if (f?.name && f.content?.trim()) files[f.name] = f.content;
@@ -102374,7 +102374,8 @@ var useEditorStore = create2((set3, get3) => ({
       set3({ loading: false, error: String(e?.message ?? e) });
     }
   },
-  // 提交：flowToCoremodel 生成完整 state → commitmodel（reset → 存 → construct）→ 刷新。
+  // 提交：flowToCoremodel 生成完整 state → commitmodel（reset → 存 → construct）。
+  // 不重新 load（load 会重跑 ELK 布局导致画布跳变），只回写 coremodel 引用。
   async commitModel() {
     const { nodes, edges, coremodel } = get3();
     const cm = flowToCoremodel(nodes, edges, coremodel ?? {});
@@ -102384,7 +102385,7 @@ var useEditorStore = create2((set3, get3) => ({
       body: JSON.stringify(cm)
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    await get3().load();
+    set3({ coremodel: cm });
   },
   onNodesChange(changes) {
     const current = get3().nodes;
@@ -103552,14 +103553,11 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
   const loading = useDgStore((s) => s.loading);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
-  const commit2 = useDgStore((s) => s.commit);
   const [laidNodes, setLaidNodes] = (0, import_react14.useState)([]);
   const [selectedAgent, setSelectedAgent] = (0, import_react14.useState)(null);
   const [sessions, setSessions] = (0, import_react14.useState)([]);
   const [sessionsLoading, setSessionsLoading] = (0, import_react14.useState)(false);
   const [sessionsError, setSessionsError] = (0, import_react14.useState)(null);
-  const [committing, setCommitting] = (0, import_react14.useState)(false);
-  const [commitMsg, setCommitMsg] = (0, import_react14.useState)(null);
   const [editing, setEditing] = (0, import_react14.useState)(false);
   (0, import_react14.useEffect)(() => {
     for (const [id2, css] of [["dsh-gov-flow", style_default], ["dsh-gov-theme", govCss], ["dsh-gov-editor", editor_default]]) {
@@ -103600,18 +103598,6 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     const agentId = node.id.replace(/^agent:/, "");
     openSessions(agentId);
   }, [openSessions]);
-  const doCommit = (0, import_react14.useCallback)(async () => {
-    setCommitting(true);
-    setCommitMsg(null);
-    try {
-      await commit2();
-      setCommitMsg("\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D");
-    } catch (e) {
-      setCommitMsg(`\u63D0\u4EA4\u5931\u8D25\uFF1A${e?.message ?? e}`);
-    } finally {
-      setCommitting(false);
-    }
-  }, [commit2]);
   (0, import_react14.useEffect)(() => {
     load();
     const onChanged = () => load();
@@ -103655,13 +103641,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     h(
       "div",
       { className: "gov-commit" },
-      h("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, "\u7F16\u8F91"),
-      h(
-        "button",
-        { className: "gov-commit__btn", onClick: doCommit, disabled: committing },
-        committing ? "\u63D0\u4EA4\u4E2D\u2026" : "\u63D0\u4EA4"
-      ),
-      commitMsg && h("span", { className: "gov-commit__msg" }, commitMsg)
+      h("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, "\u7F16\u8F91")
     ),
     selectedAgent && h(
       "div",

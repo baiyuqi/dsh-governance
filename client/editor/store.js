@@ -99,7 +99,8 @@ export const useEditorStore = create((set, get) => ({
     }
   },
 
-  // 提交：flowToCoremodel 生成完整 state → commitmodel（reset → 存 → construct）→ 刷新。
+  // 提交：flowToCoremodel 生成完整 state → commitmodel（reset → 存 → construct）。
+  // 不重新 load（load 会重跑 ELK 布局导致画布跳变），只回写 coremodel 引用。
   async commitModel() {
     const { nodes, edges, coremodel } = get();
     const cm = flowToCoremodel(nodes, edges, coremodel ?? {});
@@ -109,7 +110,7 @@ export const useEditorStore = create((set, get) => ({
       body: JSON.stringify(cm),
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-    await get().load();
+    set({ coremodel: cm });
   },
 
   onNodesChange(changes) {

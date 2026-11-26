@@ -18,7 +18,7 @@ export function coremodelToFlow(cm) {
   for (const [id, info] of Object.entries(cm.agents ?? {})) {
     nodes.push({
       id: `agent:${id}`, type: 'agent', position: { x: 0, y: 0 },
-      data: { label: extractName(cm.provision?.[id]?.['AGENTS.md']) ?? id, model: info?.model ?? null },
+      data: { label: info?.name || extractName(cm.provision?.[id]?.['AGENTS.md']) || id, model: info?.model ?? null },
     });
   }
   for (const name of Object.keys(cm.mcps ?? {})) {

@@ -8,10 +8,11 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod';
 
 export class EditorMcp {
-  constructor() {
+  constructor(catalog = null) {
     this.mirror = null; // 无损 coremodel（state），前端回写
     this.pending = new Map(); // commandId -> { resolve, reject, timer }
     this.sseClients = new Set(); // SSE 连接的 ServerResponse
+    this.catalog = catalog; // McpCatalog 组件（内置 MCP 目录搜索）
   }
 
   setMirror(state) {
@@ -88,7 +89,7 @@ export class EditorMcp {
       });
     };
 
-    edit('coremodel.add_agent', 'addAgent', '新增一个 agent（id 由调用方显式提供，确定性），并可一次性写入 persona md 文件。',
+    edit('coremodel.add_agent', 'addAgent', '新增一个 agent（id 由调用方显式提供，确定性），并可一次性写入 persona md 文件（AGENTS.md 第一行写 `# 名字`，如 `# 龙飘飘`）。',
       { id: z.string(), name: z.string(), files: z.array(z.object({ name: z.string(), content: z.string() })).optional() });
     edit('coremodel.add_capability', 'addCapability', '新增一个 MCP capability。远程服务填 url + transport（streamable-http / sse），本地进程填 command + args + cwd（stdio）。',
       { name: z.string(), url: z.string().optional(), transport: z.string().optional(), command: z.string().optional(), args: z.array(z.string()).optional(), cwd: z.string().optional() });
@@ -100,7 +101,7 @@ export class EditorMcp {
       { source: z.string(), target: z.string() });
     edit('coremodel.disconnect', 'disconnect', '断开一条关系（类型由两端自动推断）。',
       { source: z.string(), target: z.string() });
-    edit('coremodel.set_agent_files', 'setAgentFiles', '整体替换某个 agent 的 persona md 文件列表。',
+    edit('coremodel.set_agent_files', 'setAgentFiles', '整体替换某个 agent 的 persona md 文件列表。AGENTS.md 第一行必须是 `# 名字` 格式（如 `# 龙飘飘`），agent 显示名从这行标题提取。',
       { agentId: z.string(), files: z.array(z.object({ name: z.string(), content: z.string() })) });
     edit('coremodel.set_skill_content', 'setSkillContent', '设置某个 skill 的 SKILL.md 正文。',
       { skillId: z.string(), content: z.string() });
@@ -118,6 +119,39 @@ export class EditorMcp {
       { agentId: z.string(), name: z.string(), content: z.string() });
     edit('coremodel.remove_agent_skill', 'removeAgentSkill', '删除某个 agent 的一个私有 skill（按 name 定位）。',
       { agentId: z.string(), name: z.string() });
+
+    // 目录搜索：内置 curated MCP catalog，替代外部 mcp-search 依赖。
+    if (this.catalog) {
+      mcp.registerTool('coremodel.search_mcp', {
+        description: '搜索内置 MCP 目录，按关键词返回匹配的 MCP 服务（name/description/url/transport/authType/stars/category 等）。',
+        inputSchema: {
+          query: z.string(),
+          category: z.string().optional(),
+          limit: z.number().optional(),
+          probed: z.boolean().optional(),
+        },
+      }, async (args) => ({
+        content: [{ type: 'text', text: JSON.stringify(this.catalog.search(args.query, {
+          category: args.category,
+          limit: args.limit,
+          probedOnly: args.probed,
+        })) }],
+      }));
+
+      mcp.registerTool('coremodel.get_mcp', {
+        description: '按名称精确取一条 MCP 服务目录信息。',
+        inputSchema: { name: z.string() },
+      }, async (args) => ({
+        content: [{ type: 'text', text: JSON.stringify(this.catalog.getByName(args.name)) }],
+      }));
+
+      mcp.registerTool('coremodel.list_categories', {
+        description: '列出 MCP 目录的分类及各分类条目数。',
+        inputSchema: {},
+      }, async () => ({
+        content: [{ type: 'text', text: JSON.stringify(this.catalog.categories()) }],
+      }));
+    }
   }
 
   // MCP 路由（18793）：stateless——每个请求新建 McpServer + transport，initialize 可重复。
