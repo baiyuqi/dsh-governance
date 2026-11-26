@@ -4,7 +4,6 @@ import * as mcpClient from '@deepseek-ai/dsh-mcp-client'
 import skillRegistry from '@deepseek-ai/dsh-skill'
 import * as toolSubagent from '@deepseek-ai/dsh-tool-subagent'
 import { readState, writeState } from './storage.js'
-import { catalog as toolCatalog } from './tool-catalog.js'
 
 // mcp-client 连接配置。startupTimeoutMs：一次连接 + 初始工具同步的预算。不设的话连不上的
 // server 会挂住 `await connection.ready`，restorePresets 卡住、openSession 跟着卡。
@@ -25,7 +24,7 @@ function mcpConfig(name, server) {
 
 // preset：persona（prefix = 完整 persona 内容，从 provisionStore 拼）+ 基础工具
 // + 私有 skill（skill-register 按 config.skills 名单注册，落在 preset scope）。
-// mcp 全局注册（顶层 insert）不进 preset；自定义工具全局注册（constructor），不进 preset。
+// mcp 全局注册（顶层 insert）不进 preset。
 function presetPlugins(id, delegation = [], skills = [], persona = '') {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
   return [
@@ -54,10 +53,6 @@ export class ContextService {
     this.storage = storage
     this.dshIm = null // dsh-im Service（ctx.inject(['dshIm']) 就绪后填充）
     this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
-    // 全局注册自定义工具（对齐 mcp：全局挂一份，可见性由 allowedTools 按 visibility.tools restrict）。
-    for (const tool of Object.values(toolCatalog)) {
-      this.ctx.tools.register(tool)
-    }
     // 委派工具全局挂（preset scope 挂 tool-subagent 拿不到 spawn provider，只有全局挂能注册 subagent 工具）。
     // allowedAgentPresets = 全部 agent（模型可选白名单），真正的 per-agent 边界在 guardDelegation 里
     // 拦截 startActivation 做硬校验（parent 只能委派给它 delegation 里的 to）。
@@ -166,17 +161,14 @@ export class ContextService {
     this.storage.restrictDisposers.set(sessionId, disposer)
   }
 
-  // allow 白名单：非 mcp 工具（含 subagent/基础工具）+ 授权 mcp 工具（mcp__<server>__<tool>）。
+  // allow 白名单：授权 mcp 工具（mcp__<server>__<tool>）按白名单，其余（内置/subagent）一律 allow。
   allowedTools(id) {
-    const vis = this.storage.visibility.get(id) ?? { mcp: [], tools: [] }
+    const vis = this.storage.visibility.get(id) ?? { mcp: [] }
     const allowedMcp = new Set(vis.mcp)
-    const allowedTools = new Set(vis.tools)
-    const customToolNames = new Set(Object.keys(toolCatalog))
     const view = this.ctx.tools.view(undefined)
     const all = [...(view.restrictableNames ?? [])]
     return all.filter((t) => {
       if (t.startsWith('mcp__')) return allowedMcp.has(t.split('__')[1]) // mcp 按白名单
-      if (customToolNames.has(t)) return allowedTools.has(t) // 自定义工具按白名单
       return true // 内置工具一律 allow
     })
   }
@@ -376,6 +368,11 @@ export class ContextService {
   // 查 agent 运行时状态（listAgents 用）。
   agentStatus(id) {
     return this.ctx.agents.get(id)?.status ?? 'idle'
+  }
+
+  // 查 dsh 引擎里这个 session（agent 实例）是否存在。
+  hasSession(sid) {
+    return !!this.ctx.agents.get(sid)
   }
 
   // 拓扑变化时 emit 事件，client 订阅后实时刷新（替代轮询）。

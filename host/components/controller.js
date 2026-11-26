@@ -7,9 +7,10 @@ import {
 } from './storage.js'
 
 export class Controller {
-  constructor(storage, context) {
+  constructor(storage, context, batch) {
     this.storage = storage
     this.context = context
+    this.batch = batch
   }
 
   // 起 HTTP server 并监听。ctx 只用于生命周期（卸载时关 server）+ 日志。
@@ -81,6 +82,14 @@ export class Controller {
     return { agents, capabilities, delegation, capabilityAllow }
   }
 
+  // commitmodel：reset（拆线+清空）→ 存储 cm → construct（接线）。
+  async commitmodel(body) {
+    await this.batch.reset()
+    writeState(body)
+    await this.batch.construct()
+    return { ok: true }
+  }
+
   // 侧边栏入口可见性（client 插件读/写）。
   getSidebarVisible() {
     return { visible: this.storage.sidebarVisible }
@@ -99,6 +108,16 @@ export class Controller {
 
     if (pathname === '/topology') {
       if (method === 'GET') return this.send(res, 200, await this.topology())
+    }
+
+    // 原样读 opc-state.json 交给前端，coremodel 缩减版由前端构建。
+    if (pathname === '/getmodel') {
+      if (method === 'GET') return this.send(res, 200, readState())
+    }
+
+    // commitmodel：reset → 存储 cm → construct。
+    if (pathname === '/commitmodel') {
+      if (method === 'POST') return this.send(res, 200, await this.commitmodel(await this.readJson(req)))
     }
 
     if (pathname === '/sidebar-visibility') {
@@ -260,7 +279,8 @@ export class Controller {
     return { sessionId: sid }
   }
 
-  // 开专门 matrix session + 绑定（provision 时一次完成）。无状态：账号从 body 直接注入。
+  // 开专门 matrix session + 绑定（provision 时一次完成）。账号持久化进 state.matrix，
+  // 供 BatchService.construct 重新 inject（dg 只 inject，不负责开户）。
   async saveMatrixAccount(agentId, body) {
     const acct = {
       userId: body?.userId,
@@ -275,6 +295,10 @@ export class Controller {
     } catch (e) {
       console.error(`[dsh-governance] provision matrix ${agentId} 失败:`, e?.message ?? e)
     }
+    this.storage.matrix.set(agentId, acct)
+    const state = readState()
+    state.matrix = Object.fromEntries(this.storage.matrix)
+    writeState(state)
     this.context.emitTopology()
     return { agentId, sessionId: sid, ...acct }
   }
@@ -437,25 +461,37 @@ export class Controller {
       outbound: body?.outbound ?? {},
       sendTargets: body?.sendTargets ?? {},
     }
+    const state = readState()
+    state.a2a = this.storage.a2a
+    writeState(state)
     return this.storage.a2a
   }
 
   // ---- cron（存储，dsh 侧执行后续接入）----
 
+  persistCrons() {
+    const state = readState()
+    state.crons = Object.fromEntries(this.storage.crons)
+    writeState(state)
+  }
+
   async createCron(body) {
     const id = body?.id ?? randomUUID()
     this.storage.crons.set(id, { id, ...body })
+    this.persistCrons()
     return { id }
   }
 
   async updateCron(id, body) {
     if (!this.storage.crons.has(id)) throw Object.assign(new Error(`cron ${id} not found`), { status: 404 })
     this.storage.crons.set(id, { ...this.storage.crons.get(id), ...body, id })
+    this.persistCrons()
     return { id }
   }
 
   async deleteCron(id) {
     this.storage.crons.delete(id)
+    this.persistCrons()
     return { id }
   }
 

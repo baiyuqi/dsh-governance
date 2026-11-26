@@ -43,7 +43,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       function useSyncExternalStore$2(subscribe, getSnapshot) {
-        didWarnOld18Alpha || void 0 === React3.startTransition || (didWarnOld18Alpha = true, console.error(
+        didWarnOld18Alpha || void 0 === React4.startTransition || (didWarnOld18Alpha = true, console.error(
           "You are using an outdated, pre-release alpha of React 18 that does not support useSyncExternalStore. The use-sync-external-store shim will not work correctly. Upgrade to a newer pre-release."
         ));
         var value2 = getSnapshot();
@@ -91,8 +91,8 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return getSnapshot();
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React3 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState4 = React3.useState, useEffect4 = React3.useEffect, useLayoutEffect2 = React3.useLayoutEffect, useDebugValue2 = React3.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
-      exports.useSyncExternalStore = void 0 !== React3.useSyncExternalStore ? React3.useSyncExternalStore : shim;
+      var React4 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState4 = React4.useState, useEffect4 = React4.useEffect, useLayoutEffect2 = React4.useLayoutEffect, useDebugValue2 = React4.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+      exports.useSyncExternalStore = void 0 !== React4.useSyncExternalStore ? React4.useSyncExternalStore : shim;
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
     })();
   }
@@ -119,7 +119,7 @@ var require_with_selector_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React3 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef2 = React3.useRef, useEffect4 = React3.useEffect, useMemo2 = React3.useMemo, useDebugValue2 = React3.useDebugValue;
+      var React4 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef2 = React4.useRef, useEffect4 = React4.useEffect, useMemo2 = React4.useMemo, useDebugValue2 = React4.useDebugValue;
       exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector2, isEqual) {
         var instRef = useRef2(null);
         if (null === instRef.current) {
@@ -92437,11 +92437,11 @@ __export(index_exports, {
   name: () => name
 });
 module.exports = __toCommonJS(index_exports);
-var React2 = __toESM(require("react"), 1);
+var React3 = __toESM(require("react"), 1);
 
 // client/GovernanceFlow.jsx
-var React = __toESM(require("react"), 1);
-var import_react3 = require("react");
+var React2 = __toESM(require("react"), 1);
+var import_react4 = require("react");
 
 // node_modules/.pnpm/@xyflow+react@12.12.1_react_1a3eb35a4ff1289294e28786af769adb/node_modules/@xyflow/react/dist/esm/index.js
 var import_jsx_runtime = require("react/jsx-runtime");
@@ -93051,18 +93051,18 @@ function selection_lower() {
   return this.each(lower);
 }
 function selection_append(name2) {
-  var create2 = typeof name2 === "function" ? name2 : creator(name2);
+  var create3 = typeof name2 === "function" ? name2 : creator(name2);
   return this.select(function() {
-    return this.appendChild(create2.apply(this, arguments));
+    return this.appendChild(create3.apply(this, arguments));
   });
 }
 function constantNull() {
   return null;
 }
 function selection_insert(name2, before) {
-  var create2 = typeof name2 === "function" ? name2 : creator(name2), select2 = before == null ? constantNull : typeof before === "function" ? before : selector(before);
+  var create3 = typeof name2 === "function" ? name2 : creator(name2), select2 = before == null ? constantNull : typeof before === "function" ? before : selector(before);
   return this.select(function() {
-    return this.insertBefore(create2.apply(this, arguments), select2.apply(this, arguments) || null);
+    return this.insertBefore(create3.apply(this, arguments), select2.apply(this, arguments) || null);
   });
 }
 function remove() {
@@ -101632,9 +101632,154 @@ var style_default = "/* this gets exported as style.css and can be used for the 
 
 // client/GovernanceFlow.jsx
 var import_elk_bundled = __toESM(require_elk_bundled(), 1);
+
+// node_modules/.pnpm/zustand@5.1.0_react@18.3.1__ccd52f466b574e3aa252f052e0617ebe/node_modules/zustand/esm/vanilla.mjs
+var createStoreImpl2 = (createState) => {
+  let state;
+  const listeners = /* @__PURE__ */ new Set();
+  const setState = (partial, replace) => {
+    const nextState = typeof partial === "function" ? partial(state) : partial;
+    if (!Object.is(nextState, state)) {
+      const previousState = state;
+      state = (replace != null ? replace : typeof nextState !== "object" || nextState === null) ? nextState : Object.assign({}, state, nextState);
+      listeners.forEach((listener) => listener(state, previousState));
+    }
+  };
+  const getState = () => state;
+  const getInitialState2 = () => initialState;
+  const subscribe = (listener) => {
+    listeners.add(listener);
+    return () => listeners.delete(listener);
+  };
+  const api = { setState, getState, getInitialState: getInitialState2, subscribe };
+  const initialState = state = createState(setState, getState, api);
+  return api;
+};
+var createStore3 = ((createState) => createState ? createStoreImpl2(createState) : createStoreImpl2);
+
+// node_modules/.pnpm/zustand@5.1.0_react@18.3.1__ccd52f466b574e3aa252f052e0617ebe/node_modules/zustand/esm/react.mjs
+var import_react3 = __toESM(require("react"), 1);
+var identity4 = (arg) => arg;
+function useStore2(api, selector2 = identity4) {
+  const slice = import_react3.default.useSyncExternalStore(
+    api.subscribe,
+    import_react3.default.useCallback(() => selector2(api.getState()), [api, selector2]),
+    () => selector2(api.getInitialState())
+  );
+  import_react3.default.useDebugValue(slice);
+  return slice;
+}
+var createImpl = (createState) => {
+  const api = createStore3(createState);
+  const useBoundStore = (selector2) => useStore2(api, selector2);
+  Object.assign(useBoundStore, api);
+  return useBoundStore;
+};
+var create2 = ((createState) => createState ? createImpl(createState) : createImpl);
+
+// client/store.js
+var GETMODEL_URL = "http://127.0.0.1:18795/getmodel";
+var COMMITMODEL_URL = "http://127.0.0.1:18795/commitmodel";
+function extractName(agentsMd) {
+  if (!agentsMd) return null;
+  const m = agentsMd.match(/^#\s*([^\n（(]+)/);
+  return m ? m[1].trim() : null;
+}
+function coremodelToFlow(cm) {
+  const nodes = [];
+  for (const [id2, info] of Object.entries(cm.agents ?? {})) {
+    nodes.push({
+      id: `agent:${id2}`,
+      type: "agent",
+      position: { x: 0, y: 0 },
+      data: { label: extractName(cm.provision?.[id2]?.["AGENTS.md"]) ?? id2, model: info?.model ?? null }
+    });
+  }
+  for (const name2 of Object.keys(cm.mcps ?? {})) {
+    nodes.push({
+      id: `capability:mcp:${name2}`,
+      type: "capability",
+      position: { x: 0, y: 0 },
+      data: { label: name2 }
+    });
+  }
+  for (const id2 of Object.keys(cm.skills ?? {})) {
+    nodes.push({
+      id: `skill:${id2}`,
+      type: "skill",
+      position: { x: 0, y: 0 },
+      data: { label: id2 }
+    });
+  }
+  const edges = [];
+  let n = 0;
+  const eid = () => `cme-e${n++}`;
+  for (const d of cm.delegation ?? []) {
+    edges.push({ id: eid(), source: `agent:${d.from}`, target: `agent:${d.to}`, type: "delegation" });
+  }
+  for (const name2 of Object.keys(cm.mcps ?? {})) {
+    for (const [aid, vis] of Object.entries(cm.visibility ?? {})) {
+      if ((vis?.mcp ?? []).includes(name2)) {
+        edges.push({
+          id: eid(),
+          source: `capability:mcp:${name2}`,
+          target: `agent:${aid}`,
+          type: "capabilityAllow",
+          className: "gov-edge--allow"
+        });
+      }
+    }
+  }
+  for (const id2 of Object.keys(cm.skills ?? {})) {
+    for (const [aid, vis] of Object.entries(cm.visibility ?? {})) {
+      if ((vis?.skills ?? []).includes(id2)) {
+        edges.push({
+          id: eid(),
+          source: `skill:${id2}`,
+          target: `agent:${aid}`,
+          type: "skillAllow",
+          className: "gov-edge--skill"
+        });
+      }
+    }
+  }
+  return { nodes, edges };
+}
+var useDgStore = create2((set3, get3) => ({
+  coremodel: null,
+  nodes: [],
+  edges: [],
+  loading: false,
+  error: null,
+  async load() {
+    set3({ loading: true, error: null });
+    try {
+      const resp = await fetch(GETMODEL_URL);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const cm = await resp.json();
+      const { nodes, edges } = coremodelToFlow(cm);
+      set3({ coremodel: cm, nodes, edges, loading: false });
+    } catch (e) {
+      set3({ error: String(e?.message ?? e), loading: false });
+    }
+  },
+  // 提交未经编辑的 cm 到后端（commitmodel = reset → 存 cm → construct），提交后刷新。
+  async commit() {
+    const cm = get3().coremodel;
+    if (!cm) throw new Error("no coremodel");
+    const resp = await fetch(COMMITMODEL_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(cm)
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    await get3().load();
+  }
+}));
+
+// client/GovernanceFlow.jsx
 var elk = new import_elk_bundled.default();
-var h = React.createElement;
-var TOPOLOGY_URL = "http://127.0.0.1:18795/topology";
+var h = React2.createElement;
 var AGENT_SESSIONS_URL = (id2) => `http://127.0.0.1:18795/agents/${encodeURIComponent(id2)}/sessions`;
 var govCss = `
 .gov-flow {
@@ -101643,6 +101788,7 @@ var govCss = `
   height: 100%;
   --gov-agent: #60a5fa;
   --gov-cap: #fbbf24;
+  --gov-skill: #34d399;
 }
 .gov-flow .react-flow { background: #18181b; }
 .gov-flow .react-flow__background { color: #2d2d33; }
@@ -101662,17 +101808,31 @@ var govCss = `
 }
 .gov-node--agent { border-color: var(--gov-agent); }
 .gov-node--cap { border-color: var(--gov-cap); }
+.gov-node--skill { border-color: var(--gov-skill); }
 .gov-node__head { display: flex; align-items: center; gap: 7px; }
 .gov-node__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; box-shadow: 0 0 0 3px rgba(255,255,255,.06); }
 .gov-node--agent .gov-node__dot { background: var(--gov-agent); }
 .gov-node--cap .gov-node__dot { background: var(--gov-cap); }
+.gov-node--skill .gov-node__dot { background: var(--gov-skill); }
 .gov-node__title { font-weight: 500; color: #f4f4f5; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gov-node__sub { font-size: 10px; color: #a1a1aa; margin-top: 3px; padding-left: 15px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 .gov-flow .react-flow__handle { width: 7px; height: 7px; border-radius: 50%; border: none; background: #71717a; }
 .gov-flow .react-flow__edge-path { stroke: #71717a; stroke-width: 1.4; }
 .gov-flow .react-flow__edge.gov-edge--allow .react-flow__edge-path { stroke: #52525b; stroke-dasharray: 5 4; }
+.gov-flow .react-flow__edge.gov-edge--skill .react-flow__edge-path { stroke: #34d399; stroke-dasharray: 5 4; }
 .gov-flow .react-flow__arrowhead path, .gov-flow .react-flow__arrowhead polyline { stroke: #71717a; fill: #71717a; }
 .gov-page { width: 100%; height: 100%; }
+.gov-commit {
+  position: absolute; top: 12px; left: 12px; z-index: 6;
+  display: flex; align-items: center; gap: 8px;
+}
+.gov-commit__btn {
+  padding: 5px 12px; border: 1px solid #3f3f46; border-radius: 7px;
+  background: #27272a; color: #e4e4e7; font-size: 12px; cursor: pointer;
+}
+.gov-commit__btn:hover:not(:disabled) { background: #3f3f46; }
+.gov-commit__btn:disabled { opacity: .5; cursor: default; }
+.gov-commit__msg { font-size: 12px; color: #a1a1aa; }
 .gov-sessions {
   position: absolute; top: 12px; right: 12px; bottom: 12px; width: 280px;
   display: flex; flex-direction: column;
@@ -101720,6 +101880,7 @@ function CapabilityNode({ data }) {
     "div",
     { className: "gov-node gov-node--cap", title: data.label },
     h(Handle, { type: "target", position: Position.Left, id: "in-left" }),
+    h(Handle, { type: "source", position: Position.Right, id: "out-right" }),
     h(
       "div",
       { className: "gov-node__head" },
@@ -101729,7 +101890,22 @@ function CapabilityNode({ data }) {
     h("div", { className: "gov-node__sub" }, "mcp")
   );
 }
-var nodeTypes = { agent: AgentNode, capability: CapabilityNode };
+function SkillNode({ data }) {
+  return h(
+    "div",
+    { className: "gov-node gov-node--skill", title: data.label },
+    h(Handle, { type: "target", position: Position.Left, id: "in-left" }),
+    h(Handle, { type: "source", position: Position.Right, id: "out-right" }),
+    h(
+      "div",
+      { className: "gov-node__head" },
+      h("span", { className: "gov-node__dot" }),
+      h("span", { className: "gov-node__title" }, data.label)
+    ),
+    h("div", { className: "gov-node__sub" }, "skill")
+  );
+}
+var nodeTypes = { agent: AgentNode, capability: CapabilityNode, skill: SkillNode };
 async function layout(nodes, edges) {
   const elkNodes = nodes.map((n) => ({ id: n.id, width: 180, height: 56 }));
   const elkEdges = edges.map((e) => ({ id: e.id, sources: [e.source], targets: [e.target] }));
@@ -101752,14 +101928,20 @@ async function layout(nodes, edges) {
   return { nodes: positioned, edges };
 }
 function GovernanceFlow({ openSession }) {
-  const [nodes, setNodes] = (0, import_react3.useState)([]);
-  const [edges, setEdges] = (0, import_react3.useState)([]);
-  const [error, setError] = (0, import_react3.useState)(null);
-  const [selectedAgent, setSelectedAgent] = (0, import_react3.useState)(null);
-  const [sessions, setSessions] = (0, import_react3.useState)([]);
-  const [sessionsLoading, setSessionsLoading] = (0, import_react3.useState)(false);
-  const [sessionsError, setSessionsError] = (0, import_react3.useState)(null);
-  (0, import_react3.useEffect)(() => {
+  const nodes = useDgStore((s) => s.nodes);
+  const edges = useDgStore((s) => s.edges);
+  const loading = useDgStore((s) => s.loading);
+  const error = useDgStore((s) => s.error);
+  const load = useDgStore((s) => s.load);
+  const commit = useDgStore((s) => s.commit);
+  const [laidNodes, setLaidNodes] = (0, import_react4.useState)([]);
+  const [selectedAgent, setSelectedAgent] = (0, import_react4.useState)(null);
+  const [sessions, setSessions] = (0, import_react4.useState)([]);
+  const [sessionsLoading, setSessionsLoading] = (0, import_react4.useState)(false);
+  const [sessionsError, setSessionsError] = (0, import_react4.useState)(null);
+  const [committing, setCommitting] = (0, import_react4.useState)(false);
+  const [commitMsg, setCommitMsg] = (0, import_react4.useState)(null);
+  (0, import_react4.useEffect)(() => {
     for (const [id2, css] of [["dsh-gov-flow", style_default], ["dsh-gov-theme", govCss]]) {
       if (document.getElementById(id2)) continue;
       const style2 = document.createElement("style");
@@ -101768,43 +101950,16 @@ function GovernanceFlow({ openSession }) {
       document.head.appendChild(style2);
     }
   }, []);
-  const load = (0, import_react3.useCallback)(async () => {
-    try {
-      const resp = await fetch(TOPOLOGY_URL);
-      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
-      const topo = await resp.json();
-      const agents = (topo.agents ?? []).map((a) => ({
-        id: `agent:${a.id}`,
-        type: "agent",
-        data: { label: a.id, model: a.model }
-      }));
-      const caps = (topo.capabilities ?? []).map((c) => ({
-        id: `cap:${c.id}`,
-        type: "capability",
-        data: { label: c.id }
-      }));
-      const allNodes = [...agents, ...caps];
-      const delEdges = (topo.delegation ?? []).map((d, i) => ({
-        id: `del:${i}`,
-        source: `agent:${d.from}`,
-        target: `agent:${d.to}`
-      }));
-      const allowEdges = (topo.capabilityAllow ?? []).map((a, i) => ({
-        id: `allow:${i}`,
-        source: `agent:${a.agent}`,
-        target: `cap:${a.capability}`,
-        className: "gov-edge--allow"
-      }));
-      const allEdges = [...delEdges, ...allowEdges];
-      const { nodes: ns, edges: es } = await layout(allNodes, allEdges);
-      setNodes(ns);
-      setEdges(es);
-      setError(null);
-    } catch (e) {
-      setError(String(e?.message ?? e));
-    }
-  }, []);
-  const openSessions = (0, import_react3.useCallback)(async (agentId) => {
+  (0, import_react4.useEffect)(() => {
+    let cancelled = false;
+    layout(nodes, edges).then(({ nodes: ns }) => {
+      if (!cancelled) setLaidNodes(ns);
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [nodes, edges]);
+  const openSessions = (0, import_react4.useCallback)(async (agentId) => {
     setSelectedAgent(agentId);
     setSessions([]);
     setSessionsLoading(true);
@@ -101820,12 +101975,24 @@ function GovernanceFlow({ openSession }) {
       setSessionsLoading(false);
     }
   }, []);
-  const onNodeClick = (0, import_react3.useCallback)((_event, node) => {
+  const onNodeClick = (0, import_react4.useCallback)((_event, node) => {
     if (node.type !== "agent") return;
-    const agentId = node.data?.label ?? node.id.replace(/^agent:/, "");
+    const agentId = node.id.replace(/^agent:/, "");
     openSessions(agentId);
   }, [openSessions]);
-  (0, import_react3.useEffect)(() => {
+  const doCommit = (0, import_react4.useCallback)(async () => {
+    setCommitting(true);
+    setCommitMsg(null);
+    try {
+      await commit();
+      setCommitMsg("\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D");
+    } catch (e) {
+      setCommitMsg(`\u63D0\u4EA4\u5931\u8D25\uFF1A${e?.message ?? e}`);
+    } finally {
+      setCommitting(false);
+    }
+  }, [commit]);
+  (0, import_react4.useEffect)(() => {
     load();
     const onChanged = () => load();
     window.addEventListener("dsh-governance:topology-changed", onChanged);
@@ -101842,13 +102009,20 @@ function GovernanceFlow({ openSession }) {
       `\u52A0\u8F7D\u5931\u8D25\uFF1A${error}`
     );
   }
+  if (loading && laidNodes.length === 0) {
+    return h(
+      "div",
+      { className: "gov-flow", style: { display: "flex", alignItems: "center", justifyContent: "center", color: "#a1a1aa" } },
+      "\u52A0\u8F7D\u4E2D\u2026"
+    );
+  }
   return h(
     "div",
     { className: "gov-flow" },
     h(
       index,
       {
-        nodes,
+        nodes: laidNodes,
         edges,
         nodeTypes,
         fitView: true,
@@ -101857,6 +102031,16 @@ function GovernanceFlow({ openSession }) {
       },
       h(Background, { variant: "dots", gap: 20, size: 1 }),
       h(Controls)
+    ),
+    h(
+      "div",
+      { className: "gov-commit" },
+      h(
+        "button",
+        { className: "gov-commit__btn", onClick: doCommit, disabled: committing },
+        committing ? "\u63D0\u4EA4\u4E2D\u2026" : "\u63D0\u4EA4"
+      ),
+      commitMsg && h("span", { className: "gov-commit__msg" }, commitMsg)
     ),
     selectedAgent && h(
       "div",
@@ -101891,7 +102075,7 @@ function GovernanceFlow({ openSession }) {
 // client/index.js
 var name = "dsh-governance-client";
 var inject = ["slots", "connection", "locale"];
-var h2 = React2.createElement;
+var h2 = React3.createElement;
 var GOV_MAIN_PANEL_ID = "dsh-governance";
 var VISIBILITY_URL = "http://127.0.0.1:18795/sidebar-visibility";
 function GovIcon() {
@@ -101998,8 +102182,8 @@ function apply(ctx) {
     disposed = true;
   }, "dsh-governance-client: visibility");
   function SidebarVisibilitySection() {
-    const [visible, setVisible] = React2.useState(false);
-    React2.useEffect(() => {
+    const [visible, setVisible] = React3.useState(false);
+    React3.useEffect(() => {
       fetch(VISIBILITY_URL).then((r) => r.json()).then((d) => setVisible(!!d.visible)).catch(() => {
       });
     }, []);

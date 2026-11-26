@@ -82,10 +82,11 @@ export class Storage {
     this.restrictDisposers = new Map() // sessionId -> tools.restrict disposer（可见性）
     this.visibility = new Map(Object.entries(readVisibility())) // agentId -> { mcp, skills }
     this.delegation = readState().delegation ?? [] // 委派目标态 [{ from, to }]
-    this.a2a = { inbound: [], outbound: {}, sendTargets: {} } // A2A 目标态
-    this.crons = new Map() // id -> cron 定义
+    this.a2a = readState().a2a ?? { inbound: [], outbound: {}, sendTargets: {} } // A2A 目标态
+    this.crons = new Map(Object.entries(readState().crons ?? {})) // id -> cron 定义
     this.skillStore = new Map(Object.entries(readState().skills ?? {})) // slug -> { name, content, description }
     this.provisionStore = new Map(Object.entries(readState().provision ?? {})) // agentId -> { 'AGENTS.md': content, 'SOUL.md': content, ... }
+    this.matrix = new Map(Object.entries(readState().matrix ?? {})) // agentId -> { userId, password, homeserver }
     this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
     this.agentList = readAgentList() // agentId -> { cwd, model }
     this.sidebarVisible = readState().sidebarVisible ?? false // 治理拓扑侧边栏入口显示/隐藏
