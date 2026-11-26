@@ -1,6 +1,7 @@
 // 双击节点弹出的属性对话框：agent / capability / skill / cron，写回 store。
 import { useMemo, useState } from 'react';
 import { useEditorStore } from './store.js';
+import { CronScheduleEditor } from './CronScheduleEditor.jsx';
 
 const PERSONA_FILES = ['AGENTS.md', 'IDENTITY.md', 'SOUL.md', 'USER.md'];
 const ICON = { agent: '🤖', capability: '🔌', skill: '🧩', cron: '⏰' };
@@ -189,7 +190,7 @@ export function PropertyDialog({ node, onClose }) {
                   </select>
                 ))}
                 {row('名称', <input value={cronName} autoFocus onChange={(e) => { setCronName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
-                {row('cron 表达式', <input value={cronExpr} onChange={(e) => { setCronExpr(e.target.value); updateNodeData(node.id, { cronExpr: e.target.value }); }} />)}
+                {row('时间', <CronScheduleEditor value={cronExpr} onChange={(expr) => { setCronExpr(expr); updateNodeData(node.id, { cronExpr: expr }); }} />)}
                 {row('备注', <textarea value={cronMessage} rows={3} onChange={(e) => { setCronMessage(e.target.value); updateNodeData(node.id, { message: e.target.value }); }} />)}
                 {row('启用', (
                   <label className="cme-check cme-check--inline">

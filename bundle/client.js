@@ -119,14 +119,14 @@ var require_with_selector_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React4 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React4.useRef, useEffect6 = React4.useEffect, useMemo4 = React4.useMemo, useDebugValue2 = React4.useDebugValue;
+      var React4 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React4.useRef, useEffect6 = React4.useEffect, useMemo5 = React4.useMemo, useDebugValue2 = React4.useDebugValue;
       exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector2, isEqual) {
         var instRef = useRef4(null);
         if (null === instRef.current) {
           var inst = { hasValue: false, value: null };
           instRef.current = inst;
         } else inst = instRef.current;
-        instRef = useMemo4(
+        instRef = useMemo5(
           function() {
             function memoizedSelector(nextSnapshot) {
               if (!hasMemo) {
@@ -12314,7 +12314,7 @@ var require_elk_bundled = __commonJS({
             }
             function vad() {
               sad();
-              return cD(WC(x1, 1), jwe, 373, 0, [oad, nad, qad, pad, rad]);
+              return cD(WC(x1, 1), jwe, 373, 0, [oad, nad, qad, pad2, rad]);
             }
             function $bd() {
               Xbd();
@@ -14047,7 +14047,7 @@ var require_elk_bundled = __commonJS({
             }
             function xad() {
               xad = geb;
-              wad = ss((sad(), cD(WC(x1, 1), jwe, 373, 0, [oad, nad, qad, pad, rad])));
+              wad = ss((sad(), cD(WC(x1, 1), jwe, 373, 0, [oad, nad, qad, pad2, rad])));
             }
             function acd() {
               acd = geb;
@@ -34122,7 +34122,7 @@ var require_elk_bundled = __commonJS({
               oad = new tad("CANDIDATE_POSITION_LAST_PLACED_RIGHT", 0);
               nad = new tad("CANDIDATE_POSITION_LAST_PLACED_BELOW", 1);
               qad = new tad("CANDIDATE_POSITION_WHOLE_DRAWING_RIGHT", 2);
-              pad = new tad("CANDIDATE_POSITION_WHOLE_DRAWING_BELOW", 3);
+              pad2 = new tad("CANDIDATE_POSITION_WHOLE_DRAWING_BELOW", 3);
               rad = new tad("WHOLE_DRAWING", 4);
             }
             function vEd(a, b) {
@@ -38869,7 +38869,7 @@ var require_elk_bundled = __commonJS({
                 i10 = d8c(a, oad, o10, h10, f, m, c);
                 j = d8c(a, nad, o10, h10, f, m, c);
                 k = d8c(a, qad, o10, h10, f, m, c);
-                l = d8c(a, pad, o10, h10, f, m, c);
+                l = d8c(a, pad2, o10, h10, f, m, c);
                 e = f8c(a, i10, j, k, l, o10, h10, d);
                 Dyd(o10, e.d);
                 Eyd(o10, e.e);
@@ -45831,14 +45831,14 @@ var require_elk_bundled = __commonJS({
               var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10;
               g10 = a.f;
               m = b.f;
-              h10 = g10 == (sad(), nad) || g10 == pad;
-              n = m == nad || m == pad;
+              h10 = g10 == (sad(), nad) || g10 == pad2;
+              n = m == nad || m == pad2;
               i10 = g10 == oad || g10 == qad;
               o10 = m == oad || m == qad;
               j = g10 == oad || g10 == nad;
               p = m == oad || m == nad;
               if (h10 && n) {
-                return a.f == pad ? a : b;
+                return a.f == pad2 ? a : b;
               } else if (i10 && o10) {
                 return a.f == qad ? a : b;
               } else if (j && p) {
@@ -78153,7 +78153,7 @@ var require_elk_bundled = __commonJS({
             _.g = 0;
             var y1 = sfb(dGe, "DrawingData", 238);
             feb(373, 22, { 3: 1, 34: 1, 22: 1, 373: 1 }, tad);
-            var nad, oad, pad, qad, rad;
+            var nad, oad, pad2, qad, rad;
             var x1 = tfb(dGe, "DrawingDataDescriptor", 373, WI, vad, uad);
             var wad;
             feb(186, 1, { 186: 1 }, Had);
@@ -92441,7 +92441,7 @@ var React3 = __toESM(require("react"), 1);
 
 // client/GovernanceFlow.jsx
 var React2 = __toESM(require("react"), 1);
-var import_react14 = require("react");
+var import_react15 = require("react");
 
 // node_modules/.pnpm/@xyflow+react@12.12.1_react_1a3eb35a4ff1289294e28786af769adb/node_modules/@xyflow/react/dist/esm/index.js
 var import_jsx_runtime = require("react/jsx-runtime");
@@ -101792,7 +101792,7 @@ var useDgStore = create2((set3, get3) => ({
 }));
 
 // client/editor/DgEditor.jsx
-var import_react13 = require("react");
+var import_react14 = require("react");
 
 // client/editor/FlowCanvas.jsx
 var import_react9 = require("react");
@@ -102747,8 +102747,205 @@ function PropertyPanel({ selected: selected2 }) {
 }
 
 // client/editor/PropertyDialog.jsx
+var import_react13 = require("react");
+
+// client/editor/CronScheduleEditor.jsx
 var import_react12 = require("react");
+
+// client/editor/cronSchedule.js
+var WEEKDAY_LABELS = ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"];
+function weekdayLabels() {
+  return WEEKDAY_LABELS;
+}
+function parseCron(expr) {
+  const raw = (expr || "").trim().split(/\s+/).filter(Boolean);
+  const parts = [0, 1, 2, 3, 4].map((i) => raw[i] ?? "*");
+  const [min, hour, day, , week] = parts;
+  const concrete = (s) => /^\d+$/.test(s);
+  const num = (s, d) => concrete(s) ? Number(s) : d;
+  let preset;
+  if (min === "*" && hour === "*") preset = "minute";
+  else if (min === "0" && hour === "*") preset = "hour";
+  else if (week === "1-5" && concrete(min) && concrete(hour)) preset = "weekday";
+  else if (/^[0-7]$/.test(week) && concrete(min) && concrete(hour)) preset = "week";
+  else if (/^[1-9][0-9]?$/.test(day) && concrete(min) && concrete(hour)) preset = "month";
+  else if (day === "*" && week === "*" && concrete(min) && concrete(hour)) preset = "day";
+  else preset = "custom";
+  let weekday = /^\d+$/.test(week) ? Number(week) : 1;
+  if (weekday === 7) weekday = 0;
+  return {
+    preset,
+    minute: num(min, 0),
+    hour: num(hour, 0),
+    weekday,
+    monthday: num(day, 1),
+    parts
+  };
+}
+function buildCron(s) {
+  const mm = String(s.minute);
+  const hh = String(s.hour);
+  switch (s.preset) {
+    case "minute":
+      return "* * * * *";
+    case "hour":
+      return "0 * * * *";
+    case "day":
+      return `${mm} ${hh} * * *`;
+    case "weekday":
+      return `${mm} ${hh} * * 1-5`;
+    case "week":
+      return `${mm} ${hh} * * ${s.weekday}`;
+    case "month":
+      return `${mm} ${hh} ${s.monthday} * *`;
+    case "custom":
+      return s.parts.join(" ");
+  }
+}
+var pad = (n) => n < 10 ? `0${n}` : String(n);
+function describeCustom(parts) {
+  const [min, hour, day, month, week] = parts;
+  if (hour === "*" && day === "*" && month === "*" && week === "*") {
+    if (min.startsWith("*/")) return `\u6BCF ${min.slice(2)} \u5206\u949F`;
+    if (min.includes(",")) return `\u6BCF\u5C0F\u65F6\u7B2C ${min.split(",").join("\u3001")} \u5206`;
+    if (min.includes("-")) return `\u6BCF\u5C0F\u65F6 ${min} \u5206`;
+  }
+  const seg = [];
+  const units = ["\u5206", "\u65F6", "\u65E5", "\u6708"];
+  const stepUnits = ["\u5206\u949F", "\u5C0F\u65F6", "\u65E5", "\u6708"];
+  [min, hour, day, month].forEach((f, i) => {
+    if (f === "*") return;
+    if (f.startsWith("*/")) seg.push(`\u6BCF ${f.slice(2)} ${stepUnits[i]}`);
+    else seg.push(`${f.replace(/,/g, "\u3001")} ${units[i]}`);
+  });
+  if (week !== "*") {
+    if (week === "1-5") seg.push("\u5DE5\u4F5C\u65E5");
+    else if (/^[0-7]$/.test(week)) seg.push(weekdayLabels()[Number(week) % 7]);
+    else seg.push(`\u5468 ${week.replace(/,/g, "\u3001")}`);
+  }
+  return seg.join(" \xB7 ") || "\u81EA\u5B9A\u4E49\u8BA1\u5212";
+}
+function describeCron(expr) {
+  const s = parseCron(expr);
+  if (s.preset === "custom") return describeCustom(s.parts);
+  const t = `${pad(s.hour)}:${pad(s.minute)}`;
+  switch (s.preset) {
+    case "minute":
+      return "\u6BCF\u5206\u949F";
+    case "hour":
+      return "\u6BCF\u5C0F\u65F6";
+    case "day":
+      return `\u6BCF\u5929 ${t}`;
+    case "weekday":
+      return `\u5DE5\u4F5C\u65E5 ${t}`;
+    case "week":
+      return `\u6BCF\u5468${weekdayLabels()[s.weekday]} ${t}`;
+    case "month":
+      return `\u6BCF\u6708 ${s.monthday} \u65E5 ${t}`;
+    default:
+      return "\u81EA\u5B9A\u4E49\u8BA1\u5212";
+  }
+}
+
+// client/editor/CronScheduleEditor.jsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
+var PRESET_KEYS = {
+  minute: "\u6BCF\u5206\u949F",
+  hour: "\u6BCF\u5C0F\u65F6",
+  day: "\u6BCF\u5929",
+  weekday: "\u5DE5\u4F5C\u65E5",
+  week: "\u6BCF\u5468",
+  month: "\u6BCF\u6708",
+  custom: "\u81EA\u5B9A\u4E49"
+};
+var PRESET_ORDER = ["minute", "hour", "day", "weekday", "week", "month", "custom"];
+var MINUTES = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
+var HOURS = Array.from({ length: 24 }, (_, i) => i);
+var MONTHDAYS = Array.from({ length: 31 }, (_, i) => i + 1);
+var MONTHS = Array.from({ length: 12 }, (_, i) => i + 1);
+function CronScheduleEditor({ value: value2, onChange }) {
+  const s = (0, import_react12.useMemo)(() => parseCron(value2), [value2]);
+  const set3 = (patch) => onChange(buildCron({ ...s, ...patch }));
+  const needsTime = s.preset === "day" || s.preset === "weekday" || s.preset === "week" || s.preset === "month";
+  const weekdays = weekdayLabels();
+  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-cron", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u9891\u7387" }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.preset, onChange: (e) => set3({ preset: e.target.value }), children: PRESET_ORDER.map((p) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: p, children: PRESET_KEYS[p] }, p)) })
+    ] }),
+    needsTime && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-cron__row", children: [
+      s.preset === "week" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u661F\u671F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.weekday, onChange: (e) => set3({ weekday: Number(e.target.value) }), children: weekdays.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: i, children: w }, i)) })
+      ] }),
+      s.preset === "month" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u65E5\u671F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.monthday, onChange: (e) => set3({ monthday: Number(e.target.value) }), children: MONTHDAYS.map((d) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("option", { value: d, children: [
+          d,
+          " \u65E5"
+        ] }, d)) })
+      ] }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u65F6\u95F4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "cme-cron__time", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.hour, onChange: (e) => set3({ hour: Number(e.target.value) }), children: HOURS.map((h3) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: h3, children: h3 }, h3)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "cme-cron__colon", children: ":" }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.minute, onChange: (e) => set3({ minute: Number(e.target.value) }), children: MINUTES.map((m) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: m, children: m < 10 ? `0${m}` : m }, m)) })
+        ] })
+      ] })
+    ] }),
+    s.preset === "custom" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-cron__grid", children: [
+      [
+        { label: "\u5206", idx: 0, options: MINUTES.map(String) },
+        { label: "\u65F6", idx: 1, options: HOURS.map(String) },
+        { label: "\u65E5", idx: 2, options: MONTHDAYS.map(String) },
+        { label: "\u6708", idx: 3, options: MONTHS.map(String) }
+      ].map((f) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: f.label }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+          "select",
+          {
+            value: s.parts[f.idx] ?? "*",
+            onChange: (e) => {
+              const parts = [...s.parts];
+              parts[f.idx] = e.target.value;
+              set3({ parts });
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "*", children: "*" }),
+              f.options.map((o) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: o, children: o }, o))
+            ]
+          }
+        )
+      ] }, f.idx)),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u5468" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
+          "select",
+          {
+            value: s.parts[4] ?? "*",
+            onChange: (e) => {
+              const parts = [...s.parts];
+              parts[4] = e.target.value;
+              set3({ parts });
+            },
+            children: [
+              /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "*", children: "*" }),
+              weekdays.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: i, children: w }, i))
+            ]
+          }
+        )
+      ] })
+    ] }),
+    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-cron__desc", children: [
+      "\u23F1 ",
+      describeCron(value2)
+    ] })
+  ] });
+}
+
+// client/editor/PropertyDialog.jsx
+var import_jsx_runtime7 = require("react/jsx-runtime");
 var PERSONA_FILES3 = ["AGENTS.md", "IDENTITY.md", "SOUL.md", "USER.md"];
 var ICON2 = { agent: "\u{1F916}", capability: "\u{1F50C}", skill: "\u{1F9E9}", cron: "\u23F0" };
 var TITLES = { agent: "Agent", capability: "Capability", skill: "Skill", cron: "Cron" };
@@ -102757,11 +102954,11 @@ function PropertyDialog({ node, onClose }) {
   const updateNodeData = useEditorStore((s) => s.updateNodeData);
   const setCronAgent = useEditorStore((s) => s.setCronAgent);
   const renameSkill = useEditorStore((s) => s.renameSkill);
-  const agents = (0, import_react12.useMemo)(() => nodes.filter((n) => n.type === "agent"), [nodes]);
+  const agents = (0, import_react13.useMemo)(() => nodes.filter((n) => n.type === "agent"), [nodes]);
   const d0 = node.data ?? {};
-  const [name2, setName] = (0, import_react12.useState)(d0.name ?? "");
-  const [model, setModel] = (0, import_react12.useState)(d0.model ?? "");
-  const [files, setFiles] = (0, import_react12.useState)(() => {
+  const [name2, setName] = (0, import_react13.useState)(d0.name ?? "");
+  const [model, setModel] = (0, import_react13.useState)(d0.model ?? "");
+  const [files, setFiles] = (0, import_react13.useState)(() => {
     const base = PERSONA_FILES3.map((fname) => ({ name: fname, content: "" }));
     for (const f of d0.files ?? []) {
       const slot = base.find((b) => b.name === f.name);
@@ -102770,56 +102967,56 @@ function PropertyDialog({ node, onClose }) {
     }
     return base;
   });
-  const [activeFile, setActiveFile] = (0, import_react12.useState)(PERSONA_FILES3[0]);
-  const [skills, setSkills] = (0, import_react12.useState)(() => [...d0.skills ?? []]);
-  const [kind, setKind] = (0, import_react12.useState)(d0.kind ?? "mcp");
-  const [transport, setTransport] = (0, import_react12.useState)(() => {
+  const [activeFile, setActiveFile] = (0, import_react13.useState)(PERSONA_FILES3[0]);
+  const [skills, setSkills] = (0, import_react13.useState)(() => [...d0.skills ?? []]);
+  const [kind, setKind] = (0, import_react13.useState)(d0.kind ?? "mcp");
+  const [transport, setTransport] = (0, import_react13.useState)(() => {
     const t = d0.transport;
     if (t === "stdio" || t === "streamable-http" || t === "sse") return t;
     return d0.command ? "stdio" : "streamable-http";
   });
-  const [url, setUrl] = (0, import_react12.useState)(d0.url ?? "");
-  const [command, setCommand] = (0, import_react12.useState)(d0.command ?? "");
-  const [args, setArgs] = (0, import_react12.useState)((d0.args ?? []).join(", "));
-  const [cwd, setCwd] = (0, import_react12.useState)(d0.cwd ?? "");
-  const [skillId, setSkillId] = (0, import_react12.useState)(d0.id ?? "");
-  const [skillContent, setSkillContent] = (0, import_react12.useState)(d0.content ?? "");
-  const [skillDesc, setSkillDesc] = (0, import_react12.useState)(d0.description ?? "");
-  const [cronAgentId, setCronAgentId] = (0, import_react12.useState)(node.parentId ?? "");
-  const [cronName, setCronName] = (0, import_react12.useState)(d0.name ?? "");
-  const [cronExpr, setCronExpr] = (0, import_react12.useState)(d0.cronExpr ?? "* * * * *");
-  const [cronMessage, setCronMessage] = (0, import_react12.useState)(d0.message ?? "");
-  const [cronEnabled, setCronEnabled] = (0, import_react12.useState)(d0.enabled ?? true);
-  const row = (label, control) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-property-row", children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "cme-property-row__label", children: label }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-property-row__control", children: control })
+  const [url, setUrl] = (0, import_react13.useState)(d0.url ?? "");
+  const [command, setCommand] = (0, import_react13.useState)(d0.command ?? "");
+  const [args, setArgs] = (0, import_react13.useState)((d0.args ?? []).join(", "));
+  const [cwd, setCwd] = (0, import_react13.useState)(d0.cwd ?? "");
+  const [skillId, setSkillId] = (0, import_react13.useState)(d0.id ?? "");
+  const [skillContent, setSkillContent] = (0, import_react13.useState)(d0.content ?? "");
+  const [skillDesc, setSkillDesc] = (0, import_react13.useState)(d0.description ?? "");
+  const [cronAgentId, setCronAgentId] = (0, import_react13.useState)(node.parentId ?? "");
+  const [cronName, setCronName] = (0, import_react13.useState)(d0.name ?? "");
+  const [cronExpr, setCronExpr] = (0, import_react13.useState)(d0.cronExpr ?? "* * * * *");
+  const [cronMessage, setCronMessage] = (0, import_react13.useState)(d0.message ?? "");
+  const [cronEnabled, setCronEnabled] = (0, import_react13.useState)(d0.enabled ?? true);
+  const row = (label, control) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-property-row", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-property-row__label", children: label }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-property-row__control", children: control })
   ] });
-  return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
-    /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-dialog cme-property-dialog", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-property-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: `cme-property-head__icon cme-property-head__icon--${node.type}`, children: ICON2[node.type] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("h3", { className: "cme-property-head__title", children: TITLES[node.type] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "cme-badge", children: [
+  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
+    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-dialog cme-property-dialog", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-property-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `cme-property-head__icon cme-property-head__icon--${node.type}`, children: ICON2[node.type] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "cme-property-head__title", children: TITLES[node.type] }),
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "cme-badge", children: [
           "ID: ",
           node.id
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-panel", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-property-body", children: [
-        node.type === "agent" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-property-body", children: [
+        node.type === "agent" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
             setName(e.target.value);
             updateNodeData(node.id, { name: e.target.value });
           } })),
-          row("\u6A21\u578B", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: model, onChange: (e) => {
+          row("\u6A21\u578B", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: model, onChange: (e) => {
             setModel(e.target.value);
             updateNodeData(node.id, { model: e.target.value });
           } })),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-section-title", children: "persona \u6587\u4EF6" }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-tabs", children: files.map((f) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { type: "button", className: `cme-tab${activeFile === f.name ? " is-active" : ""}`, onClick: () => setActiveFile(f.name), children: f.name }, f.name)) }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-tab-panel", children: files.map(
-            (f, i) => f.name === activeFile ? /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-section-title", children: "persona \u6587\u4EF6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-tabs", children: files.map((f) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: `cme-tab${activeFile === f.name ? " is-active" : ""}`, onClick: () => setActiveFile(f.name), children: f.name }, f.name)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-tab-panel", children: files.map(
+            (f, i) => f.name === activeFile ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
               "textarea",
               {
                 value: f.content,
@@ -102834,9 +103031,9 @@ function PropertyDialog({ node, onClose }) {
               f.name
             ) : null
           ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-section-title", children: "\u79C1\u6709 Skill" }),
-          skills.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-section-title", children: "\u79C1\u6709 Skill" }),
+          skills.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
               "input",
               {
                 value: s.name,
@@ -102848,7 +103045,7 @@ function PropertyDialog({ node, onClose }) {
                 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
               "textarea",
               {
                 value: s.content,
@@ -102862,7 +103059,7 @@ function PropertyDialog({ node, onClose }) {
                 }
               }
             ),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
               "button",
               {
                 type: "button",
@@ -102876,7 +103073,7 @@ function PropertyDialog({ node, onClose }) {
               }
             )
           ] }, i)),
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
             "button",
             {
               type: "button",
@@ -102890,12 +103087,12 @@ function PropertyDialog({ node, onClose }) {
             }
           )
         ] }),
-        node.type === "capability" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
+        node.type === "capability" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
             setName(e.target.value);
             updateNodeData(node.id, { name: e.target.value });
           } })),
-          row("\u4F20\u8F93", /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("select", { value: transport, onChange: (e) => {
+          row("\u4F20\u8F93", /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: transport, onChange: (e) => {
             const v = e.target.value;
             setTransport(v);
             if (v === "stdio") {
@@ -102908,73 +103105,73 @@ function PropertyDialog({ node, onClose }) {
               updateNodeData(node.id, { transport: v, command: null, args: [], cwd: null });
             }
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "stdio", children: "stdio\uFF08\u672C\u5730\uFF09" }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "streamable-http", children: "streamable-http\uFF08\u8FDC\u7A0B\uFF09" }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "sse", children: "sse\uFF08\u8FDC\u7A0B\uFF09" })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "stdio", children: "stdio\uFF08\u672C\u5730\uFF09" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "streamable-http", children: "streamable-http\uFF08\u8FDC\u7A0B\uFF09" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "sse", children: "sse\uFF08\u8FDC\u7A0B\uFF09" })
           ] })),
-          transport !== "stdio" && row("URL", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: url, onChange: (e) => {
+          transport !== "stdio" && row("URL", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: url, onChange: (e) => {
             setUrl(e.target.value);
             updateNodeData(node.id, { url: e.target.value || null });
           } })),
-          transport === "stdio" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-            row("\u547D\u4EE4", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: command, onChange: (e) => {
+          transport === "stdio" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+            row("\u547D\u4EE4", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: command, onChange: (e) => {
               setCommand(e.target.value);
               updateNodeData(node.id, { command: e.target.value || null });
             } })),
-            row("\u53C2\u6570", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: args, placeholder: "\u9017\u53F7\u5206\u9694", onChange: (e) => {
+            row("\u53C2\u6570", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: args, placeholder: "\u9017\u53F7\u5206\u9694", onChange: (e) => {
               setArgs(e.target.value);
               updateNodeData(node.id, { args: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) });
             } })),
-            row("\u5DE5\u4F5C\u76EE\u5F55", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: cwd, onChange: (e) => {
+            row("\u5DE5\u4F5C\u76EE\u5F55", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cwd, onChange: (e) => {
               setCwd(e.target.value);
               updateNodeData(node.id, { cwd: e.target.value || null });
             } }))
           ] })
         ] }),
-        node.type === "skill" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-          row("id", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: skillId, autoFocus: true, onChange: (e) => setSkillId(e.target.value), onBlur: () => renameSkill(node.id, skillId), onKeyDown: (e) => {
+        node.type === "skill" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          row("id", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: skillId, autoFocus: true, onChange: (e) => setSkillId(e.target.value), onBlur: () => renameSkill(node.id, skillId), onKeyDown: (e) => {
             if (e.key === "Enter") e.target.blur();
           } })),
-          row("\u63CF\u8FF0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: skillDesc, onChange: (e) => {
+          row("\u63CF\u8FF0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: skillDesc, onChange: (e) => {
             setSkillDesc(e.target.value);
             updateNodeData(node.id, { description: e.target.value });
           } })),
-          row("SKILL.md", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("textarea", { value: skillContent, spellCheck: false, rows: 8, onChange: (e) => {
+          row("SKILL.md", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("textarea", { value: skillContent, spellCheck: false, rows: 8, onChange: (e) => {
             setSkillContent(e.target.value);
             updateNodeData(node.id, { content: e.target.value });
           } }))
         ] }),
-        node.type === "cron" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(import_jsx_runtime6.Fragment, { children: [
-          row("\u6240\u5C5E agent", /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("select", { value: cronAgentId, onChange: (e) => {
+        node.type === "cron" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+          row("\u6240\u5C5E agent", /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: cronAgentId, onChange: (e) => {
             const v = e.target.value;
             setCronAgentId(v);
             setCronAgent(node.id, v || null);
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: "", children: "\u672A\u6307\u5B9A" }),
-            agents.map((a) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: a.id, children: (a.data ?? {}).name ?? a.id }, a.id))
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "", children: "\u672A\u6307\u5B9A" }),
+            agents.map((a) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: a.id, children: (a.data ?? {}).name ?? a.id }, a.id))
           ] })),
-          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: cronName, autoFocus: true, onChange: (e) => {
+          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cronName, autoFocus: true, onChange: (e) => {
             setCronName(e.target.value);
             updateNodeData(node.id, { name: e.target.value });
           } })),
-          row("cron \u8868\u8FBE\u5F0F", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { value: cronExpr, onChange: (e) => {
-            setCronExpr(e.target.value);
-            updateNodeData(node.id, { cronExpr: e.target.value });
+          row("\u65F6\u95F4", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CronScheduleEditor, { value: cronExpr, onChange: (expr) => {
+            setCronExpr(expr);
+            updateNodeData(node.id, { cronExpr: expr });
           } })),
-          row("\u5907\u6CE8", /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("textarea", { value: cronMessage, rows: 3, onChange: (e) => {
+          row("\u5907\u6CE8", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("textarea", { value: cronMessage, rows: 3, onChange: (e) => {
             setCronMessage(e.target.value);
             updateNodeData(node.id, { message: e.target.value });
           } })),
-          row("\u542F\u7528", /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-check cme-check--inline", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("input", { type: "checkbox", checked: cronEnabled, onChange: (e) => {
+          row("\u542F\u7528", /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "cme-check cme-check--inline", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { type: "checkbox", checked: cronEnabled, onChange: (e) => {
               setCronEnabled(e.target.checked);
               updateNodeData(node.id, { enabled: e.target.checked });
             } }),
-            /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u542F\u7528" })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "\u542F\u7528" })
           ] }))
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("div", { className: "cme-modal-actions", children: /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("button", { className: "cme-btn-primary", onClick: onClose, children: "\u5B8C\u6210" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-modal-actions", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-btn-primary", onClick: onClose, children: "\u5B8C\u6210" }) })
     ] })
   ] });
 }
@@ -103213,7 +103410,7 @@ function startEditorMcpSync() {
 }
 
 // client/editor/DgEditor.jsx
-var import_jsx_runtime7 = require("react/jsx-runtime");
+var import_jsx_runtime8 = require("react/jsx-runtime");
 var LAYER_ITEMS = [
   { layer: "agent", label: "Agent" },
   { layer: "capability", label: "Capability" },
@@ -103228,15 +103425,15 @@ var ADD_ITEMS = [
   { type: "cron", icon: "\u23F0", label: "Cron" }
 ];
 function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
-  const canvasRef = (0, import_react13.useRef)(null);
-  const [selectedId, setSelectedId] = (0, import_react13.useState)(null);
-  const [editingNode, setEditingNode] = (0, import_react13.useState)(null);
-  const [layoutAlgo, setLayoutAlgo] = (0, import_react13.useState)("layered-right");
-  const [committing, setCommitting] = (0, import_react13.useState)(false);
-  const [commitMsg, setCommitMsg] = (0, import_react13.useState)(null);
-  const [chatRef, setChatRef] = (0, import_react13.useState)(null);
-  const [chatOpen, setChatOpen] = (0, import_react13.useState)(true);
-  const [chatWidth, setChatWidth] = (0, import_react13.useState)(380);
+  const canvasRef = (0, import_react14.useRef)(null);
+  const [selectedId, setSelectedId] = (0, import_react14.useState)(null);
+  const [editingNode, setEditingNode] = (0, import_react14.useState)(null);
+  const [layoutAlgo, setLayoutAlgo] = (0, import_react14.useState)("layered-right");
+  const [committing, setCommitting] = (0, import_react14.useState)(false);
+  const [commitMsg, setCommitMsg] = (0, import_react14.useState)(null);
+  const [chatRef, setChatRef] = (0, import_react14.useState)(null);
+  const [chatOpen, setChatOpen] = (0, import_react14.useState)(true);
+  const [chatWidth, setChatWidth] = (0, import_react14.useState)(380);
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
   const error = useEditorStore((s) => s.error);
@@ -103248,14 +103445,14 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
   const autoLayout = useEditorStore((s) => s.autoLayout);
   const addNode = useEditorStore((s) => s.addNode);
   const toggleLayer = useEditorStore((s) => s.toggleLayer);
-  (0, import_react13.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     load();
   }, [load]);
-  (0, import_react13.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     const stop = startEditorMcpSync();
     return stop;
   }, []);
-  (0, import_react13.useEffect)(() => {
+  (0, import_react14.useEffect)(() => {
     if (!sessionService) return void 0;
     let disposed = false;
     let ref = null;
@@ -103306,28 +103503,28 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
     window.addEventListener("mousemove", onMove);
     window.addEventListener("mouseup", onUp);
   };
-  return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
-    /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-dialog cme-dialog--main", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-modal-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "cme-modal-title", children: "\u7EC4\u7EC7\u7F16\u8F91\u5668" }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
+  return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-dialog cme-dialog--main", children: [
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-modal-head", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "cme-modal-title", children: "\u7EC4\u7EC7\u7F16\u8F91\u5668" }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
       ] }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-editor", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-editor__side", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-panel", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel__title", children: "\u6DFB\u52A0\u8282\u70B9" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-add", children: ADD_ITEMS.map((it) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("button", { className: `cme-add__item cme-add--${it.type}`, onClick: () => addNode(it.type), children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-add__icon", children: it.icon }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-add__label", children: it.label })
+      /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-editor", children: [
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-editor__side", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-panel", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__title", children: "\u6DFB\u52A0\u8282\u70B9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-add", children: ADD_ITEMS.map((it) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { className: `cme-add__item cme-add--${it.type}`, onClick: () => addNode(it.type), children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-add__icon", children: it.icon }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-add__label", children: it.label })
             ] }, it.type)) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-panel", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel__title", children: "\u56FE\u5C42" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel__rows", children: LAYER_ITEMS.map((it) => {
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-panel", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__title", children: "\u56FE\u5C42" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__rows", children: LAYER_ITEMS.map((it) => {
               const on = layers[it.layer];
               const locked = it.layer === "agent";
-              return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(
+              return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
                 "button",
                 {
                   className: `cme-layer${on ? "" : " is-off"}`,
@@ -103335,40 +103532,40 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
                   onClick: () => toggleLayer(it.layer),
                   title: locked ? "agent \u6052\u663E" : void 0,
                   children: [
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: `cme-layer__dot cme-layer__dot--${it.layer}` }),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-layer__name", children: it.label }),
-                    /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-layer__toggle", children: locked ? "\u{1F512}" : on ? "\u{1F441}" : "\u2014" })
+                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `cme-layer__dot cme-layer__dot--${it.layer}` }),
+                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-layer__name", children: it.label }),
+                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-layer__toggle", children: locked ? "\u{1F512}" : on ? "\u{1F441}" : "\u2014" })
                   ]
                 },
                 it.layer
               );
             }) })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PropertyPanel, { selected: selected2 })
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(PropertyPanel, { selected: selected2 })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-editor__canvas", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-state", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-spinner" }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u4E2D\u2026" })
-        ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-err", children: error }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-canvasbar", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: undo2, title: "\u64A4\u9500", children: "\u21A9" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: redo2, title: "\u91CD\u505A", children: "\u21AA" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-toolbtn", onClick: () => doAutoLayout(layoutAlgo), title: "\u81EA\u52A8\u5E03\u5C40", children: "\u25A6" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { className: "cme-layout-select", value: layoutAlgo, onChange: (e) => {
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-editor__canvas", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-state", children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-spinner" }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u4E2D\u2026" })
+        ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-err", children: error }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-canvasbar", children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: undo2, title: "\u64A4\u9500", children: "\u21A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: redo2, title: "\u91CD\u505A", children: "\u21AA" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: () => doAutoLayout(layoutAlgo), title: "\u81EA\u52A8\u5E03\u5C40", children: "\u25A6" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("select", { className: "cme-layout-select", value: layoutAlgo, onChange: (e) => {
               const v = e.target.value;
               setLayoutAlgo(v);
               doAutoLayout(v);
             }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "layered-right", children: "\u6A2A\u5411\u5C42\u6B21" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "layered-down", children: "\u7EB5\u5411\u5C42\u6B21" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "force", children: "\u529B\u5BFC\u5411" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "radial", children: "\u5F84\u5411" })
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "layered-right", children: "\u6A2A\u5411\u5C42\u6B21" }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "layered-down", children: "\u7EB5\u5411\u5C42\u6B21" }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "force", children: "\u529B\u5BFC\u5411" }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "radial", children: "\u5F84\u5411" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { style: { flex: 1 } }),
-            commitMsg && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-small cme-muted", children: commitMsg }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-btn-primary", onClick: doCommit, disabled: committing, children: committing ? "\u63D0\u4EA4\u4E2D\u2026" : "\u63D0\u4EA4" })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { flex: 1 } }),
+            commitMsg && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-small cme-muted", children: commitMsg }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-btn-primary", onClick: doCommit, disabled: committing, children: committing ? "\u63D0\u4EA4\u4E2D\u2026" : "\u63D0\u4EA4" })
           ] }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
             FlowCanvas,
             {
               ref: canvasRef,
@@ -103377,25 +103574,25 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
             }
           )
         ] }) }),
-        chatOpen && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-chat-resizer", onMouseDown: startChatResize }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-editor__chat", style: { width: chatWidth }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-chat-head", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-chat-title", children: "\u7EC4\u7EC7\u52A9\u624B" }),
-              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-chat-collapse", onClick: () => setChatOpen(false), title: "\u6536\u8D77\u804A\u5929", children: "\u226B" })
+        chatOpen && /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-chat-resizer", onMouseDown: startChatResize }),
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-editor__chat", style: { width: chatWidth }, children: [
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-chat-head", children: [
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-chat-title", children: "\u7EC4\u7EC7\u52A9\u624B" }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-chat-collapse", onClick: () => setChatOpen(false), title: "\u6536\u8D77\u804A\u5929", children: "\u226B" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-chat-body", children: chatRef && SessionProvider && renderSlot ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(SessionProvider, { session: chatRef, children: renderSlot("dsh-governance.chat", {}) }) : /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-state", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u804A\u5929\u2026" }) }) })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-chat-body", children: chatRef && SessionProvider && renderSlot ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(SessionProvider, { session: chatRef, children: renderSlot("dsh-governance.chat", {}) }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-state", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u804A\u5929\u2026" }) }) })
           ] })
         ] }),
-        !chatOpen && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-chat-expand", onClick: () => setChatOpen(true), title: "\u5C55\u5F00\u804A\u5929", children: "\u226A" })
+        !chatOpen && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-chat-expand", onClick: () => setChatOpen(true), title: "\u5C55\u5F00\u804A\u5929", children: "\u226A" })
       ] }),
-      editingNode && /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(PropertyDialog, { node: editingNode, onClose: () => setEditingNode(null) })
+      editingNode && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(PropertyDialog, { node: editingNode, onClose: () => setEditingNode(null) })
     ] })
   ] });
 }
 
 // client/editor/editor.css
-var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u523B claw-opc coremodel \u7F16\u8F91\u5668\u7684 zinc \u4E3B\u9898\uFF08\u6D45\u8272 token\uFF09\u3002\n   token \u503C\u7167\u642C claw-opc App.css \u7684\u6D45\u8272\u6863\uFF0C\u8282\u70B9\u8272\u7528 oklch\u3002 */\n\n:root {\n  --bg: oklch(1 0 0);\n  --bg-elevated: oklch(1 0 0);\n  --bg-hover: oklch(0.97 0 0);\n  --card: oklch(1 0 0);\n  --panel: oklch(1 0 0);\n  --panel-strong: oklch(0.97 0 0);\n  --text: oklch(0.145 0 0);\n  --text-strong: oklch(0.09 0 0);\n  --muted: oklch(0.556 0 0);\n  --muted-strong: oklch(0.439 0 0);\n  --border: oklch(0.922 0 0);\n  --border-strong: oklch(0.871 0 0);\n  --ring: oklch(0.708 0 0);\n  --accent: oklch(0.97 0 0);\n  --primary: oklch(0.205 0 0);\n  --primary-foreground: oklch(0.985 0 0);\n  --primary-hover: oklch(0.269 0 0);\n  --danger: #dc2626;\n  --danger-subtle: rgba(220, 38, 38, 0.12);\n  --ok: #16a34a;\n  --radius-sm: 6px;\n  --radius-md: 8px;\n  --radius-lg: 10px;\n  --radius-xl: 12px;\n  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);\n  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);\n  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;\n\n  --cme-agent: oklch(55% 0.09 230);\n  --cme-capability: oklch(60% 0.07 85.875);\n  --cme-skill: oklch(60% 0.12 160);\n  --cme-cron: oklch(60% 0.13 60);\n}\n\n.cme-flow { width: 100%; height: 100%; }\n.cme-flow .react-flow { background: var(--bg); }\n.cme-flow .react-flow__background { color: var(--border); }\n.cme-flow .react-flow__controls {\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\n  border-radius: var(--radius-md); overflow: hidden;\n}\n.cme-flow .react-flow__controls button {\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\n}\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\n\n.cme-node {\n  min-width: 140px; max-width: 260px; padding: 7px 12px; border-radius: var(--radius-md);\n  border: 1px solid var(--border); background: var(--panel-strong); color: var(--text); font-size: 14px;\n  box-shadow: var(--shadow-md);\n}\n.cme-node--agent { border-color: var(--cme-agent); }\n.cme-node--capability { border-color: var(--cme-capability); }\n.cme-node--skill { border-color: var(--cme-skill); }\n.cme-node--cron { border-color: var(--cme-cron); }\n.cme-node.is-selected { border-color: var(--text-strong); }\n.cme-node__head { display: flex; align-items: center; gap: 7px; }\n.cme-node__icon { flex: none; }\n.cme-node__title { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node__sub { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\n.cme-node--group { padding: 0; }\n\n.cme-port { width: 8px; height: 8px; border-radius: 50%; border: none; background: var(--muted); }\n\n.cme-edge-del {\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\n  transition: opacity .1s;\n}\n\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\n.cme-dialog {\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 1px solid var(--border);\n  border-radius: var(--radius-xl); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\n}\n.cme-dialog--main { width: 100vw; height: 100vh; }\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; }\n.cme-modal-close:hover { background: var(--border); color: var(--text); }\n.cme-modal-actions { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; cursor: pointer; }\n.cme-btn-primary:hover { background: var(--primary-hover); }\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\n\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s; }\n.cme-chat-resizer:hover { background: var(--ring); }\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\n.cme-chat-collapse { width: 24px; height: 24px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; }\n.cme-chat-collapse:hover { background: var(--border); color: var(--text); }\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\n.cme-chat-expand { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 6; width: 28px; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel-strong); color: var(--muted); cursor: pointer; font-size: 14px; box-shadow: var(--shadow-sm); }\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\n\n.cme-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; }\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\n\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\n.cme-field > span { font-size: 12px; color: var(--muted); }\n.cme-field input, .cme-field textarea, .cme-field select {\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-field textarea { resize: vertical; min-height: 56px; }\n.cme-check { display: flex; align-items: center; gap: 7px; font-size: 14px; color: var(--text); }\n.cme-check--inline { display: inline-flex; }\n\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\n.cme-add__item {\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--border);\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\n}\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--border-strong); }\n.cme-add__icon { flex: none; }\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\n\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\n.cme-layer:hover { background: var(--bg-hover); }\n.cme-layer.is-off { color: var(--muted); }\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\n.cme-layer__dot--agent { background: var(--cme-agent); }\n.cme-layer__dot--capability { background: var(--cme-capability); }\n.cme-layer__dot--skill { background: var(--cme-skill); }\n.cme-layer__dot--cron { background: var(--cme-cron); }\n.cme-layer__dot--delegation { background: var(--muted); }\n.cme-layer__name { flex: 1; text-align: left; }\n.cme-layer__toggle { flex: none; font-size: 12px; }\n\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel-strong); }\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); cursor: pointer; font-size: 14px; }\n.cme-toolbtn:hover { background: var(--bg-hover); border-color: var(--border-strong); }\n.cme-layout-select { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; padding: 5px 8px; }\n\n.cme-property-dialog { width: min(560px, 94vw); height: min(640px, 90vh); }\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\n.cme-property-head__icon { font-size: 16px; }\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\n.cme-badge { font-size: 12px; color: var(--muted); background: var(--bg-hover); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 7px; }\n.cme-property-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\n.cme-property-row__control { flex: 1; }\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\n}\n.cme-property-row__control textarea { resize: vertical; }\n\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\n.cme-tab { padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--muted); font-size: 14px; cursor: pointer; }\n.cme-tab.is-active { background: var(--bg-hover); color: var(--text-strong); border-color: var(--border-strong); }\n.cme-tab-panel textarea { width: 100%; min-height: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); font-size: 14px; padding: 8px; font-family: var(--mono); }\n\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\n@keyframes cme-spin { to { transform: rotate(360deg); } }\n.cme-muted { color: var(--muted); }\n.cme-small { font-size: 12px; }\n.cme-err { padding: 16px; color: var(--danger); }\n';
+var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u523B claw-opc coremodel \u7F16\u8F91\u5668\u7684 zinc \u4E3B\u9898\uFF08\u6D45\u8272 token\uFF09\u3002\r\n   token \u503C\u7167\u642C claw-opc App.css \u7684\u6D45\u8272\u6863\uFF0C\u8282\u70B9\u8272\u7528 oklch\u3002 */\r\n\r\n:root {\r\n  --bg: oklch(1 0 0);\r\n  --bg-elevated: oklch(1 0 0);\r\n  --bg-hover: oklch(0.97 0 0);\r\n  --card: oklch(1 0 0);\r\n  --panel: oklch(1 0 0);\r\n  --panel-strong: oklch(0.97 0 0);\r\n  --text: oklch(0.145 0 0);\r\n  --text-strong: oklch(0.09 0 0);\r\n  --muted: oklch(0.556 0 0);\r\n  --muted-strong: oklch(0.439 0 0);\r\n  --border: oklch(0.922 0 0);\r\n  --border-strong: oklch(0.871 0 0);\r\n  --ring: oklch(0.708 0 0);\r\n  --accent: oklch(0.97 0 0);\r\n  --primary: oklch(0.205 0 0);\r\n  --primary-foreground: oklch(0.985 0 0);\r\n  --primary-hover: oklch(0.269 0 0);\r\n  --danger: #dc2626;\r\n  --danger-subtle: rgba(220, 38, 38, 0.12);\r\n  --ok: #16a34a;\r\n  --radius-sm: 6px;\r\n  --radius-md: 8px;\r\n  --radius-lg: 10px;\r\n  --radius-xl: 12px;\r\n  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);\r\n  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);\r\n  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;\r\n\r\n  --cme-agent: oklch(55% 0.09 230);\r\n  --cme-capability: oklch(60% 0.07 85.875);\r\n  --cme-skill: oklch(60% 0.12 160);\r\n  --cme-cron: oklch(60% 0.13 60);\r\n}\r\n\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: var(--bg); }\r\n.cme-flow .react-flow__background { color: var(--border); }\r\n.cme-flow .react-flow__controls {\r\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\r\n  border-radius: var(--radius-md); overflow: hidden;\r\n}\r\n.cme-flow .react-flow__controls button {\r\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\r\n}\r\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\r\n\r\n.cme-node {\r\n  min-width: 140px; max-width: 260px; padding: 7px 12px; border-radius: var(--radius-md);\r\n  border: 1px solid var(--border); background: var(--panel-strong); color: var(--text); font-size: 14px;\r\n  box-shadow: var(--shadow-md);\r\n}\r\n.cme-node--agent { border-color: var(--cme-agent); }\r\n.cme-node--capability { border-color: var(--cme-capability); }\r\n.cme-node--skill { border-color: var(--cme-skill); }\r\n.cme-node--cron { border-color: var(--cme-cron); }\r\n.cme-node.is-selected { border-color: var(--text-strong); }\r\n.cme-node__head { display: flex; align-items: center; gap: 7px; }\r\n.cme-node__icon { flex: none; }\r\n.cme-node__title { font-weight: 500; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 12px; color: var(--muted); margin-top: 3px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { padding: 0; }\r\n\r\n.cme-port { width: 8px; height: 8px; border-radius: 50%; border: none; background: var(--muted); }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\r\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 1px solid var(--border);\r\n  border-radius: var(--radius-xl); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; }\r\n.cme-modal-close:hover { background: var(--border); color: var(--text); }\r\n.cme-modal-actions { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\r\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; cursor: pointer; }\r\n.cme-btn-primary:hover { background: var(--primary-hover); }\r\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }\r\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s; }\r\n.cme-chat-resizer:hover { background: var(--ring); }\r\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\r\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\r\n.cme-chat-collapse { width: 24px; height: 24px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; }\r\n.cme-chat-collapse:hover { background: var(--border); color: var(--text); }\r\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-chat-expand { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 6; width: 28px; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel-strong); color: var(--muted); cursor: pointer; font-size: 14px; box-shadow: var(--shadow-sm); }\r\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\r\n\r\n.cme-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; }\r\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 12px; color: var(--muted); }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; }\r\n.cme-check {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 9px;\r\n  font-size: 12px;\r\n  color: var(--text);\r\n  padding: 5px 8px;\r\n  border-radius: var(--radius-sm);\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n  transition: background 0.12s ease;\r\n}\r\n.cme-check:hover { background: var(--bg-hover); }\r\n.cme-check input[type="checkbox"] { width: 14px; height: 14px; margin: 0; flex: none; }\r\n.cme-check--inline { padding: 0; }\r\n\r\n.cme-cron__row { display: flex; gap: 8px; flex-wrap: wrap; }\r\n.cme-cron__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }\r\n.cme-cron__time { display: inline-flex; align-items: center; gap: 4px; }\r\n.cme-cron__colon { color: var(--muted); }\r\n.cme-cron__desc { margin-top: 8px; font-size: 12px; color: oklch(60% 0.13 60); }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--border);\r\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: var(--bg-hover); }\r\n.cme-layer.is-off { color: var(--muted); }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: var(--cme-agent); }\r\n.cme-layer__dot--capability { background: var(--cme-capability); }\r\n.cme-layer__dot--skill { background: var(--cme-skill); }\r\n.cme-layer__dot--cron { background: var(--cme-cron); }\r\n.cme-layer__dot--delegation { background: var(--muted); }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 12px; }\r\n\r\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel-strong); }\r\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); cursor: pointer; font-size: 14px; }\r\n.cme-toolbtn:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-layout-select { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; padding: 5px 8px; }\r\n\r\n.cme-property-dialog {\r\n  width: min(560px, 94vw);\r\n  max-height: min(640px, 90vh);\r\n  margin: 0;\r\n  top: 50%;\r\n  left: 50%;\r\n  right: auto;\r\n  bottom: auto;\r\n  transform: translate(-50%, -50%);\r\n}\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-badge { font-size: 12px; color: var(--muted); background: var(--bg-hover); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 7px; }\r\n.cme-property-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-dialog .cme-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; }\r\n\r\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--muted); font-size: 14px; cursor: pointer; }\r\n.cme-tab.is-active { background: var(--bg-hover); color: var(--text-strong); border-color: var(--border-strong); }\r\n.cme-tab-panel textarea { width: 100%; box-sizing: border-box; min-height: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); font-size: 14px; padding: 8px; font-family: var(--mono); }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: var(--muted); }\r\n.cme-small { font-size: 12px; }\r\n.cme-err { padding: 16px; color: var(--danger); }\r\n';
 
 // client/GovernanceFlow.jsx
 var elk2 = new import_elk_bundled2.default();
@@ -103553,13 +103750,13 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
   const loading = useDgStore((s) => s.loading);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
-  const [laidNodes, setLaidNodes] = (0, import_react14.useState)([]);
-  const [selectedAgent, setSelectedAgent] = (0, import_react14.useState)(null);
-  const [sessions, setSessions] = (0, import_react14.useState)([]);
-  const [sessionsLoading, setSessionsLoading] = (0, import_react14.useState)(false);
-  const [sessionsError, setSessionsError] = (0, import_react14.useState)(null);
-  const [editing, setEditing] = (0, import_react14.useState)(false);
-  (0, import_react14.useEffect)(() => {
+  const [laidNodes, setLaidNodes] = (0, import_react15.useState)([]);
+  const [selectedAgent, setSelectedAgent] = (0, import_react15.useState)(null);
+  const [sessions, setSessions] = (0, import_react15.useState)([]);
+  const [sessionsLoading, setSessionsLoading] = (0, import_react15.useState)(false);
+  const [sessionsError, setSessionsError] = (0, import_react15.useState)(null);
+  const [editing, setEditing] = (0, import_react15.useState)(false);
+  (0, import_react15.useEffect)(() => {
     for (const [id2, css] of [["dsh-gov-flow", style_default], ["dsh-gov-theme", govCss], ["dsh-gov-editor", editor_default]]) {
       if (document.getElementById(id2)) continue;
       const style2 = document.createElement("style");
@@ -103568,7 +103765,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       document.head.appendChild(style2);
     }
   }, []);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     let cancelled = false;
     layout(nodes, edges).then(({ nodes: ns }) => {
       if (!cancelled) setLaidNodes(ns);
@@ -103577,7 +103774,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       cancelled = true;
     };
   }, [nodes, edges]);
-  const openSessions = (0, import_react14.useCallback)(async (agentId) => {
+  const openSessions = (0, import_react15.useCallback)(async (agentId) => {
     setSelectedAgent(agentId);
     setSessions([]);
     setSessionsLoading(true);
@@ -103593,12 +103790,12 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       setSessionsLoading(false);
     }
   }, []);
-  const onNodeClick = (0, import_react14.useCallback)((_event, node) => {
+  const onNodeClick = (0, import_react15.useCallback)((_event, node) => {
     if (node.type !== "agent") return;
     const agentId = node.id.replace(/^agent:/, "");
     openSessions(agentId);
   }, [openSessions]);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     load();
     const onChanged = () => load();
     window.addEventListener("dsh-governance:topology-changed", onChanged);
@@ -103675,10 +103872,10 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
 }
 
 // client/editor/EditorChat.jsx
-var import_react16 = require("react");
-var import_jsx_runtime8 = require("react/jsx-runtime");
+var import_react17 = require("react");
+var import_jsx_runtime9 = require("react/jsx-runtime");
 function FixedChatConversationView(props) {
-  return /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(import_react16.Fragment, { children: props.renderSlot("conversation.session", { view: "chat" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_react17.Fragment, { children: props.renderSlot("conversation.session", { view: "chat" }) });
 }
 function EditorChatPanel({ renderFactorySlot }) {
   return renderFactorySlot(
