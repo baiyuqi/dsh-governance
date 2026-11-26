@@ -32,9 +32,11 @@ export class BatchService {
       }
       this.storage.mcpFibers.delete(name)
     }
-    // 3. dsh-im 机器人拆线（只拆 matrix 集成，不拆 session）
-    for (const id of Object.keys(this.storage.agentList)) {
-      await this.context.deleteMatrix(`matrix-${id}`)
+    // 3. dsh-im 机器人拆线（只拆 matrix 集成，不拆 session）。无 di 就跳过。
+    if (this.context.hasDshIm()) {
+      for (const id of Object.keys(this.storage.agentList)) {
+        await this.context.deleteMatrix(`matrix-${id}`)
+      }
     }
     // 4. 数据清空：storage 内存态 + state 文件
     this.storage.mcps.clear()
@@ -64,16 +66,20 @@ export class BatchService {
     // 2. 接线：mcp-client + preset + visibility
     await this.context.restorePresets()
     // 3. dsh-im inject（不开户，账号来自 state.matrix，由 claw-opc 开户后写入）。
-    // session 已存在就直接 inject；不存在才 open（dsh 重启后 session 丢失的场景）。
-    for (const [id, acct] of this.storage.matrix) {
-      const sid = `matrix-${id}`
-      if (!this.context.hasSession(sid)) {
-        const info = this.storage.agentList[id]
-        if (!info) continue
-        const handle = await this.context.createSession(id, sid, info)
-        this.storage.handles.set(sid, handle)
+    // session 已存在就直接 inject；不存在才 open（dsh 重启后 session 丢失的场景）。无 di 就跳过。
+    if (this.context.hasDshIm()) {
+      for (const [id, acct] of this.storage.matrix) {
+        const sid = `matrix-${id}`
+        if (!this.context.hasSession(sid)) {
+          const info = this.storage.agentList[id]
+          if (!info) continue
+          const handle = await this.context.createSession(id, sid, info)
+          this.storage.handles.set(sid, handle)
+        }
+        await this.context.injectMatrix(sid, acct)
       }
-      await this.context.injectMatrix(sid, acct)
+    } else if (this.storage.matrix.size > 0) {
+      console.warn(`[dsh-governance] di 不可用，跳过 ${this.storage.matrix.size} 个矩阵 bot 自动部署`)
     }
   }
 }

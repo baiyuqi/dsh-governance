@@ -72,11 +72,16 @@ export class ContextService {
       }
     })
     // dsh-im 可选依赖：装了才注入，就绪后把 dshIm Service 存下来（供 injectMatrix 调 inject）。
+    // 没装 di 时 inject 可能抛「service not found」，这里吞掉，dg 照常工作、跳过 bot 部署。
     if (typeof this.ctx.inject === 'function') {
-      this.ctx.inject(['dshIm'], (dshImCtx) => {
-        console.log('[dsh-governance] dshIm 就绪:', typeof dshImCtx.dshIm, 'inject=', typeof dshImCtx.dshIm?.inject, 'delete=', typeof dshImCtx.dshIm?.delete)
-        this.setDshIm(dshImCtx.dshIm)
-      })
+      try {
+        this.ctx.inject(['dshIm'], (dshImCtx) => {
+          console.log('[dsh-governance] dshIm 就绪:', typeof dshImCtx.dshIm, 'inject=', typeof dshImCtx.dshIm?.inject, 'delete=', typeof dshImCtx.dshIm?.delete)
+          this.setDshIm(dshImCtx.dshIm)
+        })
+      } catch (e) {
+        console.warn('[dsh-governance] dshIm 不可用，跳过矩阵 bot 部署:', e?.message ?? e)
+      }
     }
     // 启动时恢复失败只日志，不阻断插件；commit 路径（construct 里再次调 restorePresets）才会把错误抛给前端。
     this.restorePromise = this.restorePresets().catch((e) => {
@@ -87,6 +92,11 @@ export class ContextService {
   // dsh-im Service 就绪后填充（index.js 里 ctx.inject(['dshIm'], ...) 回调）。
   setDshIm(dshIm) {
     this.dshIm = dshIm
+  }
+
+  // di（dsh-im）是否可用。不可用时跳过矩阵 bot 自动部署，其余逻辑照常。
+  hasDshIm() {
+    return !!(this.dshIm && typeof this.dshIm.inject === 'function')
   }
 
   // 重启恢复：mcp-client 是 ctx.plugin 挂的、preset 是内存 register 的，重启都丢；读清单重建。
