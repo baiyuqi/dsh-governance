@@ -101763,18 +101763,21 @@ var useDgStore = create2((set3, get3) => ({
   coremodel: null,
   nodes: [],
   edges: [],
-  loading: false,
   error: null,
   async load() {
-    set3({ loading: true, error: null });
+    const prev = get3().coremodel;
     try {
       const resp = await fetch(GETMODEL_URL);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const cm = await resp.json();
+      if (prev && JSON.stringify(cm) === JSON.stringify(prev)) {
+        if (get3().error) set3({ error: null });
+        return;
+      }
       const { nodes, edges } = coremodelToFlow(cm);
-      set3({ coremodel: cm, nodes, edges, loading: false });
+      set3({ coremodel: cm, nodes, edges, error: null });
     } catch (e) {
-      set3({ error: String(e?.message ?? e), loading: false });
+      set3({ error: String(e?.message ?? e) });
     }
   },
   // 提交未经编辑的 cm 到后端（commitmodel = reset → 存 cm → construct），提交后刷新。
@@ -104613,7 +104616,6 @@ async function layout(nodes, edges) {
 function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvider }) {
   const nodes = useDgStore((s) => s.nodes);
   const edges = useDgStore((s) => s.edges);
-  const loading = useDgStore((s) => s.loading);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
   const [laidNodes, setLaidNodes] = (0, import_react15.useState)([]);
@@ -104665,24 +104667,17 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     load();
     const onChanged = () => load();
     window.addEventListener("dsh-governance:topology-changed", onChanged);
-    const timer2 = setInterval(load, 2e3);
+    const timer2 = editing ? null : setInterval(load, 2e3);
     return () => {
       window.removeEventListener("dsh-governance:topology-changed", onChanged);
-      clearInterval(timer2);
+      if (timer2) clearInterval(timer2);
     };
-  }, [load]);
+  }, [load, editing]);
   if (error) {
     return h(
       "div",
       { className: "gov-flow gov-flow--error", style: { padding: 16, color: "#f87171" } },
       t("flow.loadFailed", { msg: error })
-    );
-  }
-  if (loading && laidNodes.length === 0) {
-    return h(
-      "div",
-      { className: "gov-flow", style: { display: "flex", alignItems: "center", justifyContent: "center", color: "#a1a1aa" } },
-      t("flow.loading")
     );
   }
   return h(

@@ -68,18 +68,22 @@ export const useDgStore = create((set, get) => ({
   coremodel: null,
   nodes: [],
   edges: [],
-  loading: false,
   error: null,
   async load() {
-    set({ loading: true, error: null });
+    const prev = get().coremodel;
     try {
       const resp = await fetch(GETMODEL_URL);
       if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
       const cm = await resp.json();
+      // 数据没变就静默跳过：不重 set、不重布局，避免轮询每 2 秒触发画布闪烁。
+      if (prev && JSON.stringify(cm) === JSON.stringify(prev)) {
+        if (get().error) set({ error: null });
+        return;
+      }
       const { nodes, edges } = coremodelToFlow(cm);
-      set({ coremodel: cm, nodes, edges, loading: false });
+      set({ coremodel: cm, nodes, edges, error: null });
     } catch (e) {
-      set({ error: String(e?.message ?? e), loading: false });
+      set({ error: String(e?.message ?? e) });
     }
   },
   // 提交未经编辑的 cm 到后端（commitmodel = reset → 存 cm → construct），提交后刷新。

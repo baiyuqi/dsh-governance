@@ -154,7 +154,6 @@ async function layout(nodes, edges) {
 export function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvider }) {
   const nodes = useDgStore((s) => s.nodes);
   const edges = useDgStore((s) => s.edges);
-  const loading = useDgStore((s) => s.loading);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
 
@@ -214,21 +213,17 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     const onChanged = () => load();
     window.addEventListener('dsh-governance:topology-changed', onChanged);
     // 轮询兜底：dsh 里 host 自定义 ctx.emit 不自动推到 client，事件可能不通。
-    const timer = setInterval(load, 2000);
+    // 编辑器打开（editing）时停轮询——编辑器自己维护状态，轮询会触发整个重渲染、带动编辑器+chat 一起闪。
+    const timer = editing ? null : setInterval(load, 2000);
     return () => {
       window.removeEventListener('dsh-governance:topology-changed', onChanged);
-      clearInterval(timer);
+      if (timer) clearInterval(timer);
     };
-  }, [load]);
+  }, [load, editing]);
 
   if (error) {
     return h('div', { className: 'gov-flow gov-flow--error', style: { padding: 16, color: '#f87171' } },
       t('flow.loadFailed', { msg: error }));
-  }
-
-  if (loading && laidNodes.length === 0) {
-    return h('div', { className: 'gov-flow', style: { display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#a1a1aa' } },
-      t('flow.loading'));
   }
 
   return h('div', { className: 'gov-flow' },
