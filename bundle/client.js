@@ -6074,7 +6074,7 @@ var require_elk_bundled = __commonJS({
               Qb(b);
               return new Yr(a, b);
             }
-            function ru(a, b) {
+            function ru2(a, b) {
               return new Ou(a.a, a.b, b);
             }
             function rhb(a, b, c) {
@@ -9467,7 +9467,7 @@ var require_elk_bundled = __commonJS({
             }
             function fn() {
               fn = geb;
-              en = new Nx(cD(WC(UK, 1), Zve, 44, 0, []));
+              en2 = new Nx(cD(WC(UK, 1), Zve, 44, 0, []));
             }
             function tqb(a) {
               !a.d && (a.d = new xpb(a.c.Cc()));
@@ -16423,7 +16423,7 @@ var require_elk_bundled = __commonJS({
               }
               return R0b(a);
             }
-            function fr(a) {
+            function fr2(a) {
               var b;
               if (a) {
                 b = a;
@@ -27724,7 +27724,7 @@ var require_elk_bundled = __commonJS({
               d = a.c.length;
               switch (d) {
                 case 0:
-                  return en;
+                  return en2;
                 case 1:
                   b = RD(Ir(new Anb(a)), 44);
                   return xn(b.ld(), b.md());
@@ -35583,7 +35583,7 @@ var require_elk_bundled = __commonJS({
             function AUc(a, b, c) {
               var d, e, f, g10, h10, i10, j, k;
               f = Kfb(UD(a.b.Kc().Pb()));
-              j = Kfb(UD(fr(b.b)));
+              j = Kfb(UD(fr2(b.b)));
               d = ijd(ajd(a.a), j - c);
               e = ijd(ajd(b.a), c - f);
               k = $id(d, e);
@@ -44059,7 +44059,7 @@ var require_elk_bundled = __commonJS({
               while (k.b.c.length != 0) {
                 l = RD(mwb(k), 153);
                 h10[l.a] = true;
-                for (f = ru(new su(a.b, l), 0); f.c; ) {
+                for (f = ru2(new su(a.b, l), 0); f.c; ) {
                   e = RD(Lu(f), 290);
                   m = tWb(e, l);
                   if (h10[m.a]) {
@@ -64381,7 +64381,7 @@ var require_elk_bundled = __commonJS({
             _.gc = function ce() {
               return this.vc().gc();
             };
-            _.Ib = function de() {
+            _.Ib = function de2() {
               return Md(this);
             };
             _.Cc = function ee() {
@@ -64994,7 +64994,7 @@ var require_elk_bundled = __commonJS({
             _.Fb = function yh(a) {
               return Rx(this, a);
             };
-            _.Hb = function zh() {
+            _.Hb = function zh2() {
               return Sx(this);
             };
             var WE = sfb(xve, "AbstractMultimap/EntrySet", 750);
@@ -65899,7 +65899,7 @@ var require_elk_bundled = __commonJS({
             _.c = null;
             _.d = null;
             _.e = null;
-            var en;
+            var en2;
             var AG = sfb(xve, "ImmutableMap", 729);
             feb(730, 729, $ve);
             _._b = function Hn(a) {
@@ -66569,7 +66569,7 @@ var require_elk_bundled = __commonJS({
             _.a = false;
             var OG = sfb(xve, "Iterators/9", 732);
             feb(1086, 399, yve, ds);
-            _.Xb = function es(a) {
+            _.Xb = function es2(a) {
               return this.a[this.b + a];
             };
             _.b = 0;
@@ -66751,7 +66751,7 @@ var require_elk_bundled = __commonJS({
             _.Kc = function ot() {
               return new ut(this);
             };
-            _.Mc = function pt(a) {
+            _.Mc = function pt2(a) {
               return ht(this, a);
             };
             _.ae = function qt(a) {
@@ -66875,7 +66875,7 @@ var require_elk_bundled = __commonJS({
             _.Kc = function $t() {
               return new Dkb(this);
             };
-            _.ed = function _t() {
+            _.ed = function _t2() {
               return this.fd(0);
             };
             _.fd = function au(a) {
@@ -66933,7 +66933,7 @@ var require_elk_bundled = __commonJS({
             var QJ = sfb(Bve, "AbstractSequentialList", 2062);
             feb(646, 2062, kwe, su);
             _.fd = function tu(a) {
-              return ru(this, a);
+              return ru2(this, a);
             };
             _.gc = function uu() {
               var a;
@@ -101878,244 +101878,878 @@ var CronNode = (0, import_react4.memo)(function CronNode2({ data, selected: sele
 // client/editor/edges.jsx
 var import_react6 = require("react");
 
-// client/editor/ui.js
-function read(key, fallback) {
-  try {
-    return localStorage.getItem(key) ?? fallback;
-  } catch {
-    return fallback;
-  }
-}
-function write(key, val) {
-  try {
-    localStorage.setItem(key, val);
-  } catch {
-  }
-}
-var useUi = create2((set3) => ({
-  lang: read("dg-lang", "zh"),
-  theme: read("dg-theme", "light"),
-  setLang: (lang) => {
-    write("dg-lang", lang);
-    set3({ lang });
-  },
-  setTheme: (theme) => {
-    write("dg-theme", theme);
-    set3({ theme });
-  },
-  toggleLang: () => set3((s) => {
-    const lang = s.lang === "zh" ? "en" : "zh";
-    write("dg-lang", lang);
-    return { lang };
-  }),
-  toggleTheme: () => set3((s) => {
-    const theme = s.theme === "light" ? "dark" : "light";
-    write("dg-theme", theme);
-    return { theme };
-  })
-}));
+// client/editor/locales.js
+var zh = {
+  "editor.title": "\u7EC4\u7EC7\u7F16\u8F91\u5668",
+  "editor.close": "\u5173\u95ED",
+  "editor.addNode": "\u6DFB\u52A0\u8282\u70B9",
+  "editor.layers": "\u56FE\u5C42",
+  "editor.agentAlways": "agent \u6052\u663E",
+  "editor.loading": "\u52A0\u8F7D\u4E2D\u2026",
+  "editor.undo": "\u64A4\u9500",
+  "editor.redo": "\u91CD\u505A",
+  "editor.autoLayout": "\u81EA\u52A8\u5E03\u5C40",
+  "editor.layoutH": "\u6A2A\u5411\u5C42\u6B21",
+  "editor.layoutV": "\u7EB5\u5411\u5C42\u6B21",
+  "editor.layoutForce": "\u529B\u5BFC\u5411",
+  "editor.layoutRadial": "\u5F84\u5411",
+  "editor.commit": "\u63D0\u4EA4",
+  "editor.committing": "\u63D0\u4EA4\u4E2D\u2026",
+  "editor.committed": "\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D",
+  "editor.commitFailed": "\u63D0\u4EA4\u5931\u8D25\uFF1A{msg}",
+  "editor.assistant": "\u7EC4\u7EC7\u52A9\u624B",
+  "editor.collapseChat": "\u6536\u8D77\u804A\u5929",
+  "editor.expandChat": "\u5C55\u5F00\u804A\u5929",
+  "editor.loadingChat": "\u52A0\u8F7D\u804A\u5929\u2026",
+  "editor.delegation": "\u59D4\u6D3E",
+  "pd.name": "\u540D\u79F0",
+  "pd.model": "\u6A21\u578B",
+  "pd.personaFiles": "persona \u6587\u4EF6",
+  "pd.privateSkill": "\u79C1\u6709 Skill",
+  "pd.delete": "\u5220\u9664",
+  "pd.addSkill": "+ \u6DFB\u52A0 skill",
+  "pd.transport": "\u4F20\u8F93",
+  "pd.stdioLocal": "stdio\uFF08\u672C\u5730\uFF09",
+  "pd.httpRemote": "streamable-http\uFF08\u8FDC\u7A0B\uFF09",
+  "pd.sseRemote": "sse\uFF08\u8FDC\u7A0B\uFF09",
+  "pd.command": "\u547D\u4EE4",
+  "pd.args": "\u53C2\u6570",
+  "pd.argsPlaceholder": "\u9017\u53F7\u5206\u9694",
+  "pd.cwd": "\u5DE5\u4F5C\u76EE\u5F55",
+  "pd.id": "id",
+  "pd.description": "\u63CF\u8FF0",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "\u6240\u5C5E agent",
+  "pd.unspecified": "\u672A\u6307\u5B9A",
+  "pd.schedule": "\u65F6\u95F4",
+  "pd.note": "\u5907\u6CE8",
+  "pd.enabled": "\u542F\u7528",
+  "pd.done": "\u5B8C\u6210",
+  "pd.skillName": "\u540D\u79F0",
+  "pd.editSkill": "\u5728\u753B\u5E03\u6216\u5C5E\u6027\u6846\u91CC\u7F16\u8F91 SKILL.md \u6B63\u6587",
+  "pd.cronExpr": "cron \u8868\u8FBE\u5F0F",
+  "panel.org": "\u7EC4\u7EC7",
+  "panel.selectToEdit": "\u9009\u4E2D\u8282\u70B9\u4EE5\u7F16\u8F91",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "\u9891\u7387",
+  "cron.everyMinute": "\u6BCF\u5206\u949F",
+  "cron.everyHour": "\u6BCF\u5C0F\u65F6",
+  "cron.everyDay": "\u6BCF\u5929",
+  "cron.weekday": "\u5DE5\u4F5C\u65E5",
+  "cron.everyWeek": "\u6BCF\u5468",
+  "cron.everyMonth": "\u6BCF\u6708",
+  "cron.custom": "\u81EA\u5B9A\u4E49",
+  "cron.weekdayField": "\u661F\u671F",
+  "cron.dateField": "\u65E5\u671F",
+  "cron.timeField": "\u65F6\u95F4",
+  "cron.dayN": "{d} \u65E5",
+  "cron.min": "\u5206",
+  "cron.hour": "\u65F6",
+  "cron.day": "\u65E5",
+  "cron.month": "\u6708",
+  "cron.week": "\u5468",
+  "cron.desc.everyMinute": "\u6BCF\u5206\u949F",
+  "cron.desc.everyHour": "\u6BCF\u5C0F\u65F6",
+  "cron.desc.everyDay": "\u6BCF\u5929 {t}",
+  "cron.desc.workdays": "\u5DE5\u4F5C\u65E5 {t}",
+  "cron.desc.everyWeek": "\u6BCF\u5468{w} {t}",
+  "cron.desc.everyMonth": "\u6BCF\u6708 {d} \u65E5 {t}",
+  "cron.desc.customPlan": "\u81EA\u5B9A\u4E49\u8BA1\u5212",
+  "cron.desc.everyNMinutes": "\u6BCF {n} \u5206\u949F",
+  "cron.desc.hourlyAt": "\u6BCF\u5C0F\u65F6\u7B2C {x} \u5206",
+  "cron.desc.hourlyRange": "\u6BCF\u5C0F\u65F6 {x} \u5206",
+  "cron.desc.everyN": "\u6BCF {n} {unit}",
+  "cron.desc.workday": "\u5DE5\u4F5C\u65E5",
+  "cron.desc.weekN": "\u5468 {x}",
+  "cron.units.min": "\u5206",
+  "cron.units.hour": "\u65F6",
+  "cron.units.day": "\u65E5",
+  "cron.units.month": "\u6708",
+  "cron.units.minute": "\u5206\u949F",
+  "cron.units.hourFull": "\u5C0F\u65F6",
+  "weekday.0": "\u5468\u65E5",
+  "weekday.1": "\u5468\u4E00",
+  "weekday.2": "\u5468\u4E8C",
+  "weekday.3": "\u5468\u4E09",
+  "weekday.4": "\u5468\u56DB",
+  "weekday.5": "\u5468\u4E94",
+  "weekday.6": "\u5468\u516D",
+  "plugin.name": "\u6CBB\u7406\u62D3\u6251",
+  "plugin.sidebarShow": "\u4FA7\u8FB9\u680F\u663E\u793A",
+  "plugin.sidebarHide": "\u4FA7\u8FB9\u680F\u9690\u85CF",
+  "flow.edit": "\u7F16\u8F91",
+  "flow.loadFailed": "\u52A0\u8F7D\u5931\u8D25\uFF1A{msg}",
+  "flow.loading": "\u52A0\u8F7D\u4E2D\u2026",
+  "flow.noSessions": "\u65E0\u4F1A\u8BDD",
+  "flow.sessionsOf": "{agent} \u7684\u4F1A\u8BDD"
+};
+var en = {
+  "editor.title": "Organization Editor",
+  "editor.close": "Close",
+  "editor.addNode": "Add Node",
+  "editor.layers": "Layers",
+  "editor.agentAlways": "agent always visible",
+  "editor.loading": "Loading\u2026",
+  "editor.undo": "Undo",
+  "editor.redo": "Redo",
+  "editor.autoLayout": "Auto layout",
+  "editor.layoutH": "Horizontal",
+  "editor.layoutV": "Vertical",
+  "editor.layoutForce": "Force",
+  "editor.layoutRadial": "Radial",
+  "editor.commit": "Commit",
+  "editor.committing": "Committing\u2026",
+  "editor.committed": "Committed & restored",
+  "editor.commitFailed": "Commit failed: {msg}",
+  "editor.assistant": "Assistant",
+  "editor.collapseChat": "Collapse chat",
+  "editor.expandChat": "Expand chat",
+  "editor.loadingChat": "Loading chat\u2026",
+  "editor.delegation": "Delegation",
+  "pd.name": "Name",
+  "pd.model": "Model",
+  "pd.personaFiles": "Persona files",
+  "pd.privateSkill": "Private skills",
+  "pd.delete": "Delete",
+  "pd.addSkill": "+ Add skill",
+  "pd.transport": "Transport",
+  "pd.stdioLocal": "stdio (local)",
+  "pd.httpRemote": "streamable-http (remote)",
+  "pd.sseRemote": "sse (remote)",
+  "pd.command": "Command",
+  "pd.args": "Args",
+  "pd.argsPlaceholder": "comma-separated",
+  "pd.cwd": "Working directory",
+  "pd.id": "id",
+  "pd.description": "Description",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "Agent",
+  "pd.unspecified": "Unspecified",
+  "pd.schedule": "Schedule",
+  "pd.note": "Note",
+  "pd.enabled": "Enabled",
+  "pd.done": "Done",
+  "pd.skillName": "Name",
+  "pd.editSkill": "Edit SKILL.md in the canvas or property dialog",
+  "pd.cronExpr": "Cron expression",
+  "panel.org": "Organization",
+  "panel.selectToEdit": "Select a node to edit",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "Frequency",
+  "cron.everyMinute": "Every minute",
+  "cron.everyHour": "Every hour",
+  "cron.everyDay": "Every day",
+  "cron.weekday": "Weekdays",
+  "cron.everyWeek": "Every week",
+  "cron.everyMonth": "Every month",
+  "cron.custom": "Custom",
+  "cron.weekdayField": "Weekday",
+  "cron.dateField": "Date",
+  "cron.timeField": "Time",
+  "cron.dayN": "Day {d}",
+  "cron.min": "Min",
+  "cron.hour": "Hour",
+  "cron.day": "Day",
+  "cron.month": "Month",
+  "cron.week": "Week",
+  "cron.desc.everyMinute": "every minute",
+  "cron.desc.everyHour": "every hour",
+  "cron.desc.everyDay": "every day at {t}",
+  "cron.desc.workdays": "weekdays at {t}",
+  "cron.desc.everyWeek": "every {w} at {t}",
+  "cron.desc.everyMonth": "monthly on day {d} at {t}",
+  "cron.desc.customPlan": "custom schedule",
+  "cron.desc.everyNMinutes": "every {n} minutes",
+  "cron.desc.hourlyAt": "at {x} past each hour",
+  "cron.desc.hourlyRange": "hourly at {x}",
+  "cron.desc.everyN": "every {n} {unit}",
+  "cron.desc.workday": "weekdays",
+  "cron.desc.weekN": "week {x}",
+  "cron.units.min": "min",
+  "cron.units.hour": "h",
+  "cron.units.day": "d",
+  "cron.units.month": "mo",
+  "cron.units.minute": "minutes",
+  "cron.units.hourFull": "hours",
+  "weekday.0": "Sun",
+  "weekday.1": "Mon",
+  "weekday.2": "Tue",
+  "weekday.3": "Wed",
+  "weekday.4": "Thu",
+  "weekday.5": "Fri",
+  "weekday.6": "Sat",
+  "plugin.name": "Governance Topology",
+  "plugin.sidebarShow": "Show sidebar",
+  "plugin.sidebarHide": "Hide sidebar",
+  "flow.edit": "Edit",
+  "flow.loadFailed": "Failed to load: {msg}",
+  "flow.loading": "Loading\u2026",
+  "flow.noSessions": "No sessions",
+  "flow.sessionsOf": "{agent} sessions"
+};
+var ja = {
+  "editor.title": "\u7D44\u7E54\u30A8\u30C7\u30A3\u30BF\u30FC",
+  "editor.close": "\u9589\u3058\u308B",
+  "editor.addNode": "\u30CE\u30FC\u30C9\u8FFD\u52A0",
+  "editor.layers": "\u30EC\u30A4\u30E4\u30FC",
+  "editor.agentAlways": "agent \u306F\u5E38\u306B\u8868\u793A",
+  "editor.loading": "\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026",
+  "editor.undo": "\u5143\u306B\u623B\u3059",
+  "editor.redo": "\u3084\u308A\u76F4\u3059",
+  "editor.autoLayout": "\u81EA\u52D5\u30EC\u30A4\u30A2\u30A6\u30C8",
+  "editor.layoutH": "\u6A2A\u65B9\u5411",
+  "editor.layoutV": "\u7E26\u65B9\u5411",
+  "editor.layoutForce": "\u30D5\u30A9\u30FC\u30B9",
+  "editor.layoutRadial": "\u653E\u5C04\u72B6",
+  "editor.commit": "\u30B3\u30DF\u30C3\u30C8",
+  "editor.committing": "\u30B3\u30DF\u30C3\u30C8\u4E2D\u2026",
+  "editor.committed": "\u30B3\u30DF\u30C3\u30C8\u3057\u3066\u5FA9\u5143\u3057\u307E\u3057\u305F",
+  "editor.commitFailed": "\u30B3\u30DF\u30C3\u30C8\u5931\u6557\uFF1A{msg}",
+  "editor.assistant": "\u30A2\u30B7\u30B9\u30BF\u30F3\u30C8",
+  "editor.collapseChat": "\u30C1\u30E3\u30C3\u30C8\u3092\u6298\u308A\u305F\u305F\u3080",
+  "editor.expandChat": "\u30C1\u30E3\u30C3\u30C8\u3092\u5C55\u958B",
+  "editor.loadingChat": "\u30C1\u30E3\u30C3\u30C8\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026",
+  "editor.delegation": "\u59D4\u4EFB",
+  "pd.name": "\u540D\u524D",
+  "pd.model": "\u30E2\u30C7\u30EB",
+  "pd.personaFiles": "persona \u30D5\u30A1\u30A4\u30EB",
+  "pd.privateSkill": "\u30D7\u30E9\u30A4\u30D9\u30FC\u30C8 Skill",
+  "pd.delete": "\u524A\u9664",
+  "pd.addSkill": "+ \u30B9\u30AD\u30EB\u8FFD\u52A0",
+  "pd.transport": "\u30C8\u30E9\u30F3\u30B9\u30DD\u30FC\u30C8",
+  "pd.stdioLocal": "stdio\uFF08\u30ED\u30FC\u30AB\u30EB\uFF09",
+  "pd.httpRemote": "streamable-http\uFF08\u30EA\u30E2\u30FC\u30C8\uFF09",
+  "pd.sseRemote": "sse\uFF08\u30EA\u30E2\u30FC\u30C8\uFF09",
+  "pd.command": "\u30B3\u30DE\u30F3\u30C9",
+  "pd.args": "\u5F15\u6570",
+  "pd.argsPlaceholder": "\u30AB\u30F3\u30DE\u533A\u5207\u308A",
+  "pd.cwd": "\u4F5C\u696D\u30C7\u30A3\u30EC\u30AF\u30C8\u30EA",
+  "pd.id": "id",
+  "pd.description": "\u8AAC\u660E",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "\u6240\u5C5E agent",
+  "pd.unspecified": "\u672A\u6307\u5B9A",
+  "pd.schedule": "\u6642\u9593",
+  "pd.note": "\u30E1\u30E2",
+  "pd.enabled": "\u6709\u52B9",
+  "pd.done": "\u5B8C\u4E86",
+  "pd.skillName": "\u540D\u524D",
+  "pd.editSkill": "\u30AD\u30E3\u30F3\u30D0\u30B9\u307E\u305F\u306F\u30D7\u30ED\u30D1\u30C6\u30A3\u3067 SKILL.md \u3092\u7DE8\u96C6",
+  "pd.cronExpr": "cron \u5F0F",
+  "panel.org": "\u7D44\u7E54",
+  "panel.selectToEdit": "\u7DE8\u96C6\u3059\u308B\u30CE\u30FC\u30C9\u3092\u9078\u629E",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "\u983B\u5EA6",
+  "cron.everyMinute": "\u6BCE\u5206",
+  "cron.everyHour": "\u6BCE\u6642",
+  "cron.everyDay": "\u6BCE\u65E5",
+  "cron.weekday": "\u5E73\u65E5",
+  "cron.everyWeek": "\u6BCE\u9031",
+  "cron.everyMonth": "\u6BCE\u6708",
+  "cron.custom": "\u30AB\u30B9\u30BF\u30E0",
+  "cron.weekdayField": "\u66DC\u65E5",
+  "cron.dateField": "\u65E5\u4ED8",
+  "cron.timeField": "\u6642\u9593",
+  "cron.dayN": "{d} \u65E5",
+  "cron.min": "\u5206",
+  "cron.hour": "\u6642",
+  "cron.day": "\u65E5",
+  "cron.month": "\u6708",
+  "cron.week": "\u9031",
+  "cron.desc.everyMinute": "\u6BCE\u5206",
+  "cron.desc.everyHour": "\u6BCE\u6642",
+  "cron.desc.everyDay": "\u6BCE\u65E5 {t}",
+  "cron.desc.workdays": "\u5E73\u65E5 {t}",
+  "cron.desc.everyWeek": "\u6BCE\u9031{w} {t}",
+  "cron.desc.everyMonth": "\u6BCE\u6708 {d} \u65E5 {t}",
+  "cron.desc.customPlan": "\u30AB\u30B9\u30BF\u30E0\u30B9\u30B1\u30B8\u30E5\u30FC\u30EB",
+  "cron.desc.everyNMinutes": "{n} \u5206\u3054\u3068",
+  "cron.desc.hourlyAt": "\u6BCE\u6642 {x} \u5206",
+  "cron.desc.hourlyRange": "\u6BCE\u6642 {x} \u5206",
+  "cron.desc.everyN": "{n} {unit}\u3054\u3068",
+  "cron.desc.workday": "\u5E73\u65E5",
+  "cron.desc.weekN": "\u9031 {x}",
+  "cron.units.min": "\u5206",
+  "cron.units.hour": "\u6642",
+  "cron.units.day": "\u65E5",
+  "cron.units.month": "\u6708",
+  "cron.units.minute": "\u5206",
+  "cron.units.hourFull": "\u6642\u9593",
+  "weekday.0": "\u65E5",
+  "weekday.1": "\u6708",
+  "weekday.2": "\u706B",
+  "weekday.3": "\u6C34",
+  "weekday.4": "\u6728",
+  "weekday.5": "\u91D1",
+  "weekday.6": "\u571F",
+  "plugin.name": "\u30C8\u30DD\u30ED\u30B8\u30FC\u7BA1\u7406",
+  "plugin.sidebarShow": "\u30B5\u30A4\u30C9\u30D0\u30FC\u3092\u8868\u793A",
+  "plugin.sidebarHide": "\u30B5\u30A4\u30C9\u30D0\u30FC\u3092\u975E\u8868\u793A",
+  "flow.edit": "\u7DE8\u96C6",
+  "flow.loadFailed": "\u8AAD\u307F\u8FBC\u307F\u5931\u6557\uFF1A{msg}",
+  "flow.loading": "\u8AAD\u307F\u8FBC\u307F\u4E2D\u2026",
+  "flow.noSessions": "\u30BB\u30C3\u30B7\u30E7\u30F3\u306A\u3057",
+  "flow.sessionsOf": "{agent} \u306E\u30BB\u30C3\u30B7\u30E7\u30F3"
+};
+var es = {
+  "editor.title": "Editor de organizaci\xF3n",
+  "editor.close": "Cerrar",
+  "editor.addNode": "A\xF1adir nodo",
+  "editor.layers": "Capas",
+  "editor.agentAlways": "agent siempre visible",
+  "editor.loading": "Cargando\u2026",
+  "editor.undo": "Deshacer",
+  "editor.redo": "Rehacer",
+  "editor.autoLayout": "Dise\xF1o autom\xE1tico",
+  "editor.layoutH": "Horizontal",
+  "editor.layoutV": "Vertical",
+  "editor.layoutForce": "Fuerza",
+  "editor.layoutRadial": "Radial",
+  "editor.commit": "Confirmar",
+  "editor.committing": "Confirmando\u2026",
+  "editor.committed": "Confirmado y restaurado",
+  "editor.commitFailed": "Error al confirmar: {msg}",
+  "editor.assistant": "Asistente",
+  "editor.collapseChat": "Contraer chat",
+  "editor.expandChat": "Expandir chat",
+  "editor.loadingChat": "Cargando chat\u2026",
+  "editor.delegation": "Delegaci\xF3n",
+  "pd.name": "Nombre",
+  "pd.model": "Modelo",
+  "pd.personaFiles": "Archivos persona",
+  "pd.privateSkill": "Skills privadas",
+  "pd.delete": "Eliminar",
+  "pd.addSkill": "+ A\xF1adir skill",
+  "pd.transport": "Transporte",
+  "pd.stdioLocal": "stdio (local)",
+  "pd.httpRemote": "streamable-http (remoto)",
+  "pd.sseRemote": "sse (remoto)",
+  "pd.command": "Comando",
+  "pd.args": "Argumentos",
+  "pd.argsPlaceholder": "separados por comas",
+  "pd.cwd": "Directorio de trabajo",
+  "pd.id": "id",
+  "pd.description": "Descripci\xF3n",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "Agente",
+  "pd.unspecified": "Sin especificar",
+  "pd.schedule": "Horario",
+  "pd.note": "Nota",
+  "pd.enabled": "Habilitado",
+  "pd.done": "Hecho",
+  "pd.skillName": "Nombre",
+  "pd.editSkill": "Edita SKILL.md en el lienzo o en el di\xE1logo",
+  "pd.cronExpr": "Expresi\xF3n cron",
+  "panel.org": "Organizaci\xF3n",
+  "panel.selectToEdit": "Selecciona un nodo para editar",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "Frecuencia",
+  "cron.everyMinute": "Cada minuto",
+  "cron.everyHour": "Cada hora",
+  "cron.everyDay": "Cada d\xEDa",
+  "cron.weekday": "D\xEDas laborables",
+  "cron.everyWeek": "Cada semana",
+  "cron.everyMonth": "Cada mes",
+  "cron.custom": "Personalizado",
+  "cron.weekdayField": "D\xEDa de la semana",
+  "cron.dateField": "Fecha",
+  "cron.timeField": "Hora",
+  "cron.dayN": "D\xEDa {d}",
+  "cron.min": "Min",
+  "cron.hour": "Hora",
+  "cron.day": "D\xEDa",
+  "cron.month": "Mes",
+  "cron.week": "Semana",
+  "cron.desc.everyMinute": "cada minuto",
+  "cron.desc.everyHour": "cada hora",
+  "cron.desc.everyDay": "cada d\xEDa a las {t}",
+  "cron.desc.workdays": "d\xEDas laborables a las {t}",
+  "cron.desc.everyWeek": "cada {w} a las {t}",
+  "cron.desc.everyMonth": "mensual el d\xEDa {d} a las {t}",
+  "cron.desc.customPlan": "horario personalizado",
+  "cron.desc.everyNMinutes": "cada {n} minutos",
+  "cron.desc.hourlyAt": "a los {x} de cada hora",
+  "cron.desc.hourlyRange": "cada hora a los {x}",
+  "cron.desc.everyN": "cada {n} {unit}",
+  "cron.desc.workday": "d\xEDas laborables",
+  "cron.desc.weekN": "semana {x}",
+  "cron.units.min": "min",
+  "cron.units.hour": "h",
+  "cron.units.day": "d",
+  "cron.units.month": "mes",
+  "cron.units.minute": "minutos",
+  "cron.units.hourFull": "horas",
+  "weekday.0": "dom",
+  "weekday.1": "lun",
+  "weekday.2": "mar",
+  "weekday.3": "mi\xE9",
+  "weekday.4": "jue",
+  "weekday.5": "vie",
+  "weekday.6": "s\xE1b",
+  "plugin.name": "Topolog\xEDa de gobernanza",
+  "plugin.sidebarShow": "Mostrar barra lateral",
+  "plugin.sidebarHide": "Ocultar barra lateral",
+  "flow.edit": "Editar",
+  "flow.loadFailed": "Error al cargar: {msg}",
+  "flow.loading": "Cargando\u2026",
+  "flow.noSessions": "Sin sesiones",
+  "flow.sessionsOf": "Sesiones de {agent}"
+};
+var fr = {
+  "editor.title": "\xC9diteur d\u2019organisation",
+  "editor.close": "Fermer",
+  "editor.addNode": "Ajouter un n\u0153ud",
+  "editor.layers": "Couches",
+  "editor.agentAlways": "agent toujours visible",
+  "editor.loading": "Chargement\u2026",
+  "editor.undo": "Annuler",
+  "editor.redo": "R\xE9tablir",
+  "editor.autoLayout": "Disposition auto",
+  "editor.layoutH": "Horizontal",
+  "editor.layoutV": "Vertical",
+  "editor.layoutForce": "Force",
+  "editor.layoutRadial": "Radial",
+  "editor.commit": "Valider",
+  "editor.committing": "Validation\u2026",
+  "editor.committed": "Valid\xE9 et restaur\xE9",
+  "editor.commitFailed": "\xC9chec de validation : {msg}",
+  "editor.assistant": "Assistant",
+  "editor.collapseChat": "Replier le chat",
+  "editor.expandChat": "D\xE9plier le chat",
+  "editor.loadingChat": "Chargement du chat\u2026",
+  "editor.delegation": "D\xE9l\xE9gation",
+  "pd.name": "Nom",
+  "pd.model": "Mod\xE8le",
+  "pd.personaFiles": "Fichiers persona",
+  "pd.privateSkill": "Skills priv\xE9es",
+  "pd.delete": "Supprimer",
+  "pd.addSkill": "+ Ajouter une skill",
+  "pd.transport": "Transport",
+  "pd.stdioLocal": "stdio (local)",
+  "pd.httpRemote": "streamable-http (distant)",
+  "pd.sseRemote": "sse (distant)",
+  "pd.command": "Commande",
+  "pd.args": "Arguments",
+  "pd.argsPlaceholder": "s\xE9par\xE9s par des virgules",
+  "pd.cwd": "R\xE9pertoire de travail",
+  "pd.id": "id",
+  "pd.description": "Description",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "Agent",
+  "pd.unspecified": "Non sp\xE9cifi\xE9",
+  "pd.schedule": "Planification",
+  "pd.note": "Note",
+  "pd.enabled": "Activ\xE9",
+  "pd.done": "Termin\xE9",
+  "pd.skillName": "Nom",
+  "pd.editSkill": "Modifiez SKILL.md dans le canevas ou la bo\xEEte de dialogue",
+  "pd.cronExpr": "Expression cron",
+  "panel.org": "Organisation",
+  "panel.selectToEdit": "S\xE9lectionnez un n\u0153ud \xE0 modifier",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "Fr\xE9quence",
+  "cron.everyMinute": "Chaque minute",
+  "cron.everyHour": "Chaque heure",
+  "cron.everyDay": "Chaque jour",
+  "cron.weekday": "Jours ouvr\xE9s",
+  "cron.everyWeek": "Chaque semaine",
+  "cron.everyMonth": "Chaque mois",
+  "cron.custom": "Personnalis\xE9",
+  "cron.weekdayField": "Jour de la semaine",
+  "cron.dateField": "Date",
+  "cron.timeField": "Heure",
+  "cron.dayN": "Jour {d}",
+  "cron.min": "Min",
+  "cron.hour": "Heure",
+  "cron.day": "Jour",
+  "cron.month": "Mois",
+  "cron.week": "Semaine",
+  "cron.desc.everyMinute": "chaque minute",
+  "cron.desc.everyHour": "chaque heure",
+  "cron.desc.everyDay": "chaque jour \xE0 {t}",
+  "cron.desc.workdays": "jours ouvr\xE9s \xE0 {t}",
+  "cron.desc.everyWeek": "chaque {w} \xE0 {t}",
+  "cron.desc.everyMonth": "mensuel le {d} \xE0 {t}",
+  "cron.desc.customPlan": "planification personnalis\xE9e",
+  "cron.desc.everyNMinutes": "toutes les {n} minutes",
+  "cron.desc.hourlyAt": "\xE0 {x} de chaque heure",
+  "cron.desc.hourlyRange": "toutes les heures \xE0 {x}",
+  "cron.desc.everyN": "toutes les {n} {unit}",
+  "cron.desc.workday": "jours ouvr\xE9s",
+  "cron.desc.weekN": "semaine {x}",
+  "cron.units.min": "min",
+  "cron.units.hour": "h",
+  "cron.units.day": "j",
+  "cron.units.month": "mois",
+  "cron.units.minute": "minutes",
+  "cron.units.hourFull": "heures",
+  "weekday.0": "dim",
+  "weekday.1": "lun",
+  "weekday.2": "mar",
+  "weekday.3": "mer",
+  "weekday.4": "jeu",
+  "weekday.5": "ven",
+  "weekday.6": "sam",
+  "plugin.name": "Topologie de gouvernance",
+  "plugin.sidebarShow": "Afficher la barre",
+  "plugin.sidebarHide": "Masquer la barre",
+  "flow.edit": "Modifier",
+  "flow.loadFailed": "\xC9chec du chargement : {msg}",
+  "flow.loading": "Chargement\u2026",
+  "flow.noSessions": "Aucune session",
+  "flow.sessionsOf": "Sessions de {agent}"
+};
+var de = {
+  "editor.title": "Organisations-Editor",
+  "editor.close": "Schlie\xDFen",
+  "editor.addNode": "Knoten hinzuf\xFCgen",
+  "editor.layers": "Ebenen",
+  "editor.agentAlways": "agent immer sichtbar",
+  "editor.loading": "Wird geladen\u2026",
+  "editor.undo": "R\xFCckg\xE4ngig",
+  "editor.redo": "Wiederholen",
+  "editor.autoLayout": "Automatisches Layout",
+  "editor.layoutH": "Horizontal",
+  "editor.layoutV": "Vertikal",
+  "editor.layoutForce": "Kraft",
+  "editor.layoutRadial": "Radial",
+  "editor.commit": "\xDCbernehmen",
+  "editor.committing": "Wird \xFCbernommen\u2026",
+  "editor.committed": "\xDCbernommen und wiederhergestellt",
+  "editor.commitFailed": "\xDCbernahme fehlgeschlagen: {msg}",
+  "editor.assistant": "Assistent",
+  "editor.collapseChat": "Chat einklappen",
+  "editor.expandChat": "Chat ausklappen",
+  "editor.loadingChat": "Chat wird geladen\u2026",
+  "editor.delegation": "Delegation",
+  "pd.name": "Name",
+  "pd.model": "Modell",
+  "pd.personaFiles": "Persona-Dateien",
+  "pd.privateSkill": "Private Skills",
+  "pd.delete": "L\xF6schen",
+  "pd.addSkill": "+ Skill hinzuf\xFCgen",
+  "pd.transport": "Transport",
+  "pd.stdioLocal": "stdio (lokal)",
+  "pd.httpRemote": "streamable-http (remote)",
+  "pd.sseRemote": "sse (remote)",
+  "pd.command": "Befehl",
+  "pd.args": "Argumente",
+  "pd.argsPlaceholder": "kommagetrennt",
+  "pd.cwd": "Arbeitsverzeichnis",
+  "pd.id": "id",
+  "pd.description": "Beschreibung",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "Agent",
+  "pd.unspecified": "Nicht angegeben",
+  "pd.schedule": "Zeitplan",
+  "pd.note": "Notiz",
+  "pd.enabled": "Aktiviert",
+  "pd.done": "Fertig",
+  "pd.skillName": "Name",
+  "pd.editSkill": "SKILL.md im Canvas oder Dialog bearbeiten",
+  "pd.cronExpr": "Cron-Ausdruck",
+  "panel.org": "Organisation",
+  "panel.selectToEdit": "Knoten zum Bearbeiten ausw\xE4hlen",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "H\xE4ufigkeit",
+  "cron.everyMinute": "Jede Minute",
+  "cron.everyHour": "Jede Stunde",
+  "cron.everyDay": "Jeden Tag",
+  "cron.weekday": "Werktags",
+  "cron.everyWeek": "Jede Woche",
+  "cron.everyMonth": "Jeden Monat",
+  "cron.custom": "Benutzerdefiniert",
+  "cron.weekdayField": "Wochentag",
+  "cron.dateField": "Datum",
+  "cron.timeField": "Uhrzeit",
+  "cron.dayN": "Tag {d}",
+  "cron.min": "Min",
+  "cron.hour": "Std.",
+  "cron.day": "Tag",
+  "cron.month": "Monat",
+  "cron.week": "Woche",
+  "cron.desc.everyMinute": "jede Minute",
+  "cron.desc.everyHour": "jede Stunde",
+  "cron.desc.everyDay": "jeden Tag um {t}",
+  "cron.desc.workdays": "werktags um {t}",
+  "cron.desc.everyWeek": "jede {w} um {t}",
+  "cron.desc.everyMonth": "monatlich am {d}. um {t}",
+  "cron.desc.customPlan": "benutzerdefinierter Zeitplan",
+  "cron.desc.everyNMinutes": "alle {n} Minuten",
+  "cron.desc.hourlyAt": "um {x} nach jeder Stunde",
+  "cron.desc.hourlyRange": "st\xFCndlich um {x}",
+  "cron.desc.everyN": "alle {n} {unit}",
+  "cron.desc.workday": "werktags",
+  "cron.desc.weekN": "Woche {x}",
+  "cron.units.min": "Min",
+  "cron.units.hour": "Std.",
+  "cron.units.day": "T",
+  "cron.units.month": "Mo",
+  "cron.units.minute": "Minuten",
+  "cron.units.hourFull": "Stunden",
+  "weekday.0": "So",
+  "weekday.1": "Mo",
+  "weekday.2": "Di",
+  "weekday.3": "Mi",
+  "weekday.4": "Do",
+  "weekday.5": "Fr",
+  "weekday.6": "Sa",
+  "plugin.name": "Governance-Topologie",
+  "plugin.sidebarShow": "Seitenleiste anzeigen",
+  "plugin.sidebarHide": "Seitenleiste ausblenden",
+  "flow.edit": "Bearbeiten",
+  "flow.loadFailed": "Laden fehlgeschlagen: {msg}",
+  "flow.loading": "Wird geladen\u2026",
+  "flow.noSessions": "Keine Sitzungen",
+  "flow.sessionsOf": "Sitzungen von {agent}"
+};
+var ru = {
+  "editor.title": "\u0420\u0435\u0434\u0430\u043A\u0442\u043E\u0440 \u043E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0446\u0438\u0438",
+  "editor.close": "\u0417\u0430\u043A\u0440\u044B\u0442\u044C",
+  "editor.addNode": "\u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u0443\u0437\u0435\u043B",
+  "editor.layers": "\u0421\u043B\u043E\u0438",
+  "editor.agentAlways": "agent \u0432\u0441\u0435\u0433\u0434\u0430 \u0432\u0438\u0434\u0435\u043D",
+  "editor.loading": "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026",
+  "editor.undo": "\u041E\u0442\u043C\u0435\u043D\u0438\u0442\u044C",
+  "editor.redo": "\u041F\u043E\u0432\u0442\u043E\u0440\u0438\u0442\u044C",
+  "editor.autoLayout": "\u0410\u0432\u0442\u043E\u0440\u0430\u0441\u043A\u043B\u0430\u0434\u043A\u0430",
+  "editor.layoutH": "\u0413\u043E\u0440\u0438\u0437\u043E\u043D\u0442\u0430\u043B\u044C\u043D\u043E",
+  "editor.layoutV": "\u0412\u0435\u0440\u0442\u0438\u043A\u0430\u043B\u044C\u043D\u043E",
+  "editor.layoutForce": "\u0421\u0438\u043B\u043E\u0432\u043E\u0439",
+  "editor.layoutRadial": "\u0420\u0430\u0434\u0438\u0430\u043B\u044C\u043D\u044B\u0439",
+  "editor.commit": "\u041F\u0440\u0438\u043C\u0435\u043D\u0438\u0442\u044C",
+  "editor.committing": "\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u0435\u2026",
+  "editor.committed": "\u041F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u043E \u0438 \u0432\u043E\u0441\u0441\u0442\u0430\u043D\u043E\u0432\u043B\u0435\u043D\u043E",
+  "editor.commitFailed": "\u041E\u0448\u0438\u0431\u043A\u0430 \u043F\u0440\u0438\u043C\u0435\u043D\u0435\u043D\u0438\u044F: {msg}",
+  "editor.assistant": "\u0410\u0441\u0441\u0438\u0441\u0442\u0435\u043D\u0442",
+  "editor.collapseChat": "\u0421\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0447\u0430\u0442",
+  "editor.expandChat": "\u0420\u0430\u0437\u0432\u0435\u0440\u043D\u0443\u0442\u044C \u0447\u0430\u0442",
+  "editor.loadingChat": "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430 \u0447\u0430\u0442\u0430\u2026",
+  "editor.delegation": "\u0414\u0435\u043B\u0435\u0433\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u0435",
+  "pd.name": "\u0418\u043C\u044F",
+  "pd.model": "\u041C\u043E\u0434\u0435\u043B\u044C",
+  "pd.personaFiles": "\u0424\u0430\u0439\u043B\u044B persona",
+  "pd.privateSkill": "\u041F\u0440\u0438\u0432\u0430\u0442\u043D\u044B\u0435 \u043D\u0430\u0432\u044B\u043A\u0438",
+  "pd.delete": "\u0423\u0434\u0430\u043B\u0438\u0442\u044C",
+  "pd.addSkill": "+ \u0414\u043E\u0431\u0430\u0432\u0438\u0442\u044C \u043D\u0430\u0432\u044B\u043A",
+  "pd.transport": "\u0422\u0440\u0430\u043D\u0441\u043F\u043E\u0440\u0442",
+  "pd.stdioLocal": "stdio (\u043B\u043E\u043A\u0430\u043B\u044C\u043D\u043E)",
+  "pd.httpRemote": "streamable-http (\u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E)",
+  "pd.sseRemote": "sse (\u0443\u0434\u0430\u043B\u0451\u043D\u043D\u043E)",
+  "pd.command": "\u041A\u043E\u043C\u0430\u043D\u0434\u0430",
+  "pd.args": "\u0410\u0440\u0433\u0443\u043C\u0435\u043D\u0442\u044B",
+  "pd.argsPlaceholder": "\u0447\u0435\u0440\u0435\u0437 \u0437\u0430\u043F\u044F\u0442\u0443\u044E",
+  "pd.cwd": "\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u043A\u0430\u0442\u0430\u043B\u043E\u0433",
+  "pd.id": "id",
+  "pd.description": "\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "\u0410\u0433\u0435\u043D\u0442",
+  "pd.unspecified": "\u041D\u0435 \u0443\u043A\u0430\u0437\u0430\u043D\u043E",
+  "pd.schedule": "\u0420\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435",
+  "pd.note": "\u0417\u0430\u043C\u0435\u0442\u043A\u0430",
+  "pd.enabled": "\u0412\u043A\u043B\u044E\u0447\u0435\u043D\u043E",
+  "pd.done": "\u0413\u043E\u0442\u043E\u0432\u043E",
+  "pd.skillName": "\u0418\u043C\u044F",
+  "pd.editSkill": "\u0420\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u0443\u0439\u0442\u0435 SKILL.md \u043D\u0430 \u0445\u043E\u043B\u0441\u0442\u0435 \u0438\u043B\u0438 \u0432 \u0434\u0438\u0430\u043B\u043E\u0433\u0435",
+  "pd.cronExpr": "Cron-\u0432\u044B\u0440\u0430\u0436\u0435\u043D\u0438\u0435",
+  "panel.org": "\u041E\u0440\u0433\u0430\u043D\u0438\u0437\u0430\u0446\u0438\u044F",
+  "panel.selectToEdit": "\u0412\u044B\u0431\u0435\u0440\u0438\u0442\u0435 \u0443\u0437\u0435\u043B \u0434\u043B\u044F \u0440\u0435\u0434\u0430\u043A\u0442\u0438\u0440\u043E\u0432\u0430\u043D\u0438\u044F",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "\u0427\u0430\u0441\u0442\u043E\u0442\u0430",
+  "cron.everyMinute": "\u041A\u0430\u0436\u0434\u0443\u044E \u043C\u0438\u043D\u0443\u0442\u0443",
+  "cron.everyHour": "\u041A\u0430\u0436\u0434\u044B\u0439 \u0447\u0430\u0441",
+  "cron.everyDay": "\u041A\u0430\u0436\u0434\u044B\u0439 \u0434\u0435\u043D\u044C",
+  "cron.weekday": "\u041F\u043E \u0431\u0443\u0434\u043D\u044F\u043C",
+  "cron.everyWeek": "\u041A\u0430\u0436\u0434\u0443\u044E \u043D\u0435\u0434\u0435\u043B\u044E",
+  "cron.everyMonth": "\u041A\u0430\u0436\u0434\u044B\u0439 \u043C\u0435\u0441\u044F\u0446",
+  "cron.custom": "\u0421\u0432\u043E\u0451",
+  "cron.weekdayField": "\u0414\u0435\u043D\u044C \u043D\u0435\u0434\u0435\u043B\u0438",
+  "cron.dateField": "\u0414\u0430\u0442\u0430",
+  "cron.timeField": "\u0412\u0440\u0435\u043C\u044F",
+  "cron.dayN": "\u0414\u0435\u043D\u044C {d}",
+  "cron.min": "\u041C\u0438\u043D",
+  "cron.hour": "\u0427\u0430\u0441",
+  "cron.day": "\u0414\u0435\u043D\u044C",
+  "cron.month": "\u041C\u0435\u0441\u044F\u0446",
+  "cron.week": "\u041D\u0435\u0434\u0435\u043B\u044F",
+  "cron.desc.everyMinute": "\u043A\u0430\u0436\u0434\u0443\u044E \u043C\u0438\u043D\u0443\u0442\u0443",
+  "cron.desc.everyHour": "\u043A\u0430\u0436\u0434\u044B\u0439 \u0447\u0430\u0441",
+  "cron.desc.everyDay": "\u043A\u0430\u0436\u0434\u044B\u0439 \u0434\u0435\u043D\u044C \u0432 {t}",
+  "cron.desc.workdays": "\u043F\u043E \u0431\u0443\u0434\u043D\u044F\u043C \u0432 {t}",
+  "cron.desc.everyWeek": "\u043A\u0430\u0436\u0434\u0443\u044E {w} \u0432 {t}",
+  "cron.desc.everyMonth": "\u0435\u0436\u0435\u043C\u0435\u0441\u044F\u0447\u043D\u043E {d}-\u0433\u043E \u0432 {t}",
+  "cron.desc.customPlan": "\u0441\u0432\u043E\u0451 \u0440\u0430\u0441\u043F\u0438\u0441\u0430\u043D\u0438\u0435",
+  "cron.desc.everyNMinutes": "\u043A\u0430\u0436\u0434\u044B\u0435 {n} \u043C\u0438\u043D\u0443\u0442",
+  "cron.desc.hourlyAt": "\u0432 {x} \u043A\u0430\u0436\u0434\u043E\u0433\u043E \u0447\u0430\u0441\u0430",
+  "cron.desc.hourlyRange": "\u0435\u0436\u0435\u0447\u0430\u0441\u043D\u043E \u0432 {x}",
+  "cron.desc.everyN": "\u043A\u0430\u0436\u0434\u044B\u0435 {n} {unit}",
+  "cron.desc.workday": "\u043F\u043E \u0431\u0443\u0434\u043D\u044F\u043C",
+  "cron.desc.weekN": "\u043D\u0435\u0434\u0435\u043B\u044F {x}",
+  "cron.units.min": "\u043C\u0438\u043D",
+  "cron.units.hour": "\u0447",
+  "cron.units.day": "\u0434\u043D",
+  "cron.units.month": "\u043C\u0435\u0441",
+  "cron.units.minute": "\u043C\u0438\u043D\u0443\u0442",
+  "cron.units.hourFull": "\u0447\u0430\u0441\u043E\u0432",
+  "weekday.0": "\u0412\u0441",
+  "weekday.1": "\u041F\u043D",
+  "weekday.2": "\u0412\u0442",
+  "weekday.3": "\u0421\u0440",
+  "weekday.4": "\u0427\u0442",
+  "weekday.5": "\u041F\u0442",
+  "weekday.6": "\u0421\u0431",
+  "plugin.name": "\u0422\u043E\u043F\u043E\u043B\u043E\u0433\u0438\u044F \u0443\u043F\u0440\u0430\u0432\u043B\u0435\u043D\u0438\u044F",
+  "plugin.sidebarShow": "\u041F\u043E\u043A\u0430\u0437\u0430\u0442\u044C \u0431\u043E\u043A\u043E\u0432\u0443\u044E \u043F\u0430\u043D\u0435\u043B\u044C",
+  "plugin.sidebarHide": "\u0421\u043A\u0440\u044B\u0442\u044C \u0431\u043E\u043A\u043E\u0432\u0443\u044E \u043F\u0430\u043D\u0435\u043B\u044C",
+  "flow.edit": "\u0418\u0437\u043C\u0435\u043D\u0438\u0442\u044C",
+  "flow.loadFailed": "\u041E\u0448\u0438\u0431\u043A\u0430 \u0437\u0430\u0433\u0440\u0443\u0437\u043A\u0438: {msg}",
+  "flow.loading": "\u0417\u0430\u0433\u0440\u0443\u0437\u043A\u0430\u2026",
+  "flow.noSessions": "\u041D\u0435\u0442 \u0441\u0435\u0441\u0441\u0438\u0439",
+  "flow.sessionsOf": "\u0421\u0435\u0441\u0441\u0438\u0438 {agent}"
+};
+var pt = {
+  "editor.title": "Editor de organiza\xE7\xE3o",
+  "editor.close": "Fechar",
+  "editor.addNode": "Adicionar n\xF3",
+  "editor.layers": "Camadas",
+  "editor.agentAlways": "agent sempre vis\xEDvel",
+  "editor.loading": "Carregando\u2026",
+  "editor.undo": "Desfazer",
+  "editor.redo": "Refazer",
+  "editor.autoLayout": "Layout autom\xE1tico",
+  "editor.layoutH": "Horizontal",
+  "editor.layoutV": "Vertical",
+  "editor.layoutForce": "For\xE7a",
+  "editor.layoutRadial": "Radial",
+  "editor.commit": "Confirmar",
+  "editor.committing": "Confirmando\u2026",
+  "editor.committed": "Confirmado e restaurado",
+  "editor.commitFailed": "Falha ao confirmar: {msg}",
+  "editor.assistant": "Assistente",
+  "editor.collapseChat": "Recolher chat",
+  "editor.expandChat": "Expandir chat",
+  "editor.loadingChat": "Carregando chat\u2026",
+  "editor.delegation": "Delega\xE7\xE3o",
+  "pd.name": "Nome",
+  "pd.model": "Modelo",
+  "pd.personaFiles": "Arquivos persona",
+  "pd.privateSkill": "Skills privadas",
+  "pd.delete": "Excluir",
+  "pd.addSkill": "+ Adicionar skill",
+  "pd.transport": "Transporte",
+  "pd.stdioLocal": "stdio (local)",
+  "pd.httpRemote": "streamable-http (remoto)",
+  "pd.sseRemote": "sse (remoto)",
+  "pd.command": "Comando",
+  "pd.args": "Argumentos",
+  "pd.argsPlaceholder": "separados por v\xEDrgula",
+  "pd.cwd": "Diret\xF3rio de trabalho",
+  "pd.id": "id",
+  "pd.description": "Descri\xE7\xE3o",
+  "pd.skillMd": "SKILL.md",
+  "pd.agent": "Agente",
+  "pd.unspecified": "N\xE3o especificado",
+  "pd.schedule": "Hor\xE1rio",
+  "pd.note": "Nota",
+  "pd.enabled": "Habilitado",
+  "pd.done": "Concluir",
+  "pd.skillName": "Nome",
+  "pd.editSkill": "Edite SKILL.md no canvas ou no di\xE1logo",
+  "pd.cronExpr": "Express\xE3o cron",
+  "panel.org": "Organiza\xE7\xE3o",
+  "panel.selectToEdit": "Selecione um n\xF3 para editar",
+  "node.agent": "Agent",
+  "node.capability": "Capability",
+  "node.skill": "Skill",
+  "node.cron": "Cron",
+  "cron.frequency": "Frequ\xEAncia",
+  "cron.everyMinute": "A cada minuto",
+  "cron.everyHour": "A cada hora",
+  "cron.everyDay": "Todo dia",
+  "cron.weekday": "Dias \xFAteis",
+  "cron.everyWeek": "Toda semana",
+  "cron.everyMonth": "Todo m\xEAs",
+  "cron.custom": "Personalizado",
+  "cron.weekdayField": "Dia da semana",
+  "cron.dateField": "Data",
+  "cron.timeField": "Hora",
+  "cron.dayN": "Dia {d}",
+  "cron.min": "Min",
+  "cron.hour": "Hora",
+  "cron.day": "Dia",
+  "cron.month": "M\xEAs",
+  "cron.week": "Semana",
+  "cron.desc.everyMinute": "a cada minuto",
+  "cron.desc.everyHour": "a cada hora",
+  "cron.desc.everyDay": "todo dia \xE0s {t}",
+  "cron.desc.workdays": "dias \xFAteis \xE0s {t}",
+  "cron.desc.everyWeek": "toda {w} \xE0s {t}",
+  "cron.desc.everyMonth": "mensal no dia {d} \xE0s {t}",
+  "cron.desc.customPlan": "hor\xE1rio personalizado",
+  "cron.desc.everyNMinutes": "a cada {n} minutos",
+  "cron.desc.hourlyAt": "aos {x} de cada hora",
+  "cron.desc.hourlyRange": "de hora em hora aos {x}",
+  "cron.desc.everyN": "a cada {n} {unit}",
+  "cron.desc.workday": "dias \xFAteis",
+  "cron.desc.weekN": "semana {x}",
+  "cron.units.min": "min",
+  "cron.units.hour": "h",
+  "cron.units.day": "d",
+  "cron.units.month": "m\xEAs",
+  "cron.units.minute": "minutos",
+  "cron.units.hourFull": "horas",
+  "weekday.0": "dom",
+  "weekday.1": "seg",
+  "weekday.2": "ter",
+  "weekday.3": "qua",
+  "weekday.4": "qui",
+  "weekday.5": "sex",
+  "weekday.6": "s\xE1b",
+  "plugin.name": "Topologia de governan\xE7a",
+  "plugin.sidebarShow": "Mostrar barra lateral",
+  "plugin.sidebarHide": "Ocultar barra lateral",
+  "flow.edit": "Editar",
+  "flow.loadFailed": "Falha ao carregar: {msg}",
+  "flow.loading": "Carregando\u2026",
+  "flow.noSessions": "Sem sess\xF5es",
+  "flow.sessionsOf": "Sess\xF5es de {agent}"
+};
 
 // client/editor/i18n.js
-var dict = {
-  zh: {
-    // 编辑器壳
-    "editor.title": "\u7EC4\u7EC7\u7F16\u8F91\u5668",
-    "editor.close": "\u5173\u95ED",
-    "editor.addNode": "\u6DFB\u52A0\u8282\u70B9",
-    "editor.layers": "\u56FE\u5C42",
-    "editor.agentAlways": "agent \u6052\u663E",
-    "editor.loading": "\u52A0\u8F7D\u4E2D\u2026",
-    "editor.undo": "\u64A4\u9500",
-    "editor.redo": "\u91CD\u505A",
-    "editor.autoLayout": "\u81EA\u52A8\u5E03\u5C40",
-    "editor.layoutH": "\u6A2A\u5411\u5C42\u6B21",
-    "editor.layoutV": "\u7EB5\u5411\u5C42\u6B21",
-    "editor.layoutForce": "\u529B\u5BFC\u5411",
-    "editor.layoutRadial": "\u5F84\u5411",
-    "editor.commit": "\u63D0\u4EA4",
-    "editor.committing": "\u63D0\u4EA4\u4E2D\u2026",
-    "editor.committed": "\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D",
-    "editor.commitFailed": "\u63D0\u4EA4\u5931\u8D25\uFF1A{msg}",
-    "editor.assistant": "\u7EC4\u7EC7\u52A9\u624B",
-    "editor.collapseChat": "\u6536\u8D77\u804A\u5929",
-    "editor.expandChat": "\u5C55\u5F00\u804A\u5929",
-    "editor.loadingChat": "\u52A0\u8F7D\u804A\u5929\u2026",
-    "editor.delegation": "\u59D4\u6D3E",
-    // 属性框通用
-    "pd.name": "\u540D\u79F0",
-    "pd.model": "\u6A21\u578B",
-    "pd.personaFiles": "persona \u6587\u4EF6",
-    "pd.privateSkill": "\u79C1\u6709 Skill",
-    "pd.delete": "\u5220\u9664",
-    "pd.addSkill": "+ \u6DFB\u52A0 skill",
-    "pd.transport": "\u4F20\u8F93",
-    "pd.stdioLocal": "stdio\uFF08\u672C\u5730\uFF09",
-    "pd.httpRemote": "streamable-http\uFF08\u8FDC\u7A0B\uFF09",
-    "pd.sseRemote": "sse\uFF08\u8FDC\u7A0B\uFF09",
-    "pd.command": "\u547D\u4EE4",
-    "pd.args": "\u53C2\u6570",
-    "pd.argsPlaceholder": "\u9017\u53F7\u5206\u9694",
-    "pd.cwd": "\u5DE5\u4F5C\u76EE\u5F55",
-    "pd.id": "id",
-    "pd.description": "\u63CF\u8FF0",
-    "pd.skillMd": "SKILL.md",
-    "pd.agent": "\u6240\u5C5E agent",
-    "pd.unspecified": "\u672A\u6307\u5B9A",
-    "pd.schedule": "\u65F6\u95F4",
-    "pd.note": "\u5907\u6CE8",
-    "pd.enabled": "\u542F\u7528",
-    "pd.done": "\u5B8C\u6210",
-    "pd.skillName": "\u540D\u79F0",
-    "pd.editSkill": "\u5728\u753B\u5E03\u6216\u5C5E\u6027\u6846\u91CC\u7F16\u8F91 SKILL.md \u6B63\u6587",
-    "pd.cronExpr": "cron \u8868\u8FBE\u5F0F",
-    "panel.org": "\u7EC4\u7EC7",
-    "panel.selectToEdit": "\u9009\u4E2D\u8282\u70B9\u4EE5\u7F16\u8F91",
-    // 节点类型（技术术语，zh/en 都保留英文）
-    "node.agent": "Agent",
-    "node.capability": "Capability",
-    "node.skill": "Skill",
-    "node.cron": "Cron",
-    // cron 编辑器
-    "cron.frequency": "\u9891\u7387",
-    "cron.everyMinute": "\u6BCF\u5206\u949F",
-    "cron.everyHour": "\u6BCF\u5C0F\u65F6",
-    "cron.everyDay": "\u6BCF\u5929",
-    "cron.weekday": "\u5DE5\u4F5C\u65E5",
-    "cron.everyWeek": "\u6BCF\u5468",
-    "cron.everyMonth": "\u6BCF\u6708",
-    "cron.custom": "\u81EA\u5B9A\u4E49",
-    "cron.weekdayField": "\u661F\u671F",
-    "cron.dateField": "\u65E5\u671F",
-    "cron.timeField": "\u65F6\u95F4",
-    "cron.dayN": "{d} \u65E5",
-    "cron.min": "\u5206",
-    "cron.hour": "\u65F6",
-    "cron.day": "\u65E5",
-    "cron.month": "\u6708",
-    "cron.week": "\u5468",
-    // cron 自然语言描述
-    "cron.desc.everyMinute": "\u6BCF\u5206\u949F",
-    "cron.desc.everyHour": "\u6BCF\u5C0F\u65F6",
-    "cron.desc.everyDay": "\u6BCF\u5929 {t}",
-    "cron.desc.workdays": "\u5DE5\u4F5C\u65E5 {t}",
-    "cron.desc.everyWeek": "\u6BCF\u5468{w} {t}",
-    "cron.desc.everyMonth": "\u6BCF\u6708 {d} \u65E5 {t}",
-    "cron.desc.customPlan": "\u81EA\u5B9A\u4E49\u8BA1\u5212",
-    "cron.desc.everyNMinutes": "\u6BCF {n} \u5206\u949F",
-    "cron.desc.hourlyAt": "\u6BCF\u5C0F\u65F6\u7B2C {x} \u5206",
-    "cron.desc.hourlyRange": "\u6BCF\u5C0F\u65F6 {x} \u5206",
-    "cron.desc.everyN": "\u6BCF {n} {unit}",
-    "cron.desc.workday": "\u5DE5\u4F5C\u65E5",
-    "cron.desc.weekN": "\u5468 {x}",
-    "cron.units.min": "\u5206",
-    "cron.units.hour": "\u65F6",
-    "cron.units.day": "\u65E5",
-    "cron.units.month": "\u6708",
-    "cron.units.minute": "\u5206\u949F",
-    "cron.units.hourFull": "\u5C0F\u65F6"
-  },
-  en: {
-    "editor.title": "Organization Editor",
-    "editor.close": "Close",
-    "editor.addNode": "Add Node",
-    "editor.layers": "Layers",
-    "editor.agentAlways": "agent always visible",
-    "editor.loading": "Loading\u2026",
-    "editor.undo": "Undo",
-    "editor.redo": "Redo",
-    "editor.autoLayout": "Auto layout",
-    "editor.layoutH": "Horizontal",
-    "editor.layoutV": "Vertical",
-    "editor.layoutForce": "Force",
-    "editor.layoutRadial": "Radial",
-    "editor.commit": "Commit",
-    "editor.committing": "Committing\u2026",
-    "editor.committed": "Committed & restored",
-    "editor.commitFailed": "Commit failed: {msg}",
-    "editor.assistant": "Assistant",
-    "editor.collapseChat": "Collapse chat",
-    "editor.expandChat": "Expand chat",
-    "editor.loadingChat": "Loading chat\u2026",
-    "editor.delegation": "Delegation",
-    "pd.name": "Name",
-    "pd.model": "Model",
-    "pd.personaFiles": "Persona files",
-    "pd.privateSkill": "Private skills",
-    "pd.delete": "Delete",
-    "pd.addSkill": "+ Add skill",
-    "pd.transport": "Transport",
-    "pd.stdioLocal": "stdio (local)",
-    "pd.httpRemote": "streamable-http (remote)",
-    "pd.sseRemote": "sse (remote)",
-    "pd.command": "Command",
-    "pd.args": "Args",
-    "pd.argsPlaceholder": "comma-separated",
-    "pd.cwd": "Working directory",
-    "pd.id": "id",
-    "pd.description": "Description",
-    "pd.skillMd": "SKILL.md",
-    "pd.agent": "Agent",
-    "pd.unspecified": "Unspecified",
-    "pd.schedule": "Schedule",
-    "pd.note": "Note",
-    "pd.enabled": "Enabled",
-    "pd.done": "Done",
-    "pd.skillName": "Name",
-    "pd.editSkill": "Edit SKILL.md in the canvas or property dialog",
-    "pd.cronExpr": "Cron expression",
-    "panel.org": "Organization",
-    "panel.selectToEdit": "Select a node to edit",
-    "node.agent": "Agent",
-    "node.capability": "Capability",
-    "node.skill": "Skill",
-    "node.cron": "Cron",
-    "cron.frequency": "Frequency",
-    "cron.everyMinute": "Every minute",
-    "cron.everyHour": "Every hour",
-    "cron.everyDay": "Every day",
-    "cron.weekday": "Weekdays",
-    "cron.everyWeek": "Every week",
-    "cron.everyMonth": "Every month",
-    "cron.custom": "Custom",
-    "cron.weekdayField": "Weekday",
-    "cron.dateField": "Date",
-    "cron.timeField": "Time",
-    "cron.dayN": "Day {d}",
-    "cron.min": "Min",
-    "cron.hour": "Hour",
-    "cron.day": "Day",
-    "cron.month": "Month",
-    "cron.week": "Week",
-    "cron.desc.everyMinute": "every minute",
-    "cron.desc.everyHour": "every hour",
-    "cron.desc.everyDay": "every day at {t}",
-    "cron.desc.workdays": "weekdays at {t}",
-    "cron.desc.everyWeek": "every {w} at {t}",
-    "cron.desc.everyMonth": "monthly on day {d} at {t}",
-    "cron.desc.customPlan": "custom schedule",
-    "cron.desc.everyNMinutes": "every {n} minutes",
-    "cron.desc.hourlyAt": "at {x} past each hour",
-    "cron.desc.hourlyRange": "hourly at {x}",
-    "cron.desc.everyN": "every {n} {unit}",
-    "cron.desc.workday": "weekdays",
-    "cron.desc.weekN": "week {x}",
-    "cron.units.min": "min",
-    "cron.units.hour": "h",
-    "cron.units.day": "d",
-    "cron.units.month": "mo",
-    "cron.units.minute": "minutes",
-    "cron.units.hourFull": "hours"
-  }
-};
-function t(key, params) {
-  const lang = useUi.getState().lang;
-  const str = dict[lang]?.[key] ?? dict.zh[key] ?? key;
+var _t = (key, params) => {
+  const str = zh[key] ?? key;
   if (!params) return str;
   return str.replace(/\{(\w+)\}/g, (_, name2) => name2 in params ? String(params[name2]) : `{${name2}}`);
+};
+function t(key, params) {
+  return _t(key, params);
+}
+function setT(fn) {
+  _t = fn;
 }
 function weekdayLabels() {
-  const lang = useUi.getState().lang;
-  return lang === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"];
+  return [0, 1, 2, 3, 4, 5, 6].map((i) => t(`weekday.${i}`));
 }
 
 // client/editor/edges.jsx
@@ -103236,7 +103870,7 @@ function PropertyDialog({ node, onClose }) {
           "ID: ",
           node.id
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
+        /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": t("editor.close"), children: "\u2715" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-property-body", children: [
         node.type === "agent" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
@@ -103619,8 +104253,8 @@ function deriveSnapshot() {
   return flowToCoremodel(nodes, edges, coremodel ?? {});
 }
 function startEditorMcpSync() {
-  const es = new EventSource(`${MCP_BASE}/editor/events`);
-  es.onmessage = (ev) => {
+  const es2 = new EventSource(`${MCP_BASE}/editor/events`);
+  es2.onmessage = (ev) => {
     try {
       const { type, commandId, edit } = JSON.parse(ev.data);
       if (type !== "edit") return;
@@ -103638,7 +104272,7 @@ function startEditorMcpSync() {
     timer2 = setTimeout(() => postJson("/editor/mirror", deriveSnapshot()), 300);
   });
   return () => {
-    es.close();
+    es2.close();
     unsub();
     if (timer2) clearTimeout(timer2);
   };
@@ -103669,7 +104303,6 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
   const [chatRef, setChatRef] = (0, import_react14.useState)(null);
   const [chatOpen, setChatOpen] = (0, import_react14.useState)(true);
   const [chatWidth, setChatWidth] = (0, import_react14.useState)(380);
-  const { lang, toggleLang } = useUi();
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
   const error = useEditorStore((s) => s.error);
@@ -103799,7 +104432,6 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "radial", children: t("editor.layoutRadial") })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { flex: 1 } }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: toggleLang, title: "\u8BED\u8A00 / Language", children: lang === "zh" ? "EN" : "\u4E2D" }),
             commitMsg && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-small cme-muted", children: commitMsg }),
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-btn-primary", onClick: doCommit, disabled: committing, children: committing ? t("editor.committing") : t("editor.commit") })
           ] }),
@@ -103828,7 +104460,7 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
 }
 
 // client/editor/editor.css
-var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u7528 dsh \u8BBE\u8BA1 token\uFF08--dsw-*\uFF09\uFF0C\u989C\u8272/\u5706\u89D2\u8DDF\u968F\u5BBF\u4E3B\u4E3B\u9898\uFF08light/dark\uFF09\u3002\r\n   \u8282\u70B9\u8272\uFF08--cme-*\uFF09\u662F dg \u81EA\u5DF1\u7684\u8BED\u4E49\u8272\uFF0C\u4FDD\u7559 oklch\u3002 */\r\n\r\nbody {\r\n  --bg: var(--dsw-alias-bg-base);\r\n  --bg-elevated: var(--dsw-alias-bg-layer-1);\r\n  --bg-hover: var(--dsw-alias-interactive-bg-hover);\r\n  --card: var(--dsw-alias-bg-layer-1);\r\n  --panel: var(--dsw-alias-bg-layer-1);\r\n  --panel-strong: var(--dsw-alias-bg-layer-2);\r\n  --text: var(--dsw-alias-label-primary);\r\n  --text-strong: var(--dsw-alias-label-primary);\r\n  --muted: var(--dsw-alias-label-secondary);\r\n  --muted-strong: var(--dsw-alias-label-dimmed);\r\n  --border: var(--dsw-alias-border-l1);\r\n  --border-strong: var(--dsw-alias-border-l3);\r\n  --ring: var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));\r\n  --accent: var(--dsw-alias-bg-layer-2);\r\n  --primary: var(--dsw-alias-label-primary);\r\n  --primary-foreground: var(--dsw-alias-label-primary-inverted);\r\n  --primary-hover: var(--dsw-alias-interactive-bg-hover-solid);\r\n  --danger: #dc2626;\r\n  --danger-subtle: rgba(220, 38, 38, 0.12);\r\n  --ok: #16a34a;\r\n  --radius-sm: var(--dsw-radius-xs);\r\n  --radius-md: var(--dsw-radius-sm);\r\n  --radius-lg: var(--dsw-radius-sm);\r\n  --radius-xl: var(--dsw-radius-md);\r\n  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);\r\n  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);\r\n  --mono: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);\r\n\r\n  --cme-agent: oklch(55% 0.09 230);\r\n  --cme-capability: oklch(60% 0.07 85.875);\r\n  --cme-skill: oklch(60% 0.12 160);\r\n  --cme-cron: oklch(60% 0.13 60);\r\n  --cme-agent-selected: oklch(70% 0.2 230);\r\n  --cme-capability-selected: oklch(72% 0.18 85.875);\r\n  --cme-skill-selected: oklch(72% 0.18 160);\r\n  --cme-cron-selected: oklch(72% 0.18 60);\r\n}\r\n\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: var(--bg); }\r\n.cme-flow .react-flow__background { color: var(--border); }\r\n.cme-flow .react-flow__controls {\r\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\r\n  border-radius: var(--radius-md); overflow: hidden;\r\n}\r\n.cme-flow .react-flow__controls button {\r\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\r\n}\r\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\r\n\r\n.cme-node {\r\n  min-width: 150px; max-width: 220px; padding: 4px 12px; border-radius: 8px;\r\n  border: 1px solid var(--border-strong); background: var(--panel-strong); color: var(--text); font-size: 12px;\r\n  box-shadow: var(--shadow-md);\r\n}\r\n.cme-node--agent { border-color: var(--cme-agent); }\r\n.cme-node--capability { border-color: var(--cme-capability); }\r\n.cme-node--skill { border-color: var(--cme-skill); }\r\n.cme-node--cron { border-color: var(--cme-cron); }\r\n.cme-node--agent.is-selected { border-color: var(--cme-agent-selected); box-shadow: 0 0 0 1px var(--cme-agent-selected); }\r\n.cme-node--capability.is-selected { border-color: var(--cme-capability-selected); box-shadow: 0 0 0 1px var(--cme-capability-selected); }\r\n.cme-node--skill.is-selected { border-color: var(--cme-skill-selected); box-shadow: 0 0 0 1px var(--cme-skill-selected); }\r\n.cme-node--cron.is-selected { border-color: var(--cme-cron-selected); box-shadow: 0 0 0 1px var(--cme-cron-selected); }\r\n.cme-node__head { display: flex; align-items: center; gap: 6px; height: 24px; }\r\n.cme-node__icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; flex: none; font-size: 12px; line-height: 1; }\r\n.cme-node--agent .cme-node__icon { background: var(--cme-agent); }\r\n.cme-node--capability .cme-node__icon { background: var(--cme-capability); }\r\n.cme-node--skill .cme-node__icon { background: var(--cme-skill); }\r\n.cme-node--cron .cme-node__icon { background: var(--cme-cron); }\r\n.cme-node__title { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 10px; font-style: italic; color: var(--muted); padding-left: 26px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { box-sizing: border-box; min-width: 0; max-width: none; padding: 0; display: flex; flex-direction: column; }\r\n.cme-node--group .cme-node__head { flex: none; height: 32px; padding: 0 12px; border-bottom: 1px dashed var(--border-strong); }\r\n\r\n.cme-flow .react-flow__handle.cme-port { width: 6px; height: 6px; border-radius: 999px; border: none; background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--in { background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--out { background: var(--muted-strong); }\r\n.cme-flow .react-flow__edge-path { stroke: var(--muted); }\r\n.cme-flow .react-flow__arrowhead path, .cme-flow .react-flow__arrowhead polyline { stroke: var(--muted); fill: var(--muted); }\r\n.cme-flow .react-flow__edge.selected .react-flow__edge-path { stroke: var(--text-strong); }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\r\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 1px solid var(--border);\r\n  border-radius: var(--radius-xl); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; }\r\n.cme-modal-close:hover { background: var(--border); color: var(--text); }\r\n.cme-modal-actions { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\r\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; cursor: pointer; }\r\n.cme-btn-primary:hover { background: var(--primary-hover); }\r\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); transition: width .2s ease; }\r\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s, opacity .2s ease; }\r\n.cme-chat-resizer:hover { background: var(--ring); }\r\n.cme-chat-resizer.is-hidden { opacity: 0; pointer-events: none; }\r\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\r\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\r\n.cme-chat-collapse { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }\r\n.cme-chat-collapse:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-chat-expand { position: absolute; top: 10px; right: 8px; z-index: 6; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; box-shadow: none; transition: opacity .2s ease; }\r\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-chat-expand.is-hidden { opacity: 0; pointer-events: none; }\r\n\r\n.cme-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; }\r\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 12px; color: var(--muted); }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; }\r\n.cme-check {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 9px;\r\n  font-size: 12px;\r\n  color: var(--text);\r\n  padding: 5px 8px;\r\n  border-radius: var(--radius-sm);\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n  transition: background 0.12s ease;\r\n}\r\n.cme-check:hover { background: var(--bg-hover); }\r\n.cme-check input[type="checkbox"] { width: 14px; height: 14px; margin: 0; flex: none; }\r\n.cme-check--inline { padding: 0; }\r\n\r\n.cme-cron__row { display: flex; gap: 8px; flex-wrap: wrap; }\r\n.cme-cron__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }\r\n.cme-cron__time { display: inline-flex; align-items: center; gap: 4px; }\r\n.cme-cron__colon { color: var(--muted); }\r\n.cme-cron__desc { margin-top: 8px; font-size: 12px; color: oklch(60% 0.13 60); }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--border);\r\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: var(--bg-hover); }\r\n.cme-layer.is-off { color: var(--muted); }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: var(--cme-agent); }\r\n.cme-layer__dot--capability { background: var(--cme-capability); }\r\n.cme-layer__dot--skill { background: var(--cme-skill); }\r\n.cme-layer__dot--cron { background: var(--cme-cron); }\r\n.cme-layer__dot--delegation { background: var(--muted); }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 12px; }\r\n\r\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel-strong); }\r\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); cursor: pointer; font-size: 14px; }\r\n.cme-toolbtn:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-layout-select { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; padding: 5px 8px; }\r\n\r\n.cme-property-dialog {\r\n  width: min(560px, 94vw);\r\n  max-height: min(640px, 90vh);\r\n  margin: 0;\r\n  top: 50%;\r\n  left: 50%;\r\n  right: auto;\r\n  bottom: auto;\r\n  transform: translate(-50%, -50%);\r\n}\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-badge { font-size: 12px; color: var(--muted); background: var(--bg-hover); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 7px; }\r\n.cme-property-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-dialog .cme-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; }\r\n\r\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--muted); font-size: 14px; cursor: pointer; }\r\n.cme-tab.is-active { background: var(--bg-hover); color: var(--text-strong); border-color: var(--border-strong); }\r\n.cme-tab-panel textarea { width: 100%; box-sizing: border-box; min-height: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); font-size: 14px; padding: 8px; font-family: var(--mono); }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: var(--muted); }\r\n.cme-small { font-size: 12px; }\r\n.cme-err { padding: 16px; color: var(--danger); }\r\n';
+var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u7528 dsh \u8BBE\u8BA1 token\uFF08--dsw-*\uFF09\uFF0C\u989C\u8272/\u5706\u89D2\u8DDF\u968F\u5BBF\u4E3B\u4E3B\u9898\uFF08light/dark\uFF09\u3002\r\n   \u8282\u70B9\u8272\uFF08--cme-*\uFF09\u662F dg \u81EA\u5DF1\u7684\u8BED\u4E49\u8272\uFF0C\u4FDD\u7559 oklch\u3002 */\r\n\r\nbody {\r\n  --bg: var(--dsw-alias-bg-base);\r\n  --bg-elevated: var(--dsw-alias-bg-layer-1);\r\n  --bg-hover: var(--dsw-alias-interactive-bg-hover);\r\n  --card: var(--dsw-alias-bg-layer-1);\r\n  --panel: var(--dsw-alias-bg-layer-1);\r\n  --panel-strong: var(--dsw-alias-bg-layer-2);\r\n  --text: var(--dsw-alias-label-primary);\r\n  --text-strong: var(--dsw-alias-label-primary);\r\n  --muted: var(--dsw-alias-label-secondary);\r\n  --muted-strong: var(--dsw-alias-label-dimmed);\r\n  --border: var(--dsw-alias-border-l1);\r\n  --border-strong: var(--dsw-alias-border-l3);\r\n  --ring: var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));\r\n  --accent: var(--dsw-alias-bg-layer-2);\r\n  --primary: var(--dsw-alias-button-primary-fill);\r\n  --primary-foreground: var(--dsw-alias-label-primary-foreground);\r\n  --primary-hover: var(--dsw-alias-button-primary-hover);\r\n  --danger: #dc2626;\r\n  --danger-subtle: rgba(220, 38, 38, 0.12);\r\n  --ok: #16a34a;\r\n  --radius-sm: var(--dsw-radius-sm);\r\n  --radius-md: var(--dsw-radius-md);\r\n  --radius-lg: var(--dsw-radius-lg);\r\n  --radius-xl: var(--dsw-radius-xl);\r\n  --radius-panel: var(--dsw-radius-panel);\r\n  --shadow-sm: var(--dsw-shadow-lv2);\r\n  --shadow-md: var(--dsw-elevation-prominent);\r\n  --mono: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);\r\n\r\n  --cme-agent: oklch(55% 0.09 230);\r\n  --cme-capability: oklch(60% 0.07 85.875);\r\n  --cme-skill: oklch(60% 0.12 160);\r\n  --cme-cron: oklch(60% 0.13 60);\r\n  --cme-agent-selected: oklch(70% 0.2 230);\r\n  --cme-capability-selected: oklch(72% 0.18 85.875);\r\n  --cme-skill-selected: oklch(72% 0.18 160);\r\n  --cme-cron-selected: oklch(72% 0.18 60);\r\n}\r\n\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: var(--bg); }\r\n.cme-flow .react-flow__background { color: var(--border); }\r\n.cme-flow .react-flow__controls {\r\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\r\n  border-radius: var(--radius-md); overflow: hidden;\r\n}\r\n.cme-flow .react-flow__controls button {\r\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\r\n}\r\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\r\n\r\n.cme-node {\r\n  min-width: 150px; max-width: 220px; padding: 4px 12px; border-radius: 8px;\r\n  border: 1px solid var(--border-strong); background: var(--panel-strong); color: var(--text); font-size: 12px;\r\n  box-shadow: var(--shadow-md);\r\n}\r\n.cme-node--agent { border-color: var(--cme-agent); }\r\n.cme-node--capability { border-color: var(--cme-capability); }\r\n.cme-node--skill { border-color: var(--cme-skill); }\r\n.cme-node--cron { border-color: var(--cme-cron); }\r\n.cme-node--agent.is-selected { border-color: var(--cme-agent-selected); box-shadow: 0 0 0 1px var(--cme-agent-selected); }\r\n.cme-node--capability.is-selected { border-color: var(--cme-capability-selected); box-shadow: 0 0 0 1px var(--cme-capability-selected); }\r\n.cme-node--skill.is-selected { border-color: var(--cme-skill-selected); box-shadow: 0 0 0 1px var(--cme-skill-selected); }\r\n.cme-node--cron.is-selected { border-color: var(--cme-cron-selected); box-shadow: 0 0 0 1px var(--cme-cron-selected); }\r\n.cme-node__head { display: flex; align-items: center; gap: 6px; height: 24px; }\r\n.cme-node__icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; flex: none; font-size: 12px; line-height: 1; }\r\n.cme-node--agent .cme-node__icon { background: var(--cme-agent); }\r\n.cme-node--capability .cme-node__icon { background: var(--cme-capability); }\r\n.cme-node--skill .cme-node__icon { background: var(--cme-skill); }\r\n.cme-node--cron .cme-node__icon { background: var(--cme-cron); }\r\n.cme-node__title { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 10px; font-style: italic; color: var(--muted); padding-left: 26px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { box-sizing: border-box; min-width: 0; max-width: none; padding: 0; display: flex; flex-direction: column; }\r\n.cme-node--group .cme-node__head { flex: none; height: 32px; padding: 0 12px; border-bottom: 1px dashed var(--border-strong); }\r\n\r\n.cme-flow .react-flow__handle.cme-port { width: 6px; height: 6px; border-radius: 999px; border: none; background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--in { background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--out { background: var(--muted-strong); }\r\n.cme-flow .react-flow__edge-path { stroke: var(--muted); }\r\n.cme-flow .react-flow__arrowhead path, .cme-flow .react-flow__arrowhead polyline { stroke: var(--muted); fill: var(--muted); }\r\n.cme-flow .react-flow__edge.selected .react-flow__edge-path { stroke: var(--text-strong); }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\r\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 0;\r\n  border-radius: var(--radius-panel); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-modal-close { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; }\r\n.cme-modal-close:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-modal-actions { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\r\n.cme-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 0 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; line-height: 22px; cursor: pointer; }\r\n.cme-btn-primary:hover { background: var(--primary-hover); }\r\n.cme-btn-primary:disabled { opacity: .4; cursor: not-allowed; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); transition: width .2s ease; }\r\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s, opacity .2s ease; }\r\n.cme-chat-resizer:hover { background: var(--ring); }\r\n.cme-chat-resizer.is-hidden { opacity: 0; pointer-events: none; }\r\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\r\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\r\n.cme-chat-collapse { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }\r\n.cme-chat-collapse:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-chat-expand { position: absolute; top: 10px; right: 8px; z-index: 6; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; box-shadow: none; transition: opacity .2s ease; }\r\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-chat-expand.is-hidden { opacity: 0; pointer-events: none; }\r\n\r\n.cme-panel { background: var(--panel); border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--radius-lg); padding: 12px 16px; }\r\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 12px; color: var(--muted); }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: var(--dsw-alias-bg-layer-3); border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 13px; line-height: 1.5; padding: 0 12px; height: 34px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; height: auto; padding: 10px 12px; }\r\n.cme-field input:focus, .cme-field textarea:focus, .cme-field select:focus { outline: none; border-color: var(--ring); }\r\n.cme-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--text); cursor: pointer; }\r\n.cme-check input[type="checkbox"] { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--dsw-alias-brand-primary); cursor: inherit; }\r\n.cme-check--inline { padding: 0; }\r\n\r\n.cme-cron__row { display: flex; gap: 8px; flex-wrap: wrap; }\r\n.cme-cron__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }\r\n.cme-cron__time { display: inline-flex; align-items: center; gap: 4px; }\r\n.cme-cron__colon { color: var(--muted); }\r\n.cme-cron__desc { margin-top: 8px; font-size: 12px; color: oklch(60% 0.13 60); }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 0.5px solid var(--dsw-alias-border-l2);\r\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--dsw-alias-border-l3); }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: var(--bg-hover); }\r\n.cme-layer.is-off { color: var(--muted); }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: var(--cme-agent); }\r\n.cme-layer__dot--capability { background: var(--cme-capability); }\r\n.cme-layer__dot--skill { background: var(--cme-skill); }\r\n.cme-layer__dot--cron { background: var(--cme-cron); }\r\n.cme-layer__dot--delegation { background: var(--muted); }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 12px; }\r\n\r\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--radius-lg); background: var(--panel-strong); box-shadow: var(--shadow-sm); }\r\n.cme-toolbtn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; }\r\n.cme-toolbtn:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-layout-select { background: transparent; border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; height: 28px; padding: 0 8px; cursor: pointer; }\r\n.cme-layout-select:hover { background: var(--bg-hover); }\r\n\r\n.cme-property-dialog {\r\n  width: min(560px, 94vw);\r\n  max-height: min(640px, 90vh);\r\n  margin: 0;\r\n  top: 50%;\r\n  left: 50%;\r\n  right: auto;\r\n  bottom: auto;\r\n  transform: translate(-50%, -50%);\r\n}\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-badge { display: inline-flex; align-items: center; font-size: 11px; line-height: 17px; font-weight: 500; color: var(--muted); background: transparent; border: 0.5px solid var(--dsw-alias-border-l4); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }\r\n.cme-property-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-dialog .cme-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: var(--dsw-alias-bg-layer-3); border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 13px; line-height: 1.5; padding: 0 12px; height: 34px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; height: auto; padding: 10px 12px; }\r\n.cme-property-row__control input:focus, .cme-property-row__control textarea:focus, .cme-property-row__control select:focus { outline: none; border-color: var(--ring); }\r\n\r\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { height: 28px; padding: 0 16px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 500; cursor: pointer; }\r\n.cme-tab.is-active { color: var(--text-strong); }\r\n.cme-tab-panel textarea { width: 100%; box-sizing: border-box; min-height: 180px; background: var(--dsw-alias-bg-layer-3); border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-md); color: var(--text); font-size: 13px; padding: 10px 12px; font-family: var(--mono); resize: vertical; }\r\n.cme-tab-panel textarea:focus { outline: none; border-color: var(--ring); }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: var(--muted); }\r\n.cme-small { font-size: 12px; }\r\n.cme-err { padding: 16px; color: var(--danger); }\r\n';
 
 // client/GovernanceFlow.jsx
 var elk2 = new import_elk_bundled2.default();
@@ -104045,14 +104677,14 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     return h(
       "div",
       { className: "gov-flow gov-flow--error", style: { padding: 16, color: "#f87171" } },
-      `\u52A0\u8F7D\u5931\u8D25\uFF1A${error}`
+      t("flow.loadFailed", { msg: error })
     );
   }
   if (loading && laidNodes.length === 0) {
     return h(
       "div",
       { className: "gov-flow", style: { display: "flex", alignItems: "center", justifyContent: "center", color: "#a1a1aa" } },
-      "\u52A0\u8F7D\u4E2D\u2026"
+      t("flow.loading")
     );
   }
   return h(
@@ -104074,7 +104706,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     h(
       "div",
       { className: "gov-commit" },
-      h("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, "\u7F16\u8F91")
+      h("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, t("flow.edit"))
     ),
     selectedAgent && h(
       "div",
@@ -104082,12 +104714,12 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       h(
         "div",
         { className: "gov-sessions__head" },
-        h("span", { className: "gov-sessions__title" }, `${selectedAgent} \u7684\u4F1A\u8BDD`),
+        h("span", { className: "gov-sessions__title" }, t("flow.sessionsOf", { agent: selectedAgent })),
         h("button", { className: "gov-sessions__close", onClick: () => setSelectedAgent(null) }, "\xD7")
       ),
-      sessionsLoading && h("div", { className: "gov-sessions__msg" }, "\u52A0\u8F7D\u4E2D\u2026"),
+      sessionsLoading && h("div", { className: "gov-sessions__msg" }, t("flow.loading")),
       sessionsError && h("div", { className: "gov-sessions__msg gov-sessions__msg--err" }, sessionsError),
-      !sessionsLoading && !sessionsError && sessions.length === 0 && h("div", { className: "gov-sessions__msg" }, "\u65E0\u4F1A\u8BDD"),
+      !sessionsLoading && !sessionsError && sessions.length === 0 && h("div", { className: "gov-sessions__msg" }, t("flow.noSessions")),
       h(
         "div",
         { className: "gov-sessions__list" },
@@ -104165,6 +104797,7 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
     const unregisterPage = pageCtx.slots.register({
       name: "main",
       key: GOV_MAIN_PANEL_ID,
+      locale: "governance",
       children: { "dsh-governance.chat": { kind: "single", scope: "session" } },
       inject: () => ({ renderPanel })
     }, GovPage);
@@ -104181,7 +104814,7 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
         name: "sidebar.panellist",
         id: GOV_MAIN_PANEL_ID,
         order: 11,
-        label: () => "\u6CBB\u7406\u62D3\u6251"
+        label: () => t("plugin.name")
       }, GovIcon));
     };
     updateSidebar = update;
@@ -104195,6 +104828,10 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
   return controller;
 }
 function apply(ctx) {
+  if (ctx.locale) {
+    ctx.locale.register("governance", { zh, en, ja, es, fr, de, ru, pt });
+    setT(ctx.locale.bind("governance"));
+  }
   let uiWorkspace = null;
   if (typeof ctx.inject === "function") {
     ctx.inject(["uiWorkspace"], (c) => {
@@ -104254,16 +104891,16 @@ function apply(ctx) {
     };
     return h2(
       "section",
-      { className: "gov-section", "aria-label": "\u6CBB\u7406\u62D3\u6251" },
+      { className: "gov-section", "aria-label": t("plugin.name") },
       h2(
         "div",
         { className: "gov-head" },
-        h2("h2", { className: "gov-title" }, "\u6CBB\u7406\u62D3\u6251"),
+        h2("h2", { className: "gov-title" }, t("plugin.name")),
         h2(
           "label",
           { className: "gov-toggle" },
           h2("input", { type: "checkbox", checked: visible, onChange: toggle }),
-          h2("span", { className: "gov-toggle__text" }, visible ? "\u4FA7\u8FB9\u680F\u663E\u793A" : "\u4FA7\u8FB9\u680F\u9690\u85CF")
+          h2("span", { className: "gov-toggle__text" }, visible ? t("plugin.sidebarShow") : t("plugin.sidebarHide"))
         )
       ),
       h2("div", { style: { height: 480 } }, h2(GovernanceFlow))

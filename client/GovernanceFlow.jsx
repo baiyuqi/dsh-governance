@@ -8,6 +8,7 @@ import ELK from 'elkjs/lib/elk.bundled.js';
 import { useDgStore } from './store';
 import { DgEditor } from './editor/DgEditor.jsx';
 import editorCss from './editor/editor.css';
+import { t } from './editor/i18n.js';
 
 const elk = new ELK();
 const h = React.createElement;
@@ -222,12 +223,12 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
 
   if (error) {
     return h('div', { className: 'gov-flow gov-flow--error', style: { padding: 16, color: '#f87171' } },
-      `加载失败：${error}`);
+      t('flow.loadFailed', { msg: error }));
   }
 
   if (loading && laidNodes.length === 0) {
     return h('div', { className: 'gov-flow', style: { display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#a1a1aa' } },
-      '加载中…');
+      t('flow.loading'));
   }
 
   return h('div', { className: 'gov-flow' },
@@ -240,16 +241,16 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
       h(Controls),
     ),
     h('div', { className: 'gov-commit' },
-      h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, '编辑'),
+      h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, t('flow.edit')),
     ),
     selectedAgent && h('div', { className: 'gov-sessions' },
       h('div', { className: 'gov-sessions__head' },
-        h('span', { className: 'gov-sessions__title' }, `${selectedAgent} 的会话`),
+        h('span', { className: 'gov-sessions__title' }, t('flow.sessionsOf', { agent: selectedAgent })),
         h('button', { className: 'gov-sessions__close', onClick: () => setSelectedAgent(null) }, '×'),
       ),
-      sessionsLoading && h('div', { className: 'gov-sessions__msg' }, '加载中…'),
+      sessionsLoading && h('div', { className: 'gov-sessions__msg' }, t('flow.loading')),
       sessionsError && h('div', { className: 'gov-sessions__msg gov-sessions__msg--err' }, sessionsError),
-      !sessionsLoading && !sessionsError && sessions.length === 0 && h('div', { className: 'gov-sessions__msg' }, '无会话'),
+      !sessionsLoading && !sessionsError && sessions.length === 0 && h('div', { className: 'gov-sessions__msg' }, t('flow.noSessions')),
       h('div', { className: 'gov-sessions__list' },
         sessions.map((s) => h('button', {
           key: s.id,

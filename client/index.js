@@ -3,6 +3,8 @@
 import * as React from 'react';
 import { GovernanceFlow } from './GovernanceFlow.jsx';
 import { EditorChatPanel } from './editor/EditorChat.jsx';
+import { t, setT } from './editor/i18n.js';
+import { zh, en, ja, es, fr, de, ru, pt } from './editor/locales.js';
 
 export const name = 'dsh-governance-client';
 export const inject = ['slots', 'connection', 'locale', 'sessions'];
@@ -42,6 +44,7 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
     pageCtx.slots.inject('main', () => {
       const unregisterPage = pageCtx.slots.register({
         name: 'main', key: GOV_MAIN_PANEL_ID,
+        locale: 'governance',
         children: { 'dsh-governance.chat': { kind: 'single', scope: 'session' } },
         inject: () => ({ renderPanel }),
       }, GovPage);
@@ -57,7 +60,7 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
         stopSidebar = pageCtx.slots.inject('sidebar.panellist', () =>
           pageCtx.slots.register({
             name: 'sidebar.panellist', id: GOV_MAIN_PANEL_ID, order: 11,
-            label: () => '治理拓扑',
+            label: () => t('plugin.name'),
           }, GovIcon));
       };
       updateSidebar = update;
@@ -72,6 +75,12 @@ function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
 }
 
 export function apply(ctx) {
+  // 注册编辑器 UI 文案（8 语言）+ 把 t 注入给编辑器组件（setT 桥接）。
+  if (ctx.locale) {
+    ctx.locale.register('governance', { zh, en, ja, es, fr, de, ru, pt });
+    setT(ctx.locale.bind('governance'));
+  }
+
   // uiWorkspace.openSession 跳转到 dsh 正常会话窗口（双击 agent → 列 session → 点 session 跳转）。
   let uiWorkspace = null;
   if (typeof ctx.inject === 'function') {
@@ -137,12 +146,12 @@ export function apply(ctx) {
         // 保存失败仍保持本地状态。
       }
     };
-    return h('section', { className: 'gov-section', 'aria-label': '治理拓扑' },
+    return h('section', { className: 'gov-section', 'aria-label': t('plugin.name') },
       h('div', { className: 'gov-head' },
-        h('h2', { className: 'gov-title' }, '治理拓扑'),
+        h('h2', { className: 'gov-title' }, t('plugin.name')),
         h('label', { className: 'gov-toggle' },
           h('input', { type: 'checkbox', checked: visible, onChange: toggle }),
-          h('span', { className: 'gov-toggle__text' }, visible ? '侧边栏显示' : '侧边栏隐藏'),
+          h('span', { className: 'gov-toggle__text' }, visible ? t('plugin.sidebarShow') : t('plugin.sidebarHide')),
         ),
       ),
       h('div', { style: { height: 480 } }, h(GovernanceFlow)),

@@ -6,7 +6,6 @@ import { PropertyDialog } from './PropertyDialog.jsx';
 import { useEditorStore } from './store.js';
 import { startEditorMcpSync } from './mcp.js';
 import { t } from './i18n.js';
-import { useUi } from './ui.js';
 
 const LAYER_ITEMS = [
   { layer: 'agent', label: 'Agent' },
@@ -33,7 +32,6 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
   const [chatRef, setChatRef] = useState(null);
   const [chatOpen, setChatOpen] = useState(true);
   const [chatWidth, setChatWidth] = useState(380);
-  const { lang, toggleLang } = useUi();
 
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
@@ -182,7 +180,6 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
                     <option value="radial">{t('editor.layoutRadial')}</option>
                   </select>
                   <div style={{ flex: 1 }} />
-                  <button className="cme-toolbtn" onClick={toggleLang} title="语言 / Language">{lang === 'zh' ? 'EN' : '中'}</button>
                   {commitMsg && <span className="cme-small cme-muted">{commitMsg}</span>}
                   <button className="cme-btn-primary" onClick={doCommit} disabled={committing}>
                     {committing ? t('editor.committing') : t('editor.commit')}

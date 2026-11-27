@@ -64,7 +64,7 @@ export function PropertyDialog({ node, onClose }) {
           <span className={`cme-property-head__icon cme-property-head__icon--${node.type}`}>{ICON[node.type]}</span>
           <h3 className="cme-property-head__title">{TITLES[node.type]}</h3>
           <span className="cme-badge">ID: {node.id}</span>
-          <button className="cme-modal-close" onClick={onClose} aria-label="关闭">✕</button>
+          <button className="cme-modal-close" onClick={onClose} aria-label={t('editor.close')}>✕</button>
         </div>
 
         <div className="cme-panel">
