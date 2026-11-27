@@ -1,17 +1,19 @@
-// dg 编辑器壳：工具栏（undo/redo/布局/加节点/提交）+ 左侧属性面板 + 右侧画布。
+// dg 编辑器壳：工具栏（undo/redo/布局/加节点/提交）+ 左侧属性面板 + 右侧画布。支持 zh/en + light/dark。
 import { useEffect, useRef, useState } from 'react';
 import { FlowCanvas } from './FlowCanvas.jsx';
 import { PropertyPanel } from './panels.jsx';
 import { PropertyDialog } from './PropertyDialog.jsx';
 import { useEditorStore } from './store.js';
 import { startEditorMcpSync } from './mcp.js';
+import { t } from './i18n.js';
+import { useUi } from './ui.js';
 
 const LAYER_ITEMS = [
   { layer: 'agent', label: 'Agent' },
   { layer: 'capability', label: 'Capability' },
   { layer: 'skill', label: 'Skill' },
   { layer: 'cron', label: 'Cron' },
-  { layer: 'delegation', label: '委派' },
+  { layer: 'delegation', label: 'delegation' },
 ];
 
 const ADD_ITEMS = [
@@ -31,6 +33,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
   const [chatRef, setChatRef] = useState(null);
   const [chatOpen, setChatOpen] = useState(true);
   const [chatWidth, setChatWidth] = useState(380);
+  const { lang, theme, toggleLang, toggleTheme } = useUi();
 
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
@@ -64,7 +67,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
         ref = sessionService.retain(sid, { source: 'dsh-governance' });
         if (!disposed) setChatRef(ref);
       } catch (e) {
-        console.error('[dg] 创建编辑器助手会话失败', e);
+        console.error('[dg] create editor assistant session failed', e);
       }
     })();
     return () => {
@@ -80,9 +83,9 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
     setCommitMsg(null);
     try {
       await commitModel();
-      setCommitMsg('已提交并恢复');
+      setCommitMsg(t('editor.committed'));
     } catch (e) {
-      setCommitMsg(`提交失败：${e?.message ?? e}`);
+      setCommitMsg(t('editor.commitFailed', { msg: e?.message ?? e }));
     } finally {
       setCommitting(false);
     }
@@ -114,16 +117,16 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
   return (
     <>
       <div className="cme-backdrop" onClick={onClose} />
-      <div className="cme-dialog cme-dialog--main">
+      <div className="cme-dialog cme-dialog--main" data-theme={theme}>
         <div className="cme-modal-head">
-          <h3 className="cme-modal-title">组织编辑器</h3>
-          <button className="cme-modal-close" onClick={onClose} aria-label="关闭">✕</button>
+          <h3 className="cme-modal-title">{t('editor.title')}</h3>
+          <button className="cme-modal-close" onClick={onClose} aria-label={t('editor.close')}>✕</button>
         </div>
 
         <div className="cme-editor">
           <div className="cme-editor__side">
             <div className="cme-panel">
-              <div className="cme-panel__title">添加节点</div>
+              <div className="cme-panel__title">{t('editor.addNode')}</div>
               <div className="cme-add">
                 {ADD_ITEMS.map((it) => (
                   <button key={it.type} className={`cme-add__item cme-add--${it.type}`} onClick={() => addNode(it.type)}>
@@ -135,21 +138,22 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
             </div>
 
             <div className="cme-panel">
-              <div className="cme-panel__title">图层</div>
+              <div className="cme-panel__title">{t('editor.layers')}</div>
               <div className="cme-panel__rows">
                 {LAYER_ITEMS.map((it) => {
                   const on = layers[it.layer];
                   const locked = it.layer === 'agent';
+                  const label = it.layer === 'delegation' ? t('editor.delegation') : it.label;
                   return (
                     <button
                       key={it.layer}
                       className={`cme-layer${on ? '' : ' is-off'}`}
                       disabled={locked}
                       onClick={() => toggleLayer(it.layer)}
-                      title={locked ? 'agent 恒显' : undefined}
+                      title={locked ? t('editor.agentAlways') : undefined}
                     >
                       <span className={`cme-layer__dot cme-layer__dot--${it.layer}`} />
-                      <span className="cme-layer__name">{it.label}</span>
+                      <span className="cme-layer__name">{label}</span>
                       <span className="cme-layer__toggle">{locked ? '🔒' : on ? '👁' : '—'}</span>
                     </button>
                   );
@@ -162,25 +166,27 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
 
           <div className="cme-editor__canvas">
             {loading ? (
-              <div className="cme-state"><span className="cme-spinner" /><span className="cme-muted">加载中…</span></div>
+              <div className="cme-state"><span className="cme-spinner" /><span className="cme-muted">{t('editor.loading')}</span></div>
             ) : error ? (
               <div className="cme-err">{error}</div>
             ) : (
               <>
                 <div className="cme-canvasbar">
-                  <button className="cme-toolbtn" onClick={undo} title="撤销">↩</button>
-                  <button className="cme-toolbtn" onClick={redo} title="重做">↪</button>
-                  <button className="cme-toolbtn" onClick={() => doAutoLayout(layoutAlgo)} title="自动布局">▦</button>
+                  <button className="cme-toolbtn" onClick={undo} title={t('editor.undo')}>↩</button>
+                  <button className="cme-toolbtn" onClick={redo} title={t('editor.redo')}>↪</button>
+                  <button className="cme-toolbtn" onClick={() => doAutoLayout(layoutAlgo)} title={t('editor.autoLayout')}>▦</button>
                   <select className="cme-layout-select" value={layoutAlgo} onChange={(e) => { const v = e.target.value; setLayoutAlgo(v); doAutoLayout(v); }}>
-                    <option value="layered-right">横向层次</option>
-                    <option value="layered-down">纵向层次</option>
-                    <option value="force">力导向</option>
-                    <option value="radial">径向</option>
+                    <option value="layered-right">{t('editor.layoutH')}</option>
+                    <option value="layered-down">{t('editor.layoutV')}</option>
+                    <option value="force">{t('editor.layoutForce')}</option>
+                    <option value="radial">{t('editor.layoutRadial')}</option>
                   </select>
                   <div style={{ flex: 1 }} />
+                  <button className="cme-toolbtn" onClick={toggleLang} title="语言 / Language">{lang === 'zh' ? 'EN' : '中'}</button>
+                  <button className="cme-toolbtn" onClick={toggleTheme} title="主题 / Theme">{theme === 'light' ? '🌙' : '☀️'}</button>
                   {commitMsg && <span className="cme-small cme-muted">{commitMsg}</span>}
                   <button className="cme-btn-primary" onClick={doCommit} disabled={committing}>
-                    {committing ? '提交中…' : '提交'}
+                    {committing ? t('editor.committing') : t('editor.commit')}
                   </button>
                 </div>
                 <FlowCanvas
@@ -197,8 +203,8 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
               <div className="cme-chat-resizer" onMouseDown={startChatResize} />
               <div className="cme-editor__chat" style={{ width: chatWidth }}>
                 <div className="cme-chat-head">
-                  <span className="cme-chat-title">组织助手</span>
-                  <button className="cme-chat-collapse" onClick={() => setChatOpen(false)} title="收起聊天">≫</button>
+                  <span className="cme-chat-title">{t('editor.assistant')}</span>
+                  <button className="cme-chat-collapse" onClick={() => setChatOpen(false)} title={t('editor.collapseChat')}>≫</button>
                 </div>
                 <div className="cme-chat-body">
                   {chatRef && SessionProvider && renderSlot ? (
@@ -206,14 +212,14 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
                       {renderSlot('dsh-governance.chat', {})}
                     </SessionProvider>
                   ) : (
-                    <div className="cme-state"><span className="cme-muted">加载聊天…</span></div>
+                    <div className="cme-state"><span className="cme-muted">{t('editor.loadingChat')}</span></div>
                   )}
                 </div>
               </div>
             </>
           )}
           {!chatOpen && (
-            <button className="cme-chat-expand" onClick={() => setChatOpen(true)} title="展开聊天">≪</button>
+            <button className="cme-chat-expand" onClick={() => setChatOpen(true)} title={t('editor.expandChat')}>≪</button>
           )}
         </div>
 

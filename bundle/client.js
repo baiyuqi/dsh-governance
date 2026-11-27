@@ -213,7 +213,7 @@ var require_elk_bundled = __commonJS({
     })(function() {
       var define3, module3, exports2;
       return (/* @__PURE__ */ (function() {
-        function r(e, n, t) {
+        function r(e, n, t4) {
           function o(i2, f) {
             if (!n[i2]) {
               if (!e[i2]) {
@@ -227,11 +227,11 @@ var require_elk_bundled = __commonJS({
               e[i2][0].call(p.exports, function(r2) {
                 var n2 = e[i2][1][r2];
                 return o(n2 || r2);
-              }, p, p.exports, r, e, n, t);
+              }, p, p.exports, r, e, n, t4);
             }
             return n[i2].exports;
           }
-          for (var u = "function" == typeof require && require, i = 0; i < t.length; i++) o(t[i]);
+          for (var u = "function" == typeof require && require, i = 0; i < t4.length; i++) o(t4[i]);
           return o;
         }
         return r;
@@ -39843,15 +39843,15 @@ var require_elk_bundled = __commonJS({
               b.k && xgb(b.d, new m8b());
             }
             function A5c(a, b, c, d, e, f) {
-              var g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               m = f;
               h10 = (d + e) / 2 + m;
               q = c * $wnd.Math.cos(h10);
               r = c * $wnd.Math.sin(h10);
               s = q - b.g / 2;
-              t = r - b.f / 2;
+              t10 = r - b.f / 2;
               Dyd(b, s);
-              Eyd(b, t);
+              Eyd(b, t10);
               l = a.a.Eg(b);
               p = 2 * $wnd.Math.acos(c / c + a.c);
               if (p < e - d) {
@@ -40955,7 +40955,7 @@ var require_elk_bundled = __commonJS({
               return null;
             }
             function RDd(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, p, q, r, s, t, u, v;
+              var f, g10, h10, i10, j, k, l, m, n, p, q, r, s, t10, u, v;
               n = qEd(a, EGd(b), e);
               Jzd(n, zDd(e, uIe));
               o = null;
@@ -40964,8 +40964,8 @@ var require_elk_bundled = __commonJS({
               r = new UEd(n);
               WDd(r.a, q);
               s = yDd(p, "endPoint");
-              t = new YEd(n);
-              YDd(t.a, s);
+              t10 = new YEd(n);
+              YDd(t10.a, s);
               u = wDd(p, nIe);
               v = new _Ed(n);
               ZDd(v.a, u);
@@ -43466,7 +43466,7 @@ var require_elk_bundled = __commonJS({
               return false;
             }
             function DHc(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               m = new bnb();
               r = Xx(d);
               q = b * a.a;
@@ -43476,7 +43476,7 @@ var require_elk_bundled = __commonJS({
               g10 = new _sb();
               h10 = new bnb();
               s = 0;
-              t = 0;
+              t10 = 0;
               n = 0;
               p = 0;
               j = 0;
@@ -43490,20 +43490,20 @@ var require_elk_bundled = __commonJS({
                   o10 = a.f[i10.p];
                   s += a.e[i10.p] - o10 * a.b;
                   l = a.c[i10.p];
-                  t += l * a.b;
+                  t10 += l * a.b;
                   k += o10 * a.b;
                   p += a.e[i10.p];
                 }
-                if (!i10 || r.a.gc() == 0 || s >= q && a.e[i10.p] > o10 * a.b || t >= c * q) {
+                if (!i10 || r.a.gc() == 0 || s >= q && a.e[i10.p] > o10 * a.b || t10 >= c * q) {
                   ZEb(m.c, h10);
                   h10 = new bnb();
                   ye(g10, f);
                   f.a.$b();
                   j -= k;
                   n = $wnd.Math.max(n, j * a.b + p);
-                  j += t;
-                  s = t;
-                  t = 0;
+                  j += t10;
+                  s = t10;
+                  t10 = 0;
                   k = 0;
                   p = 0;
                 }
@@ -44956,23 +44956,23 @@ var require_elk_bundled = __commonJS({
               return b.a;
             }
             function odc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               v = a.c;
               w = b.c;
               c = Wmb(v.a, a, 0);
               d = Wmb(w.a, b, 0);
-              t = RD(c3b(a, (BEc(), yEc)).Kc().Pb(), 12);
+              t10 = RD(c3b(a, (BEc(), yEc)).Kc().Pb(), 12);
               C10 = RD(c3b(a, zEc).Kc().Pb(), 12);
               u = RD(c3b(b, yEc).Kc().Pb(), 12);
               D10 = RD(c3b(b, zEc).Kc().Pb(), 12);
-              r = s2b(t.e);
+              r = s2b(t10.e);
               A10 = s2b(C10.g);
               s = s2b(u.e);
               B10 = s2b(D10.g);
               f3b(a, d, w);
               for (g10 = s, k = 0, o10 = g10.length; k < o10; ++k) {
                 e = g10[k];
-                Z0b(e, t);
+                Z0b(e, t10);
               }
               for (h10 = B10, l = 0, p = h10.length; l < p; ++l) {
                 e = h10[l];
@@ -45828,7 +45828,7 @@ var require_elk_bundled = __commonJS({
               } while (l);
             }
             function e8c(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10;
               g10 = a.f;
               m = b.f;
               h10 = g10 == (sad(), nad) || g10 == pad2;
@@ -45849,7 +45849,7 @@ var require_elk_bundled = __commonJS({
                   l = b;
                   k = a;
                 }
-                f = (q = c.j + c.f, r = l.e + d.f, s = $wnd.Math.max(q, r), t = s - $wnd.Math.min(c.j, l.e), u = l.d + d.g - c.i, u * t);
+                f = (q = c.j + c.f, r = l.e + d.f, s = $wnd.Math.max(q, r), t10 = s - $wnd.Math.min(c.j, l.e), u = l.d + d.g - c.i, u * t10);
                 e = (v = c.i + c.g, w = k.d + d.g, A10 = $wnd.Math.max(v, w), B10 = A10 - $wnd.Math.min(c.i, k.d), C10 = k.e + d.f - c.j, B10 * C10);
                 return f <= e ? a.f == oad ? a : b : a.f == nad ? a : b;
               }
@@ -46257,7 +46257,7 @@ var require_elk_bundled = __commonJS({
               return a.g;
             }
             function KNc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10;
               d = Kfb(UD(mQb(b, (yCc(), hBc))));
               v = RD(mQb(b, gCc), 17).a;
               m = 4;
@@ -46279,7 +46279,7 @@ var require_elk_bundled = __commonJS({
                 do {
                   h10 = PNc(a, b);
                 } while (h10);
-                for (p = a.a, r = 0, t = p.length; r < t; ++r) {
+                for (p = a.a, r = 0, t10 = p.length; r < t10; ++r) {
                   o10 = p[r];
                   c = XNc(o10).a;
                   if (c != 0) {
@@ -46533,7 +46533,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function bqc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               g10 = b.b;
               k = g10.o;
               i10 = g10.d;
@@ -46558,10 +46558,10 @@ var require_elk_bundled = __commonJS({
                 p = q.i;
                 if (p) {
                   aqc(q, p, m, e);
-                  t = new sjd(p.g);
-                  cqc(k, h10, t);
-                  $id(t, p.j);
-                  cqc(k, h10, t);
+                  t10 = new sjd(p.g);
+                  cqc(k, h10, t10);
+                  $id(t10, p.j);
+                  cqc(k, h10, t10);
                 }
               }
               D2b(i10, h10.d, h10.c, h10.a, h10.b);
@@ -46804,7 +46804,7 @@ var require_elk_bundled = __commonJS({
               this.o = false;
             }
             function wD(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G;
               c = a.l & 8191;
               d = a.l >> 13 | (a.m & 15) << 9;
               e = a.m >> 4 & 8191;
@@ -46842,8 +46842,8 @@ var require_elk_bundled = __commonJS({
               q = B10 >> 22;
               r = C10 >> 9;
               s = (D10 & 262143) << 4;
-              t = (F & 31) << 17;
-              p = q + r + s + t;
+              t10 = (F & 31) << 17;
+              p = q + r + s + t10;
               v = D10 >> 18;
               w = F >> 5;
               A10 = (G & 4095) << 8;
@@ -47046,15 +47046,15 @@ var require_elk_bundled = __commonJS({
               Bkc(a, d);
             }
             function B0b(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v;
               i10 = new bnb();
               for (f = new Anb(b.a); f.a < f.c.c.length; ) {
                 e = RD(ynb(f), 10);
                 for (h10 = new Anb(e.j); h10.a < h10.c.c.length; ) {
                   g10 = RD(ynb(h10), 12);
                   k = null;
-                  for (t = s2b(g10.g), u = 0, v = t.length; u < v; ++u) {
-                    s = t[u];
+                  for (t10 = s2b(g10.g), u = 0, v = t10.length; u < v; ++u) {
+                    s = t10[u];
                     if (!n2b(s.d.i, c)) {
                       r = w0b(a, b, c, s, s.c, (BEc(), zEc), k);
                       r != k && (ZEb(i10.c, r), true);
@@ -47535,7 +47535,7 @@ var require_elk_bundled = __commonJS({
               return c;
             }
             function Frc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               m = new bnb();
               e = new bnb();
               p = null;
@@ -47549,7 +47549,7 @@ var require_elk_bundled = __commonJS({
                 }
                 p = f;
               }
-              t = Erc(a);
+              t10 = Erc(a);
               for (k = 0; k < e.c.length; ++k) {
                 n = null;
                 q = Src((tFb(0, e.c.length), RD(e.c[0], 661)));
@@ -47565,7 +47565,7 @@ var require_elk_bundled = __commonJS({
                     j = q;
                     i10 = r;
                   }
-                  s = (u = Kfb(UD(mQb(a, (yCc(), sCc)))), t[l] + $wnd.Math.pow(i10, u));
+                  s = (u = Kfb(UD(mQb(a, (yCc(), sCc)))), t10[l] + $wnd.Math.pow(i10, u));
                   if (s < d) {
                     d = s;
                     c = j;
@@ -48312,7 +48312,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function osc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               k = Kfb(UD(mQb(a, (yCc(), WBc))));
               d = Kfb(UD(mQb(a, nCc)));
               m = new dtd();
@@ -48322,9 +48322,9 @@ var require_elk_bundled = __commonJS({
               p = j.c.i;
               s = j.d.i;
               q = Q4b(p.c);
-              t = Q4b(s.c);
+              t10 = Q4b(s.c);
               e = new bnb();
-              for (l = q; l <= t; l++) {
+              for (l = q; l <= t10; l++) {
                 h10 = new j3b(a);
                 h3b(h10, (r3b(), o3b));
                 pQb(h10, (Ywc(), Awc), j);
@@ -48360,11 +48360,11 @@ var require_elk_bundled = __commonJS({
               return e;
             }
             function Hec(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               i10 = RD(e3b(a, (qpd(), ppd)).Kc().Pb(), 12).e;
               n = RD(e3b(a, Xod).Kc().Pb(), 12).g;
               h10 = i10.c.length;
-              t = K3b(RD(Vmb(a.j, 0), 12));
+              t10 = K3b(RD(Vmb(a.j, 0), 12));
               while (h10-- > 0) {
                 p = (tFb(0, i10.c.length), RD(i10.c[0], 18));
                 e = (tFb(0, n.c.length), RD(n.c[0], 18));
@@ -48374,7 +48374,7 @@ var require_elk_bundled = __commonJS({
                 Y0b(e, null);
                 Z0b(e, null);
                 o10 = p.a;
-                b && Mub(o10, new sjd(t));
+                b && Mub(o10, new sjd(t10));
                 for (d = Sub(e.a, 0); d.b != d.d.c; ) {
                   c = RD(evb(d), 8);
                   Mub(o10, new sjd(c));
@@ -48399,7 +48399,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function $Qc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               p = b.b.c.length;
               if (p < 3) {
                 return;
@@ -48417,10 +48417,10 @@ var require_elk_bundled = __commonJS({
                 f = 0;
                 h10 = 0;
                 for (i10 = 0; i10 < n[d + 1]; i10++) {
-                  t = RD(ynb(o10), 10);
-                  if (i10 == n[d + 1] - 1 || ZQc(a, t, d + 1, d)) {
+                  t10 = RD(ynb(o10), 10);
+                  if (i10 == n[d + 1] - 1 || ZQc(a, t10, d + 1, d)) {
                     g10 = n[d] - 1;
-                    ZQc(a, t, d + 1, d) && (g10 = a.c.e[RD(RD(RD(Vmb(a.c.b, t.p), 15).Xb(0), 42).a, 10).p]);
+                    ZQc(a, t10, d + 1, d) && (g10 = a.c.e[RD(RD(RD(Vmb(a.c.b, t10.p), 15).Xb(0), 42).a, 10).p]);
                     while (h10 <= i10) {
                       s = RD(Vmb(c.a, h10), 10);
                       if (!ZQc(a, s, d + 1, d)) {
@@ -49097,27 +49097,27 @@ var require_elk_bundled = __commonJS({
               CA(a);
             }
             function tSc(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
-              t = Yx(a);
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
+              t10 = Yx(a);
               i10 = new bnb();
               f = a.c.length;
               j = f - 1;
               k = f + 1;
-              while (t.a.gc() != 0) {
+              while (t10.a.gc() != 0) {
                 while (c.b != 0) {
                   r = (sFb(c.b != 0), RD(Wub(c, c.a.a), 118));
-                  t.a.Bc(r) != null;
+                  t10.a.Bc(r) != null;
                   r.g = j--;
                   wSc(r, b, c, d);
                 }
                 while (b.b != 0) {
                   s = (sFb(b.b != 0), RD(Wub(b, b.a.a), 118));
-                  t.a.Bc(s) != null;
+                  t10.a.Bc(s) != null;
                   s.g = k++;
                   wSc(s, b, c, d);
                 }
                 h10 = qwe;
-                for (p = t.a.ec().Kc(); p.Ob(); ) {
+                for (p = t10.a.ec().Kc(); p.Ob(); ) {
                   o10 = RD(p.Pb(), 118);
                   if (!d && o10.b > 0 && o10.a <= 0) {
                     i10.c.length = 0;
@@ -49135,7 +49135,7 @@ var require_elk_bundled = __commonJS({
                 }
                 if (i10.c.length != 0) {
                   g10 = RD(Vmb(i10, Jwb(e, i10.c.length)), 118);
-                  t.a.Bc(g10) != null;
+                  t10.a.Bc(g10) != null;
                   g10.g = k++;
                   wSc(g10, b, c, d);
                   i10.c.length = 0;
@@ -49580,14 +49580,14 @@ var require_elk_bundled = __commonJS({
               }
             }
             function OVc(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               e = RD(mQb(a, (q$c(), h$c)), 27);
               j = lve;
               k = lve;
               h10 = qwe;
               i10 = qwe;
-              for (t = Sub(a.b, 0); t.b != t.d.c; ) {
-                r = RD(evb(t), 40);
+              for (t10 = Sub(a.b, 0); t10.b != t10.d.c; ) {
+                r = RD(evb(t10), 40);
                 n = r.e;
                 o10 = r.f;
                 j = $wnd.Math.min(j, n.a - o10.a / 2);
@@ -49707,7 +49707,7 @@ var require_elk_bundled = __commonJS({
               return n + 1;
             }
             function s0c(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               l = RD(Hr((g10 = Sub(new dXc(b).a.d, 0), new gXc(g10))), 40);
               o10 = l ? RD(mQb(l, (q$c(), b$c)), 40) : null;
               e = 1;
@@ -49722,10 +49722,10 @@ var require_elk_bundled = __commonJS({
                   u += Kfb(UD(mQb(c, (q$c(), g$c))));
                   i10 += Kfb(UD(mQb(d, g$c)));
                 }
-                t = Kfb(UD(mQb(o10, (q$c(), j$c))));
+                t10 = Kfb(UD(mQb(o10, (q$c(), j$c))));
                 s = Kfb(UD(mQb(l, j$c)));
                 m = u0c(a, l, o10);
-                n = t + i10 + a.b + m - s - u;
+                n = t10 + i10 + a.b + m - s - u;
                 if (0 < n) {
                   j = b;
                   k = 0;
@@ -49754,8 +49754,8 @@ var require_elk_bundled = __commonJS({
               }
             }
             function Lmc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
-              if (m = a.c[b], n = a.c[c], (o10 = RD(mQb(m, (Ywc(), qwc)), 15), !!o10 && o10.gc() != 0 && o10.Hc(n)) || (p = m.k != (r3b(), o3b) && n.k != o3b, q = RD(mQb(m, pwc), 10), r = RD(mQb(n, pwc), 10), s = q != r, t = !!q && q != m || !!r && r != n, u = Mmc(m, (qpd(), Yod)), v = Mmc(n, npd), t = t | (Mmc(m, npd) || Mmc(n, Yod)), w = t && s || u || v, p && w) || m.k == (r3b(), q3b) && n.k == p3b || n.k == (r3b(), q3b) && m.k == p3b) {
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
+              if (m = a.c[b], n = a.c[c], (o10 = RD(mQb(m, (Ywc(), qwc)), 15), !!o10 && o10.gc() != 0 && o10.Hc(n)) || (p = m.k != (r3b(), o3b) && n.k != o3b, q = RD(mQb(m, pwc), 10), r = RD(mQb(n, pwc), 10), s = q != r, t10 = !!q && q != m || !!r && r != n, u = Mmc(m, (qpd(), Yod)), v = Mmc(n, npd), t10 = t10 | (Mmc(m, npd) || Mmc(n, Yod)), w = t10 && s || u || v, p && w) || m.k == (r3b(), q3b) && n.k == p3b || n.k == (r3b(), q3b) && m.k == p3b) {
                 return false;
               }
               k = a.c[b];
@@ -50211,17 +50211,17 @@ var require_elk_bundled = __commonJS({
               hib(c, 0, a.b, 0, k);
             }
             function oTb(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               h10 = IGd(b, false, false);
               r = ssd(h10);
               d && (r = Ijd(r));
-              t = Kfb(UD(Gxd(b, (tSb(), mSb))));
+              t10 = Kfb(UD(Gxd(b, (tSb(), mSb))));
               q = (sFb(r.b != 0), RD(r.a.a.c, 8));
               l = RD(ju(r, 1), 8);
               if (r.b > 2) {
                 k = new bnb();
                 Tmb(k, new Rkb(r, 1, r.b));
-                f = jTb(k, t + a.a);
+                f = jTb(k, t10 + a.a);
                 s = new ORb(f);
                 kQb(s, b);
                 ZEb(c.c, s);
@@ -50231,7 +50231,7 @@ var require_elk_bundled = __commonJS({
               i10 = JGd(b);
               d && (i10 = LGd(b));
               g10 = qTb(q, i10);
-              j = t + a.a;
+              j = t10 + a.a;
               if (g10.a) {
                 j += $wnd.Math.abs(q.b - l.b);
                 p = new rjd(l.a, (l.b + q.b) / 2);
@@ -50905,7 +50905,7 @@ var require_elk_bundled = __commonJS({
               return Esd(a, h10, g10, true, true);
             }
             function Rqc(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               s = RD(zDb(PDb(CDb(new SDb(null, new Swb(b.d, 16)), new Vqc(c)), new Xqc(c)), tBb(new ZBb(), new XBb(), new wCb(), cD(WC(QL, 1), jwe, 108, 0, [(xBb(), vBb)]))), 15);
               l = lve;
               k = qwe;
@@ -50921,8 +50921,8 @@ var require_elk_bundled = __commonJS({
                   Umc(RD(s.Xb(g10), 105), c, g10);
                 }
               } else {
-                t = $C(kE, Pwe, 28, e.length, 15, 1);
-                Qnb(t, t.length);
+                t10 = $C(kE, Pwe, 28, e.length, 15, 1);
+                Qnb(t10, t10.length);
                 for (r = s.Kc(); r.Ob(); ) {
                   q = RD(r.Pb(), 105);
                   f = RD(Wjb(a.b, q), 183);
@@ -50934,7 +50934,7 @@ var require_elk_bundled = __commonJS({
                     n = q.i.c;
                     u = new _sb();
                     for (m = 0; m < e.length; m++) {
-                      e[n][m] && Ysb(u, sgb(t[m]));
+                      e[n][m] && Ysb(u, sgb(t10[m]));
                     }
                     while (Zsb(u, sgb(j))) {
                       ++j;
@@ -50944,7 +50944,7 @@ var require_elk_bundled = __commonJS({
                   for (o10 = l; o10 <= k; o10++) {
                     f[o10] && (d[o10] = j + 1);
                   }
-                  !!q.i && (t[q.i.c] = j);
+                  !!q.i && (t10[q.i.c] = j);
                 }
               }
             }
@@ -51005,7 +51005,7 @@ var require_elk_bundled = __commonJS({
               return f;
             }
             function W7b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               h10 = RD(Wjb(b.c, a), 468);
               s = b.a.c;
               i10 = b.a.c + b.a.b;
@@ -51013,7 +51013,7 @@ var require_elk_bundled = __commonJS({
               D10 = h10.a;
               g10 = C10 < D10;
               p = new rjd(s, C10);
-              t = new rjd(i10, D10);
+              t10 = new rjd(i10, D10);
               e = (s + i10) / 2;
               q = new rjd(e, C10);
               u = new rjd(e, D10);
@@ -51054,7 +51054,7 @@ var require_elk_bundled = __commonJS({
               }
               n && o10 && Mub(a.a, A10);
               n || zjd(a.a, cD(WC(l3, 1), Nve, 8, 0, [p, q]));
-              o10 || zjd(a.a, cD(WC(l3, 1), Nve, 8, 0, [u, t]));
+              o10 || zjd(a.a, cD(WC(l3, 1), Nve, 8, 0, [u, t10]));
             }
             function MNc(a, b, c, d) {
               var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s;
@@ -51159,7 +51159,7 @@ var require_elk_bundled = __commonJS({
               b == (Ymd(), Wmd) ? Ixd(f, yAc, Wmd) : Ixd(f, yAc, null);
             }
             function O3c(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10;
               if (c.c.length != 0) {
                 o10 = new bnb();
                 for (n = new Anb(c); n.a < n.c.c.length; ) {
@@ -51189,9 +51189,9 @@ var require_elk_bundled = __commonJS({
                     q = p.i + p.g / 2;
                     r = p.j + p.f / 2;
                     s = j.i + j.g / 2;
-                    t = j.j + j.f / 2;
+                    t10 = j.j + j.f / 2;
                     u = s - q;
-                    v = t - r;
+                    v = t10 - r;
                     w = $wnd.Math.sqrt(u * u + v * v);
                     A10 = u / w;
                     B10 = v / w;
@@ -51206,7 +51206,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function Fid(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               i10 = a;
               k = ojd(new rjd(b.a, b.b), a);
               j = c;
@@ -51218,15 +51218,15 @@ var require_elk_bundled = __commonJS({
               n = k.a;
               r = k.b;
               p = l.a;
-              t = l.b;
-              e = p * r - n * t;
+              t10 = l.b;
+              e = p * r - n * t10;
               Zy();
               bz(vEe);
               if ($wnd.Math.abs(0 - e) <= vEe || 0 == e || isNaN(0) && isNaN(e)) {
                 return false;
               }
               g10 = 1 / e * ((m - o10) * r - (q - s) * n);
-              h10 = 1 / e * -(-(m - o10) * t + (q - s) * p);
+              h10 = 1 / e * -(-(m - o10) * t10 + (q - s) * p);
               f = (null, bz(vEe), ($wnd.Math.abs(0 - g10) <= vEe || 0 == g10 || isNaN(0) && isNaN(g10) ? 0 : 0 < g10 ? -1 : 0 > g10 ? 1 : cz(isNaN(0), isNaN(g10))) < 0 && (null, bz(vEe), ($wnd.Math.abs(g10 - 1) <= vEe || g10 == 1 || isNaN(g10) && isNaN(1) ? 0 : g10 < 1 ? -1 : g10 > 1 ? 1 : cz(isNaN(g10), isNaN(1))) < 0) && (null, bz(vEe), ($wnd.Math.abs(0 - h10) <= vEe || 0 == h10 || isNaN(0) && isNaN(h10) ? 0 : 0 < h10 ? -1 : 0 > h10 ? 1 : cz(isNaN(0), isNaN(h10))) < 0) && (null, bz(vEe), ($wnd.Math.abs(h10 - 1) <= vEe || h10 == 1 || isNaN(h10) && isNaN(1) ? 0 : h10 < 1 ? -1 : h10 > 1 ? 1 : cz(isNaN(h10), isNaN(1))) < 0));
               return f;
             }
@@ -51272,7 +51272,7 @@ var require_elk_bundled = __commonJS({
               return null;
             }
             function pTb(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10;
               a.e = b;
               h10 = RSb(b);
               w = new bnb();
@@ -51299,12 +51299,12 @@ var require_elk_bundled = __commonJS({
                     r = RD(bMd(s), 123);
                     g10 = nTb(a, r, false, p, q);
                     ZEb(A10.c, g10);
-                    t = r.i + p;
+                    t10 = r.i + p;
                     u = r.j + q;
                     m = (!r.n && (r.n = new C5d(I4, r, 1, 7)), r.n);
                     for (k = new dMd(m); k.e != k.i.gc(); ) {
                       j = RD(bMd(k), 135);
-                      e = nTb(a, j, false, t, u);
+                      e = nTb(a, j, false, t10, u);
                       ZEb(A10.c, e);
                     }
                   }
@@ -51317,7 +51317,7 @@ var require_elk_bundled = __commonJS({
               return a.f;
             }
             function Yje(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               for (l = new Dub(new wub(a)); l.c != l.d.a.d; ) {
                 k = Cub(l);
                 h10 = RD(k.d, 58);
@@ -51339,14 +51339,14 @@ var require_elk_bundled = __commonJS({
                           for (q = 0, o10 = n.gc(); q < o10; ++q) {
                             m = n.Tl(q);
                             if (ZD(m, 102)) {
-                              t = n.Ul(q);
-                              e = cub(a, t);
-                              if (e == null && t != null) {
+                              t10 = n.Ul(q);
+                              e = cub(a, t10);
+                              if (e == null && t10 != null) {
                                 s = RD(m, 19);
                                 if (!a.b || (s.Bb & QHe) != 0 || !!Z5d(s)) {
                                   continue;
                                 }
-                                e = t;
+                                e = t10;
                               }
                               if (!c.Ol(m, e)) {
                                 for (r = 0; r < d; ++r) {
@@ -51843,7 +51843,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function $rc(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               l = a.b;
               k = new Jkb(l, 0);
               Ikb(k, new R4b(a));
@@ -51867,9 +51867,9 @@ var require_elk_bundled = __commonJS({
                       pQb(a, (Ywc(), awc), (Geb(), true));
                       d = osc(a, e, r);
                       c = RD(mQb(m, Wvc), 313);
-                      t = RD(Vmb(d, d.c.length - 1), 18);
-                      c.k = t.c.i;
-                      c.n = t;
+                      t10 = RD(Vmb(d, d.c.length - 1), 18);
+                      c.k = t10.c.i;
+                      c.n = t10;
                       c.b = e.d.i;
                       c.c = e;
                     }
@@ -51893,7 +51893,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function FJb(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               l = new CLb(a);
               _Mb(l, !(b == (Cmd(), Bmd) || b == xmd));
               k = l.a;
@@ -51908,7 +51908,7 @@ var require_elk_bundled = __commonJS({
                 j = oKb(k, YJb, c);
                 !!j && (m.a = $wnd.Math.max(m.a, j.jf()));
               }
-              for (p = cD(WC(JN, 1), jwe, 237, 0, [WJb, XJb, YJb]), r = 0, t = p.length; r < t; ++r) {
+              for (p = cD(WC(JN, 1), jwe, 237, 0, [WJb, XJb, YJb]), r = 0, t10 = p.length; r < t10; ++r) {
                 n = p[r];
                 j = oKb(k, n, WJb);
                 !!j && (m.b = $wnd.Math.max(m.b, j.kf()));
@@ -52039,7 +52039,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function D0b(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               e = new bnb();
               for (p = new Anb(b.a); p.a < p.c.c.length; ) {
                 o10 = RD(ynb(p), 10);
@@ -52068,10 +52068,10 @@ var require_elk_bundled = __commonJS({
                         h10.o.b = j.o.b;
                         Rmb(g10.f, h10);
                         if (!m) {
-                          t = q.j;
+                          t10 = q.j;
                           l = 0;
-                          Rod(RD(mQb(o10, EBc), 21)) && (l = qsd(j.n, j.o, q.o, 0, t));
-                          s == (Bod(), zod) || (qpd(), apd).Hc(t) ? h10.o.a = l : h10.o.b = l;
+                          Rod(RD(mQb(o10, EBc), 21)) && (l = qsd(j.n, j.o, q.o, 0, t10));
+                          s == (Bod(), zod) || (qpd(), apd).Hc(t10) ? h10.o.a = l : h10.o.b = l;
                         }
                       }
                     }
@@ -52182,14 +52182,14 @@ var require_elk_bundled = __commonJS({
               }
             }
             function iEd(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G;
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G;
               D10 = Wjb(a.e, d);
               if (D10 == null) {
                 D10 = new uC();
                 n = RD(D10, 190);
                 s = b + "_s";
-                t = s + e;
-                m = new OC(t);
+                t10 = s + e;
+                m = new OC(t10);
                 sC(n, uIe, m);
               }
               C10 = RD(D10, 190);
@@ -52387,7 +52387,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function LNc(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               w = 0;
               n = 0;
               for (l = new Anb(b.e); l.a < l.c.c.length; ) {
@@ -52397,8 +52397,8 @@ var require_elk_bundled = __commonJS({
                 i10 = c ? RD(mQb(k, HNc), 17).a : qwe;
                 r = d ? RD(mQb(k, INc), 17).a : qwe;
                 j = $wnd.Math.max(i10, r);
-                for (t = new Anb(k.j); t.a < t.c.c.length; ) {
-                  s = RD(ynb(t), 12);
+                for (t10 = new Anb(k.j); t10.a < t10.c.c.length; ) {
+                  s = RD(ynb(t10), 12);
                   u = k.n.b + s.n.b + s.a.b;
                   if (d) {
                     for (g10 = new Anb(s.g); g10.a < g10.c.c.length; ) {
@@ -52445,7 +52445,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function hTb(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10;
               f = a.f.b;
               m = f.a;
               k = f.b;
@@ -52475,10 +52475,10 @@ var require_elk_bundled = __commonJS({
                 e = IGd(d, false, false);
                 l = fTb(JGd(d), ssd(e), c);
                 lsd(l, e);
-                t = KGd(d);
-                if (!!t && Wmb(b, t, 0) == -1) {
-                  ZEb(b.c, t);
-                  gTb(t, (sFb(l.b != 0), RD(l.a.a.c, 8)), c);
+                t10 = KGd(d);
+                if (!!t10 && Wmb(b, t10, 0) == -1) {
+                  ZEb(b.c, t10);
+                  gTb(t10, (sFb(l.b != 0), RD(l.a.a.c, 8)), c);
                 }
               }
               for (q = new vkb(new mkb(a.d).a); q.b; ) {
@@ -52489,10 +52489,10 @@ var require_elk_bundled = __commonJS({
                 l = fTb(LGd(d), Ijd(ssd(e)), c);
                 l = Ijd(l);
                 lsd(l, e);
-                t = MGd(d);
-                if (!!t && Wmb(b, t, 0) == -1) {
-                  ZEb(b.c, t);
-                  gTb(t, (sFb(l.b != 0), RD(l.c.b.c, 8)), c);
+                t10 = MGd(d);
+                if (!!t10 && Wmb(b, t10, 0) == -1) {
+                  ZEb(b.c, t10);
+                  gTb(t10, (sFb(l.b != 0), RD(l.c.b.c, 8)), c);
                 }
               }
             }
@@ -52654,7 +52654,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function T_c(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               c.Ug(_Ee, 1);
               m = (q$c(), XZc);
               a.a == (s_c(), p_c) && (m = VZc);
@@ -52686,8 +52686,8 @@ var require_elk_bundled = __commonJS({
                   T_c(a, d, c.eh(1 / l | 0));
                   tvb(d, Fob(new uGd(i$c)));
                   n = new Yub();
-                  for (t = Sub(d, 0); t.b != t.d.c; ) {
-                    s = RD(evb(t), 40);
+                  for (t10 = Sub(d, 0); t10.b != t10.d.c; ) {
+                    s = RD(evb(t10), 40);
                     for (r = Sub(u.d, 0); r.b != r.d.c; ) {
                       q = RD(evb(r), 65);
                       q.c == s && (Pub(n, q, n.c.b, n.c), true);
@@ -52739,20 +52739,20 @@ var require_elk_bundled = __commonJS({
               }
             }
             function qcc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               b.Ug("Inverted port preprocessing", 1);
               k = a.b;
               j = new Jkb(k, 0);
               c = null;
-              t = new bnb();
+              t10 = new bnb();
               while (j.b < j.d.gc()) {
                 s = c;
                 c = (sFb(j.b < j.d.gc()), RD(j.d.Xb(j.c = j.b++), 30));
-                for (n = new Anb(t); n.a < n.c.c.length; ) {
+                for (n = new Anb(t10); n.a < n.c.c.length; ) {
                   l = RD(ynb(n), 10);
                   g3b(l, s);
                 }
-                t.c.length = 0;
+                t10.c.length = 0;
                 for (o10 = new Anb(c.a); o10.a < o10.c.c.length; ) {
                   l = RD(ynb(o10), 10);
                   if (l.k != (r3b(), p3b)) {
@@ -52767,7 +52767,7 @@ var require_elk_bundled = __commonJS({
                     h10 = RD(anb(i10, $C(WQ, VAe, 18, i10.c.length, 0, 1)), 483);
                     for (e = h10, f = 0, g10 = e.length; f < g10; ++f) {
                       d = e[f];
-                      occ(a, p, d, t);
+                      occ(a, p, d, t10);
                     }
                   }
                   for (q = d3b(l, zEc, ppd).Kc(); q.Ob(); ) {
@@ -52776,25 +52776,25 @@ var require_elk_bundled = __commonJS({
                     h10 = RD(anb(i10, $C(WQ, VAe, 18, i10.c.length, 0, 1)), 483);
                     for (e = h10, f = 0, g10 = e.length; f < g10; ++f) {
                       d = e[f];
-                      pcc(a, p, d, t);
+                      pcc(a, p, d, t10);
                     }
                   }
                 }
               }
-              for (m = new Anb(t); m.a < m.c.c.length; ) {
+              for (m = new Anb(t10); m.a < m.c.c.length; ) {
                 l = RD(ynb(m), 10);
                 g3b(l, c);
               }
               b.Vg();
             }
             function NUc(a, b, c, d, e, f, g10) {
-              var h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               m = null;
               d == (dVc(), bVc) ? m = b : d == cVc && (m = c);
               for (p = m.a.ec().Kc(); p.Ob(); ) {
                 o10 = RD(p.Pb(), 12);
                 q = xjd(cD(WC(l3, 1), Nve, 8, 0, [o10.i.n, o10.n, o10.a])).b;
-                t = new _sb();
+                t10 = new _sb();
                 h10 = new _sb();
                 for (j = new l4b(o10.b); xnb(j.a) || xnb(j.b); ) {
                   i10 = RD(xnb(j.a) ? ynb(j.a) : ynb(j.b), 18);
@@ -52807,14 +52807,14 @@ var require_elk_bundled = __commonJS({
                     if ($wnd.Math.abs(s - q) < 0.2) {
                       continue;
                     }
-                    s < q ? b.a._b(r) ? Ysb(t, new Ptd(bVc, i10)) : Ysb(t, new Ptd(cVc, i10)) : b.a._b(r) ? Ysb(h10, new Ptd(bVc, i10)) : Ysb(h10, new Ptd(cVc, i10));
+                    s < q ? b.a._b(r) ? Ysb(t10, new Ptd(bVc, i10)) : Ysb(t10, new Ptd(cVc, i10)) : b.a._b(r) ? Ysb(h10, new Ptd(bVc, i10)) : Ysb(h10, new Ptd(cVc, i10));
                   }
                 }
-                if (t.a.gc() > 1) {
-                  n = new xVc(o10, t, d);
-                  xgb(t, new nVc(a, n));
+                if (t10.a.gc() > 1) {
+                  n = new xVc(o10, t10, d);
+                  xgb(t10, new nVc(a, n));
                   ZEb(g10.c, n);
-                  for (l = t.a.ec().Kc(); l.Ob(); ) {
+                  for (l = t10.a.ec().Kc(); l.Ob(); ) {
                     k = RD(l.Pb(), 42);
                     Ymb(f, k.b);
                   }
@@ -53022,8 +53022,8 @@ var require_elk_bundled = __commonJS({
               return j;
             }
             function dud(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
-              t = 0;
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
+              t10 = 0;
               o10 = 0;
               n = 0;
               m = 1;
@@ -53034,10 +53034,10 @@ var require_elk_bundled = __commonJS({
                 o10 = $wnd.Math.max(o10, B10);
                 l = q.f;
                 n = $wnd.Math.max(n, l);
-                t += B10 * l;
+                t10 += B10 * l;
               }
               p = (!a.a && (a.a = new C5d(J4, a, 10, 11)), a.a).i;
-              g10 = t + 2 * d * d * m * p;
+              g10 = t10 + 2 * d * d * m * p;
               f = $wnd.Math.sqrt(g10);
               i10 = $wnd.Math.max(f * c, o10);
               h10 = $wnd.Math.max(f / c, n);
@@ -53286,7 +53286,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function w9b(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F;
               w = new bnb();
               for (o10 = new Anb(a.b); o10.a < o10.c.c.length; ) {
                 n = RD(ynb(o10), 30);
@@ -53300,7 +53300,7 @@ var require_elk_bundled = __commonJS({
                   }
                   s = null;
                   u = null;
-                  t = null;
+                  t10 = null;
                   for (C10 = new Anb(p.j); C10.a < C10.c.c.length; ) {
                     B10 = RD(ynb(C10), 12);
                     switch (B10.j.g) {
@@ -53311,17 +53311,17 @@ var require_elk_bundled = __commonJS({
                         u = B10;
                         break;
                       default:
-                        t = B10;
+                        t10 = B10;
                     }
                   }
-                  v = RD(Vmb(t.g, 0), 18);
+                  v = RD(Vmb(t10.g, 0), 18);
                   k = new Fjd(v.a);
-                  j = new sjd(t.n);
+                  j = new sjd(t10.n);
                   $id(j, p.n);
                   l = Sub(k, 0);
                   cvb(l, j);
                   A10 = Ijd(v.a);
-                  m = new sjd(t.n);
+                  m = new sjd(t10.n);
                   $id(m, p.n);
                   Pub(A10, m, A10.c.b, A10.c);
                   D10 = RD(mQb(p, gwc), 10);
@@ -53716,7 +53716,7 @@ var require_elk_bundled = __commonJS({
               return true;
             }
             function J5b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               e = mQb(b, (Ywc(), Awc));
               if (!ZD(e, 207)) {
                 return;
@@ -53756,10 +53756,10 @@ var require_elk_bundled = __commonJS({
                   FDb(CDb(new SDb(null, new Swb(q.g, 16)), new U5b(p)), new W5b(c));
                 }
               }
-              t = RD(Gxd(o10, yAc), 223);
+              t10 = RD(Gxd(o10, yAc), 223);
               for (h10 = new Anb(c); h10.a < h10.c.c.length; ) {
                 g10 = RD(ynb(h10), 18);
-                I5b(g10, t, m);
+                I5b(g10, t10, m);
               }
               L5b(b);
               for (j = new Anb(b.a); j.a < j.c.c.length; ) {
@@ -53987,7 +53987,7 @@ var require_elk_bundled = __commonJS({
               fpd = eq(ysb(Yod, cD(WC(E3, 1), NAe, 64, 0, [Xod, npd, ppd])));
             }
             function Gfc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10;
               b.Ug(qBe, 1);
               p = new bnb();
               w = new bnb();
@@ -54021,8 +54021,8 @@ var require_elk_bundled = __commonJS({
                     Heb(TD(mQb(q, Szc))) || RD(mQb(d, qwc), 15).Fc(A10);
                   }
                   Xub(u);
-                  for (t = e3b(k, npd).Kc(); t.Ob(); ) {
-                    s = RD(t.Pb(), 12);
+                  for (t10 = e3b(k, npd).Kc(); t10.Ob(); ) {
+                    s = RD(t10.Pb(), 12);
                     Pub(u, s, u.a, u.a.a);
                   }
                   Efc(a, u, w, null, c);
@@ -54041,15 +54041,15 @@ var require_elk_bundled = __commonJS({
               b.Vg();
             }
             function tYc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               if (b.b != 0) {
                 n = new Yub();
                 h10 = null;
                 o10 = null;
                 d = eE($wnd.Math.floor($wnd.Math.log(b.b) * $wnd.Math.LOG10E) + 1);
                 i10 = 0;
-                for (t = Sub(b, 0); t.b != t.d.c; ) {
-                  r = RD(evb(t), 40);
+                for (t10 = Sub(b, 0); t10.b != t10.d.c; ) {
+                  r = RD(evb(t10), 40);
                   if (dE(o10) !== dE(mQb(r, (q$c(), a$c)))) {
                     o10 = WD(mQb(r, a$c));
                     i10 = 0;
@@ -54219,7 +54219,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function X2c(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10;
               b.Ug("Calculate Graph Size", 1);
               b.dh(a, eFe);
               l = Hze;
@@ -54229,14 +54229,14 @@ var require_elk_bundled = __commonJS({
               for (p = new dMd((!a.a && (a.a = new C5d(J4, a, 10, 11)), a.a)); p.e != p.i.gc(); ) {
                 n = RD(bMd(p), 27);
                 s = n.i;
-                t = n.j;
+                t10 = n.j;
                 C10 = n.g;
                 h10 = n.f;
                 i10 = RD(Gxd(n, (umd(), eld)), 140);
                 l = $wnd.Math.min(l, s - i10.b);
-                m = $wnd.Math.min(m, t - i10.d);
+                m = $wnd.Math.min(m, t10 - i10.d);
                 j = $wnd.Math.max(j, s + C10 + i10.c);
-                k = $wnd.Math.max(k, t + h10 + i10.a);
+                k = $wnd.Math.max(k, t10 + h10 + i10.a);
               }
               r = RD(Gxd(a, (umd(), tld)), 107);
               q = new rjd(l - r.b, m - r.d);
@@ -54339,24 +54339,24 @@ var require_elk_bundled = __commonJS({
               }
             }
             function iSc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               c.Ug("Polyline edge routing", 1);
               q = Kfb(UD(mQb(b, (yCc(), AAc))));
               n = Kfb(UD(mQb(b, cCc)));
               e = Kfb(UD(mQb(b, UBc)));
               d = $wnd.Math.min(1, e / n);
-              t = 0;
+              t10 = 0;
               i10 = 0;
               if (b.b.c.length != 0) {
                 u = fSc(RD(Vmb(b.b, 0), 30));
-                t = 0.4 * d * u;
+                t10 = 0.4 * d * u;
               }
               h10 = new Jkb(b.b, 0);
               while (h10.b < h10.d.gc()) {
                 g10 = (sFb(h10.b < h10.d.gc()), RD(h10.d.Xb(h10.c = h10.b++), 30));
                 f = ar(g10, bSc);
-                f && t > 0 && (t -= n);
-                p2b(g10, t);
+                f && t10 > 0 && (t10 -= n);
+                p2b(g10, t10);
                 k = 0;
                 for (m = new Anb(g10.a); m.a < m.c.c.length; ) {
                   l = RD(ynb(m), 10);
@@ -54366,7 +54366,7 @@ var require_elk_bundled = __commonJS({
                     r = K3b(o10.c).b;
                     s = K3b(o10.d).b;
                     if (g10 == o10.d.i.c && !W0b(o10)) {
-                      jSc(o10, t, 0.4 * d * $wnd.Math.abs(r - s));
+                      jSc(o10, t10, 0.4 * d * $wnd.Math.abs(r - s));
                       if (o10.c.j == (qpd(), ppd)) {
                         r = 0;
                         s = 0;
@@ -54380,7 +54380,7 @@ var require_elk_bundled = __commonJS({
                     case 1:
                     case 3:
                     case 5:
-                      kSc(a, l, t, q);
+                      kSc(a, l, t10, q);
                   }
                   k = $wnd.Math.max(k, j);
                 }
@@ -54392,10 +54392,10 @@ var require_elk_bundled = __commonJS({
                 }
                 i10 = 0.4 * d * k;
                 !f && h10.b < h10.d.gc() && (i10 += n);
-                t += g10.c.a + i10;
+                t10 += g10.c.a + i10;
               }
               a.a.a.$b();
-              b.f.a = t;
+              b.f.a = t10;
               c.Vg();
             }
             function GGd(a) {
@@ -54436,7 +54436,7 @@ var require_elk_bundled = __commonJS({
               return b;
             }
             function _zd(b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               n = c.length;
               if (n > 0) {
                 j = (BFb(0, c.length), c.charCodeAt(0));
@@ -54463,8 +54463,8 @@ var require_elk_bundled = __commonJS({
                         p = k3d(r);
                         if (ZD(p, 519)) {
                           f = RD(p, 598);
-                          t = f.d;
-                          if ((u == null ? t == null : lhb(u, t)) && e-- == 0) {
+                          t10 = f.d;
+                          if ((u == null ? t10 == null : lhb(u, t10)) && e-- == 0) {
                             return f;
                           }
                         }
@@ -54567,7 +54567,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function mNb(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               m = RD(RD(Qc(a.r, b), 21), 87);
               if (b == (qpd(), Xod) || b == ppd) {
                 qNb(a, b);
@@ -54603,8 +54603,8 @@ var require_elk_bundled = __commonJS({
                 s = b == Yod ? $wnd.Math.max(s, p.b + j.b.Mf().b) : $wnd.Math.min(s, p.b);
               }
               s += b == Yod ? a.t : -a.t;
-              t = VNb((g10.e = s, g10));
-              t > 0 && (RD(Vrb(a.b, b), 127).a.b = t);
+              t10 = VNb((g10.e = s, g10));
+              t10 > 0 && (RD(Vrb(a.b, b), 127).a.b = t10);
               for (k = m.Kc(); k.Ob(); ) {
                 j = RD(k.Pb(), 117);
                 if (!j.c || j.c.d.c.length <= 0) {
@@ -54732,7 +54732,7 @@ var require_elk_bundled = __commonJS({
               return m.a;
             }
             function Esd(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               q = new rjd(a.g, a.f);
               p = vsd(a);
               p.a = $wnd.Math.max(p.a, b);
@@ -54746,12 +54746,12 @@ var require_elk_bundled = __commonJS({
                 h10 = dE(Gxd(a, (umd(), Hld))) === dE((Bod(), wod));
                 for (s = new dMd((!a.c && (a.c = new C5d(K4, a, 9, 9)), a.c)); s.e != s.i.gc(); ) {
                   r = RD(bMd(s), 123);
-                  t = RD(Gxd(r, Old), 64);
-                  if (t == (qpd(), opd)) {
-                    t = osd(r, g10);
-                    Ixd(r, Old, t);
+                  t10 = RD(Gxd(r, Old), 64);
+                  if (t10 == (qpd(), opd)) {
+                    t10 = osd(r, g10);
+                    Ixd(r, Old, t10);
                   }
-                  switch (t.g) {
+                  switch (t10.g) {
                     case 1:
                       h10 || Dyd(r, r.i * w);
                       break;
@@ -55074,18 +55074,18 @@ var require_elk_bundled = __commonJS({
               }
             }
             function YQc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10;
-              t = b.c.length;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10;
+              t10 = b.c.length;
               e = new sQc(a.a, c, null, null);
-              B10 = $C(iE, vxe, 28, t, 15, 1);
-              p = $C(iE, vxe, 28, t, 15, 1);
-              o10 = $C(iE, vxe, 28, t, 15, 1);
+              B10 = $C(iE, vxe, 28, t10, 15, 1);
+              p = $C(iE, vxe, 28, t10, 15, 1);
+              o10 = $C(iE, vxe, 28, t10, 15, 1);
               q = 0;
-              for (h10 = 0; h10 < t; h10++) {
+              for (h10 = 0; h10 < t10; h10++) {
                 p[h10] = lve;
                 o10[h10] = qwe;
               }
-              for (i10 = 0; i10 < t; i10++) {
+              for (i10 = 0; i10 < t10; i10++) {
                 d = (tFb(i10, b.c.length), RD(b.c[i10], 185));
                 B10[i10] = qQc(d);
                 B10[q] > B10[i10] && (q = i10);
@@ -55099,16 +55099,16 @@ var require_elk_bundled = __commonJS({
                   }
                 }
               }
-              A10 = $C(iE, vxe, 28, t, 15, 1);
-              for (j = 0; j < t; j++) {
+              A10 = $C(iE, vxe, 28, t10, 15, 1);
+              for (j = 0; j < t10; j++) {
                 (tFb(j, b.c.length), RD(b.c[j], 185)).o == (EQc(), CQc) ? A10[j] = p[q] - p[j] : A10[j] = o10[q] - o10[j];
               }
-              f = $C(iE, vxe, 28, t, 15, 1);
+              f = $C(iE, vxe, 28, t10, 15, 1);
               for (n = new Anb(a.a.b); n.a < n.c.c.length; ) {
                 m = RD(ynb(n), 30);
                 for (v = new Anb(m.a); v.a < v.c.c.length; ) {
                   u = RD(ynb(v), 10);
-                  for (g10 = 0; g10 < t; g10++) {
+                  for (g10 = 0; g10 < t10; g10++) {
                     f[g10] = Kfb((tFb(g10, b.c.length), RD(b.c[g10], 185)).p[u.p]) + Kfb((tFb(g10, b.c.length), RD(b.c[g10], 185)).d[u.p]) + A10[g10];
                   }
                   bFb(f, heb(iob.prototype.Me, iob, []));
@@ -55275,7 +55275,7 @@ var require_elk_bundled = __commonJS({
               b.Vg();
             }
             function grd(a, b, c, d, e, f, g10) {
-              var h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I;
+              var h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I;
               n = 0;
               D10 = 0;
               for (i10 = new Anb(a); i10.a < i10.c.c.length; ) {
@@ -55343,9 +55343,9 @@ var require_elk_bundled = __commonJS({
                   p = u;
                   if (j.b == r) {
                     q = k - H - c.c;
-                    t = h10.g;
+                    t10 = h10.g;
                     Cyd(h10, q);
-                    Jsd(h10, new rjd(q, p), new rjd(t, s));
+                    Jsd(h10, new rjd(q, p), new rjd(t10, s));
                   }
                   H += h10.g + b;
                 }
@@ -55353,7 +55353,7 @@ var require_elk_bundled = __commonJS({
               return new rjd(k, F);
             }
             function h0b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10;
               b.Ug("Compound graph postprocessor", 1);
               c = Heb(TD(mQb(a, (yCc(), mCc))));
               h10 = RD(mQb(a, (Ywc(), _vc)), 229);
@@ -55365,8 +55365,8 @@ var require_elk_bundled = __commonJS({
                 _mb(g10, new M0b(a));
                 v = H0b((tFb(0, g10.c.length), RD(g10.c[0], 249)));
                 A10 = I0b(RD(Vmb(g10, g10.c.length - 1), 249));
-                t = v.i;
-                n2b(A10.i, t) ? s = t.e : s = Y2b(t);
+                t10 = v.i;
+                n2b(A10.i, t10) ? s = t10.e : s = Y2b(t10);
                 l = i0b(q, g10);
                 Xub(q.a);
                 m = null;
@@ -55442,7 +55442,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function BTb(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               if (a.gc() == 1) {
                 return RD(a.Xb(0), 235);
               } else if (a.gc() <= 0) {
@@ -55481,22 +55481,22 @@ var require_elk_bundled = __commonJS({
               }
               h10 = $wnd.Math.max(h10, $wnd.Math.sqrt(s) * Kfb(UD(mQb(p, (yVb(), ZUb)))));
               r = Kfb(UD(mQb(p, rVb)));
-              t = 0;
+              t10 = 0;
               u = 0;
               g10 = 0;
               b = r;
               for (d = a.Kc(); d.Ob(); ) {
                 c = RD(d.Pb(), 235);
                 q = ojd(ajd(RD(mQb(c, (JVb(), FVb)), 8)), RD(mQb(c, GVb), 8));
-                if (t + q.a > h10) {
-                  t = 0;
+                if (t10 + q.a > h10) {
+                  t10 = 0;
                   u += g10 + r;
                   g10 = 0;
                 }
-                ATb(p, c, t, u);
-                b = $wnd.Math.max(b, t + q.a);
+                ATb(p, c, t10, u);
+                b = $wnd.Math.max(b, t10 + q.a);
                 g10 = $wnd.Math.max(g10, q.b);
-                t += q.a + r;
+                t10 += q.a + r;
               }
               return p;
             }
@@ -55569,7 +55569,7 @@ var require_elk_bundled = __commonJS({
               return l;
             }
             function wfc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v;
               b.Ug(qBe, 1);
               o10 = RD(mQb(a, (yCc(), yAc)), 223);
               for (e = new Anb(a.b); e.a < e.c.c.length; ) {
@@ -55590,15 +55590,15 @@ var require_elk_bundled = __commonJS({
                     q = RD(mQb(f, Awc), 18);
                     r = RD(e3b(f, (qpd(), ppd)).Kc().Pb(), 12);
                     s = RD(e3b(f, Xod).Kc().Pb(), 12);
-                    t = RD(mQb(r, Awc), 12);
+                    t10 = RD(mQb(r, Awc), 12);
                     u = RD(mQb(s, Awc), 12);
                     Y0b(q, u);
-                    Z0b(q, t);
+                    Z0b(q, t10);
                     v = new sjd(s.i.n);
                     v.a = xjd(cD(WC(l3, 1), Nve, 8, 0, [u.i.n, u.n, u.a])).a;
                     Mub(q.a, v);
                     v = new sjd(r.i.n);
-                    v.a = xjd(cD(WC(l3, 1), Nve, 8, 0, [t.i.n, t.n, t.a])).a;
+                    v.a = xjd(cD(WC(l3, 1), Nve, 8, 0, [t10.i.n, t10.n, t10.a])).a;
                     Mub(q.a, v);
                   } else {
                     if (f.j.c.length >= 2) {
@@ -55629,11 +55629,11 @@ var require_elk_bundled = __commonJS({
               b.Vg();
             }
             function LQc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v;
               for (h10 = new Anb(a.a.b); h10.a < h10.c.c.length; ) {
                 f = RD(ynb(h10), 30);
-                for (t = new Anb(f.a); t.a < t.c.c.length; ) {
-                  s = RD(ynb(t), 10);
+                for (t10 = new Anb(f.a); t10.a < t10.c.c.length; ) {
+                  s = RD(ynb(t10), 10);
                   b.g[s.p] = s;
                   b.a[s.p] = s;
                   b.d[s.p] = 0;
@@ -55691,13 +55691,13 @@ var require_elk_bundled = __commonJS({
               }
             }
             function iOc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10;
-              t = a.c[(tFb(0, b.c.length), RD(b.c[0], 18)).p];
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10;
+              t10 = a.c[(tFb(0, b.c.length), RD(b.c[0], 18)).p];
               A10 = a.c[(tFb(1, b.c.length), RD(b.c[1], 18)).p];
-              if (t.a.e.e - t.a.a - (t.b.e.e - t.b.a) == 0 && A10.a.e.e - A10.a.a - (A10.b.e.e - A10.b.a) == 0) {
+              if (t10.a.e.e - t10.a.a - (t10.b.e.e - t10.b.a) == 0 && A10.a.e.e - A10.a.a - (A10.b.e.e - A10.b.a) == 0) {
                 return false;
               }
-              r = t.b.e.f;
+              r = t10.b.e.f;
               if (!ZD(r, 10)) {
                 return false;
               }
@@ -55721,14 +55721,14 @@ var require_elk_bundled = __commonJS({
               if (c && (Zy(), bz(vEe), $wnd.Math.abs(f - j) <= vEe || f == j || isNaN(f) && isNaN(j))) {
                 return true;
               }
-              d = GOc(t.a);
-              h10 = -GOc(t.b);
+              d = GOc(t10.a);
+              h10 = -GOc(t10.b);
               l = -GOc(A10.a);
               s = GOc(A10.b);
-              p = t.a.e.e - t.a.a - (t.b.e.e - t.b.a) > 0 && A10.a.e.e - A10.a.a - (A10.b.e.e - A10.b.a) < 0;
-              o10 = t.a.e.e - t.a.a - (t.b.e.e - t.b.a) < 0 && A10.a.e.e - A10.a.a - (A10.b.e.e - A10.b.a) > 0;
-              n = t.a.e.e + t.b.a < A10.b.e.e + A10.a.a;
-              m = t.a.e.e + t.b.a > A10.b.e.e + A10.a.a;
+              p = t10.a.e.e - t10.a.a - (t10.b.e.e - t10.b.a) > 0 && A10.a.e.e - A10.a.a - (A10.b.e.e - A10.b.a) < 0;
+              o10 = t10.a.e.e - t10.a.a - (t10.b.e.e - t10.b.a) < 0 && A10.a.e.e - A10.a.a - (A10.b.e.e - A10.b.a) > 0;
+              n = t10.a.e.e + t10.b.a < A10.b.e.e + A10.a.a;
+              m = t10.a.e.e + t10.b.a > A10.b.e.e + A10.a.a;
               u = 0;
               !p && !o10 && (m ? f + l > 0 ? u = l : j - d > 0 && (u = d) : n && (f + h10 > 0 ? u = h10 : j - s > 0 && (u = s)));
               v.a.e += u;
@@ -56112,7 +56112,7 @@ var require_elk_bundled = __commonJS({
               Xub(b.a);
             }
             function GHc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I;
               c.Ug("MinWidth layering", 1);
               n = b.b;
               A10 = b.a;
@@ -56178,8 +56178,8 @@ var require_elk_bundled = __commonJS({
               for (l = g10.Kc(); l.Ob(); ) {
                 k = RD(l.Pb(), 15);
                 i10 = new R4b(b);
-                for (t = k.Kc(); t.Ob(); ) {
-                  s = RD(t.Pb(), 10);
+                for (t10 = k.Kc(); t10.Ob(); ) {
+                  s = RD(t10.Pb(), 10);
                   g3b(s, i10);
                 }
                 ZEb(n.c, i10);
@@ -56189,7 +56189,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function UUc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G;
               c.Ug("Spline edge routing", 1);
               if (b.b.c.length == 0) {
                 b.f.a = 0;
@@ -56214,27 +56214,27 @@ var require_elk_bundled = __commonJS({
               q = null;
               G = 0;
               do {
-                t = p.a < p.c.c.length ? RD(ynb(p), 30) : null;
-                IUc(a, q, t);
+                t10 = p.a < p.c.c.length ? RD(ynb(p), 30) : null;
+                IUc(a, q, t10);
                 LUc(a);
                 C10 = cwb(nDb(IDb(CDb(new SDb(null, new Swb(a.i, 16)), new jVc()), new lVc())));
                 F = 0;
                 u = G;
                 m = !q || k && q == i10;
-                n = !t || l && t == o10;
+                n = !t10 || l && t10 == o10;
                 if (C10 > 0) {
                   j = 0;
                   !!q && (j += h10);
                   j += (C10 - 1) * g10;
-                  !!t && (j += h10);
-                  B10 && !!t && (j = $wnd.Math.max(j, JUc(t, g10, s, A10)));
+                  !!t10 && (j += h10);
+                  B10 && !!t10 && (j = $wnd.Math.max(j, JUc(t10, g10, s, A10)));
                   if (j < s && !m && !n) {
                     F = (s - j) / 2;
                     j = s;
                   }
                   u += j;
                 } else !m && !n && (u += s);
-                !!t && p2b(t, u);
+                !!t10 && p2b(t10, u);
                 for (w = new Anb(a.i); w.a < w.c.c.length; ) {
                   v = RD(ynb(w), 131);
                   v.a.c = G;
@@ -56244,10 +56244,10 @@ var require_elk_bundled = __commonJS({
                 }
                 Tmb(a.a, a.i);
                 G = u;
-                !!t && (G += t.c.a);
-                q = t;
+                !!t10 && (G += t10.c.a);
+                q = t10;
                 m = n;
-              } while (t);
+              } while (t10);
               for (e = new Anb(a.j); e.a < e.c.c.length; ) {
                 d = RD(ynb(e), 18);
                 f = PUc(a, d);
@@ -56260,7 +56260,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function Z9b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               a.b = b;
               a.a = RD(mQb(b, (yCc(), JAc)), 17).a;
               a.c = RD(mQb(b, LAc), 17).a;
@@ -56271,8 +56271,8 @@ var require_elk_bundled = __commonJS({
                 h10 = new bnb();
                 k = -1;
                 u = -1;
-                for (t = new Anb(p.a); t.a < t.c.c.length; ) {
-                  s = RD(ynb(t), 10);
+                for (t10 = new Anb(p.a); t10.a < t10.c.c.length; ) {
+                  s = RD(ynb(t10), 10);
                   if (Kr((U9b(), new is(Mr(W2b(s).a.Kc(), new ir())))) >= a.a) {
                     d = V9b(a, s);
                     k = $wnd.Math.max(k, d.b);
@@ -56318,9 +56318,9 @@ var require_elk_bundled = __commonJS({
               }
             }
             function wLd(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               p = a.i != 0;
-              t = false;
+              t10 = false;
               r = null;
               if (Mvd(a.e)) {
                 k = b.gc();
@@ -56362,7 +56362,7 @@ var require_elk_bundled = __commonJS({
                     hib(q, 0, r, 0, d);
                   }
                   if (d > 0) {
-                    t = true;
+                    t10 = true;
                     for (f = 0; f < d; ++f) {
                       n = o10[f];
                       m = Kge(a, RD(n, 76), m);
@@ -56386,11 +56386,11 @@ var require_elk_bundled = __commonJS({
                 for (e = a.i; --e >= 0; ) {
                   if (b.Hc(a.g[e])) {
                     THd(a, e);
-                    t = true;
+                    t10 = true;
                   }
                 }
               }
-              if (t) {
+              if (t10) {
                 if (r != null) {
                   c = b.gc();
                   l = c == 1 ? dZd(a, 4, b.Kc().Pb(), null, r[0], p) : dZd(a, 6, b, r, r[0], p);
@@ -56419,7 +56419,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function i_b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               c = new p_b(b);
               c.a || b_b(b);
               j = a_b(b);
@@ -56436,8 +56436,8 @@ var require_elk_bundled = __commonJS({
                 }
               }
               g10 = new bnb();
-              for (t = RD(mQb(c.c, (Ywc(), ewc)), 21).Kc(); t.Ob(); ) {
-                s = RD(t.Pb(), 64);
+              for (t10 = RD(mQb(c.c, (Ywc(), ewc)), 21).Kc(); t10.Ob(); ) {
+                s = RD(t10.Pb(), 64);
                 n = q.c[s.g];
                 m = q.b[s.g];
                 h10 = q.a[s.g];
@@ -56542,7 +56542,7 @@ var require_elk_bundled = __commonJS({
               qRc(a.e, b);
             }
             function $Kc(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10;
               c = Kfb(UD(mQb(a.a.j, (yCc(), iAc))));
               if (c < -1 || !a.a.i || Cod(RD(mQb(a.a.o, BBc), 101)) || b3b(a.a.o, (qpd(), Xod)).gc() < 2 && b3b(a.a.o, ppd).gc() < 2) {
                 return true;
@@ -56552,13 +56552,13 @@ var require_elk_bundled = __commonJS({
               }
               v = 0;
               u = 0;
-              t = new bnb();
+              t10 = new bnb();
               for (i10 = a.a.e, j = 0, k = i10.length; j < k; ++j) {
                 h10 = i10[j];
                 for (m = h10, n = 0, p = m.length; n < p; ++n) {
                   l = m[n];
                   if (l.k == (r3b(), q3b)) {
-                    ZEb(t.c, l);
+                    ZEb(t10.c, l);
                     continue;
                   }
                   d = a.b[l.c.p][l.p];
@@ -56587,7 +56587,7 @@ var require_elk_bundled = __commonJS({
                     }
                   }
                 }
-                for (o10 = new Anb(t); o10.a < o10.c.c.length; ) {
+                for (o10 = new Anb(t10); o10.a < o10.c.c.length; ) {
                   l = RD(ynb(o10), 10);
                   d = a.b[l.c.p][l.p];
                   for (g10 = new is(Mr(a3b(l).a.Kc(), new ir())); gs(g10); ) {
@@ -56598,18 +56598,18 @@ var require_elk_bundled = __commonJS({
                     ZKc(a, d, B10);
                   }
                 }
-                t.c.length = 0;
+                t10.c.length = 0;
               }
               b = v + u;
               q = b == 0 ? oxe : (v - u) / b;
               return q >= c;
             }
             function zEd(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G;
-              t = b;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G;
+              t10 = b;
               s = new Tp();
               u = new Tp();
-              k = wDd(t, mIe);
+              k = wDd(t10, mIe);
               d = new OEd(a, c, s, u);
               QDd(d.a, d.b, d.c, d.d, k);
               i10 = (A10 = s.i, !A10 ? s.i = new zf(s, s.c) : A10);
@@ -56623,7 +56623,7 @@ var require_elk_bundled = __commonJS({
                     h10 = (!B10.e && (B10.e = new Yie(F4, B10, 10, 9)), B10.e);
                     WGd(h10, v);
                   } else {
-                    g10 = zDd(t, uIe);
+                    g10 = zDd(t10, uIe);
                     m = AIe + o10 + BIe + g10;
                     n = m + zIe;
                     throw Adb(new CDd(n));
@@ -56641,7 +56641,7 @@ var require_elk_bundled = __commonJS({
                     l = (!D10.g && (D10.g = new Yie(F4, D10, 9, 10)), D10.g);
                     WGd(l, v);
                   } else {
-                    g10 = zDd(t, uIe);
+                    g10 = zDd(t10, uIe);
                     m = AIe + q + BIe + g10;
                     n = m + zIe;
                     throw Adb(new CDd(n));
@@ -56658,9 +56658,9 @@ var require_elk_bundled = __commonJS({
               }
             }
             function QNc(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
-              for (t = a.a, u = 0, v = t.length; u < v; ++u) {
-                s = t[u];
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
+              for (t10 = a.a, u = 0, v = t10.length; u < v; ++u) {
+                s = t10[u];
                 j = lve;
                 k = lve;
                 for (o10 = new Anb(s.e); o10.a < o10.c.c.length; ) {
@@ -57017,7 +57017,7 @@ var require_elk_bundled = __commonJS({
               return k;
             }
             function ird(a, b, c, d, e, f, g10) {
-              var h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I;
+              var h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I;
               p = 0;
               D10 = 0;
               for (j = new Anb(a.b); j.a < j.c.c.length; ) {
@@ -57090,9 +57090,9 @@ var require_elk_bundled = __commonJS({
                   vrd(i10, u);
                   if (k.b == s) {
                     r = l - H - c.c;
-                    t = urd(i10);
+                    t10 = urd(i10);
                     wrd(i10, r);
-                    yrd(i10, (r - t) / 2, 0);
+                    yrd(i10, (r - t10) / 2, 0);
                   }
                   H += urd(i10) + b;
                 }
@@ -57181,7 +57181,7 @@ var require_elk_bundled = __commonJS({
               a.pb = kBd(a, 61);
             }
             function w8b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               s = 0;
               if (b.f.a == 0) {
                 for (q = new Anb(a); q.a < q.c.c.length; ) {
@@ -57207,13 +57207,13 @@ var require_elk_bundled = __commonJS({
                 }
                 r = o10.o;
                 for (u = new Anb(o10.j); u.a < u.c.c.length; ) {
-                  t = RD(ynb(u), 12);
-                  x8b(t.n, r.a - t.o.a);
-                  x8b(t.a, t.o.a);
-                  Q3b(t, o8b(t.j));
-                  g10 = RD(mQb(t, CBc), 17);
-                  !!g10 && pQb(t, CBc, sgb(-g10.a));
-                  for (f = new Anb(t.g); f.a < f.c.c.length; ) {
+                  t10 = RD(ynb(u), 12);
+                  x8b(t10.n, r.a - t10.o.a);
+                  x8b(t10.a, t10.o.a);
+                  Q3b(t10, o8b(t10.j));
+                  g10 = RD(mQb(t10, CBc), 17);
+                  !!g10 && pQb(t10, CBc, sgb(-g10.a));
+                  for (f = new Anb(t10.g); f.a < f.c.c.length; ) {
                     e = RD(ynb(f), 18);
                     for (d = Sub(e.a, 0); d.b != d.d.c; ) {
                       c = RD(evb(d), 8);
@@ -57231,9 +57231,9 @@ var require_elk_bundled = __commonJS({
                       x8b(k.n, s - k.o.a);
                     }
                   }
-                  for (n = new Anb(t.f); n.a < n.c.c.length; ) {
+                  for (n = new Anb(t10.f); n.a < n.c.c.length; ) {
                     k = RD(ynb(n), 72);
-                    x8b(k.n, t.o.a - k.o.a);
+                    x8b(k.n, t10.o.a - k.o.a);
                   }
                 }
                 if (o10.k == (r3b(), m3b)) {
@@ -57248,7 +57248,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function z8b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               s = 0;
               if (b.f.b == 0) {
                 for (q = new Anb(a); q.a < q.c.c.length; ) {
@@ -57274,13 +57274,13 @@ var require_elk_bundled = __commonJS({
                 }
                 r = o10.o;
                 for (u = new Anb(o10.j); u.a < u.c.c.length; ) {
-                  t = RD(ynb(u), 12);
-                  A8b(t.n, r.b - t.o.b);
-                  A8b(t.a, t.o.b);
-                  Q3b(t, p8b(t.j));
-                  g10 = RD(mQb(t, CBc), 17);
-                  !!g10 && pQb(t, CBc, sgb(-g10.a));
-                  for (f = new Anb(t.g); f.a < f.c.c.length; ) {
+                  t10 = RD(ynb(u), 12);
+                  A8b(t10.n, r.b - t10.o.b);
+                  A8b(t10.a, t10.o.b);
+                  Q3b(t10, p8b(t10.j));
+                  g10 = RD(mQb(t10, CBc), 17);
+                  !!g10 && pQb(t10, CBc, sgb(-g10.a));
+                  for (f = new Anb(t10.g); f.a < f.c.c.length; ) {
                     e = RD(ynb(f), 18);
                     for (d = Sub(e.a, 0); d.b != d.d.c; ) {
                       c = RD(evb(d), 8);
@@ -57298,9 +57298,9 @@ var require_elk_bundled = __commonJS({
                       A8b(k.n, s - k.o.b);
                     }
                   }
-                  for (n = new Anb(t.f); n.a < n.c.c.length; ) {
+                  for (n = new Anb(t10.f); n.a < n.c.c.length; ) {
                     k = RD(ynb(n), 72);
-                    A8b(k.n, t.o.b - k.o.b);
+                    A8b(k.n, t10.o.b - k.o.b);
                   }
                 }
                 if (o10.k == (r3b(), m3b)) {
@@ -57315,7 +57315,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function Drc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H;
               s = new Jkb(a.b, 0);
               k = b.Kc();
               o10 = 0;
@@ -57326,12 +57326,12 @@ var require_elk_bundled = __commonJS({
               while (s.b < s.d.gc()) {
                 r = (sFb(s.b < s.d.gc()), RD(s.d.Xb(s.c = s.b++), 30));
                 for (u = new Anb(r.a); u.a < u.c.c.length; ) {
-                  t = RD(ynb(u), 10);
-                  for (n = new is(Mr(a3b(t).a.Kc(), new ir())); gs(n); ) {
+                  t10 = RD(ynb(u), 10);
+                  for (n = new is(Mr(a3b(t10).a.Kc(), new ir())); gs(n); ) {
                     l = RD(hs(n), 18);
                     A10.a.zc(l, A10);
                   }
-                  for (m = new is(Mr(Z2b(t).a.Kc(), new ir())); gs(m); ) {
+                  for (m = new is(Mr(Z2b(t10).a.Kc(), new ir())); gs(m); ) {
                     l = RD(hs(m), 18);
                     A10.a.Bc(l) != null;
                   }
@@ -57668,7 +57668,7 @@ var require_elk_bundled = __commonJS({
               return f;
             }
             function WUc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F;
               C10 = new Yub();
               w = new Yub();
               q = -1;
@@ -57676,18 +57676,18 @@ var require_elk_bundled = __commonJS({
                 g10 = RD(ynb(i10), 131);
                 g10.s = q--;
                 k = 0;
-                t = 0;
+                t10 = 0;
                 for (f = new Anb(g10.t); f.a < f.c.c.length; ) {
                   d = RD(ynb(f), 274);
-                  t += d.c;
+                  t10 += d.c;
                 }
                 for (e = new Anb(g10.i); e.a < e.c.c.length; ) {
                   d = RD(ynb(e), 274);
                   k += d.c;
                 }
                 g10.n = k;
-                g10.u = t;
-                t == 0 ? (Pub(w, g10, w.c.b, w.c), true) : k == 0 && (Pub(C10, g10, C10.c.b, C10.c), true);
+                g10.u = t10;
+                t10 == 0 ? (Pub(w, g10, w.c.b, w.c), true) : k == 0 && (Pub(C10, g10, C10.c.b, C10.c), true);
               }
               F = Xx(a);
               l = a.c.length;
@@ -57752,7 +57752,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function Efc(a, b, c, d, e) {
-              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F;
+              var f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F;
               p = new cnb(b.b);
               u = new cnb(b.b);
               m = new cnb(b.b);
@@ -57808,8 +57808,8 @@ var require_elk_bundled = __commonJS({
                 n = RD(ynb(o10), 12);
                 Rmb(e, Dfc(a, n, null, c));
               }
-              for (t = new Anb(u); t.a < t.c.c.length; ) {
-                s = RD(ynb(t), 12);
+              for (t10 = new Anb(u); t10.a < t10.c.c.length; ) {
+                s = RD(ynb(t10), 12);
                 Rmb(e, Dfc(a, null, s, c));
               }
               for (l = new Anb(m); l.a < l.c.c.length; ) {
@@ -57818,7 +57818,7 @@ var require_elk_bundled = __commonJS({
               }
             }
             function psd(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               m = oxe;
               n = oxe;
               k = 0;
@@ -57828,8 +57828,8 @@ var require_elk_bundled = __commonJS({
                 f = RD(bMd(h10), 74);
                 i10 = Al(cD(WC(cJ, 1), rve, 20, 0, [i10, (!f.n && (f.n = new C5d(I4, f, 1, 7)), f.n)]));
               }
-              for (t = Fl(Al(cD(WC(cJ, 1), rve, 20, 0, [(!a.n && (a.n = new C5d(I4, a, 1, 7)), a.n), (!a.a && (a.a = new C5d(J4, a, 10, 11)), a.a), i10]))); gs(t); ) {
-                s = RD(hs(t), 422);
+              for (t10 = Fl(Al(cD(WC(cJ, 1), rve, 20, 0, [(!a.n && (a.n = new C5d(I4, a, 1, 7)), a.n), (!a.a && (a.a = new C5d(J4, a, 10, 11)), a.a), i10]))); gs(t10); ) {
+                s = RD(hs(t10), 422);
                 j = RD(s.of((umd(), eld)), 140);
                 m > s.nh() - j.b && (m = s.nh() - j.b);
                 n > s.oh() - j.d && (n = s.oh() - j.d);
@@ -57918,7 +57918,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function XGc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               c.Ug("Depth first model order layering", 1);
               a.d = b;
               q = new bnb();
@@ -57950,8 +57950,8 @@ var require_elk_bundled = __commonJS({
                       TGc(a, d, n);
                     } else {
                       if (k > 0) {
-                        for (t = Sub(a.f, 0); t.b != t.d.c; ) {
-                          s = RD(evb(t), 10);
+                        for (t10 = Sub(a.f, 0); t10.b != t10.d.c; ) {
+                          s = RD(evb(t10), 10);
                           s.p += m - a.e;
                         }
                         WGc(a);
@@ -58007,7 +58007,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function EEd(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10;
               D10 = null;
               G = b;
               F = pEd(a, DGd(c), G);
@@ -58041,8 +58041,8 @@ var require_elk_bundled = __commonJS({
               if (!J) {
                 l = uDd(G);
                 s = "An edge must have a target node (edge id: '" + l;
-                t = s + zIe;
-                throw Adb(new CDd(t));
+                t10 = s + zIe;
+                throw Adb(new CDd(t10));
               }
               if (!!K10 && !Hb(MCd(K10), J)) {
                 j = zDd(G, uIe);
@@ -58066,9 +58066,9 @@ var require_elk_bundled = __commonJS({
               return D10;
             }
             function JTb(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I;
               n = RD(mQb(a, (JVb(), HVb)), 27);
-              t = lve;
+              t10 = lve;
               u = lve;
               r = qwe;
               s = qwe;
@@ -58076,7 +58076,7 @@ var require_elk_bundled = __commonJS({
                 v = RD(ynb(w), 153);
                 F = v.d;
                 G = v.e;
-                t = $wnd.Math.min(t, F.a - G.a / 2);
+                t10 = $wnd.Math.min(t10, F.a - G.a / 2);
                 u = $wnd.Math.min(u, F.b - G.b / 2);
                 r = $wnd.Math.max(r, F.a + G.a / 2);
                 s = $wnd.Math.max(s, F.b + G.b / 2);
@@ -58085,13 +58085,13 @@ var require_elk_bundled = __commonJS({
                 b = RD(ynb(c), 250);
                 F = b.d;
                 G = b.e;
-                t = $wnd.Math.min(t, F.a - G.a / 2);
+                t10 = $wnd.Math.min(t10, F.a - G.a / 2);
                 u = $wnd.Math.min(u, F.b - G.b / 2);
                 r = $wnd.Math.max(r, F.a + G.a / 2);
                 s = $wnd.Math.max(s, F.b + G.b / 2);
               }
               D10 = RD(Gxd(n, (yVb(), hVb)), 107);
-              C10 = new rjd(D10.b - t, D10.d - u);
+              C10 = new rjd(D10.b - t10, D10.d - u);
               for (j = new Anb(a.e); j.a < j.c.c.length; ) {
                 i10 = RD(ynb(j), 153);
                 B10 = mQb(i10, HVb);
@@ -58119,14 +58119,14 @@ var require_elk_bundled = __commonJS({
                 q = $id(new sjd(g10.d), C10);
                 Byd(o10, q.a, q.b);
               }
-              I = r - t + (D10.b + D10.c);
+              I = r - t10 + (D10.b + D10.c);
               k = s - u + (D10.d + D10.a);
               Heb(TD(Gxd(n, (umd(), mld)))) || Esd(n, I, k, false, true);
               Ixd(n, Ikd, I - (D10.b + D10.c));
               Ixd(n, Hkd, k - (D10.d + D10.a));
             }
             function F$b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               l = H$b(B$b(a, (qpd(), bpd)), b);
               o10 = G$b(B$b(a, cpd), b);
               u = G$b(B$b(a, kpd), b);
@@ -58138,7 +58138,7 @@ var require_elk_bundled = __commonJS({
               v = G$b(B$b(a, $od), b);
               C10 = I$b(B$b(a, apd), b);
               r = G$b(B$b(a, hpd), b);
-              t = G$b(B$b(a, gpd), b);
+              t10 = G$b(B$b(a, gpd), b);
               A10 = G$b(B$b(a, _od), b);
               D10 = I$b(B$b(a, ipd), b);
               n = I$b(B$b(a, epd), b);
@@ -58147,7 +58147,7 @@ var require_elk_bundled = __commonJS({
               d = Hid(cD(WC(iE, 1), vxe, 28, 15, [o10.a, l.a, u.a, q.a]));
               e = r.a;
               f = Hid(cD(WC(iE, 1), vxe, 28, 15, [p.a, m.a, v.a, n.a]));
-              j = Hid(cD(WC(iE, 1), vxe, 28, 15, [s.b, o10.b, p.b, t.b]));
+              j = Hid(cD(WC(iE, 1), vxe, 28, 15, [s.b, o10.b, p.b, t10.b]));
               i10 = Hid(cD(WC(iE, 1), vxe, 28, 15, [B10.b, l.b, m.b, q.b]));
               k = C10.b;
               h10 = Hid(cD(WC(iE, 1), vxe, 28, 15, [w.b, u.b, v.b, A10.b]));
@@ -58165,12 +58165,12 @@ var require_elk_bundled = __commonJS({
               x$b(B$b(a, _od), 0, j + k + i10);
               x$b(B$b(a, epd), c + e + d, 0);
               g10 = new pjd();
-              g10.a = Hid(cD(WC(iE, 1), vxe, 28, 15, [c + d + e + f, C10.a, t.a, A10.a]));
+              g10.a = Hid(cD(WC(iE, 1), vxe, 28, 15, [c + d + e + f, C10.a, t10.a, A10.a]));
               g10.b = Hid(cD(WC(iE, 1), vxe, 28, 15, [j + i10 + k + h10, r.b, D10.b, n.b]));
               return g10;
             }
             function EFb(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               s = new rjd(oxe, oxe);
               b = new rjd(pxe, pxe);
               for (B10 = new Anb(a); B10.a < B10.c.c.length; ) {
@@ -58193,20 +58193,20 @@ var require_elk_bundled = __commonJS({
                 C10 = RD(ynb(D10), 8);
                 f.c.length = 0;
                 for (v = w.a.ec().Kc(); v.Ob(); ) {
-                  t = RD(v.Pb(), 317);
-                  d = t.d;
-                  bjd(d, t.a);
-                  $y(bjd(t.d, C10), bjd(t.d, t.a)) < 0 && (ZEb(f.c, t), true);
+                  t10 = RD(v.Pb(), 317);
+                  d = t10.d;
+                  bjd(d, t10.a);
+                  $y(bjd(t10.d, C10), bjd(t10.d, t10.a)) < 0 && (ZEb(f.c, t10), true);
                 }
                 c.c.length = 0;
                 for (u = new Anb(f); u.a < u.c.c.length; ) {
-                  t = RD(ynb(u), 317);
-                  for (q = new Anb(t.e); q.a < q.c.c.length; ) {
+                  t10 = RD(ynb(u), 317);
+                  for (q = new Anb(t10.e); q.a < q.c.c.length; ) {
                     o10 = RD(ynb(q), 177);
                     g10 = true;
                     for (i10 = new Anb(f); i10.a < i10.c.c.length; ) {
                       h10 = RD(ynb(i10), 317);
-                      h10 != t && (Fvb(o10, Vmb(h10.e, 0)) || Fvb(o10, Vmb(h10.e, 1)) || Fvb(o10, Vmb(h10.e, 2))) && (g10 = false);
+                      h10 != t10 && (Fvb(o10, Vmb(h10.e, 0)) || Fvb(o10, Vmb(h10.e, 1)) || Fvb(o10, Vmb(h10.e, 2))) && (g10 = false);
                     }
                     g10 && (ZEb(c.c, o10), true);
                   }
@@ -58414,7 +58414,7 @@ var require_elk_bundled = __commonJS({
               return b;
             }
             function crc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               if (Ujb(a.a, b)) {
                 if (Zsb(RD(Wjb(a.a, b), 49), c)) {
                   return 1;
@@ -58470,7 +58470,7 @@ var require_elk_bundled = __commonJS({
                     }
                     return hgb(drc(a, b), drc(a, c));
                   }
-                  for (r = a.d, s = 0, t = r.length; s < t; ++s) {
+                  for (r = a.d, s = 0, t10 = r.length; s < t10; ++s) {
                     q = r[s];
                     if (q == k) {
                       erc(a, c, b);
@@ -58654,13 +58654,13 @@ var require_elk_bundled = __commonJS({
               Rc(y$b, fpd, fpd);
             }
             function _$b(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10;
               a.d = new rjd(oxe, oxe);
               a.c = new rjd(pxe, pxe);
               for (m = b.Kc(); m.Ob(); ) {
                 k = RD(m.Pb(), 36);
-                for (t = new Anb(k.a); t.a < t.c.c.length; ) {
-                  s = RD(ynb(t), 10);
+                for (t10 = new Anb(k.a); t10.a < t10.c.c.length; ) {
+                  s = RD(ynb(t10), 10);
                   a.d.a = $wnd.Math.min(a.d.a, s.n.a - s.d.b);
                   a.d.b = $wnd.Math.min(a.d.b, s.n.b - s.d.d);
                   a.c.a = $wnd.Math.max(a.c.a, s.n.a + s.o.a + s.d.c);
@@ -58795,7 +58795,7 @@ var require_elk_bundled = __commonJS({
               _Ad(a.H, AKe, cD(WC(qJ, 1), Nve, 2, 6, [CKe, "ConsistentType ConsistentBounds ConsistentArguments"]));
             }
             function S7b(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10;
               if (b.dc()) {
                 return;
               }
@@ -58839,19 +58839,19 @@ var require_elk_bundled = __commonJS({
                 Pub(e, l, e.c.b, e.c);
               }
               Oub(e, xjd(cD(WC(l3, 1), Nve, 8, 0, [p.i.n, p.n, p.a])));
-              a.d == (lFc(), iFc) && (r = (sFb(e.b != 0), RD(e.a.a.c, 8)), s = RD(ju(e, 1), 8), t = new qjd(BVc(o10.j)), t.a *= 5, t.b *= 5, u = ojd(new rjd(s.a, s.b), r), v = new rjd(R7b(t.a, u.a), R7b(t.b, u.b)), $id(v, r), w = Sub(e, 1), cvb(w, v), A10 = (sFb(e.b != 0), RD(e.c.b.c, 8)), B10 = RD(ju(e, e.b - 2), 8), t = new qjd(BVc(p.j)), t.a *= 5, t.b *= 5, u = ojd(new rjd(B10.a, B10.b), A10), C10 = new rjd(R7b(t.a, u.a), R7b(t.b, u.b)), $id(C10, A10), hu(e, e.b - 1, C10), void 0);
+              a.d == (lFc(), iFc) && (r = (sFb(e.b != 0), RD(e.a.a.c, 8)), s = RD(ju(e, 1), 8), t10 = new qjd(BVc(o10.j)), t10.a *= 5, t10.b *= 5, u = ojd(new rjd(s.a, s.b), r), v = new rjd(R7b(t10.a, u.a), R7b(t10.b, u.b)), $id(v, r), w = Sub(e, 1), cvb(w, v), A10 = (sFb(e.b != 0), RD(e.c.b.c, 8)), B10 = RD(ju(e, e.b - 2), 8), t10 = new qjd(BVc(p.j)), t10.a *= 5, t10.b *= 5, u = ojd(new rjd(B10.a, B10.b), A10), C10 = new rjd(R7b(t10.a, u.a), R7b(t10.b, u.b)), $id(C10, A10), hu(e, e.b - 1, C10), void 0);
               n = new wUc(e);
               ye(h10.a, sUc(n));
             }
             function cud(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L, M, N, O, P;
-              t = RD(QHd((!a.b && (a.b = new Yie(E4, a, 4, 7)), a.b), 0), 84);
-              v = t.nh();
-              w = t.oh();
-              u = t.mh() / 2;
-              p = t.lh() / 2;
-              if (ZD(t, 193)) {
-                s = RD(t, 123);
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L, M, N, O, P;
+              t10 = RD(QHd((!a.b && (a.b = new Yie(E4, a, 4, 7)), a.b), 0), 84);
+              v = t10.nh();
+              w = t10.oh();
+              u = t10.mh() / 2;
+              p = t10.lh() / 2;
+              if (ZD(t10, 193)) {
+                s = RD(t10, 123);
                 v += MCd(s).i;
                 v += MCd(s).i;
               }
@@ -58895,7 +58895,7 @@ var require_elk_bundled = __commonJS({
               Izd(g10, C10);
               sLd((!g10.a && (g10.a = new XZd(D4, g10, 5)), g10.a));
               f = Jwb(b, 5);
-              t == F && ++f;
+              t10 == F && ++f;
               L = B10 - q;
               O = C10 - r;
               J = $wnd.Math.sqrt(L * L + O * O);
@@ -58947,7 +58947,7 @@ var require_elk_bundled = __commonJS({
             }
             function Ajb(a, b) {
               xjb();
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H;
               B10 = a.e;
               o10 = a.d;
               e = a.a;
@@ -58974,9 +58974,9 @@ var require_elk_bundled = __commonJS({
                     return w.a;
                 }
               }
-              t = o10 * 10 + 1 + 7;
-              u = $C(hE, zwe, 28, t + 1, 15, 1);
-              c = t;
+              t10 = o10 * 10 + 1 + 7;
+              u = $C(hE, zwe, 28, t10 + 1, 15, 1);
+              c = t10;
               if (o10 == 1) {
                 h10 = e[0];
                 if (h10 < 0) {
@@ -59028,20 +59028,20 @@ var require_elk_bundled = __commonJS({
                 }
               }
               n = B10 < 0;
-              g10 = t - c - b - 1;
+              g10 = t10 - c - b - 1;
               if (b == 0) {
                 n && (u[--c] = 45);
-                return Ihb(u, c, t - c);
+                return Ihb(u, c, t10 - c);
               }
               if (b > 0 && g10 >= -6) {
                 if (g10 >= 0) {
                   k = c + g10;
-                  for (m = t - 1; m >= k; m--) {
+                  for (m = t10 - 1; m >= k; m--) {
                     u[m + 1] = u[m];
                   }
                   u[++k] = 46;
                   n && (u[--c] = 45);
-                  return Ihb(u, c, t - c + 1);
+                  return Ihb(u, c, t10 - c + 1);
                 }
                 for (l = 2; l < -g10 + 1; l++) {
                   u[--c] = 48;
@@ -59049,18 +59049,18 @@ var require_elk_bundled = __commonJS({
                 u[--c] = 46;
                 u[--c] = 48;
                 n && (u[--c] = 45);
-                return Ihb(u, c, t - c);
+                return Ihb(u, c, t10 - c);
               }
               C10 = c + 1;
-              f = t;
+              f = t10;
               v = new cib();
               n && (v.a += "-", v);
               if (f - C10 >= 1) {
                 Thb(v, u[c]);
                 v.a += ".";
-                v.a += Ihb(u, c + 1, t - c - 1);
+                v.a += Ihb(u, c + 1, t10 - c - 1);
               } else {
-                v.a += Ihb(u, c, t - c);
+                v.a += Ihb(u, c, t10 - c);
               }
               v.a += "E";
               g10 > 0 && (v.a += "+", v);
@@ -59068,13 +59068,13 @@ var require_elk_bundled = __commonJS({
               return v.a;
             }
             function Jad(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               a.c = b;
               a.g = new Tsb();
               c = (lud(), new zud(a.c));
               d = new PJb(c);
               LJb(d);
-              t = WD(Gxd(a.c, (ncd(), gcd)));
+              t10 = WD(Gxd(a.c, (ncd(), gcd)));
               i10 = RD(Gxd(a.c, icd), 324);
               v = RD(Gxd(a.c, jcd), 437);
               g10 = RD(Gxd(a.c, bcd), 490);
@@ -59121,13 +59121,13 @@ var require_elk_bundled = __commonJS({
               }
               switch (u.g) {
                 case 0:
-                  if (t == null) {
+                  if (t10 == null) {
                     a.d.d = RD(Vmb(a.d.i, 0), 68);
                   } else {
                     for (s = new Anb(a.d.i); s.a < s.c.c.length; ) {
                       q = RD(ynb(s), 68);
                       o10 = RD(RD(Wjb(a.g, q.a), 42).b, 27).jh();
-                      o10 != null && lhb(o10, t) && (a.d.d = q);
+                      o10 != null && lhb(o10, t10) && (a.d.d = q);
                     }
                   }
                   break;
@@ -59193,15 +59193,15 @@ var require_elk_bundled = __commonJS({
               }
             }
             function SFc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L;
               c.Ug("Greedy cycle removal", 1);
-              t = b.a;
-              L = t.c.length;
+              t10 = b.a;
+              L = t10.c.length;
               a.a = $C(kE, Pwe, 28, L, 15, 1);
               a.c = $C(kE, Pwe, 28, L, 15, 1);
               a.b = $C(kE, Pwe, 28, L, 15, 1);
               j = 0;
-              for (r = new Anb(t); r.a < r.c.c.length; ) {
+              for (r = new Anb(t10); r.a < r.c.c.length; ) {
                 p = RD(ynb(r), 10);
                 p.p = j;
                 for (C10 = new Anb(p.j); C10.a < C10.c.c.length; ) {
@@ -59245,7 +59245,7 @@ var require_elk_bundled = __commonJS({
                 }
                 if (L > 0) {
                   m = qwe;
-                  for (s = new Anb(t); s.a < s.c.c.length; ) {
+                  for (s = new Anb(t10); s.a < s.c.c.length; ) {
                     p = RD(ynb(s), 10);
                     if (a.b[p.p] == 0) {
                       u = a.c[p.p] - a.a[p.p];
@@ -59264,11 +59264,11 @@ var require_elk_bundled = __commonJS({
                   --L;
                 }
               }
-              H = t.c.length + 1;
-              for (j = 0; j < t.c.length; j++) {
+              H = t10.c.length + 1;
+              for (j = 0; j < t10.c.length; j++) {
                 a.b[j] < 0 && (a.b[j] += H);
               }
-              for (q = new Anb(t); q.a < q.c.c.length; ) {
+              for (q = new Anb(t10); q.a < q.c.c.length; ) {
                 p = RD(ynb(q), 10);
                 F = u2b(p.j);
                 for (A10 = F, B10 = 0, D10 = A10.length; B10 < D10; ++B10) {
@@ -59292,7 +59292,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function usd(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               v = RD(QHd((!a.a && (a.a = new C5d(F4, a, 6, 6)), a.a), 0), 166);
               k = new Ejd();
               u = new Tsb();
@@ -59328,12 +59328,12 @@ var require_elk_bundled = __commonJS({
                     if (p.c.length <= j) {
                       gvb(e);
                     } else {
-                      t = $id(new sjd(RD(Vmb(p, c ? p.c.length - 1 - j : j), 8)), RD(Wd(qtb(m.f, q)), 8));
-                      if (s.a != t.a || s.b != t.b) {
+                      t10 = $id(new sjd(RD(Vmb(p, c ? p.c.length - 1 - j : j), 8)), RD(Wd(qtb(m.f, q)), 8));
+                      if (s.a != t10.a || s.b != t10.b) {
                         f = s.a - r.a;
                         h10 = s.b - r.b;
-                        g10 = t.a - r.a;
-                        i10 = t.b - r.b;
+                        g10 = t10.a - r.a;
+                        i10 = t10.b - r.b;
                         g10 * h10 == i10 * f && (f == 0 || isNaN(f) ? f : f < 0 ? -1 : 1) == (g10 == 0 || isNaN(g10) ? g10 : g10 < 0 ? -1 : 1) && (h10 == 0 || isNaN(h10) ? h10 : h10 < 0 ? -1 : 1) == (i10 == 0 || isNaN(i10) ? i10 : i10 < 0 ? -1 : 1) ? ($wnd.Math.abs(f) < $wnd.Math.abs(g10) || $wnd.Math.abs(h10) < $wnd.Math.abs(i10)) && (Pub(k, s, k.c.b, k.c), true) : j > 1 && (Pub(k, r, k.c.b, k.c), true);
                         gvb(e);
                       }
@@ -59345,7 +59345,7 @@ var require_elk_bundled = __commonJS({
               return k;
             }
             function S_c(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               c.Ug(_Ee, 1);
               D10 = RD(zDb(CDb(new SDb(null, new Swb(b, 16)), new e0c()), tBb(new ZBb(), new XBb(), new wCb(), cD(WC(QL, 1), jwe, 108, 0, [(xBb(), vBb)]))), 15);
               k = RD(zDb(CDb(new SDb(null, new Swb(b, 16)), new g0c(b)), tBb(new ZBb(), new XBb(), new wCb(), cD(WC(QL, 1), jwe, 108, 0, [vBb]))), 15);
@@ -59405,10 +59405,10 @@ var require_elk_bundled = __commonJS({
                 tvb(d, new uGd((q$c(), i$c)));
                 q = new Yub();
                 for (u = Sub(d, 0); u.b != u.d.c; ) {
-                  t = RD(evb(u), 40);
+                  t10 = RD(evb(u), 40);
                   for (s = Sub(v.d, 0); s.b != s.d.c; ) {
                     r = RD(evb(s), 65);
-                    r.c == t && (Pub(q, r, q.c.b, q.c), true);
+                    r.c == t10 && (Pub(q, r, q.c.b, q.c), true);
                   }
                 }
                 Xub(v.d);
@@ -59463,19 +59463,19 @@ var require_elk_bundled = __commonJS({
               return c;
             }
             function l9c(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
-              t = Kfb(UD(Gxd(b, (X6c(), W6c))));
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
+              t10 = Kfb(UD(Gxd(b, (X6c(), W6c))));
               n = Kfb(UD(Gxd(b, U6c)));
               m = Kfb(UD(Gxd(b, R6c)));
               Bad((!b.a && (b.a = new C5d(J4, b, 10, 11)), b.a));
-              r = U8c((!b.a && (b.a = new C5d(J4, b, 10, 11)), b.a), t, a.b);
+              r = U8c((!b.a && (b.a = new C5d(J4, b, 10, 11)), b.a), t10, a.b);
               for (q = 0; q < r.c.length; q++) {
                 i10 = (tFb(q, r.c.length), RD(r.c[q], 186));
                 if (q != 0) {
                   o10 = (tFb(q - 1, r.c.length), RD(r.c[q - 1], 186));
                   Gad(i10, o10.f + o10.b + a.b);
                 }
-                p = J8c(q, r, t, a.b, Heb(TD(Gxd(b, (X7c(), L7c)))));
+                p = J8c(q, r, t10, a.b, Heb(TD(Gxd(b, (X7c(), L7c)))));
                 if (Heb(TD(p.b))) {
                   for (f = new Anb(i10.a); f.a < f.c.c.length; ) {
                     e = RD(ynb(f), 172);
@@ -59484,13 +59484,13 @@ var require_elk_bundled = __commonJS({
                     N9c(e);
                   }
                   i10.d = new bnb();
-                  i10.e = t;
+                  i10.e = t10;
                   --q;
                 } else {
                   k9c(a, i10);
                   if (q + 1 < r.c.length) {
-                    a.e = $wnd.Math.max(i10.e + a.b + RD(Vmb((tFb(q + 1, r.c.length), RD(r.c[q + 1], 186)).a, 0), 172).r - t, a.c);
-                    a.f = $wnd.Math.min(i10.e + a.b + RD(Vmb((tFb(q + 1, r.c.length), RD(r.c[q + 1], 186)).a, 0), 172).r - t, a.d);
+                    a.e = $wnd.Math.max(i10.e + a.b + RD(Vmb((tFb(q + 1, r.c.length), RD(r.c[q + 1], 186)).a, 0), 172).r - t10, a.c);
+                    a.f = $wnd.Math.min(i10.e + a.b + RD(Vmb((tFb(q + 1, r.c.length), RD(r.c[q + 1], 186)).a, 0), 172).r - t10, a.d);
                     if (i10.d.c.length != 0) {
                       a.c = $wnd.Math.max(a.c, RD(Vmb(i10.d, i10.d.c.length - 1), 315).d + (i10.d.c.length <= 1 ? 0 : a.b));
                       a.d = $wnd.Math.min(a.c, RD(Vmb(i10.d, i10.d.c.length - 1), 315).d + (i10.d.c.length <= 1 ? 0 : a.b));
@@ -59518,7 +59518,7 @@ var require_elk_bundled = __commonJS({
               return new lad(a.a, u, s.b + d, (sad(), rad));
             }
             function e9b(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G;
               A10 = RD(mQb(a, (yCc(), BBc)), 101);
               if (!(A10 != (Bod(), zod) && A10 != Aod)) {
                 return;
@@ -59577,8 +59577,8 @@ var require_elk_bundled = __commonJS({
                 }
               }
               for (l = 0; l < p.c.length; l++) {
-                t = (tFb(l, p.c.length), RD(p.c[l], 15));
-                if (t.dc()) {
+                t10 = (tFb(l, p.c.length), RD(p.c[l], 15));
+                if (t10.dc()) {
                   continue;
                 }
                 m = null;
@@ -59592,7 +59592,7 @@ var require_elk_bundled = __commonJS({
                 } else {
                   m = (tFb(l - 1, o10.c.length), RD(o10.c[l - 1], 30));
                 }
-                for (g10 = t.Kc(); g10.Ob(); ) {
+                for (g10 = t10.Kc(); g10.Ob(); ) {
                   f = RD(g10.Pb(), 10);
                   g3b(f, m);
                 }
@@ -59604,7 +59604,7 @@ var require_elk_bundled = __commonJS({
               pQb(a, (Ywc(), fwc), w);
             }
             function SNc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10;
               I = new bnb();
               for (o10 = new Anb(b.b); o10.a < o10.c.c.length; ) {
                 m = RD(ynb(o10), 30);
@@ -59657,18 +59657,18 @@ var require_elk_bundled = __commonJS({
                 j[h10] = (tFb(h10, k.c.length), RD(k.c[h10], 17)).a;
               }
               s = 0;
-              t = new bnb();
+              t10 = new bnb();
               for (i10 = 0; i10 < J.length; i10++) {
-                j[i10] == 0 && (ZEb(t.c, J[i10]), true);
+                j[i10] == 0 && (ZEb(t10.c, J[i10]), true);
               }
               q = $C(kE, Pwe, 28, J.length, 15, 1);
-              while (t.c.length != 0) {
-                H = RD(Xmb(t, 0), 261);
+              while (t10.c.length != 0) {
+                H = RD(Xmb(t10, 0), 261);
                 q[H.b] = s++;
                 while (!w[H.b].dc()) {
                   K10 = RD(w[H.b].gd(0), 261);
                   --j[K10.b];
-                  j[K10.b] == 0 && (ZEb(t.c, K10), true);
+                  j[K10.b] == 0 && (ZEb(t10.c, K10), true);
                 }
               }
               a.a = $C(SY, uEe, 261, J.length, 0, 1);
@@ -60242,7 +60242,7 @@ var require_elk_bundled = __commonJS({
               return h10;
             }
             function EGc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v;
               c.Ug("Coffman-Graham Layering", 1);
               if (b.a.c.length == 0) {
                 c.Vg();
@@ -60291,8 +60291,8 @@ var require_elk_bundled = __commonJS({
                 }
               }
               n = new pwb(new NGc(a));
-              for (t = new Anb(b.a); t.a < t.c.c.length; ) {
-                s = RD(ynb(t), 10);
+              for (t10 = new Anb(b.a); t10.a < t10.c.c.length; ) {
+                s = RD(ynb(t10), 10);
                 for (f = new is(Mr(a3b(s).a.Kc(), new ir())); gs(f); ) {
                   e = RD(hs(f), 18);
                   a.a[e.p] || ++a.e[s.p];
@@ -60322,7 +60322,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function Sec(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               u = false;
               do {
                 u = false;
@@ -60336,12 +60336,12 @@ var require_elk_bundled = __commonJS({
                     if (a6b(a.a, sgb(f)) && a.r == (aEc(), TDc) || b6b(a.a, sgb(f)) && a.r == (aEc(), UDc)) {
                       continue;
                     }
-                    t = true;
+                    t10 = true;
                     for (r = 0; r < e.b; r++) {
                       q = RD(ju(e, r), 10);
-                      nQb(q, zwc) && (b && RD(mQb(l, zwc), 17).a < RD(mQb(q, zwc), 17).a || !b && RD(mQb(l, zwc), 17).a > RD(mQb(q, zwc), 17).a) && (t = false);
+                      nQb(q, zwc) && (b && RD(mQb(l, zwc), 17).a < RD(mQb(q, zwc), 17).a || !b && RD(mQb(l, zwc), 17).a > RD(mQb(q, zwc), 17).a) && (t10 = false);
                     }
-                    if (!t) {
+                    if (!t10) {
                       continue;
                     }
                     i10 = b ? f + 1 : f - 1;
@@ -60628,7 +60628,7 @@ var require_elk_bundled = __commonJS({
               Rc(O_b, hpd, kpd);
             }
             function _Qc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w;
               c.Ug("Brandes & Koepf node placement", 1);
               a.a = b;
               a.c = iRc(b);
@@ -60700,8 +60700,8 @@ var require_elk_bundled = __commonJS({
               for (p = new Anb(b.b); p.a < p.c.c.length; ) {
                 o10 = RD(ynb(p), 30);
                 for (u = new Anb(o10.a); u.a < u.c.c.length; ) {
-                  t = RD(ynb(u), 10);
-                  t.n.b = Kfb(l.p[t.p]) + Kfb(l.d[t.p]);
+                  t10 = RD(ynb(u), 10);
+                  t10.n.b = Kfb(l.p[t10.p]) + Kfb(l.d[t10.p]);
                 }
               }
               if (c._g()) {
@@ -60725,7 +60725,7 @@ var require_elk_bundled = __commonJS({
               c.Vg();
             }
             function GVc(a) {
-              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G;
+              var b, c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G;
               if (a.c.length == 1) {
                 CVc((tFb(0, a.c.length), RD(a.c[0], 121)));
                 return tFb(0, a.c.length), RD(a.c[0], 121);
@@ -60787,8 +60787,8 @@ var require_elk_bundled = __commonJS({
               for (C10 = new Anb(a); C10.a < C10.c.c.length; ) {
                 B10 = RD(ynb(C10), 121);
                 d = Heb(TD(mQb(B10, (umd(), Mkd))));
-                t = !B10.q ? (null, wob) : B10.q;
-                for (f = t.vc().Kc(); f.Ob(); ) {
+                t10 = !B10.q ? (null, wob) : B10.q;
+                for (f = t10.vc().Kc(); f.Ob(); ) {
                   e = RD(f.Pb(), 44);
                   if (Ujb(u, e.ld())) {
                     if (dE(RD(e.ld(), 149).Sg()) !== dE(e.md())) {
@@ -61047,7 +61047,7 @@ var require_elk_bundled = __commonJS({
               return true;
             }
             function f5b(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H;
               X4b(b);
               i10 = RD(QHd((!b.b && (b.b = new Yie(E4, b, 4, 7)), b.b), 0), 84);
               k = RD(QHd((!b.c && (b.c = new Yie(E4, b, 5, 8)), b.c), 0), 84);
@@ -61135,15 +61135,15 @@ var require_elk_bundled = __commonJS({
                 s = ssd(g10);
                 o10 = new Ejd();
                 for (u = Sub(s, 0); u.b != u.d.c; ) {
-                  t = RD(evb(u), 8);
-                  Mub(o10, new sjd(t));
+                  t10 = RD(evb(u), 8);
+                  Mub(o10, new sjd(t10));
                 }
                 pQb(p, Bwc, o10);
               }
               return p;
             }
             function F0c(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I;
               C10 = 0;
               D10 = 0;
               A10 = new Tsb();
@@ -61175,9 +61175,9 @@ var require_elk_bundled = __commonJS({
                       }
                       if (w.gc() > 0) {
                         H = j.a.b == 0 ? ajd(j.b.e) : RD(Rub(j.a), 8);
-                        t = $id(ajd(RD(w.Xb(w.gc() - 1), 40).e), RD(w.Xb(w.gc() - 1), 40).f);
+                        t10 = $id(ajd(RD(w.Xb(w.gc() - 1), 40).e), RD(w.Xb(w.gc() - 1), 40).f);
                         m = $id(ajd(RD(w.Xb(0), 40).e), RD(w.Xb(0), 40).f);
-                        if (o10 >= w.gc() - 1 && H.b > t.b && j.c.e.b > t.b) {
+                        if (o10 >= w.gc() - 1 && H.b > t10.b && j.c.e.b > t10.b) {
                           continue;
                         }
                         if (o10 <= 0 && H.b < m.a && j.c.e.b < m.b) {
@@ -61194,9 +61194,9 @@ var require_elk_bundled = __commonJS({
                       }
                       if (w.gc() > 0) {
                         H = j.a.b == 0 ? ajd(j.b.e) : RD(Rub(j.a), 8);
-                        t = $id(ajd(RD(w.Xb(w.gc() - 1), 40).e), RD(w.Xb(w.gc() - 1), 40).f);
+                        t10 = $id(ajd(RD(w.Xb(w.gc() - 1), 40).e), RD(w.Xb(w.gc() - 1), 40).f);
                         m = $id(ajd(RD(w.Xb(0), 40).e), RD(w.Xb(0), 40).f);
-                        if (o10 >= w.gc() - 1 && H.a > t.a && j.c.e.a > t.a) {
+                        if (o10 >= w.gc() - 1 && H.a > t10.a && j.c.e.a > t10.a) {
                           continue;
                         }
                         if (o10 <= 0 && H.a < m.a && j.c.e.a < m.a) {
@@ -61540,7 +61540,7 @@ var require_elk_bundled = __commonJS({
               a.K = kBd(a, 52);
             }
             function d5b(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G;
               g10 = new Yub();
               w = RD(mQb(c, (yCc(), rAc)), 88);
               p = 0;
@@ -61569,10 +61569,10 @@ var require_elk_bundled = __commonJS({
                   A10 = c;
                   B10 = RD(Wjb(a.a, vCd(k)), 10);
                   !!B10 && (A10 = B10.e);
-                  t = i5b(a, k, A10);
+                  t10 = i5b(a, k, A10);
                   if (u) {
-                    t.e = u;
-                    u.e = t;
+                    t10.e = u;
+                    u.e = t10;
                     ye(g10, (!k.a && (k.a = new C5d(J4, k, 10, 11)), k.a));
                   }
                 }
@@ -62085,7 +62085,7 @@ var require_elk_bundled = __commonJS({
               Ezc = AFc;
             }
             function iNc(a, b, c) {
-              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, $, ab, bb, cb, db, eb, fb, gb, hb, ib, jb, kb, lb;
+              var d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, $, ab, bb, cb, db, eb, fb, gb, hb, ib, jb, kb, lb;
               cb = 0;
               for (H = b, K10 = 0, N = H.length; K10 < N; ++K10) {
                 F = H[K10];
@@ -62213,9 +62213,9 @@ var require_elk_bundled = __commonJS({
                 d[s] == 1 ? d[s] = f : --f;
               }
               $ = 0;
-              for (t = 0; t < gb.length; t++) {
-                gb[t] += d[gb[t]];
-                $ = $wnd.Math.max($, gb[t] + 1);
+              for (t10 = 0; t10 < gb.length; t10++) {
+                gb[t10] += d[gb[t10]];
+                $ = $wnd.Math.max($, gb[t10] + 1);
               }
               i10 = 1;
               while (i10 < $) {
@@ -62567,7 +62567,7 @@ var require_elk_bundled = __commonJS({
               yne(a);
             }
             function Fed(a, b, c, d) {
-              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, $, ab;
+              var e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10, F, G, H, I, J, K10, L, M, N, O, P, Q, R, S, T, U, V, W, X, Y, Z, $, ab;
               if (d.$g()) {
                 return yob(), yob(), vob;
               }
@@ -62587,7 +62587,7 @@ var require_elk_bundled = __commonJS({
                 if (!A10 && B10 && !Y) {
                   return yob(), yob(), vob;
                 }
-                t = new bnb();
+                t10 = new bnb();
                 if (dE(Gxd(b, Xkd)) === dE((Fnd(), Cnd)) && (Ofd(e, VFd) || Ofd(e, UFd))) {
                   if (Heb(TD(Gxd(b, mmd)))) {
                     throw Adb(new Jed("Topdown layout cannot be used together with hierarchy handling."));
@@ -62601,7 +62601,7 @@ var require_elk_bundled = __commonJS({
                     X = dE(Gxd(K10, Xkd)) === dE(End);
                     if (X || Hxd(K10, Akd) && !Nfd(e, Gxd(K10, Tld))) {
                       q = Fed(a, K10, c, d);
-                      Tmb(t, q);
+                      Tmb(t10, q);
                       Ixd(K10, Xkd, End);
                       ksd(K10);
                     } else {
@@ -62700,19 +62700,19 @@ var require_elk_bundled = __commonJS({
                   for (l = new dMd((!b.a && (b.a = new C5d(J4, b, 10, 11)), b.a)); l.e != l.i.gc(); ) {
                     k = RD(bMd(l), 27);
                     q = Fed(a, k, c, d);
-                    Tmb(t, q);
+                    Tmb(t10, q);
                     ksd(k);
                   }
                 }
                 if (d.$g()) {
                   return yob(), yob(), vob;
                 }
-                for (V = new Anb(t); V.a < V.c.c.length; ) {
+                for (V = new Anb(t10); V.a < V.c.c.length; ) {
                   U = RD(ynb(V), 74);
                   Ixd(U, rld, (Geb(), true));
                 }
                 Heb(TD(Gxd(b, mmd))) || Ced(b, e, d.eh(M));
-                Ged(t);
+                Ged(t10);
                 return B10 && Y ? C10 : (yob(), yob(), vob);
               } else {
                 return yob(), yob(), vob;
@@ -72015,7 +72015,7 @@ var require_elk_bundled = __commonJS({
               M$b(this, a);
             };
             _.Ef = function P$b(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10;
               this.a.c.length = 0;
               b.a.c.length = 0;
               if (a.dc()) {
@@ -72029,7 +72029,7 @@ var require_elk_bundled = __commonJS({
                 d = RD(e.Pb(), 36);
                 M$b(this, d);
               }
-              t = new pjd();
+              t10 = new pjd();
               s = new pjd();
               p = new pjd();
               o10 = new pjd();
@@ -72037,7 +72037,7 @@ var require_elk_bundled = __commonJS({
               for (j = new Anb(this.a); j.a < j.c.c.length; ) {
                 h10 = RD(ynb(j), 335);
                 if (Dmd(RD(mQb(b, (umd(), Nkd)), 88))) {
-                  p.a = t.a;
+                  p.a = t10.a;
                   for (r = new aw(Pc(Fc(h10.b).a).a.kc()); r.b.Ob(); ) {
                     q = RD(_v(r.b.Pb()), 21);
                     if (q.Hc((qpd(), Yod))) {
@@ -72046,7 +72046,7 @@ var require_elk_bundled = __commonJS({
                     }
                   }
                 } else if (Emd(RD(mQb(b, Nkd), 88))) {
-                  p.b = t.b;
+                  p.b = t10.b;
                   for (r = new aw(Pc(Fc(h10.b).a).a.kc()); r.b.Ob(); ) {
                     q = RD(_v(r.b.Pb()), 21);
                     if (q.Hc((qpd(), ppd))) {
@@ -72063,7 +72063,7 @@ var require_elk_bundled = __commonJS({
                   for (r = new aw(Pc(Fc(h10.b).a).a.kc()); r.b.Ob(); ) {
                     q = RD(_v(r.b.Pb()), 21);
                     if (q.Hc((qpd(), npd))) {
-                      t.a = p.a + k.a;
+                      t10.a = p.a + k.a;
                       break;
                     }
                   }
@@ -72076,7 +72076,7 @@ var require_elk_bundled = __commonJS({
                   for (r = new aw(Pc(Fc(h10.b).a).a.kc()); r.b.Ob(); ) {
                     q = RD(_v(r.b.Pb()), 21);
                     if (q.Hc((qpd(), Xod))) {
-                      t.b = p.b + k.b;
+                      t10.b = p.b + k.b;
                       break;
                     }
                   }
@@ -74844,14 +74844,14 @@ var require_elk_bundled = __commonJS({
             var WW = sfb(zBe, "ICutIndexCalculator/ManualCutIndexCalculator", 814);
             feb(816, 1, {}, Nsc);
             _.og = function Osc(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u;
               u = (b.n == null && vsc(b), b.n);
               i10 = (b.d == null && vsc(b), b.d);
-              t = $C(iE, vxe, 28, u.length, 15, 1);
-              t[0] = u[0];
+              t10 = $C(iE, vxe, 28, u.length, 15, 1);
+              t10[0] = u[0];
               r = u[0];
               for (j = 1; j < u.length; j++) {
-                t[j] = t[j - 1] + u[j];
+                t10[j] = t10[j - 1] + u[j];
                 r += u[j];
               }
               e = Arc(b) - 1;
@@ -74872,12 +74872,12 @@ var require_elk_bundled = __commonJS({
                   h10 = (b.g == null && (b.g = qsc(b, new Csc())), Kfb(b.g));
                 } else {
                   while (k < b.f) {
-                    if (t[k - 1] - q >= p) {
+                    if (t10[k - 1] - q >= p) {
                       Rmb(f, sgb(k));
-                      s = $wnd.Math.max(s, t[k - 1] - l);
+                      s = $wnd.Math.max(s, t10[k - 1] - l);
                       h10 += o10;
-                      q += t[k - 1] - q;
-                      l = t[k - 1];
+                      q += t10[k - 1] - q;
+                      l = t10[k - 1];
                       o10 = i10[k];
                     }
                     o10 = $wnd.Math.max(o10, i10[k]);
@@ -77811,23 +77811,23 @@ var require_elk_bundled = __commonJS({
             var j6c;
             feb(1118, 205, oze, l6c);
             _.rf = function n6c(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               b.Ug("Rectangle Packing", 1);
               l = RD(Gxd(a, (X7c(), N7c)), 107);
               i10 = Heb(TD(Gxd(a, G7c)));
               k = Kfb(UD(Gxd(a, Q7c)));
               C10 = Heb(TD(Gxd(a, R7c)));
-              t = (!a.a && (a.a = new C5d(J4, a, 10, 11)), a.a);
+              t10 = (!a.a && (a.a = new C5d(J4, a, 10, 11)), a.a);
               Heb(TD(Gxd(a, J7c))) || RFb((e = new SFb((lud(), new zud(a))), e));
               B10 = false;
-              if (C10 && t.i >= 3) {
-                v = RD(QHd(t, 0), 27);
-                w = RD(QHd(t, 1), 27);
+              if (C10 && t10.i >= 3) {
+                v = RD(QHd(t10, 0), 27);
+                w = RD(QHd(t10, 1), 27);
                 f = 0;
-                while (f + 2 < t.i) {
+                while (f + 2 < t10.i) {
                   u = v;
                   v = w;
-                  w = RD(QHd(t, f + 2), 27);
+                  w = RD(QHd(t10, f + 2), 27);
                   if (u.f >= v.f + w.f + k || w.f >= u.f + v.f + k) {
                     B10 = true;
                     break;
@@ -77839,8 +77839,8 @@ var require_elk_bundled = __commonJS({
                 B10 = true;
               }
               if (!B10) {
-                m = t.i;
-                for (h10 = new dMd(t); h10.e != h10.i.gc(); ) {
+                m = t10.i;
+                for (h10 = new dMd(t10); h10.e != h10.i.gc(); ) {
                   g10 = RD(bMd(h10), 27);
                   Ixd(g10, (umd(), Rld), sgb(m));
                   --m;
@@ -77862,13 +77862,13 @@ var require_elk_bundled = __commonJS({
               }
               q = 0;
               p = 0;
-              for (s = new dMd(t); s.e != s.i.gc(); ) {
+              for (s = new dMd(t10); s.e != s.i.gc(); ) {
                 r = RD(bMd(s), 27);
                 q = $wnd.Math.max(q, r.i + r.g);
                 p = $wnd.Math.max(p, r.j + r.f);
               }
               Jsd(a, new rjd(Kfb(UD(Gxd(a, (X6c(), O6c)))), Kfb(UD(Gxd(a, N6c)))), new rjd(q, p));
-              m6c(t, l);
+              m6c(t10, l);
               i10 || Esd(a, Kfb(UD(Gxd(a, O6c))) + (l.b + l.c), Kfb(UD(Gxd(a, N6c))) + (l.d + l.a), false, true);
               Heb(TD(Gxd(a, J7c))) || RFb((d = new SFb((lud(), new zud(a))), d));
               b.Vg();
@@ -79085,19 +79085,19 @@ var require_elk_bundled = __commonJS({
             var K3 = tfb(JGe, "TopdownSizeApproximator/1", 987, M3, null, null);
             feb(988, 347, rHe, Bqd);
             _.Tg = function Cqd(b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10, C10, D10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10, C10, D10;
               c = RD(Gxd(b, (umd(), Tld)), 143);
               A10 = (bvd(), o10 = new ACd(), o10);
               zxd(A10, b);
               B10 = new Tsb();
               for (g10 = new dMd((!b.a && (b.a = new C5d(J4, b, 10, 11)), b.a)); g10.e != g10.i.gc(); ) {
                 e = RD(bMd(g10), 27);
-                t = (n = new ACd(), n);
-                yCd(t, A10);
-                zxd(t, e);
+                t10 = (n = new ACd(), n);
+                yCd(t10, A10);
+                zxd(t10, e);
                 D10 = yqd(e);
-                zyd(t, $wnd.Math.max(e.g, D10.a), $wnd.Math.max(e.f, D10.b));
-                rtb(B10.f, e, t);
+                zyd(t10, $wnd.Math.max(e.g, D10.a), $wnd.Math.max(e.f, D10.b));
+                rtb(B10.f, e, t10);
               }
               for (f = new dMd((!b.a && (b.a = new C5d(J4, b, 10, 11)), b.a)); f.e != f.i.gc(); ) {
                 e = RD(bMd(f), 27);
@@ -79353,7 +79353,7 @@ var require_elk_bundled = __commonJS({
             var h4 = sfb(jEe, "ExclusiveBounds/ExclusiveLowerBound", 325);
             feb(1119, 205, oze, btd);
             _.rf = function ctd(a, b) {
-              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t, u, v, w, A10, B10;
+              var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10;
               b.Ug("Fixed Layout", 1);
               f = RD(Gxd(a, (umd(), Skd)), 223);
               l = 0;
@@ -79419,9 +79419,9 @@ var require_elk_bundled = __commonJS({
                 }
               }
               if (!Heb(TD(Gxd(a, (vnd(), qnd))))) {
-                t = RD(Gxd(a, snd), 107);
-                p = l + t.b + t.c;
-                o10 = m + t.d + t.a;
+                t10 = RD(Gxd(a, snd), 107);
+                p = l + t10.b + t10.c;
+                o10 = m + t10.d + t10.a;
                 Esd(a, p, o10, true, true);
               }
               b.Vg();
@@ -92469,9 +92469,9 @@ function cc(names) {
 var noop = { value: () => {
 } };
 function dispatch() {
-  for (var i = 0, n = arguments.length, _ = {}, t; i < n; ++i) {
-    if (!(t = arguments[i] + "") || t in _ || /[\s.]/.test(t)) throw new Error("illegal type: " + t);
-    _[t] = [];
+  for (var i = 0, n = arguments.length, _ = {}, t4; i < n; ++i) {
+    if (!(t4 = arguments[i] + "") || t4 in _ || /[\s.]/.test(t4)) throw new Error("illegal type: " + t4);
+    _[t4] = [];
   }
   return new Dispatch(_);
 }
@@ -92479,41 +92479,41 @@ function Dispatch(_) {
   this._ = _;
 }
 function parseTypenames(typenames, types) {
-  return typenames.trim().split(/^|\s+/).map(function(t) {
-    var name2 = "", i = t.indexOf(".");
-    if (i >= 0) name2 = t.slice(i + 1), t = t.slice(0, i);
-    if (t && !types.hasOwnProperty(t)) throw new Error("unknown type: " + t);
-    return { type: t, name: name2 };
+  return typenames.trim().split(/^|\s+/).map(function(t4) {
+    var name2 = "", i = t4.indexOf(".");
+    if (i >= 0) name2 = t4.slice(i + 1), t4 = t4.slice(0, i);
+    if (t4 && !types.hasOwnProperty(t4)) throw new Error("unknown type: " + t4);
+    return { type: t4, name: name2 };
   });
 }
 Dispatch.prototype = dispatch.prototype = {
   constructor: Dispatch,
   on: function(typename, callback) {
-    var _ = this._, T = parseTypenames(typename + "", _), t, i = -1, n = T.length;
+    var _ = this._, T = parseTypenames(typename + "", _), t4, i = -1, n = T.length;
     if (arguments.length < 2) {
-      while (++i < n) if ((t = (typename = T[i]).type) && (t = get(_[t], typename.name))) return t;
+      while (++i < n) if ((t4 = (typename = T[i]).type) && (t4 = get(_[t4], typename.name))) return t4;
       return;
     }
     if (callback != null && typeof callback !== "function") throw new Error("invalid callback: " + callback);
     while (++i < n) {
-      if (t = (typename = T[i]).type) _[t] = set(_[t], typename.name, callback);
-      else if (callback == null) for (t in _) _[t] = set(_[t], typename.name, null);
+      if (t4 = (typename = T[i]).type) _[t4] = set(_[t4], typename.name, callback);
+      else if (callback == null) for (t4 in _) _[t4] = set(_[t4], typename.name, null);
     }
     return this;
   },
   copy: function() {
     var copy = {}, _ = this._;
-    for (var t in _) copy[t] = _[t].slice();
+    for (var t4 in _) copy[t4] = _[t4].slice();
     return new Dispatch(copy);
   },
   call: function(type, that) {
-    if ((n = arguments.length - 2) > 0) for (var args = new Array(n), i = 0, n, t; i < n; ++i) args[i] = arguments[i + 2];
+    if ((n = arguments.length - 2) > 0) for (var args = new Array(n), i = 0, n, t4; i < n; ++i) args[i] = arguments[i + 2];
     if (!this._.hasOwnProperty(type)) throw new Error("unknown type: " + type);
-    for (t = this._[type], i = 0, n = t.length; i < n; ++i) t[i].value.apply(that, args);
+    for (t4 = this._[type], i = 0, n = t4.length; i < n; ++i) t4[i].value.apply(that, args);
   },
   apply: function(type, that, args) {
     if (!this._.hasOwnProperty(type)) throw new Error("unknown type: " + type);
-    for (var t = this._[type], i = 0, n = t.length; i < n; ++i) t[i].value.apply(that, args);
+    for (var t4 = this._[type], i = 0, n = t4.length; i < n; ++i) t4[i].value.apply(that, args);
   }
 };
 function get(type, name2) {
@@ -93092,10 +93092,10 @@ function contextListener(listener) {
   };
 }
 function parseTypenames2(typenames) {
-  return typenames.trim().split(/^|\s+/).map(function(t) {
-    var name2 = "", i = t.indexOf(".");
-    if (i >= 0) name2 = t.slice(i + 1), t = t.slice(0, i);
-    return { type: t, name: name2 };
+  return typenames.trim().split(/^|\s+/).map(function(t4) {
+    var name2 = "", i = t4.indexOf(".");
+    if (i >= 0) name2 = t4.slice(i + 1), t4 = t4.slice(0, i);
+    return { type: t4, name: name2 };
   });
 }
 function onRemove(typename) {
@@ -93131,12 +93131,12 @@ function onAdd(typename, value2, options) {
   };
 }
 function selection_on(typename, value2, options) {
-  var typenames = parseTypenames2(typename + ""), i, n = typenames.length, t;
+  var typenames = parseTypenames2(typename + ""), i, n = typenames.length, t4;
   if (arguments.length < 2) {
     var on = this.node().__on;
     if (on) for (var j = 0, m = on.length, o; j < m; ++j) {
       for (i = 0, o = on[j]; i < n; ++i) {
-        if ((t = typenames[i]).type === o.type && t.name === o.name) {
+        if ((t4 = typenames[i]).type === o.type && t4.name === o.name) {
           return o.value;
         }
       }
@@ -93883,11 +93883,11 @@ define2(Lab, lab, extend(Color, {
     );
   }
 }));
-function xyz2lab(t) {
-  return t > t3 ? Math.pow(t, 1 / 3) : t / t2 + t0;
+function xyz2lab(t4) {
+  return t4 > t3 ? Math.pow(t4, 1 / 3) : t4 / t2 + t0;
 }
-function lab2xyz(t) {
-  return t > t1 ? t * t * t : t2 * (t - t0);
+function lab2xyz(t4) {
+  return t4 > t1 ? t4 * t4 * t4 : t2 * (t4 - t0);
 }
 function lrgb2rgb(x) {
   return 255 * (x <= 31308e-7 ? 12.92 * x : 1.055 * Math.pow(x, 1 / 2.4) - 0.055);
@@ -93977,27 +93977,27 @@ function basis(t12, v0, v1, v2, v3) {
 }
 function basis$1(values) {
   var n = values.length - 1;
-  return function(t) {
-    var i = t <= 0 ? t = 0 : t >= 1 ? (t = 1, n - 1) : Math.floor(t * n), v1 = values[i], v2 = values[i + 1], v0 = i > 0 ? values[i - 1] : 2 * v1 - v2, v3 = i < n - 1 ? values[i + 2] : 2 * v2 - v1;
-    return basis((t - i / n) * n, v0, v1, v2, v3);
+  return function(t4) {
+    var i = t4 <= 0 ? t4 = 0 : t4 >= 1 ? (t4 = 1, n - 1) : Math.floor(t4 * n), v1 = values[i], v2 = values[i + 1], v0 = i > 0 ? values[i - 1] : 2 * v1 - v2, v3 = i < n - 1 ? values[i + 2] : 2 * v2 - v1;
+    return basis((t4 - i / n) * n, v0, v1, v2, v3);
   };
 }
 function basisClosed(values) {
   var n = values.length;
-  return function(t) {
-    var i = Math.floor(((t %= 1) < 0 ? ++t : t) * n), v0 = values[(i + n - 1) % n], v1 = values[i % n], v2 = values[(i + 1) % n], v3 = values[(i + 2) % n];
-    return basis((t - i / n) * n, v0, v1, v2, v3);
+  return function(t4) {
+    var i = Math.floor(((t4 %= 1) < 0 ? ++t4 : t4) * n), v0 = values[(i + n - 1) % n], v1 = values[i % n], v2 = values[(i + 1) % n], v3 = values[(i + 2) % n];
+    return basis((t4 - i / n) * n, v0, v1, v2, v3);
   };
 }
 var constant3 = (x) => () => x;
 function linear(a, d) {
-  return function(t) {
-    return a + t * d;
+  return function(t4) {
+    return a + t4 * d;
   };
 }
 function exponential(a, b, y) {
-  return a = Math.pow(a, y), b = Math.pow(b, y) - a, y = 1 / y, function(t) {
-    return Math.pow(a + t * b, y);
+  return a = Math.pow(a, y), b = Math.pow(b, y) - a, y = 1 / y, function(t4) {
+    return Math.pow(a + t4 * b, y);
   };
 }
 function hue$1(a, b) {
@@ -94017,11 +94017,11 @@ var rgb2 = (function rgbGamma(y) {
   var color2 = gamma(y);
   function rgb3(start2, end) {
     var r = color2((start2 = rgb(start2)).r, (end = rgb(end)).r), g = color2(start2.g, end.g), b = color2(start2.b, end.b), opacity = nogamma(start2.opacity, end.opacity);
-    return function(t) {
-      start2.r = r(t);
-      start2.g = g(t);
-      start2.b = b(t);
-      start2.opacity = opacity(t);
+    return function(t4) {
+      start2.r = r(t4);
+      start2.g = g(t4);
+      start2.b = b(t4);
+      start2.opacity = opacity(t4);
       return start2 + "";
     };
   }
@@ -94041,10 +94041,10 @@ function rgbSpline(spline) {
     g = spline(g);
     b = spline(b);
     color2.opacity = 1;
-    return function(t) {
-      color2.r = r(t);
-      color2.g = g(t);
-      color2.b = b(t);
+    return function(t4) {
+      color2.r = r(t4);
+      color2.g = g(t4);
+      color2.b = b(t4);
       return color2 + "";
     };
   };
@@ -94054,8 +94054,8 @@ var rgbBasisClosed = rgbSpline(basisClosed);
 function numberArray(a, b) {
   if (!b) b = [];
   var n = a ? Math.min(b.length, a.length) : 0, c = b.slice(), i;
-  return function(t) {
-    for (i = 0; i < n; ++i) c[i] = a[i] * (1 - t) + b[i] * t;
+  return function(t4) {
+    for (i = 0; i < n; ++i) c[i] = a[i] * (1 - t4) + b[i] * t4;
     return c;
   };
 }
@@ -94066,20 +94066,20 @@ function genericArray(a, b) {
   var nb = b ? b.length : 0, na = a ? Math.min(nb, a.length) : 0, x = new Array(na), c = new Array(nb), i;
   for (i = 0; i < na; ++i) x[i] = value(a[i], b[i]);
   for (; i < nb; ++i) c[i] = b[i];
-  return function(t) {
-    for (i = 0; i < na; ++i) c[i] = x[i](t);
+  return function(t4) {
+    for (i = 0; i < na; ++i) c[i] = x[i](t4);
     return c;
   };
 }
 function date(a, b) {
   var d = /* @__PURE__ */ new Date();
-  return a = +a, b = +b, function(t) {
-    return d.setTime(a * (1 - t) + b * t), d;
+  return a = +a, b = +b, function(t4) {
+    return d.setTime(a * (1 - t4) + b * t4), d;
   };
 }
 function number(a, b) {
-  return a = +a, b = +b, function(t) {
-    return a * (1 - t) + b * t;
+  return a = +a, b = +b, function(t4) {
+    return a * (1 - t4) + b * t4;
   };
 }
 function object(a, b) {
@@ -94093,8 +94093,8 @@ function object(a, b) {
       c[k] = b[k];
     }
   }
-  return function(t) {
-    for (k in i) c[k] = i[k](t);
+  return function(t4) {
+    for (k in i) c[k] = i[k](t4);
     return c;
   };
 }
@@ -94106,8 +94106,8 @@ function zero(b) {
   };
 }
 function one(b) {
-  return function(t) {
-    return b(t) + "";
+  return function(t4) {
+    return b(t4) + "";
   };
 }
 function string(a, b) {
@@ -94133,14 +94133,14 @@ function string(a, b) {
     if (s[i]) s[i] += bs;
     else s[++i] = bs;
   }
-  return s.length < 2 ? q[0] ? one(q[0].x) : zero(b) : (b = q.length, function(t) {
-    for (var i2 = 0, o; i2 < b; ++i2) s[(o = q[i2]).i] = o.x(t);
+  return s.length < 2 ? q[0] ? one(q[0].x) : zero(b) : (b = q.length, function(t4) {
+    for (var i2 = 0, o; i2 < b; ++i2) s[(o = q[i2]).i] = o.x(t4);
     return s.join("");
   });
 }
 function value(a, b) {
-  var t = typeof b, c;
-  return b == null || t === "boolean" ? constant3(b) : (t === "number" ? number : t === "string" ? (c = color(b)) ? (b = c, rgb2) : string : b instanceof color ? rgb2 : b instanceof Date ? date : isNumberArray(b) ? numberArray : Array.isArray(b) ? genericArray : typeof b.valueOf !== "function" && typeof b.toString !== "function" || isNaN(b) ? object : number)(a, b);
+  var t4 = typeof b, c;
+  return b == null || t4 === "boolean" ? constant3(b) : (t4 === "number" ? number : t4 === "string" ? (c = color(b)) ? (b = c, rgb2) : string : b instanceof color ? rgb2 : b instanceof Date ? date : isNumberArray(b) ? numberArray : Array.isArray(b) ? genericArray : typeof b.valueOf !== "function" && typeof b.toString !== "function" || isNaN(b) ? object : number)(a, b);
 }
 var degrees2 = 180 / Math.PI;
 var identity = {
@@ -94223,9 +94223,9 @@ function interpolateTransform(parse, pxComma, pxParen, degParen) {
     skewX(a.skewX, b.skewX, s, q);
     scale(a.scaleX, a.scaleY, b.scaleX, b.scaleY, s, q);
     a = b = null;
-    return function(t) {
+    return function(t4) {
       var i = -1, n = q.length, o;
-      while (++i < n) s[(o = q[i]).i] = o.x(t);
+      while (++i < n) s[(o = q[i]).i] = o.x(t4);
       return s.join("");
     };
   };
@@ -94247,18 +94247,18 @@ var zoom = (function zoomRho(rho, rho2, rho4) {
     var ux0 = p0[0], uy0 = p0[1], w0 = p0[2], ux1 = p1[0], uy1 = p1[1], w1 = p1[2], dx = ux1 - ux0, dy = uy1 - uy0, d2 = dx * dx + dy * dy, i, S;
     if (d2 < epsilon2) {
       S = Math.log(w1 / w0) / rho;
-      i = function(t) {
+      i = function(t4) {
         return [
-          ux0 + t * dx,
-          uy0 + t * dy,
-          w0 * Math.exp(rho * t * S)
+          ux0 + t4 * dx,
+          uy0 + t4 * dy,
+          w0 * Math.exp(rho * t4 * S)
         ];
       };
     } else {
       var d1 = Math.sqrt(d2), b02 = (w1 * w1 - w0 * w0 + rho4 * d2) / (2 * w0 * rho2 * d1), b12 = (w1 * w1 - w0 * w0 - rho4 * d2) / (2 * w1 * rho2 * d1), r0 = Math.log(Math.sqrt(b02 * b02 + 1) - b02), r1 = Math.log(Math.sqrt(b12 * b12 + 1) - b12);
       S = (r1 - r0) / rho;
-      i = function(t) {
-        var s = t * S, coshr0 = cosh(r0), u = w0 / (rho2 * d1) * (coshr0 * tanh(rho * s + r0) - sinh(r0));
+      i = function(t4) {
+        var s = t4 * S, coshr0 = cosh(r0), u = w0 / (rho2 * d1) * (coshr0 * tanh(rho * s + r0) - sinh(r0));
         return [
           ux0 + u * dx,
           uy0 + u * dy,
@@ -94278,11 +94278,11 @@ var zoom = (function zoomRho(rho, rho2, rho4) {
 function hsl2(hue) {
   return function(start2, end) {
     var h3 = hue((start2 = hsl(start2)).h, (end = hsl(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
-    return function(t) {
-      start2.h = h3(t);
-      start2.s = s(t);
-      start2.l = l(t);
-      start2.opacity = opacity(t);
+    return function(t4) {
+      start2.h = h3(t4);
+      start2.s = s(t4);
+      start2.l = l(t4);
+      start2.opacity = opacity(t4);
       return start2 + "";
     };
   };
@@ -94292,11 +94292,11 @@ var hslLong = hsl2(nogamma);
 function hcl2(hue) {
   return function(start2, end) {
     var h3 = hue((start2 = hcl(start2)).h, (end = hcl(end)).h), c = nogamma(start2.c, end.c), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
-    return function(t) {
-      start2.h = h3(t);
-      start2.c = c(t);
-      start2.l = l(t);
-      start2.opacity = opacity(t);
+    return function(t4) {
+      start2.h = h3(t4);
+      start2.c = c(t4);
+      start2.l = l(t4);
+      start2.opacity = opacity(t4);
       return start2 + "";
     };
   };
@@ -94308,11 +94308,11 @@ function cubehelix2(hue) {
     y = +y;
     function cubehelix3(start2, end) {
       var h3 = hue((start2 = cubehelix(start2)).h, (end = cubehelix(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
-      return function(t) {
-        start2.h = h3(t);
-        start2.s = s(t);
-        start2.l = l(Math.pow(t, y));
-        start2.opacity = opacity(t);
+      return function(t4) {
+        start2.h = h3(t4);
+        start2.s = s(t4);
+        start2.l = l(Math.pow(t4, y));
+        start2.opacity = opacity(t4);
         return start2 + "";
       };
     }
@@ -94369,17 +94369,17 @@ Timer.prototype = timer.prototype = {
   }
 };
 function timer(callback, delay, time) {
-  var t = new Timer();
-  t.restart(callback, delay, time);
-  return t;
+  var t4 = new Timer();
+  t4.restart(callback, delay, time);
+  return t4;
 }
 function timerFlush() {
   now();
   ++frame;
-  var t = taskHead, e;
-  while (t) {
-    if ((e = clockNow - t._time) >= 0) t._call.call(void 0, e);
-    t = t._next;
+  var t4 = taskHead, e;
+  while (t4) {
+    if ((e = clockNow - t4._time) >= 0) t4._call.call(void 0, e);
+    t4 = t4._next;
   }
   --frame;
 }
@@ -94425,40 +94425,40 @@ function sleep(time) {
   }
 }
 function timeout(callback, delay, time) {
-  var t = new Timer();
+  var t4 = new Timer();
   delay = delay == null ? 0 : +delay;
-  t.restart((elapsed) => {
-    t.stop();
+  t4.restart((elapsed) => {
+    t4.stop();
     callback(elapsed + delay);
   }, delay, time);
-  return t;
+  return t4;
 }
 
 // node_modules/.pnpm/d3-ease@3.0.2/node_modules/d3-ease/dist/d3-ease.mjs
-function cubicInOut(t) {
-  return ((t *= 2) <= 1 ? t * t * t : (t -= 2) * t * t + 2) / 2;
+function cubicInOut(t4) {
+  return ((t4 *= 2) <= 1 ? t4 * t4 * t4 : (t4 -= 2) * t4 * t4 + 2) / 2;
 }
 var exponent = 3;
 var polyIn = (function custom(e) {
   e = +e;
-  function polyIn2(t) {
-    return Math.pow(t, e);
+  function polyIn2(t4) {
+    return Math.pow(t4, e);
   }
   polyIn2.exponent = custom;
   return polyIn2;
 })(exponent);
 var polyOut = (function custom2(e) {
   e = +e;
-  function polyOut2(t) {
-    return 1 - Math.pow(1 - t, e);
+  function polyOut2(t4) {
+    return 1 - Math.pow(1 - t4, e);
   }
   polyOut2.exponent = custom2;
   return polyOut2;
 })(exponent);
 var polyInOut = (function custom3(e) {
   e = +e;
-  function polyInOut2(t) {
-    return ((t *= 2) <= 1 ? Math.pow(t, e) : 2 - Math.pow(2 - t, e)) / 2;
+  function polyInOut2(t4) {
+    return ((t4 *= 2) <= 1 ? Math.pow(t4, e) : 2 - Math.pow(2 - t4, e)) / 2;
   }
   polyInOut2.exponent = custom3;
   return polyInOut2;
@@ -94481,24 +94481,24 @@ var b0 = 1 / b1 / b1;
 var overshoot = 1.70158;
 var backIn = (function custom4(s) {
   s = +s;
-  function backIn2(t) {
-    return (t = +t) * t * (s * (t - 1) + t);
+  function backIn2(t4) {
+    return (t4 = +t4) * t4 * (s * (t4 - 1) + t4);
   }
   backIn2.overshoot = custom4;
   return backIn2;
 })(overshoot);
 var backOut = (function custom5(s) {
   s = +s;
-  function backOut2(t) {
-    return --t * t * ((t + 1) * s + t) + 1;
+  function backOut2(t4) {
+    return --t4 * t4 * ((t4 + 1) * s + t4) + 1;
   }
   backOut2.overshoot = custom5;
   return backOut2;
 })(overshoot);
 var backInOut = (function custom6(s) {
   s = +s;
-  function backInOut2(t) {
-    return ((t *= 2) < 1 ? t * t * ((s + 1) * t - s) : (t -= 2) * t * ((s + 1) * t + s) + 2) / 2;
+  function backInOut2(t4) {
+    return ((t4 *= 2) < 1 ? t4 * t4 * ((s + 1) * t4 - s) : (t4 -= 2) * t4 * ((s + 1) * t4 + s) + 2) / 2;
   }
   backInOut2.overshoot = custom6;
   return backInOut2;
@@ -94508,8 +94508,8 @@ var amplitude = 1;
 var period = 0.3;
 var elasticIn = (function custom7(a, p) {
   var s = Math.asin(1 / (a = Math.max(1, a))) * (p /= tau);
-  function elasticIn2(t) {
-    return a * tpmt(- --t) * Math.sin((s - t) / p);
+  function elasticIn2(t4) {
+    return a * tpmt(- --t4) * Math.sin((s - t4) / p);
   }
   elasticIn2.amplitude = function(a2) {
     return custom7(a2, p * tau);
@@ -94521,8 +94521,8 @@ var elasticIn = (function custom7(a, p) {
 })(amplitude, period);
 var elasticOut = (function custom8(a, p) {
   var s = Math.asin(1 / (a = Math.max(1, a))) * (p /= tau);
-  function elasticOut2(t) {
-    return 1 - a * tpmt(t = +t) * Math.sin((t + s) / p);
+  function elasticOut2(t4) {
+    return 1 - a * tpmt(t4 = +t4) * Math.sin((t4 + s) / p);
   }
   elasticOut2.amplitude = function(a2) {
     return custom8(a2, p * tau);
@@ -94534,8 +94534,8 @@ var elasticOut = (function custom8(a, p) {
 })(amplitude, period);
 var elasticInOut = (function custom9(a, p) {
   var s = Math.asin(1 / (a = Math.max(1, a))) * (p /= tau);
-  function elasticInOut2(t) {
-    return ((t = t * 2 - 1) < 0 ? a * tpmt(-t) * Math.sin((s - t) / p) : 2 - a * tpmt(t) * Math.sin((s + t) / p)) / 2;
+  function elasticInOut2(t4) {
+    return ((t4 = t4 * 2 - 1) < 0 ? a * tpmt(-t4) * Math.sin((s - t4) / p) : 2 - a * tpmt(t4) * Math.sin((s + t4) / p)) / 2;
   }
   elasticInOut2.amplitude = function(a2) {
     return custom9(a2, p * tau);
@@ -94639,9 +94639,9 @@ function create(node, id2, self2) {
     tween.length = j + 1;
   }
   function tick(elapsed) {
-    var t = elapsed < self2.duration ? self2.ease.call(null, elapsed / self2.duration) : (self2.timer.restart(stop), self2.state = ENDING, 1), i = -1, n = tween.length;
+    var t4 = elapsed < self2.duration ? self2.ease.call(null, elapsed / self2.duration) : (self2.timer.restart(stop), self2.state = ENDING, 1), i = -1, n = tween.length;
     while (++i < n) {
-      tween[i].call(node, t);
+      tween[i].call(node, t4);
     }
     if (self2.state === ENDING) {
       self2.on.call("end", node, node.__data__, self2.index, self2.group);
@@ -94702,13 +94702,13 @@ function tweenFunction(id2, name2, value2) {
     var schedule2 = set2(this, id2), tween = schedule2.tween;
     if (tween !== tween0) {
       tween1 = (tween0 = tween).slice();
-      for (var t = { name: name2, value: value2 }, i = 0, n = tween1.length; i < n; ++i) {
+      for (var t4 = { name: name2, value: value2 }, i = 0, n = tween1.length; i < n; ++i) {
         if (tween1[i].name === name2) {
-          tween1[i] = t;
+          tween1[i] = t4;
           break;
         }
       }
-      if (i === n) tween1.push(t);
+      if (i === n) tween1.push(t4);
     }
     schedule2.tween = tween1;
   };
@@ -94718,9 +94718,9 @@ function transition_tween(name2, value2) {
   name2 += "";
   if (arguments.length < 2) {
     var tween = get2(this.node(), id2).tween;
-    for (var i = 0, n = tween.length, t; i < n; ++i) {
-      if ((t = tween[i]).name === name2) {
-        return t.value;
+    for (var i = 0, n = tween.length, t4; i < n; ++i) {
+      if ((t4 = tween[i]).name === name2) {
+        return t4.value;
       }
     }
     return null;
@@ -94790,13 +94790,13 @@ function transition_attr(name2, value2) {
   return this.attrTween(name2, typeof value2 === "function" ? (fullname.local ? attrFunctionNS2 : attrFunction2)(fullname, i, tweenValue(this, "attr." + name2, value2)) : value2 == null ? (fullname.local ? attrRemoveNS2 : attrRemove2)(fullname) : (fullname.local ? attrConstantNS2 : attrConstant2)(fullname, i, value2));
 }
 function attrInterpolate(name2, i) {
-  return function(t) {
-    this.setAttribute(name2, i.call(this, t));
+  return function(t4) {
+    this.setAttribute(name2, i.call(this, t4));
   };
 }
 function attrInterpolateNS(fullname, i) {
-  return function(t) {
-    this.setAttributeNS(fullname.space, fullname.local, i.call(this, t));
+  return function(t4) {
+    this.setAttributeNS(fullname.space, fullname.local, i.call(this, t4));
   };
 }
 function attrTweenNS(fullname, value2) {
@@ -94902,10 +94902,10 @@ function transition_merge(transition2) {
   return new Transition(merges, this._parents, this._name, this._id);
 }
 function start(name2) {
-  return (name2 + "").trim().split(/^|\s+/).every(function(t) {
-    var i = t.indexOf(".");
-    if (i >= 0) t = t.slice(0, i);
-    return !t || t === "start";
+  return (name2 + "").trim().split(/^|\s+/).every(function(t4) {
+    var i = t4.indexOf(".");
+    if (i >= 0) t4 = t4.slice(0, i);
+    return !t4 || t4 === "start";
   });
 }
 function onFunction(id2, name2, listener) {
@@ -95006,16 +95006,16 @@ function transition_style(name2, value2, priority) {
   return value2 == null ? this.styleTween(name2, styleNull(name2, i)).on("end.style." + name2, styleRemove2(name2)) : typeof value2 === "function" ? this.styleTween(name2, styleFunction2(name2, i, tweenValue(this, "style." + name2, value2))).each(styleMaybeRemove(this._id, name2)) : this.styleTween(name2, styleConstant2(name2, i, value2), priority).on("end.style." + name2, null);
 }
 function styleInterpolate(name2, i, priority) {
-  return function(t) {
-    this.style.setProperty(name2, i.call(this, t), priority);
+  return function(t4) {
+    this.style.setProperty(name2, i.call(this, t4), priority);
   };
 }
 function styleTween(name2, value2, priority) {
-  var t, i0;
+  var t4, i0;
   function tween() {
     var i = value2.apply(this, arguments);
-    if (i !== i0) t = (i0 = i) && styleInterpolate(name2, i, priority);
-    return t;
+    if (i !== i0) t4 = (i0 = i) && styleInterpolate(name2, i, priority);
+    return t4;
   }
   tween._value = value2;
   return tween;
@@ -95042,8 +95042,8 @@ function transition_text(value2) {
   return this.tween("text", typeof value2 === "function" ? textFunction2(tweenValue(this, "text", value2)) : textConstant2(value2 == null ? "" : value2 + ""));
 }
 function textInterpolate(i) {
-  return function(t) {
-    this.textContent = i.call(this, t);
+  return function(t4) {
+    this.textContent = i.call(this, t4);
   };
 }
 function textTween(value2) {
@@ -95319,8 +95319,8 @@ function zoom2() {
   };
   zoom3.translateTo = function(selection2, x, y, p, event) {
     zoom3.transform(selection2, function() {
-      var e = extent.apply(this, arguments), t = this.__zoom, p0 = p == null ? centroid(e) : typeof p === "function" ? p.apply(this, arguments) : p;
-      return constrain(identity2.translate(p0[0], p0[1]).scale(t.k).translate(
+      var e = extent.apply(this, arguments), t4 = this.__zoom, p0 = p == null ? centroid(e) : typeof p === "function" ? p.apply(this, arguments) : p;
+      return constrain(identity2.translate(p0[0], p0[1]).scale(t4.k).translate(
         typeof x === "function" ? -x.apply(this, arguments) : -x,
         typeof y === "function" ? -y.apply(this, arguments) : -y
       ), e, translateExtent);
@@ -95344,13 +95344,13 @@ function zoom2() {
       gesture(this, arguments).event(event).end();
     }).tween("zoom", function() {
       var that = this, args = arguments, g = gesture(that, args).event(event), e = extent.apply(that, args), p = point == null ? centroid(e) : typeof point === "function" ? point.apply(that, args) : point, w = Math.max(e[1][0] - e[0][0], e[1][1] - e[0][1]), a = that.__zoom, b = typeof transform2 === "function" ? transform2.apply(that, args) : transform2, i = interpolate2(a.invert(p).concat(w / a.k), b.invert(p).concat(w / b.k));
-      return function(t) {
-        if (t === 1) t = b;
+      return function(t4) {
+        if (t4 === 1) t4 = b;
         else {
-          var l = i(t), k = w / l[2];
-          t = new Transform(k, p[0] - l[0] * k, p[1] - l[1] * k);
+          var l = i(t4), k = w / l[2];
+          t4 = new Transform(k, p[0] - l[0] * k, p[1] - l[1] * k);
         }
-        g.zoom(null, t);
+        g.zoom(null, t4);
       };
     });
   }
@@ -95409,21 +95409,21 @@ function zoom2() {
   };
   function wheeled(event, ...args) {
     if (!filter2.apply(this, arguments)) return;
-    var g = gesture(this, args).event(event), t = this.__zoom, k = Math.max(scaleExtent[0], Math.min(scaleExtent[1], t.k * Math.pow(2, wheelDelta2.apply(this, arguments)))), p = pointer(event);
+    var g = gesture(this, args).event(event), t4 = this.__zoom, k = Math.max(scaleExtent[0], Math.min(scaleExtent[1], t4.k * Math.pow(2, wheelDelta2.apply(this, arguments)))), p = pointer(event);
     if (g.wheel) {
       if (g.mouse[0][0] !== p[0] || g.mouse[0][1] !== p[1]) {
-        g.mouse[1] = t.invert(g.mouse[0] = p);
+        g.mouse[1] = t4.invert(g.mouse[0] = p);
       }
       clearTimeout(g.wheel);
-    } else if (t.k === k) return;
+    } else if (t4.k === k) return;
     else {
-      g.mouse = [p, t.invert(p)];
+      g.mouse = [p, t4.invert(p)];
       interrupt(this);
       g.start();
     }
     noevent2(event);
     g.wheel = setTimeout(wheelidled, wheelDelay);
-    g.zoom("mouse", constrain(translate(scale(t, k), g.mouse[0], g.mouse[1]), g.extent, translateExtent));
+    g.zoom("mouse", constrain(translate(scale(t4, k), g.mouse[0], g.mouse[1]), g.extent, translateExtent));
     function wheelidled() {
       g.wheel = null;
       g.end();
@@ -95461,11 +95461,11 @@ function zoom2() {
   }
   function touchstarted(event, ...args) {
     if (!filter2.apply(this, arguments)) return;
-    var touches = event.touches, n = touches.length, g = gesture(this, args, event.changedTouches.length === n).event(event), started, i, t, p;
+    var touches = event.touches, n = touches.length, g = gesture(this, args, event.changedTouches.length === n).event(event), started, i, t4, p;
     nopropagation2(event);
     for (i = 0; i < n; ++i) {
-      t = touches[i], p = pointer(t, this);
-      p = [p, this.__zoom.invert(p), t.identifier];
+      t4 = touches[i], p = pointer(t4, this);
+      p = [p, this.__zoom.invert(p), t4.identifier];
       if (!g.touch0) g.touch0 = p, started = true, g.taps = 1 + !!touchstarting;
       else if (!g.touch1 && g.touch0[2] !== p[2]) g.touch1 = p, g.taps = 0;
     }
@@ -95480,43 +95480,43 @@ function zoom2() {
   }
   function touchmoved(event, ...args) {
     if (!this.__zooming) return;
-    var g = gesture(this, args).event(event), touches = event.changedTouches, n = touches.length, i, t, p, l;
+    var g = gesture(this, args).event(event), touches = event.changedTouches, n = touches.length, i, t4, p, l;
     noevent2(event);
     for (i = 0; i < n; ++i) {
-      t = touches[i], p = pointer(t, this);
-      if (g.touch0 && g.touch0[2] === t.identifier) g.touch0[0] = p;
-      else if (g.touch1 && g.touch1[2] === t.identifier) g.touch1[0] = p;
+      t4 = touches[i], p = pointer(t4, this);
+      if (g.touch0 && g.touch0[2] === t4.identifier) g.touch0[0] = p;
+      else if (g.touch1 && g.touch1[2] === t4.identifier) g.touch1[0] = p;
     }
-    t = g.that.__zoom;
+    t4 = g.that.__zoom;
     if (g.touch1) {
       var p0 = g.touch0[0], l0 = g.touch0[1], p1 = g.touch1[0], l1 = g.touch1[1], dp = (dp = p1[0] - p0[0]) * dp + (dp = p1[1] - p0[1]) * dp, dl = (dl = l1[0] - l0[0]) * dl + (dl = l1[1] - l0[1]) * dl;
-      t = scale(t, Math.sqrt(dp / dl));
+      t4 = scale(t4, Math.sqrt(dp / dl));
       p = [(p0[0] + p1[0]) / 2, (p0[1] + p1[1]) / 2];
       l = [(l0[0] + l1[0]) / 2, (l0[1] + l1[1]) / 2];
     } else if (g.touch0) p = g.touch0[0], l = g.touch0[1];
     else return;
-    g.zoom("touch", constrain(translate(t, p, l), g.extent, translateExtent));
+    g.zoom("touch", constrain(translate(t4, p, l), g.extent, translateExtent));
   }
   function touchended(event, ...args) {
     if (!this.__zooming) return;
-    var g = gesture(this, args).event(event), touches = event.changedTouches, n = touches.length, i, t;
+    var g = gesture(this, args).event(event), touches = event.changedTouches, n = touches.length, i, t4;
     nopropagation2(event);
     if (touchending) clearTimeout(touchending);
     touchending = setTimeout(function() {
       touchending = null;
     }, touchDelay);
     for (i = 0; i < n; ++i) {
-      t = touches[i];
-      if (g.touch0 && g.touch0[2] === t.identifier) delete g.touch0;
-      else if (g.touch1 && g.touch1[2] === t.identifier) delete g.touch1;
+      t4 = touches[i];
+      if (g.touch0 && g.touch0[2] === t4.identifier) delete g.touch0;
+      else if (g.touch1 && g.touch1[2] === t4.identifier) delete g.touch1;
     }
     if (g.touch1 && !g.touch0) g.touch0 = g.touch1, delete g.touch1;
     if (g.touch0) g.touch0[1] = this.__zoom.invert(g.touch0[0]);
     else {
       g.end();
       if (g.taps === 2) {
-        t = pointer(t, this);
-        if (Math.hypot(touchfirst[0] - t[0], touchfirst[1] - t[1]) < tapDistance) {
+        t4 = pointer(t4, this);
+        if (Math.hypot(touchfirst[0] - t4[0], touchfirst[1] - t4[1]) < tapDistance) {
           var p = select(this).on("dblclick.zoom");
           if (p) p.apply(this, arguments);
         }
@@ -97529,7 +97529,7 @@ var transformToViewport = (transform2) => ({
 var viewportToTransform = ({ x, y, zoom: zoom3 }) => identity2.translate(x, y).scale(zoom3);
 var isWrappedWithClass = (event, className) => event.target.closest(`.${className}`);
 var isRightClickPan = (panOnDrag, usedButton) => usedButton === 2 && Array.isArray(panOnDrag) && panOnDrag.includes(2);
-var defaultEase = (t) => ((t *= 2) <= 1 ? t * t * t : (t -= 2) * t * t + 2) / 2;
+var defaultEase = (t4) => ((t4 *= 2) <= 1 ? t4 * t4 * t4 : (t4 -= 2) * t4 * t4 + 2) / 2;
 var getD3Transition = (selection2, duration = 0, ease = defaultEase, onEnd = () => {
 }) => {
   const hasDuration = typeof duration === "number" && duration > 0;
@@ -101877,6 +101877,248 @@ var CronNode = (0, import_react4.memo)(function CronNode2({ data, selected: sele
 
 // client/editor/edges.jsx
 var import_react6 = require("react");
+
+// client/editor/ui.js
+function read(key, fallback) {
+  try {
+    return localStorage.getItem(key) ?? fallback;
+  } catch {
+    return fallback;
+  }
+}
+function write(key, val) {
+  try {
+    localStorage.setItem(key, val);
+  } catch {
+  }
+}
+var useUi = create2((set3) => ({
+  lang: read("dg-lang", "zh"),
+  theme: read("dg-theme", "light"),
+  setLang: (lang) => {
+    write("dg-lang", lang);
+    set3({ lang });
+  },
+  setTheme: (theme) => {
+    write("dg-theme", theme);
+    set3({ theme });
+  },
+  toggleLang: () => set3((s) => {
+    const lang = s.lang === "zh" ? "en" : "zh";
+    write("dg-lang", lang);
+    return { lang };
+  }),
+  toggleTheme: () => set3((s) => {
+    const theme = s.theme === "light" ? "dark" : "light";
+    write("dg-theme", theme);
+    return { theme };
+  })
+}));
+
+// client/editor/i18n.js
+var dict = {
+  zh: {
+    // 编辑器壳
+    "editor.title": "\u7EC4\u7EC7\u7F16\u8F91\u5668",
+    "editor.close": "\u5173\u95ED",
+    "editor.addNode": "\u6DFB\u52A0\u8282\u70B9",
+    "editor.layers": "\u56FE\u5C42",
+    "editor.agentAlways": "agent \u6052\u663E",
+    "editor.loading": "\u52A0\u8F7D\u4E2D\u2026",
+    "editor.undo": "\u64A4\u9500",
+    "editor.redo": "\u91CD\u505A",
+    "editor.autoLayout": "\u81EA\u52A8\u5E03\u5C40",
+    "editor.layoutH": "\u6A2A\u5411\u5C42\u6B21",
+    "editor.layoutV": "\u7EB5\u5411\u5C42\u6B21",
+    "editor.layoutForce": "\u529B\u5BFC\u5411",
+    "editor.layoutRadial": "\u5F84\u5411",
+    "editor.commit": "\u63D0\u4EA4",
+    "editor.committing": "\u63D0\u4EA4\u4E2D\u2026",
+    "editor.committed": "\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D",
+    "editor.commitFailed": "\u63D0\u4EA4\u5931\u8D25\uFF1A{msg}",
+    "editor.assistant": "\u7EC4\u7EC7\u52A9\u624B",
+    "editor.collapseChat": "\u6536\u8D77\u804A\u5929",
+    "editor.expandChat": "\u5C55\u5F00\u804A\u5929",
+    "editor.loadingChat": "\u52A0\u8F7D\u804A\u5929\u2026",
+    "editor.delegation": "\u59D4\u6D3E",
+    // 属性框通用
+    "pd.name": "\u540D\u79F0",
+    "pd.model": "\u6A21\u578B",
+    "pd.personaFiles": "persona \u6587\u4EF6",
+    "pd.privateSkill": "\u79C1\u6709 Skill",
+    "pd.delete": "\u5220\u9664",
+    "pd.addSkill": "+ \u6DFB\u52A0 skill",
+    "pd.transport": "\u4F20\u8F93",
+    "pd.stdioLocal": "stdio\uFF08\u672C\u5730\uFF09",
+    "pd.httpRemote": "streamable-http\uFF08\u8FDC\u7A0B\uFF09",
+    "pd.sseRemote": "sse\uFF08\u8FDC\u7A0B\uFF09",
+    "pd.command": "\u547D\u4EE4",
+    "pd.args": "\u53C2\u6570",
+    "pd.argsPlaceholder": "\u9017\u53F7\u5206\u9694",
+    "pd.cwd": "\u5DE5\u4F5C\u76EE\u5F55",
+    "pd.id": "id",
+    "pd.description": "\u63CF\u8FF0",
+    "pd.skillMd": "SKILL.md",
+    "pd.agent": "\u6240\u5C5E agent",
+    "pd.unspecified": "\u672A\u6307\u5B9A",
+    "pd.schedule": "\u65F6\u95F4",
+    "pd.note": "\u5907\u6CE8",
+    "pd.enabled": "\u542F\u7528",
+    "pd.done": "\u5B8C\u6210",
+    "pd.skillName": "\u540D\u79F0",
+    "pd.editSkill": "\u5728\u753B\u5E03\u6216\u5C5E\u6027\u6846\u91CC\u7F16\u8F91 SKILL.md \u6B63\u6587",
+    "pd.cronExpr": "cron \u8868\u8FBE\u5F0F",
+    "panel.org": "\u7EC4\u7EC7",
+    "panel.selectToEdit": "\u9009\u4E2D\u8282\u70B9\u4EE5\u7F16\u8F91",
+    // 节点类型（技术术语，zh/en 都保留英文）
+    "node.agent": "Agent",
+    "node.capability": "Capability",
+    "node.skill": "Skill",
+    "node.cron": "Cron",
+    // cron 编辑器
+    "cron.frequency": "\u9891\u7387",
+    "cron.everyMinute": "\u6BCF\u5206\u949F",
+    "cron.everyHour": "\u6BCF\u5C0F\u65F6",
+    "cron.everyDay": "\u6BCF\u5929",
+    "cron.weekday": "\u5DE5\u4F5C\u65E5",
+    "cron.everyWeek": "\u6BCF\u5468",
+    "cron.everyMonth": "\u6BCF\u6708",
+    "cron.custom": "\u81EA\u5B9A\u4E49",
+    "cron.weekdayField": "\u661F\u671F",
+    "cron.dateField": "\u65E5\u671F",
+    "cron.timeField": "\u65F6\u95F4",
+    "cron.dayN": "{d} \u65E5",
+    "cron.min": "\u5206",
+    "cron.hour": "\u65F6",
+    "cron.day": "\u65E5",
+    "cron.month": "\u6708",
+    "cron.week": "\u5468",
+    // cron 自然语言描述
+    "cron.desc.everyMinute": "\u6BCF\u5206\u949F",
+    "cron.desc.everyHour": "\u6BCF\u5C0F\u65F6",
+    "cron.desc.everyDay": "\u6BCF\u5929 {t}",
+    "cron.desc.workdays": "\u5DE5\u4F5C\u65E5 {t}",
+    "cron.desc.everyWeek": "\u6BCF\u5468{w} {t}",
+    "cron.desc.everyMonth": "\u6BCF\u6708 {d} \u65E5 {t}",
+    "cron.desc.customPlan": "\u81EA\u5B9A\u4E49\u8BA1\u5212",
+    "cron.desc.everyNMinutes": "\u6BCF {n} \u5206\u949F",
+    "cron.desc.hourlyAt": "\u6BCF\u5C0F\u65F6\u7B2C {x} \u5206",
+    "cron.desc.hourlyRange": "\u6BCF\u5C0F\u65F6 {x} \u5206",
+    "cron.desc.everyN": "\u6BCF {n} {unit}",
+    "cron.desc.workday": "\u5DE5\u4F5C\u65E5",
+    "cron.desc.weekN": "\u5468 {x}",
+    "cron.units.min": "\u5206",
+    "cron.units.hour": "\u65F6",
+    "cron.units.day": "\u65E5",
+    "cron.units.month": "\u6708",
+    "cron.units.minute": "\u5206\u949F",
+    "cron.units.hourFull": "\u5C0F\u65F6"
+  },
+  en: {
+    "editor.title": "Organization Editor",
+    "editor.close": "Close",
+    "editor.addNode": "Add Node",
+    "editor.layers": "Layers",
+    "editor.agentAlways": "agent always visible",
+    "editor.loading": "Loading\u2026",
+    "editor.undo": "Undo",
+    "editor.redo": "Redo",
+    "editor.autoLayout": "Auto layout",
+    "editor.layoutH": "Horizontal",
+    "editor.layoutV": "Vertical",
+    "editor.layoutForce": "Force",
+    "editor.layoutRadial": "Radial",
+    "editor.commit": "Commit",
+    "editor.committing": "Committing\u2026",
+    "editor.committed": "Committed & restored",
+    "editor.commitFailed": "Commit failed: {msg}",
+    "editor.assistant": "Assistant",
+    "editor.collapseChat": "Collapse chat",
+    "editor.expandChat": "Expand chat",
+    "editor.loadingChat": "Loading chat\u2026",
+    "editor.delegation": "Delegation",
+    "pd.name": "Name",
+    "pd.model": "Model",
+    "pd.personaFiles": "Persona files",
+    "pd.privateSkill": "Private skills",
+    "pd.delete": "Delete",
+    "pd.addSkill": "+ Add skill",
+    "pd.transport": "Transport",
+    "pd.stdioLocal": "stdio (local)",
+    "pd.httpRemote": "streamable-http (remote)",
+    "pd.sseRemote": "sse (remote)",
+    "pd.command": "Command",
+    "pd.args": "Args",
+    "pd.argsPlaceholder": "comma-separated",
+    "pd.cwd": "Working directory",
+    "pd.id": "id",
+    "pd.description": "Description",
+    "pd.skillMd": "SKILL.md",
+    "pd.agent": "Agent",
+    "pd.unspecified": "Unspecified",
+    "pd.schedule": "Schedule",
+    "pd.note": "Note",
+    "pd.enabled": "Enabled",
+    "pd.done": "Done",
+    "pd.skillName": "Name",
+    "pd.editSkill": "Edit SKILL.md in the canvas or property dialog",
+    "pd.cronExpr": "Cron expression",
+    "panel.org": "Organization",
+    "panel.selectToEdit": "Select a node to edit",
+    "node.agent": "Agent",
+    "node.capability": "Capability",
+    "node.skill": "Skill",
+    "node.cron": "Cron",
+    "cron.frequency": "Frequency",
+    "cron.everyMinute": "Every minute",
+    "cron.everyHour": "Every hour",
+    "cron.everyDay": "Every day",
+    "cron.weekday": "Weekdays",
+    "cron.everyWeek": "Every week",
+    "cron.everyMonth": "Every month",
+    "cron.custom": "Custom",
+    "cron.weekdayField": "Weekday",
+    "cron.dateField": "Date",
+    "cron.timeField": "Time",
+    "cron.dayN": "Day {d}",
+    "cron.min": "Min",
+    "cron.hour": "Hour",
+    "cron.day": "Day",
+    "cron.month": "Month",
+    "cron.week": "Week",
+    "cron.desc.everyMinute": "every minute",
+    "cron.desc.everyHour": "every hour",
+    "cron.desc.everyDay": "every day at {t}",
+    "cron.desc.workdays": "weekdays at {t}",
+    "cron.desc.everyWeek": "every {w} at {t}",
+    "cron.desc.everyMonth": "monthly on day {d} at {t}",
+    "cron.desc.customPlan": "custom schedule",
+    "cron.desc.everyNMinutes": "every {n} minutes",
+    "cron.desc.hourlyAt": "at {x} past each hour",
+    "cron.desc.hourlyRange": "hourly at {x}",
+    "cron.desc.everyN": "every {n} {unit}",
+    "cron.desc.workday": "weekdays",
+    "cron.desc.weekN": "week {x}",
+    "cron.units.min": "min",
+    "cron.units.hour": "h",
+    "cron.units.day": "d",
+    "cron.units.month": "mo",
+    "cron.units.minute": "minutes",
+    "cron.units.hourFull": "hours"
+  }
+};
+function t(key, params) {
+  const lang = useUi.getState().lang;
+  const str = dict[lang]?.[key] ?? dict.zh[key] ?? key;
+  if (!params) return str;
+  return str.replace(/\{(\w+)\}/g, (_, name2) => name2 in params ? String(params[name2]) : `{${name2}}`);
+}
+function weekdayLabels() {
+  const lang = useUi.getState().lang;
+  return lang === "en" ? ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] : ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"];
+}
+
+// client/editor/edges.jsx
 var import_jsx_runtime3 = require("react/jsx-runtime");
 function CmeEdge(props) {
   const { id: id2, sourceX, sourceY, targetX, targetY, sourcePosition, targetPosition, selected: selected2, markerEnd, style: style2 } = props;
@@ -101890,7 +102132,7 @@ function CmeEdge(props) {
       {
         className: "cme-edge-del",
         style: { position: "absolute", transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`, opacity: hovered || selected2 ? 1 : 0 },
-        title: "\u5220\u9664",
+        title: t("pd.delete"),
         onClick: (e) => {
           e.stopPropagation();
           deleteElements({ edges: [{ id: id2 }] });
@@ -102253,10 +102495,10 @@ async function computeFlowLayout(nodes, edges, algorithm = "layered-right") {
   const edgeHandles = {};
   for (const e of edges) {
     const s = centers[e.source];
-    const t = centers[e.target];
-    if (!s || !t) continue;
-    const dx = t.x - s.x;
-    const dy = t.y - s.y;
+    const t4 = centers[e.target];
+    if (!s || !t4) continue;
+    const dx = t4.x - s.x;
+    const dy = t4.y - s.y;
     let sourcePos;
     let targetPos;
     if (Math.abs(dx) >= Math.abs(dy)) {
@@ -102595,8 +102837,8 @@ var FlowCanvas = (0, import_react9.forwardRef)(function FlowCanvas2({ onSelectio
   (0, import_react9.useEffect)(() => {
     if (nodes.length > 0 && firstFit.current) {
       firstFit.current = false;
-      const t = setTimeout(() => fitView(), 200);
-      return () => clearTimeout(t);
+      const t4 = setTimeout(() => fitView(), 200);
+      return () => clearTimeout(t4);
     }
   }, [nodes, fitView]);
   const isValidConnection = (0, import_react9.useCallback)((conn) => {
@@ -102607,8 +102849,8 @@ var FlowCanvas = (0, import_react9.forwardRef)(function FlowCanvas2({ onSelectio
   }, []);
   (0, import_react9.useEffect)(() => {
     const onKey = (e) => {
-      const t = e.target;
-      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      const t4 = e.target;
+      if (t4 && (t4.tagName === "INPUT" || t4.tagName === "TEXTAREA" || t4.isContentEditable)) return;
       const mod = e.ctrlKey || e.metaKey;
       if (!mod) return;
       const k = e.key.toLowerCase();
@@ -102669,8 +102911,8 @@ function PropertyPanel({ selected: selected2 }) {
   const agents = (0, import_react11.useMemo)(() => nodes.filter((n) => n.type === "agent"), [nodes]);
   if (!selected2) {
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "\u7EC4\u7EC7" }),
-      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-muted cme-small", children: "\u9009\u4E2D\u8282\u70B9\u4EE5\u7F16\u8F91" })
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: t("panel.org") }),
+      /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-muted cme-small", children: t("panel.selectToEdit") })
     ] });
   }
   if (selected2.type === "agent") {
@@ -102679,11 +102921,11 @@ function PropertyPanel({ selected: selected2 }) {
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Agent" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel__rows", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u540D\u79F0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.name") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.name ?? "", onChange: (e) => updateNodeData(selected2.id, { name: e.target.value }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u6A21\u578B" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.model") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.model ?? "", onChange: (e) => updateNodeData(selected2.id, { model: e.target.value }) })
         ] })
       ] })
@@ -102694,7 +102936,7 @@ function PropertyPanel({ selected: selected2 }) {
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Capability" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__rows", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u540D\u79F0" }),
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.name") }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.name ?? "", onChange: (e) => updateNodeData(selected2.id, { name: e.target.value }) })
       ] }) })
     ] });
@@ -102705,10 +102947,10 @@ function PropertyPanel({ selected: selected2 }) {
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Skill" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel__rows", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "id" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.id") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.id ?? "", readOnly: true })
         ] }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-muted cme-small", children: "\u5728\u753B\u5E03\u6216\u5C5E\u6027\u6846\u91CC\u7F16\u8F91 SKILL.md \u6B63\u6587" })
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-muted cme-small", children: t("pd.editSkill") })
       ] })
     ] });
   }
@@ -102718,27 +102960,27 @@ function PropertyPanel({ selected: selected2 }) {
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Cron" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel__rows", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u6240\u5C5E agent" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.agent") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("select", { value: selected2.parentId ?? "", onChange: (e) => setCronAgent(selected2.id, e.target.value || null), children: [
-            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "", children: "\u672A\u6307\u5B9A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: "", children: t("pd.unspecified") }),
             agents.map((a) => /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("option", { value: a.id, children: (a.data ?? {}).name ?? a.id }, a.id))
           ] })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u540D\u79F0" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.name") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.name ?? "", onChange: (e) => updateNodeData(selected2.id, { name: e.target.value }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "cron \u8868\u8FBE\u5F0F" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.cronExpr") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.cronExpr ?? "", onChange: (e) => updateNodeData(selected2.id, { cronExpr: e.target.value }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u5907\u6CE8" }),
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.note") }),
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("textarea", { value: d.message ?? "", onChange: (e) => updateNodeData(selected2.id, { message: e.target.value }) })
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-check", children: [
           /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { type: "checkbox", checked: d.enabled ?? true, onChange: (e) => updateNodeData(selected2.id, { enabled: e.target.checked }) }),
-          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: "\u542F\u7528" })
+          /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.enabled") })
         ] })
       ] })
     ] });
@@ -102753,10 +102995,6 @@ var import_react13 = require("react");
 var import_react12 = require("react");
 
 // client/editor/cronSchedule.js
-var WEEKDAY_LABELS = ["\u5468\u65E5", "\u5468\u4E00", "\u5468\u4E8C", "\u5468\u4E09", "\u5468\u56DB", "\u5468\u4E94", "\u5468\u516D"];
-function weekdayLabels() {
-  return WEEKDAY_LABELS;
-}
 function parseCron(expr) {
   const raw = (expr || "").trim().split(/\s+/).filter(Boolean);
   const parts = [0, 1, 2, 3, 4].map((i) => raw[i] ?? "*");
@@ -102806,57 +103044,57 @@ var pad = (n) => n < 10 ? `0${n}` : String(n);
 function describeCustom(parts) {
   const [min, hour, day, month, week] = parts;
   if (hour === "*" && day === "*" && month === "*" && week === "*") {
-    if (min.startsWith("*/")) return `\u6BCF ${min.slice(2)} \u5206\u949F`;
-    if (min.includes(",")) return `\u6BCF\u5C0F\u65F6\u7B2C ${min.split(",").join("\u3001")} \u5206`;
-    if (min.includes("-")) return `\u6BCF\u5C0F\u65F6 ${min} \u5206`;
+    if (min.startsWith("*/")) return t("cron.desc.everyNMinutes", { n: min.slice(2) });
+    if (min.includes(",")) return t("cron.desc.hourlyAt", { x: min.split(",").join("\u3001") });
+    if (min.includes("-")) return t("cron.desc.hourlyRange", { x: min });
   }
   const seg = [];
-  const units = ["\u5206", "\u65F6", "\u65E5", "\u6708"];
-  const stepUnits = ["\u5206\u949F", "\u5C0F\u65F6", "\u65E5", "\u6708"];
+  const units = [t("cron.units.min"), t("cron.units.hour"), t("cron.units.day"), t("cron.units.month")];
+  const stepUnits = [t("cron.units.minute"), t("cron.units.hourFull"), t("cron.units.day"), t("cron.units.month")];
   [min, hour, day, month].forEach((f, i) => {
     if (f === "*") return;
-    if (f.startsWith("*/")) seg.push(`\u6BCF ${f.slice(2)} ${stepUnits[i]}`);
+    if (f.startsWith("*/")) seg.push(t("cron.desc.everyN", { n: f.slice(2), unit: stepUnits[i] }));
     else seg.push(`${f.replace(/,/g, "\u3001")} ${units[i]}`);
   });
   if (week !== "*") {
-    if (week === "1-5") seg.push("\u5DE5\u4F5C\u65E5");
+    if (week === "1-5") seg.push(t("cron.desc.workday"));
     else if (/^[0-7]$/.test(week)) seg.push(weekdayLabels()[Number(week) % 7]);
-    else seg.push(`\u5468 ${week.replace(/,/g, "\u3001")}`);
+    else seg.push(t("cron.desc.weekN", { x: week.replace(/,/g, "\u3001") }));
   }
-  return seg.join(" \xB7 ") || "\u81EA\u5B9A\u4E49\u8BA1\u5212";
+  return seg.join(" \xB7 ") || t("cron.desc.customPlan");
 }
 function describeCron(expr) {
   const s = parseCron(expr);
   if (s.preset === "custom") return describeCustom(s.parts);
-  const t = `${pad(s.hour)}:${pad(s.minute)}`;
+  const time = `${pad(s.hour)}:${pad(s.minute)}`;
   switch (s.preset) {
     case "minute":
-      return "\u6BCF\u5206\u949F";
+      return t("cron.desc.everyMinute");
     case "hour":
-      return "\u6BCF\u5C0F\u65F6";
+      return t("cron.desc.everyHour");
     case "day":
-      return `\u6BCF\u5929 ${t}`;
+      return t("cron.desc.everyDay", { t: time });
     case "weekday":
-      return `\u5DE5\u4F5C\u65E5 ${t}`;
+      return t("cron.desc.workdays", { t: time });
     case "week":
-      return `\u6BCF\u5468${weekdayLabels()[s.weekday]} ${t}`;
+      return t("cron.desc.everyWeek", { w: weekdayLabels()[s.weekday], t: time });
     case "month":
-      return `\u6BCF\u6708 ${s.monthday} \u65E5 ${t}`;
+      return t("cron.desc.everyMonth", { d: s.monthday, t: time });
     default:
-      return "\u81EA\u5B9A\u4E49\u8BA1\u5212";
+      return t("cron.desc.customPlan");
   }
 }
 
 // client/editor/CronScheduleEditor.jsx
 var import_jsx_runtime6 = require("react/jsx-runtime");
 var PRESET_KEYS = {
-  minute: "\u6BCF\u5206\u949F",
-  hour: "\u6BCF\u5C0F\u65F6",
-  day: "\u6BCF\u5929",
-  weekday: "\u5DE5\u4F5C\u65E5",
-  week: "\u6BCF\u5468",
-  month: "\u6BCF\u6708",
-  custom: "\u81EA\u5B9A\u4E49"
+  minute: "cron.everyMinute",
+  hour: "cron.everyHour",
+  day: "cron.everyDay",
+  weekday: "cron.weekday",
+  week: "cron.everyWeek",
+  month: "cron.everyMonth",
+  custom: "cron.custom"
 };
 var PRESET_ORDER = ["minute", "hour", "day", "weekday", "week", "month", "custom"];
 var MINUTES = [0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55];
@@ -102870,23 +103108,20 @@ function CronScheduleEditor({ value: value2, onChange }) {
   const weekdays = weekdayLabels();
   return /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-cron", children: [
     /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u9891\u7387" }),
-      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.preset, onChange: (e) => set3({ preset: e.target.value }), children: PRESET_ORDER.map((p) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: p, children: PRESET_KEYS[p] }, p)) })
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("cron.frequency") }),
+      /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.preset, onChange: (e) => set3({ preset: e.target.value }), children: PRESET_ORDER.map((p) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: p, children: t(PRESET_KEYS[p]) }, p)) })
     ] }),
     needsTime && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-cron__row", children: [
       s.preset === "week" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u661F\u671F" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("cron.weekdayField") }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.weekday, onChange: (e) => set3({ weekday: Number(e.target.value) }), children: weekdays.map((w, i) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: i, children: w }, i)) })
       ] }),
       s.preset === "month" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u65E5\u671F" }),
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.monthday, onChange: (e) => set3({ monthday: Number(e.target.value) }), children: MONTHDAYS.map((d) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("option", { value: d, children: [
-          d,
-          " \u65E5"
-        ] }, d)) })
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("cron.dateField") }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.monthday, onChange: (e) => set3({ monthday: Number(e.target.value) }), children: MONTHDAYS.map((d) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: d, children: t("cron.dayN", { d }) }, d)) })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u65F6\u95F4" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("cron.timeField") }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "cme-cron__time", children: [
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.hour, onChange: (e) => set3({ hour: Number(e.target.value) }), children: HOURS.map((h3) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: h3, children: h3 }, h3)) }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "cme-cron__colon", children: ":" }),
@@ -102896,10 +103131,10 @@ function CronScheduleEditor({ value: value2, onChange }) {
     ] }),
     s.preset === "custom" && /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("div", { className: "cme-cron__grid", children: [
       [
-        { label: "\u5206", idx: 0, options: MINUTES.map(String) },
-        { label: "\u65F6", idx: 1, options: HOURS.map(String) },
-        { label: "\u65E5", idx: 2, options: MONTHDAYS.map(String) },
-        { label: "\u6708", idx: 3, options: MONTHS.map(String) }
+        { label: t("cron.min"), idx: 0, options: MINUTES.map(String) },
+        { label: t("cron.hour"), idx: 1, options: HOURS.map(String) },
+        { label: t("cron.day"), idx: 2, options: MONTHDAYS.map(String) },
+        { label: t("cron.month"), idx: 3, options: MONTHS.map(String) }
       ].map((f) => /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: f.label }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
@@ -102919,7 +103154,7 @@ function CronScheduleEditor({ value: value2, onChange }) {
         )
       ] }, f.idx)),
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: "\u5468" }),
+        /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("cron.week") }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)(
           "select",
           {
@@ -102971,8 +103206,8 @@ function PropertyDialog({ node, onClose }) {
   const [skills, setSkills] = (0, import_react13.useState)(() => [...d0.skills ?? []]);
   const [kind, setKind] = (0, import_react13.useState)(d0.kind ?? "mcp");
   const [transport, setTransport] = (0, import_react13.useState)(() => {
-    const t = d0.transport;
-    if (t === "stdio" || t === "streamable-http" || t === "sse") return t;
+    const t4 = d0.transport;
+    if (t4 === "stdio" || t4 === "streamable-http" || t4 === "sse") return t4;
     return d0.command ? "stdio" : "streamable-http";
   });
   const [url, setUrl] = (0, import_react13.useState)(d0.url ?? "");
@@ -103005,15 +103240,15 @@ function PropertyDialog({ node, onClose }) {
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-panel", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { className: "cme-property-body", children: [
         node.type === "agent" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
+          row(t("pd.name"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
             setName(e.target.value);
             updateNodeData(node.id, { name: e.target.value });
           } })),
-          row("\u6A21\u578B", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: model, onChange: (e) => {
+          row(t("pd.model"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: model, onChange: (e) => {
             setModel(e.target.value);
             updateNodeData(node.id, { model: e.target.value });
           } })),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-section-title", children: "persona \u6587\u4EF6" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-section-title", children: t("pd.personaFiles") }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-tabs", children: files.map((f) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { type: "button", className: `cme-tab${activeFile === f.name ? " is-active" : ""}`, onClick: () => setActiveFile(f.name), children: f.name }, f.name)) }),
           /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-tab-panel", children: files.map(
             (f, i) => f.name === activeFile ? /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
@@ -103031,7 +103266,7 @@ function PropertyDialog({ node, onClose }) {
               f.name
             ) : null
           ) }),
-          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-section-title", children: "\u79C1\u6709 Skill" }),
+          /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-section-title", children: t("pd.privateSkill") }),
           skills.map((s, i) => /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("div", { style: { display: "flex", flexDirection: "column", gap: 8 }, children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
               "input",
@@ -103069,7 +103304,7 @@ function PropertyDialog({ node, onClose }) {
                   updateNodeData(node.id, { skills: next });
                 },
                 style: { alignSelf: "flex-start", background: "none", border: "none", color: "var(--danger)", fontSize: 14, cursor: "pointer", padding: 0 },
-                children: "\u5220\u9664"
+                children: t("pd.delete")
               }
             )
           ] }, i)),
@@ -103083,16 +103318,16 @@ function PropertyDialog({ node, onClose }) {
                 updateNodeData(node.id, { skills: next });
               },
               style: { alignSelf: "flex-start", background: "none", border: "1px dashed var(--border-strong)", color: "var(--muted)", padding: "4px 10px", borderRadius: 4, fontSize: 14, cursor: "pointer" },
-              children: "+ \u6DFB\u52A0 skill"
+              children: t("pd.addSkill")
             }
           )
         ] }),
         node.type === "capability" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
+          row(t("pd.name"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
             setName(e.target.value);
             updateNodeData(node.id, { name: e.target.value });
           } })),
-          row("\u4F20\u8F93", /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: transport, onChange: (e) => {
+          row(t("pd.transport"), /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: transport, onChange: (e) => {
             const v = e.target.value;
             setTransport(v);
             if (v === "stdio") {
@@ -103105,73 +103340,73 @@ function PropertyDialog({ node, onClose }) {
               updateNodeData(node.id, { transport: v, command: null, args: [], cwd: null });
             }
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "stdio", children: "stdio\uFF08\u672C\u5730\uFF09" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "streamable-http", children: "streamable-http\uFF08\u8FDC\u7A0B\uFF09" }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "sse", children: "sse\uFF08\u8FDC\u7A0B\uFF09" })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "stdio", children: t("pd.stdioLocal") }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "streamable-http", children: t("pd.httpRemote") }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "sse", children: t("pd.sseRemote") })
           ] })),
           transport !== "stdio" && row("URL", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: url, onChange: (e) => {
             setUrl(e.target.value);
             updateNodeData(node.id, { url: e.target.value || null });
           } })),
           transport === "stdio" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-            row("\u547D\u4EE4", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: command, onChange: (e) => {
+            row(t("pd.command"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: command, onChange: (e) => {
               setCommand(e.target.value);
               updateNodeData(node.id, { command: e.target.value || null });
             } })),
-            row("\u53C2\u6570", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: args, placeholder: "\u9017\u53F7\u5206\u9694", onChange: (e) => {
+            row(t("pd.args"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: args, placeholder: t("pd.argsPlaceholder"), onChange: (e) => {
               setArgs(e.target.value);
               updateNodeData(node.id, { args: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) });
             } })),
-            row("\u5DE5\u4F5C\u76EE\u5F55", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cwd, onChange: (e) => {
+            row(t("pd.cwd"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cwd, onChange: (e) => {
               setCwd(e.target.value);
               updateNodeData(node.id, { cwd: e.target.value || null });
             } }))
           ] })
         ] }),
         node.type === "skill" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          row("id", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: skillId, autoFocus: true, onChange: (e) => setSkillId(e.target.value), onBlur: () => renameSkill(node.id, skillId), onKeyDown: (e) => {
+          row(t("pd.id"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: skillId, autoFocus: true, onChange: (e) => setSkillId(e.target.value), onBlur: () => renameSkill(node.id, skillId), onKeyDown: (e) => {
             if (e.key === "Enter") e.target.blur();
           } })),
-          row("\u63CF\u8FF0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: skillDesc, onChange: (e) => {
+          row(t("pd.description"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: skillDesc, onChange: (e) => {
             setSkillDesc(e.target.value);
             updateNodeData(node.id, { description: e.target.value });
           } })),
-          row("SKILL.md", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("textarea", { value: skillContent, spellCheck: false, rows: 8, onChange: (e) => {
+          row(t("pd.skillMd"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("textarea", { value: skillContent, spellCheck: false, rows: 8, onChange: (e) => {
             setSkillContent(e.target.value);
             updateNodeData(node.id, { content: e.target.value });
           } }))
         ] }),
         node.type === "cron" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          row("\u6240\u5C5E agent", /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: cronAgentId, onChange: (e) => {
+          row(t("pd.agent"), /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: cronAgentId, onChange: (e) => {
             const v = e.target.value;
             setCronAgentId(v);
             setCronAgent(node.id, v || null);
           }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "", children: "\u672A\u6307\u5B9A" }),
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "", children: t("pd.unspecified") }),
             agents.map((a) => /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: a.id, children: (a.data ?? {}).name ?? a.id }, a.id))
           ] })),
-          row("\u540D\u79F0", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cronName, autoFocus: true, onChange: (e) => {
+          row(t("pd.name"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cronName, autoFocus: true, onChange: (e) => {
             setCronName(e.target.value);
             updateNodeData(node.id, { name: e.target.value });
           } })),
-          row("\u65F6\u95F4", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CronScheduleEditor, { value: cronExpr, onChange: (expr) => {
+          row(t("pd.schedule"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(CronScheduleEditor, { value: cronExpr, onChange: (expr) => {
             setCronExpr(expr);
             updateNodeData(node.id, { cronExpr: expr });
           } })),
-          row("\u5907\u6CE8", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("textarea", { value: cronMessage, rows: 3, onChange: (e) => {
+          row(t("pd.note"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("textarea", { value: cronMessage, rows: 3, onChange: (e) => {
             setCronMessage(e.target.value);
             updateNodeData(node.id, { message: e.target.value });
           } })),
-          row("\u542F\u7528", /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "cme-check cme-check--inline", children: [
+          row(t("pd.enabled"), /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("label", { className: "cme-check cme-check--inline", children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { type: "checkbox", checked: cronEnabled, onChange: (e) => {
               setCronEnabled(e.target.checked);
               updateNodeData(node.id, { enabled: e.target.checked });
             } }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: "\u542F\u7528" })
+            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("span", { children: t("pd.enabled") })
           ] }))
         ] })
       ] }) }),
-      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-modal-actions", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-btn-primary", onClick: onClose, children: "\u5B8C\u6210" }) })
+      /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("div", { className: "cme-modal-actions", children: /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-btn-primary", onClick: onClose, children: t("pd.done") }) })
     ] })
   ] });
 }
@@ -103416,7 +103651,7 @@ var LAYER_ITEMS = [
   { layer: "capability", label: "Capability" },
   { layer: "skill", label: "Skill" },
   { layer: "cron", label: "Cron" },
-  { layer: "delegation", label: "\u59D4\u6D3E" }
+  { layer: "delegation", label: "delegation" }
 ];
 var ADD_ITEMS = [
   { type: "agent", icon: "\u{1F916}", label: "Agent" },
@@ -103434,6 +103669,7 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
   const [chatRef, setChatRef] = (0, import_react14.useState)(null);
   const [chatOpen, setChatOpen] = (0, import_react14.useState)(true);
   const [chatWidth, setChatWidth] = (0, import_react14.useState)(380);
+  const { lang, theme, toggleLang, toggleTheme } = useUi();
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
   const error = useEditorStore((s) => s.error);
@@ -103463,7 +103699,7 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
         ref = sessionService.retain(sid, { source: "dsh-governance" });
         if (!disposed) setChatRef(ref);
       } catch (e) {
-        console.error("[dg] \u521B\u5EFA\u7F16\u8F91\u5668\u52A9\u624B\u4F1A\u8BDD\u5931\u8D25", e);
+        console.error("[dg] create editor assistant session failed", e);
       }
     })();
     return () => {
@@ -103477,9 +103713,9 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
     setCommitMsg(null);
     try {
       await commitModel();
-      setCommitMsg("\u5DF2\u63D0\u4EA4\u5E76\u6062\u590D");
+      setCommitMsg(t("editor.committed"));
     } catch (e) {
-      setCommitMsg(`\u63D0\u4EA4\u5931\u8D25\uFF1A${e?.message ?? e}`);
+      setCommitMsg(t("editor.commitFailed", { msg: e?.message ?? e }));
     } finally {
       setCommitting(false);
     }
@@ -103505,35 +103741,36 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
   };
   return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
     /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-backdrop", onClick: onClose }),
-    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-dialog cme-dialog--main", children: [
+    /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-dialog cme-dialog--main", "data-theme": theme, children: [
       /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-modal-head", children: [
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "cme-modal-title", children: "\u7EC4\u7EC7\u7F16\u8F91\u5668" }),
-        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": "\u5173\u95ED", children: "\u2715" })
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("h3", { className: "cme-modal-title", children: t("editor.title") }),
+        /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": t("editor.close"), children: "\u2715" })
       ] }),
       /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-editor", children: [
         /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-editor__side", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-panel", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__title", children: "\u6DFB\u52A0\u8282\u70B9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__title", children: t("editor.addNode") }),
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-add", children: ADD_ITEMS.map((it) => /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("button", { className: `cme-add__item cme-add--${it.type}`, onClick: () => addNode(it.type), children: [
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-add__icon", children: it.icon }),
               /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-add__label", children: it.label })
             ] }, it.type)) })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-panel", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__title", children: "\u56FE\u5C42" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__title", children: t("editor.layers") }),
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-panel__rows", children: LAYER_ITEMS.map((it) => {
               const on = layers[it.layer];
               const locked = it.layer === "agent";
+              const label = it.layer === "delegation" ? t("editor.delegation") : it.label;
               return /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(
                 "button",
                 {
                   className: `cme-layer${on ? "" : " is-off"}`,
                   disabled: locked,
                   onClick: () => toggleLayer(it.layer),
-                  title: locked ? "agent \u6052\u663E" : void 0,
+                  title: locked ? t("editor.agentAlways") : void 0,
                   children: [
                     /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: `cme-layer__dot cme-layer__dot--${it.layer}` }),
-                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-layer__name", children: it.label }),
+                    /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-layer__name", children: label }),
                     /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-layer__toggle", children: locked ? "\u{1F512}" : on ? "\u{1F441}" : "\u2014" })
                   ]
                 },
@@ -103545,25 +103782,27 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-editor__canvas", children: loading ? /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-state", children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-spinner" }),
-          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u4E2D\u2026" })
+          /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-muted", children: t("editor.loading") })
         ] }) : error ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-err", children: error }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)(import_jsx_runtime8.Fragment, { children: [
           /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-canvasbar", children: [
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: undo2, title: "\u64A4\u9500", children: "\u21A9" }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: redo2, title: "\u91CD\u505A", children: "\u21AA" }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: () => doAutoLayout(layoutAlgo), title: "\u81EA\u52A8\u5E03\u5C40", children: "\u25A6" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: undo2, title: t("editor.undo"), children: "\u21A9" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: redo2, title: t("editor.redo"), children: "\u21AA" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: () => doAutoLayout(layoutAlgo), title: t("editor.autoLayout"), children: "\u25A6" }),
             /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("select", { className: "cme-layout-select", value: layoutAlgo, onChange: (e) => {
               const v = e.target.value;
               setLayoutAlgo(v);
               doAutoLayout(v);
             }, children: [
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "layered-right", children: "\u6A2A\u5411\u5C42\u6B21" }),
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "layered-down", children: "\u7EB5\u5411\u5C42\u6B21" }),
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "force", children: "\u529B\u5BFC\u5411" }),
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "radial", children: "\u5F84\u5411" })
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "layered-right", children: t("editor.layoutH") }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "layered-down", children: t("editor.layoutV") }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "force", children: t("editor.layoutForce") }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("option", { value: "radial", children: t("editor.layoutRadial") })
             ] }),
             /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { style: { flex: 1 } }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: toggleLang, title: "\u8BED\u8A00 / Language", children: lang === "zh" ? "EN" : "\u4E2D" }),
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-toolbtn", onClick: toggleTheme, title: "\u4E3B\u9898 / Theme", children: theme === "light" ? "\u{1F319}" : "\u2600\uFE0F" }),
             commitMsg && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-small cme-muted", children: commitMsg }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-btn-primary", onClick: doCommit, disabled: committing, children: committing ? "\u63D0\u4EA4\u4E2D\u2026" : "\u63D0\u4EA4" })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-btn-primary", onClick: doCommit, disabled: committing, children: committing ? t("editor.committing") : t("editor.commit") })
           ] }),
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(
             FlowCanvas,
@@ -103578,13 +103817,13 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
           /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-chat-resizer", onMouseDown: startChatResize }),
           /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-editor__chat", style: { width: chatWidth }, children: [
             /* @__PURE__ */ (0, import_jsx_runtime8.jsxs)("div", { className: "cme-chat-head", children: [
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-chat-title", children: "\u7EC4\u7EC7\u52A9\u624B" }),
-              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-chat-collapse", onClick: () => setChatOpen(false), title: "\u6536\u8D77\u804A\u5929", children: "\u226B" })
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-chat-title", children: t("editor.assistant") }),
+              /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-chat-collapse", onClick: () => setChatOpen(false), title: t("editor.collapseChat"), children: "\u226B" })
             ] }),
-            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-chat-body", children: chatRef && SessionProvider && renderSlot ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(SessionProvider, { session: chatRef, children: renderSlot("dsh-governance.chat", {}) }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-state", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-muted", children: "\u52A0\u8F7D\u804A\u5929\u2026" }) }) })
+            /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-chat-body", children: chatRef && SessionProvider && renderSlot ? /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(SessionProvider, { session: chatRef, children: renderSlot("dsh-governance.chat", {}) }) : /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("div", { className: "cme-state", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("span", { className: "cme-muted", children: t("editor.loadingChat") }) }) })
           ] })
         ] }),
-        !chatOpen && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-chat-expand", onClick: () => setChatOpen(true), title: "\u5C55\u5F00\u804A\u5929", children: "\u226A" })
+        !chatOpen && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: "cme-chat-expand", onClick: () => setChatOpen(true), title: t("editor.expandChat"), children: "\u226A" })
       ] }),
       editingNode && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(PropertyDialog, { node: editingNode, onClose: () => setEditingNode(null) })
     ] })
@@ -103592,7 +103831,7 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
 }
 
 // client/editor/editor.css
-var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u523B claw-opc coremodel \u7F16\u8F91\u5668\u7684 zinc \u4E3B\u9898\uFF08\u6D45\u8272 token\uFF09\u3002\r\n   token \u503C\u7167\u642C claw-opc App.css \u7684\u6D45\u8272\u6863\uFF0C\u8282\u70B9\u8272\u7528 oklch\u3002 */\r\n\r\n:root {\r\n  --bg: oklch(1 0 0);\r\n  --bg-elevated: oklch(1 0 0);\r\n  --bg-hover: oklch(0.97 0 0);\r\n  --card: oklch(1 0 0);\r\n  --panel: oklch(1 0 0);\r\n  --panel-strong: oklch(0.97 0 0);\r\n  --text: oklch(0.145 0 0);\r\n  --text-strong: oklch(0.09 0 0);\r\n  --muted: oklch(0.556 0 0);\r\n  --muted-strong: oklch(0.439 0 0);\r\n  --border: oklch(0.922 0 0);\r\n  --border-strong: oklch(0.871 0 0);\r\n  --ring: oklch(0.708 0 0);\r\n  --accent: oklch(0.97 0 0);\r\n  --primary: oklch(0.37 0 0);\r\n  --primary-foreground: oklch(0.985 0 0);\r\n  --primary-hover: oklch(0.44 0 0);\r\n  --danger: #dc2626;\r\n  --danger-subtle: rgba(220, 38, 38, 0.12);\r\n  --ok: #16a34a;\r\n  --radius-sm: 6px;\r\n  --radius-md: 8px;\r\n  --radius-lg: 10px;\r\n  --radius-xl: 12px;\r\n  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);\r\n  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);\r\n  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;\r\n\r\n  --cme-agent: oklch(55% 0.09 230);\r\n  --cme-capability: oklch(60% 0.07 85.875);\r\n  --cme-skill: oklch(60% 0.12 160);\r\n  --cme-cron: oklch(60% 0.13 60);\r\n  --cme-agent-selected: oklch(70% 0.2 230);\r\n  --cme-capability-selected: oklch(72% 0.18 85.875);\r\n  --cme-skill-selected: oklch(72% 0.18 160);\r\n  --cme-cron-selected: oklch(72% 0.18 60);\r\n}\r\n\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: var(--bg); }\r\n.cme-flow .react-flow__background { color: var(--border); }\r\n.cme-flow .react-flow__controls {\r\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\r\n  border-radius: var(--radius-md); overflow: hidden;\r\n}\r\n.cme-flow .react-flow__controls button {\r\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\r\n}\r\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\r\n\r\n.cme-node {\r\n  min-width: 150px; max-width: 220px; padding: 4px 12px; border-radius: 8px;\r\n  border: 1px solid var(--border-strong); background: var(--panel-strong); color: var(--text); font-size: 12px;\r\n  box-shadow: var(--shadow-md);\r\n}\r\n.cme-node--agent { border-color: var(--cme-agent); }\r\n.cme-node--capability { border-color: var(--cme-capability); }\r\n.cme-node--skill { border-color: var(--cme-skill); }\r\n.cme-node--cron { border-color: var(--cme-cron); }\r\n.cme-node--agent.is-selected { border-color: var(--cme-agent-selected); box-shadow: 0 0 0 1px var(--cme-agent-selected); }\r\n.cme-node--capability.is-selected { border-color: var(--cme-capability-selected); box-shadow: 0 0 0 1px var(--cme-capability-selected); }\r\n.cme-node--skill.is-selected { border-color: var(--cme-skill-selected); box-shadow: 0 0 0 1px var(--cme-skill-selected); }\r\n.cme-node--cron.is-selected { border-color: var(--cme-cron-selected); box-shadow: 0 0 0 1px var(--cme-cron-selected); }\r\n.cme-node__head { display: flex; align-items: center; gap: 6px; height: 24px; }\r\n.cme-node__icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; flex: none; font-size: 12px; line-height: 1; }\r\n.cme-node--agent .cme-node__icon { background: var(--cme-agent); }\r\n.cme-node--capability .cme-node__icon { background: var(--cme-capability); }\r\n.cme-node--skill .cme-node__icon { background: var(--cme-skill); }\r\n.cme-node--cron .cme-node__icon { background: var(--cme-cron); }\r\n.cme-node__title { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 10px; font-style: italic; color: var(--muted); padding-left: 26px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { box-sizing: border-box; min-width: 0; max-width: none; padding: 0; display: flex; flex-direction: column; }\r\n.cme-node--group .cme-node__head { flex: none; height: 32px; padding: 0 12px; border-bottom: 1px dashed var(--border-strong); }\r\n\r\n.cme-flow .react-flow__handle.cme-port { width: 6px; height: 6px; border-radius: 999px; border: none; background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--in { background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--out { background: var(--muted-strong); }\r\n.cme-flow .react-flow__edge-path { stroke: var(--muted); }\r\n.cme-flow .react-flow__arrowhead path, .cme-flow .react-flow__arrowhead polyline { stroke: var(--muted); fill: var(--muted); }\r\n.cme-flow .react-flow__edge.selected .react-flow__edge-path { stroke: var(--text-strong); }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\r\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 1px solid var(--border);\r\n  border-radius: var(--radius-xl); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; }\r\n.cme-modal-close:hover { background: var(--border); color: var(--text); }\r\n.cme-modal-actions { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\r\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; cursor: pointer; }\r\n.cme-btn-primary:hover { background: var(--primary-hover); }\r\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }\r\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s; }\r\n.cme-chat-resizer:hover { background: var(--ring); }\r\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\r\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\r\n.cme-chat-collapse { width: 24px; height: 24px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; }\r\n.cme-chat-collapse:hover { background: var(--border); color: var(--text); }\r\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-chat-expand { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 6; width: 28px; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel-strong); color: var(--muted); cursor: pointer; font-size: 14px; box-shadow: var(--shadow-sm); }\r\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\r\n\r\n.cme-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; }\r\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 12px; color: var(--muted); }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; }\r\n.cme-check {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 9px;\r\n  font-size: 12px;\r\n  color: var(--text);\r\n  padding: 5px 8px;\r\n  border-radius: var(--radius-sm);\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n  transition: background 0.12s ease;\r\n}\r\n.cme-check:hover { background: var(--bg-hover); }\r\n.cme-check input[type="checkbox"] { width: 14px; height: 14px; margin: 0; flex: none; }\r\n.cme-check--inline { padding: 0; }\r\n\r\n.cme-cron__row { display: flex; gap: 8px; flex-wrap: wrap; }\r\n.cme-cron__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }\r\n.cme-cron__time { display: inline-flex; align-items: center; gap: 4px; }\r\n.cme-cron__colon { color: var(--muted); }\r\n.cme-cron__desc { margin-top: 8px; font-size: 12px; color: oklch(60% 0.13 60); }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--border);\r\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: var(--bg-hover); }\r\n.cme-layer.is-off { color: var(--muted); }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: var(--cme-agent); }\r\n.cme-layer__dot--capability { background: var(--cme-capability); }\r\n.cme-layer__dot--skill { background: var(--cme-skill); }\r\n.cme-layer__dot--cron { background: var(--cme-cron); }\r\n.cme-layer__dot--delegation { background: var(--muted); }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 12px; }\r\n\r\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel-strong); }\r\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); cursor: pointer; font-size: 14px; }\r\n.cme-toolbtn:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-layout-select { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; padding: 5px 8px; }\r\n\r\n.cme-property-dialog {\r\n  width: min(560px, 94vw);\r\n  max-height: min(640px, 90vh);\r\n  margin: 0;\r\n  top: 50%;\r\n  left: 50%;\r\n  right: auto;\r\n  bottom: auto;\r\n  transform: translate(-50%, -50%);\r\n}\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-badge { font-size: 12px; color: var(--muted); background: var(--bg-hover); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 7px; }\r\n.cme-property-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-dialog .cme-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; }\r\n\r\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--muted); font-size: 14px; cursor: pointer; }\r\n.cme-tab.is-active { background: var(--bg-hover); color: var(--text-strong); border-color: var(--border-strong); }\r\n.cme-tab-panel textarea { width: 100%; box-sizing: border-box; min-height: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); font-size: 14px; padding: 8px; font-family: var(--mono); }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: var(--muted); }\r\n.cme-small { font-size: 12px; }\r\n.cme-err { padding: 16px; color: var(--danger); }\r\n';
+var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u523B claw-opc coremodel \u7F16\u8F91\u5668\u7684 zinc \u4E3B\u9898\uFF08\u6D45\u8272 token\uFF09\u3002\r\n   token \u503C\u7167\u642C claw-opc App.css \u7684\u6D45\u8272\u6863\uFF0C\u8282\u70B9\u8272\u7528 oklch\u3002 */\r\n\r\n:root {\r\n  --bg: oklch(1 0 0);\r\n  --bg-elevated: oklch(1 0 0);\r\n  --bg-hover: oklch(0.97 0 0);\r\n  --card: oklch(1 0 0);\r\n  --panel: oklch(1 0 0);\r\n  --panel-strong: oklch(0.97 0 0);\r\n  --text: oklch(0.145 0 0);\r\n  --text-strong: oklch(0.09 0 0);\r\n  --muted: oklch(0.556 0 0);\r\n  --muted-strong: oklch(0.439 0 0);\r\n  --border: oklch(0.922 0 0);\r\n  --border-strong: oklch(0.871 0 0);\r\n  --ring: oklch(0.708 0 0);\r\n  --accent: oklch(0.97 0 0);\r\n  --primary: oklch(0.37 0 0);\r\n  --primary-foreground: oklch(0.985 0 0);\r\n  --primary-hover: oklch(0.44 0 0);\r\n  --danger: #dc2626;\r\n  --danger-subtle: rgba(220, 38, 38, 0.12);\r\n  --ok: #16a34a;\r\n  --radius-sm: 6px;\r\n  --radius-md: 8px;\r\n  --radius-lg: 10px;\r\n  --radius-xl: 12px;\r\n  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);\r\n  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);\r\n  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;\r\n\r\n  --cme-agent: oklch(55% 0.09 230);\r\n  --cme-capability: oklch(60% 0.07 85.875);\r\n  --cme-skill: oklch(60% 0.12 160);\r\n  --cme-cron: oklch(60% 0.13 60);\r\n  --cme-agent-selected: oklch(70% 0.2 230);\r\n  --cme-capability-selected: oklch(72% 0.18 85.875);\r\n  --cme-skill-selected: oklch(72% 0.18 160);\r\n  --cme-cron-selected: oklch(72% 0.18 60);\r\n}\r\n\r\n[data-theme="dark"] {\r\n  --bg: oklch(0.145 0 0);\r\n  --bg-elevated: oklch(0.18 0 0);\r\n  --bg-hover: oklch(0.269 0 0);\r\n  --card: oklch(0.205 0 0);\r\n  --panel: oklch(0.205 0 0);\r\n  --panel-strong: oklch(0.269 0 0);\r\n  --text: oklch(0.922 0 0);\r\n  --text-strong: oklch(0.985 0 0);\r\n  --muted: oklch(0.556 0 0);\r\n  --muted-strong: oklch(0.708 0 0);\r\n  --border: oklch(0.269 0 0);\r\n  --border-strong: oklch(0.371 0 0);\r\n  --ring: oklch(0.556 0 0);\r\n  --accent: oklch(0.269 0 0);\r\n  --primary: oklch(0.985 0 0);\r\n  --primary-foreground: oklch(0.145 0 0);\r\n  --primary-hover: oklch(0.922 0 0);\r\n  --danger: #f87171;\r\n  --danger-subtle: rgba(248, 113, 113, 0.15);\r\n  --ok: #22c55e;\r\n  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);\r\n  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);\r\n}\r\n\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: var(--bg); }\r\n.cme-flow .react-flow__background { color: var(--border); }\r\n.cme-flow .react-flow__controls {\r\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\r\n  border-radius: var(--radius-md); overflow: hidden;\r\n}\r\n.cme-flow .react-flow__controls button {\r\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\r\n}\r\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\r\n\r\n.cme-node {\r\n  min-width: 150px; max-width: 220px; padding: 4px 12px; border-radius: 8px;\r\n  border: 1px solid var(--border-strong); background: var(--panel-strong); color: var(--text); font-size: 12px;\r\n  box-shadow: var(--shadow-md);\r\n}\r\n.cme-node--agent { border-color: var(--cme-agent); }\r\n.cme-node--capability { border-color: var(--cme-capability); }\r\n.cme-node--skill { border-color: var(--cme-skill); }\r\n.cme-node--cron { border-color: var(--cme-cron); }\r\n.cme-node--agent.is-selected { border-color: var(--cme-agent-selected); box-shadow: 0 0 0 1px var(--cme-agent-selected); }\r\n.cme-node--capability.is-selected { border-color: var(--cme-capability-selected); box-shadow: 0 0 0 1px var(--cme-capability-selected); }\r\n.cme-node--skill.is-selected { border-color: var(--cme-skill-selected); box-shadow: 0 0 0 1px var(--cme-skill-selected); }\r\n.cme-node--cron.is-selected { border-color: var(--cme-cron-selected); box-shadow: 0 0 0 1px var(--cme-cron-selected); }\r\n.cme-node__head { display: flex; align-items: center; gap: 6px; height: 24px; }\r\n.cme-node__icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; flex: none; font-size: 12px; line-height: 1; }\r\n.cme-node--agent .cme-node__icon { background: var(--cme-agent); }\r\n.cme-node--capability .cme-node__icon { background: var(--cme-capability); }\r\n.cme-node--skill .cme-node__icon { background: var(--cme-skill); }\r\n.cme-node--cron .cme-node__icon { background: var(--cme-cron); }\r\n.cme-node__title { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 10px; font-style: italic; color: var(--muted); padding-left: 26px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { box-sizing: border-box; min-width: 0; max-width: none; padding: 0; display: flex; flex-direction: column; }\r\n.cme-node--group .cme-node__head { flex: none; height: 32px; padding: 0 12px; border-bottom: 1px dashed var(--border-strong); }\r\n\r\n.cme-flow .react-flow__handle.cme-port { width: 6px; height: 6px; border-radius: 999px; border: none; background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--in { background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--out { background: var(--muted-strong); }\r\n.cme-flow .react-flow__edge-path { stroke: var(--muted); }\r\n.cme-flow .react-flow__arrowhead path, .cme-flow .react-flow__arrowhead polyline { stroke: var(--muted); fill: var(--muted); }\r\n.cme-flow .react-flow__edge.selected .react-flow__edge-path { stroke: var(--text-strong); }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\r\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 1px solid var(--border);\r\n  border-radius: var(--radius-xl); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-modal-close { width: 26px; height: 26px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; }\r\n.cme-modal-close:hover { background: var(--border); color: var(--text); }\r\n.cme-modal-actions { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\r\n.cme-btn-primary { padding: 6px 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; cursor: pointer; }\r\n.cme-btn-primary:hover { background: var(--primary-hover); }\r\n.cme-btn-primary:disabled { opacity: .5; cursor: default; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); }\r\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s; }\r\n.cme-chat-resizer:hover { background: var(--ring); }\r\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\r\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\r\n.cme-chat-collapse { width: 24px; height: 24px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); cursor: pointer; font-size: 14px; line-height: 1; }\r\n.cme-chat-collapse:hover { background: var(--border); color: var(--text); }\r\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-chat-expand { position: absolute; top: 50%; right: 12px; transform: translateY(-50%); z-index: 6; width: 28px; height: 48px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel-strong); color: var(--muted); cursor: pointer; font-size: 14px; box-shadow: var(--shadow-sm); }\r\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\r\n\r\n.cme-panel { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 10px; }\r\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 12px; color: var(--muted); }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; }\r\n.cme-check {\r\n  display: flex;\r\n  align-items: center;\r\n  gap: 9px;\r\n  font-size: 12px;\r\n  color: var(--text);\r\n  padding: 5px 8px;\r\n  border-radius: var(--radius-sm);\r\n  cursor: pointer;\r\n  white-space: nowrap;\r\n  transition: background 0.12s ease;\r\n}\r\n.cme-check:hover { background: var(--bg-hover); }\r\n.cme-check input[type="checkbox"] { width: 14px; height: 14px; margin: 0; flex: none; }\r\n.cme-check--inline { padding: 0; }\r\n\r\n.cme-cron__row { display: flex; gap: 8px; flex-wrap: wrap; }\r\n.cme-cron__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }\r\n.cme-cron__time { display: inline-flex; align-items: center; gap: 4px; }\r\n.cme-cron__colon { color: var(--muted); }\r\n.cme-cron__desc { margin-top: 8px; font-size: 12px; color: oklch(60% 0.13 60); }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 1px solid var(--border);\r\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: var(--bg-hover); }\r\n.cme-layer.is-off { color: var(--muted); }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: var(--cme-agent); }\r\n.cme-layer__dot--capability { background: var(--cme-capability); }\r\n.cme-layer__dot--skill { background: var(--cme-skill); }\r\n.cme-layer__dot--cron { background: var(--cme-cron); }\r\n.cme-layer__dot--delegation { background: var(--muted); }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 12px; }\r\n\r\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel-strong); }\r\n.cme-toolbtn { width: 28px; height: 28px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); cursor: pointer; font-size: 14px; }\r\n.cme-toolbtn:hover { background: var(--bg-hover); border-color: var(--border-strong); }\r\n.cme-layout-select { background: var(--panel); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-size: 14px; padding: 5px 8px; }\r\n\r\n.cme-property-dialog {\r\n  width: min(560px, 94vw);\r\n  max-height: min(640px, 90vh);\r\n  margin: 0;\r\n  top: 50%;\r\n  left: 50%;\r\n  right: auto;\r\n  bottom: auto;\r\n  transform: translate(-50%, -50%);\r\n}\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-badge { font-size: 12px; color: var(--muted); background: var(--bg-hover); border: 1px solid var(--border); border-radius: var(--radius-sm); padding: 2px 7px; }\r\n.cme-property-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-dialog .cme-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 14px; padding: 6px 8px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; }\r\n\r\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { padding: 5px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--muted); font-size: 14px; cursor: pointer; }\r\n.cme-tab.is-active { background: var(--bg-hover); color: var(--text-strong); border-color: var(--border-strong); }\r\n.cme-tab-panel textarea { width: 100%; box-sizing: border-box; min-height: 180px; background: var(--bg); border: 1px solid var(--border); border-radius: var(--radius-md); color: var(--text); font-size: 14px; padding: 8px; font-family: var(--mono); }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: var(--muted); }\r\n.cme-small { font-size: 12px; }\r\n.cme-err { padding: 16px; color: var(--danger); }\r\n';
 
 // client/GovernanceFlow.jsx
 var elk2 = new import_elk_bundled2.default();

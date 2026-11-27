@@ -1,16 +1,17 @@
 // cron 时间安排的友好编辑控件：preset 预设 + 条件分段下拉 + 自然语言预览。
 // 用户不接触 5 段表达式，只选频率/时间/星期/日期；表达式由 buildCron 生成。
 import { useMemo } from 'react';
-import { buildCron, describeCron, parseCron, weekdayLabels } from './cronSchedule.js';
+import { buildCron, describeCron, parseCron } from './cronSchedule.js';
+import { t, weekdayLabels } from './i18n.js';
 
 const PRESET_KEYS = {
-  minute: '每分钟',
-  hour: '每小时',
-  day: '每天',
-  weekday: '工作日',
-  week: '每周',
-  month: '每月',
-  custom: '自定义',
+  minute: 'cron.everyMinute',
+  hour: 'cron.everyHour',
+  day: 'cron.everyDay',
+  weekday: 'cron.weekday',
+  week: 'cron.everyWeek',
+  month: 'cron.everyMonth',
+  custom: 'cron.custom',
 };
 const PRESET_ORDER = ['minute', 'hour', 'day', 'weekday', 'week', 'month', 'custom'];
 
@@ -28,10 +29,10 @@ export function CronScheduleEditor({ value, onChange }) {
   return (
     <div className="cme-cron">
       <label className="cme-field">
-        <span>频率</span>
+        <span>{t('cron.frequency')}</span>
         <select value={s.preset} onChange={(e) => set({ preset: e.target.value })}>
           {PRESET_ORDER.map((p) => (
-            <option key={p} value={p}>{PRESET_KEYS[p]}</option>
+            <option key={p} value={p}>{t(PRESET_KEYS[p])}</option>
           ))}
         </select>
       </label>
@@ -40,7 +41,7 @@ export function CronScheduleEditor({ value, onChange }) {
         <div className="cme-cron__row">
           {s.preset === 'week' && (
             <label className="cme-field">
-              <span>星期</span>
+              <span>{t('cron.weekdayField')}</span>
               <select value={s.weekday} onChange={(e) => set({ weekday: Number(e.target.value) })}>
                 {weekdays.map((w, i) => (
                   <option key={i} value={i}>{w}</option>
@@ -50,16 +51,16 @@ export function CronScheduleEditor({ value, onChange }) {
           )}
           {s.preset === 'month' && (
             <label className="cme-field">
-              <span>日期</span>
+              <span>{t('cron.dateField')}</span>
               <select value={s.monthday} onChange={(e) => set({ monthday: Number(e.target.value) })}>
                 {MONTHDAYS.map((d) => (
-                  <option key={d} value={d}>{d} 日</option>
+                  <option key={d} value={d}>{t('cron.dayN', { d })}</option>
                 ))}
               </select>
             </label>
           )}
           <label className="cme-field">
-            <span>时间</span>
+            <span>{t('cron.timeField')}</span>
             <span className="cme-cron__time">
               <select value={s.hour} onChange={(e) => set({ hour: Number(e.target.value) })}>
                 {HOURS.map((h) => (
@@ -80,10 +81,10 @@ export function CronScheduleEditor({ value, onChange }) {
       {s.preset === 'custom' && (
         <div className="cme-cron__grid">
           {[
-            { label: '分', idx: 0, options: MINUTES.map(String) },
-            { label: '时', idx: 1, options: HOURS.map(String) },
-            { label: '日', idx: 2, options: MONTHDAYS.map(String) },
-            { label: '月', idx: 3, options: MONTHS.map(String) },
+            { label: t('cron.min'), idx: 0, options: MINUTES.map(String) },
+            { label: t('cron.hour'), idx: 1, options: HOURS.map(String) },
+            { label: t('cron.day'), idx: 2, options: MONTHDAYS.map(String) },
+            { label: t('cron.month'), idx: 3, options: MONTHS.map(String) },
           ].map((f) => (
             <label className="cme-field" key={f.idx}>
               <span>{f.label}</span>
@@ -103,7 +104,7 @@ export function CronScheduleEditor({ value, onChange }) {
             </label>
           ))}
           <label className="cme-field">
-            <span>周</span>
+            <span>{t('cron.week')}</span>
             <select
               value={s.parts[4] ?? '*'}
               onChange={(e) => {

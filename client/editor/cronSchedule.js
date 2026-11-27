@@ -1,11 +1,6 @@
 // cron 5 段表达式的友好建模：preset 预设 ↔ cronExpr 互转 + 自然语言描述。
 // 编辑器不暴露 5 段表达式给用户，只给 preset + 分段下拉，表达式仅在内部存储。
-
-const WEEKDAY_LABELS = ['周日', '周一', '周二', '周三', '周四', '周五', '周六'];
-
-export function weekdayLabels() {
-  return WEEKDAY_LABELS;
-}
+import { t, weekdayLabels } from './i18n.js';
 
 export function parseCron(expr) {
   const raw = (expr || '').trim().split(/\s+/).filter(Boolean);
@@ -59,39 +54,39 @@ function describeCustom(parts) {
 
   // 只有分钟字段特殊、其余全 *：步进 / 列表 / 范围给专门措辞。
   if (hour === '*' && day === '*' && month === '*' && week === '*') {
-    if (min.startsWith('*/')) return `每 ${min.slice(2)} 分钟`;
-    if (min.includes(',')) return `每小时第 ${min.split(',').join('、')} 分`;
-    if (min.includes('-')) return `每小时 ${min} 分`;
+    if (min.startsWith('*/')) return t('cron.desc.everyNMinutes', { n: min.slice(2) });
+    if (min.includes(',')) return t('cron.desc.hourlyAt', { x: min.split(',').join('、') });
+    if (min.includes('-')) return t('cron.desc.hourlyRange', { x: min });
   }
 
   // 其余组合：逐段拼接非 * 段，周字段翻成自然语言。
   const seg = [];
-  const units = ['分', '时', '日', '月'];
-  const stepUnits = ['分钟', '小时', '日', '月'];
+  const units = [t('cron.units.min'), t('cron.units.hour'), t('cron.units.day'), t('cron.units.month')];
+  const stepUnits = [t('cron.units.minute'), t('cron.units.hourFull'), t('cron.units.day'), t('cron.units.month')];
   [min, hour, day, month].forEach((f, i) => {
     if (f === '*') return;
-    if (f.startsWith('*/')) seg.push(`每 ${f.slice(2)} ${stepUnits[i]}`);
+    if (f.startsWith('*/')) seg.push(t('cron.desc.everyN', { n: f.slice(2), unit: stepUnits[i] }));
     else seg.push(`${f.replace(/,/g, '、')} ${units[i]}`);
   });
   if (week !== '*') {
-    if (week === '1-5') seg.push('工作日');
+    if (week === '1-5') seg.push(t('cron.desc.workday'));
     else if (/^[0-7]$/.test(week)) seg.push(weekdayLabels()[Number(week) % 7]);
-    else seg.push(`周 ${week.replace(/,/g, '、')}`);
+    else seg.push(t('cron.desc.weekN', { x: week.replace(/,/g, '、') }));
   }
-  return seg.join(' · ') || '自定义计划';
+  return seg.join(' · ') || t('cron.desc.customPlan');
 }
 
 export function describeCron(expr) {
   const s = parseCron(expr);
   if (s.preset === 'custom') return describeCustom(s.parts);
-  const t = `${pad(s.hour)}:${pad(s.minute)}`;
+  const time = `${pad(s.hour)}:${pad(s.minute)}`;
   switch (s.preset) {
-    case 'minute': return '每分钟';
-    case 'hour': return '每小时';
-    case 'day': return `每天 ${t}`;
-    case 'weekday': return `工作日 ${t}`;
-    case 'week': return `每周${weekdayLabels()[s.weekday]} ${t}`;
-    case 'month': return `每月 ${s.monthday} 日 ${t}`;
-    default: return '自定义计划';
+    case 'minute': return t('cron.desc.everyMinute');
+    case 'hour': return t('cron.desc.everyHour');
+    case 'day': return t('cron.desc.everyDay', { t: time });
+    case 'weekday': return t('cron.desc.workdays', { t: time });
+    case 'week': return t('cron.desc.everyWeek', { w: weekdayLabels()[s.weekday], t: time });
+    case 'month': return t('cron.desc.everyMonth', { d: s.monthday, t: time });
+    default: return t('cron.desc.customPlan');
   }
 }

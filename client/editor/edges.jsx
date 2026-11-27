@@ -1,5 +1,6 @@
 // dg 画布边：1px bezier + 中点常驻 × 删除按钮。
 import { useState } from 'react';
+import { t } from './i18n.js';
 import {
   BaseEdge,
   EdgeLabelRenderer,
@@ -23,7 +24,7 @@ export function CmeEdge(props) {
         <button
           className="cme-edge-del"
           style={{ position: 'absolute', transform: `translate(-50%, -50%) translate(${labelX}px, ${labelY}px)`, opacity: hovered || selected ? 1 : 0 }}
-          title="删除"
+          title={t('pd.delete')}
           onClick={(e) => {
             e.stopPropagation();
             deleteElements({ edges: [{ id }] });

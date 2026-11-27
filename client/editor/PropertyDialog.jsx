@@ -2,6 +2,7 @@
 import { useMemo, useState } from 'react';
 import { useEditorStore } from './store.js';
 import { CronScheduleEditor } from './CronScheduleEditor.jsx';
+import { t } from './i18n.js';
 
 const PERSONA_FILES = ['AGENTS.md', 'IDENTITY.md', 'SOUL.md', 'USER.md'];
 const ICON = { agent: '🤖', capability: '🔌', skill: '🧩', cron: '⏰' };
@@ -70,9 +71,9 @@ export function PropertyDialog({ node, onClose }) {
           <div className="cme-property-body">
             {node.type === 'agent' && (
               <>
-                {row('名称', <input value={name} autoFocus onChange={(e) => { setName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
-                {row('模型', <input value={model} onChange={(e) => { setModel(e.target.value); updateNodeData(node.id, { model: e.target.value }); }} />)}
-                <div className="cme-section-title">persona 文件</div>
+                {row(t('pd.name'), <input value={name} autoFocus onChange={(e) => { setName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
+                {row(t('pd.model'), <input value={model} onChange={(e) => { setModel(e.target.value); updateNodeData(node.id, { model: e.target.value }); }} />)}
+                <div className="cme-section-title">{t('pd.personaFiles')}</div>
                 <div className="cme-tabs">
                   {files.map((f) => (
                     <button key={f.name} type="button" className={`cme-tab${activeFile === f.name ? ' is-active' : ''}`} onClick={() => setActiveFile(f.name)}>
@@ -97,7 +98,7 @@ export function PropertyDialog({ node, onClose }) {
                     ) : null,
                   )}
                 </div>
-                <div className="cme-section-title">私有 Skill</div>
+                <div className="cme-section-title">{t('pd.privateSkill')}</div>
                 {skills.map((s, i) => (
                   <div key={i} style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
                     <input
@@ -129,7 +130,7 @@ export function PropertyDialog({ node, onClose }) {
                       }}
                       style={{ alignSelf: 'flex-start', background: 'none', border: 'none', color: 'var(--danger)', fontSize: 14, cursor: 'pointer', padding: 0 }}
                     >
-                      删除
+                      {t('pd.delete')}
                     </button>
                   </div>
                 ))}
@@ -142,32 +143,32 @@ export function PropertyDialog({ node, onClose }) {
                   }}
                   style={{ alignSelf: 'flex-start', background: 'none', border: '1px dashed var(--border-strong)', color: 'var(--muted)', padding: '4px 10px', borderRadius: 4, fontSize: 14, cursor: 'pointer' }}
                 >
-                  + 添加 skill
+                  {t('pd.addSkill')}
                 </button>
               </>
             )}
 
             {node.type === 'capability' && (
               <>
-                {row('名称', <input value={name} autoFocus onChange={(e) => { setName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
-                {row('传输', (
+                {row(t('pd.name'), <input value={name} autoFocus onChange={(e) => { setName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
+                {row(t('pd.transport'), (
                   <select value={transport} onChange={(e) => {
                     const v = e.target.value;
                     setTransport(v);
                     if (v === 'stdio') { setUrl(''); updateNodeData(node.id, { transport: v, url: null }); }
                     else { setCommand(''); setArgs(''); setCwd(''); updateNodeData(node.id, { transport: v, command: null, args: [], cwd: null }); }
                   }}>
-                    <option value="stdio">stdio（本地）</option>
-                    <option value="streamable-http">streamable-http（远程）</option>
-                    <option value="sse">sse（远程）</option>
+                    <option value="stdio">{t('pd.stdioLocal')}</option>
+                    <option value="streamable-http">{t('pd.httpRemote')}</option>
+                    <option value="sse">{t('pd.sseRemote')}</option>
                   </select>
                 ))}
                 {transport !== 'stdio' && row('URL', <input value={url} onChange={(e) => { setUrl(e.target.value); updateNodeData(node.id, { url: e.target.value || null }); }} />)}
                 {transport === 'stdio' && (
                   <>
-                    {row('命令', <input value={command} onChange={(e) => { setCommand(e.target.value); updateNodeData(node.id, { command: e.target.value || null }); }} />)}
-                    {row('参数', <input value={args} placeholder="逗号分隔" onChange={(e) => { setArgs(e.target.value); updateNodeData(node.id, { args: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) }); }} />)}
-                    {row('工作目录', <input value={cwd} onChange={(e) => { setCwd(e.target.value); updateNodeData(node.id, { cwd: e.target.value || null }); }} />)}
+                    {row(t('pd.command'), <input value={command} onChange={(e) => { setCommand(e.target.value); updateNodeData(node.id, { command: e.target.value || null }); }} />)}
+                    {row(t('pd.args'), <input value={args} placeholder={t('pd.argsPlaceholder')} onChange={(e) => { setArgs(e.target.value); updateNodeData(node.id, { args: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) }); }} />)}
+                    {row(t('pd.cwd'), <input value={cwd} onChange={(e) => { setCwd(e.target.value); updateNodeData(node.id, { cwd: e.target.value || null }); }} />)}
                   </>
                 )}
               </>
@@ -175,27 +176,27 @@ export function PropertyDialog({ node, onClose }) {
 
             {node.type === 'skill' && (
               <>
-                {row('id', <input value={skillId} autoFocus onChange={(e) => setSkillId(e.target.value)} onBlur={() => renameSkill(node.id, skillId)} onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} />)}
-                {row('描述', <input value={skillDesc} onChange={(e) => { setSkillDesc(e.target.value); updateNodeData(node.id, { description: e.target.value }); }} />)}
-                {row('SKILL.md', <textarea value={skillContent} spellCheck={false} rows={8} onChange={(e) => { setSkillContent(e.target.value); updateNodeData(node.id, { content: e.target.value }); }} />)}
+                {row(t('pd.id'), <input value={skillId} autoFocus onChange={(e) => setSkillId(e.target.value)} onBlur={() => renameSkill(node.id, skillId)} onKeyDown={(e) => { if (e.key === 'Enter') e.target.blur(); }} />)}
+                {row(t('pd.description'), <input value={skillDesc} onChange={(e) => { setSkillDesc(e.target.value); updateNodeData(node.id, { description: e.target.value }); }} />)}
+                {row(t('pd.skillMd'), <textarea value={skillContent} spellCheck={false} rows={8} onChange={(e) => { setSkillContent(e.target.value); updateNodeData(node.id, { content: e.target.value }); }} />)}
               </>
             )}
 
             {node.type === 'cron' && (
               <>
-                {row('所属 agent', (
+                {row(t('pd.agent'), (
                   <select value={cronAgentId} onChange={(e) => { const v = e.target.value; setCronAgentId(v); setCronAgent(node.id, v || null); }}>
-                    <option value="">未指定</option>
+                    <option value="">{t('pd.unspecified')}</option>
                     {agents.map((a) => <option key={a.id} value={a.id}>{(a.data ?? {}).name ?? a.id}</option>)}
                   </select>
                 ))}
-                {row('名称', <input value={cronName} autoFocus onChange={(e) => { setCronName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
-                {row('时间', <CronScheduleEditor value={cronExpr} onChange={(expr) => { setCronExpr(expr); updateNodeData(node.id, { cronExpr: expr }); }} />)}
-                {row('备注', <textarea value={cronMessage} rows={3} onChange={(e) => { setCronMessage(e.target.value); updateNodeData(node.id, { message: e.target.value }); }} />)}
-                {row('启用', (
+                {row(t('pd.name'), <input value={cronName} autoFocus onChange={(e) => { setCronName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
+                {row(t('pd.schedule'), <CronScheduleEditor value={cronExpr} onChange={(expr) => { setCronExpr(expr); updateNodeData(node.id, { cronExpr: expr }); }} />)}
+                {row(t('pd.note'), <textarea value={cronMessage} rows={3} onChange={(e) => { setCronMessage(e.target.value); updateNodeData(node.id, { message: e.target.value }); }} />)}
+                {row(t('pd.enabled'), (
                   <label className="cme-check cme-check--inline">
                     <input type="checkbox" checked={cronEnabled} onChange={(e) => { setCronEnabled(e.target.checked); updateNodeData(node.id, { enabled: e.target.checked }); }} />
-                    <span>启用</span>
+                    <span>{t('pd.enabled')}</span>
                   </label>
                 ))}
               </>
@@ -204,7 +205,7 @@ export function PropertyDialog({ node, onClose }) {
         </div>
 
         <div className="cme-modal-actions">
-          <button className="cme-btn-primary" onClick={onClose}>完成</button>
+          <button className="cme-btn-primary" onClick={onClose}>{t('pd.done')}</button>
         </div>
       </div>
     </>
