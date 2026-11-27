@@ -4,7 +4,7 @@
 // 这里把非法名降级成稳定 slug，中文名移进 description，保证 preset 能激活。
 import { createHash } from 'node:crypto'
 
-export const name = '@solens/dsh-governance/skill-register'
+export const name = 'dsh-governance/skill-register'
 export const inject = ['skills']
 
 const SKILL_NAME = /^[a-z0-9]+(?:-[a-z0-9]+)*$/

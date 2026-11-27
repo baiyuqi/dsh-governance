@@ -41,7 +41,7 @@ export function presetPlugins(id, delegation = [], skills = [], persona = '') {
     { id: 'tool-ask-user', name: '@deepseek-ai/dsh-tool-ask-user' },
     { id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo', config: { allowParallelInProgress: true } },
     { id: 'tool-skill', name: '@deepseek-ai/dsh-tool-skill' },
-    { id: 'skill-register', name: '@solens/dsh-governance/skill-register', config: { skills } },
+    { id: 'skill-register', name: 'dsh-governance/skill-register', config: { skills } },
     // tool-subagent 不挂 preset：preset scope 拿不到 spawn provider，工具注册不上。
     // 委派工具全局挂（constructor），per-agent 边界由 guardDelegation 拦截 startActivation 硬校验。
   ]
