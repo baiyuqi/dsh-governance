@@ -104782,7 +104782,7 @@ function GovIcon() {
 function GovPage({ renderPanel, renderSlot, SessionProvider }) {
   return h2("div", { className: "gov-page" }, renderPanel({ renderSlot, SessionProvider }));
 }
-function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
+function installGovPage(ctx, { renderPanel, sidebarVisible = true }) {
   let visible = sidebarVisible;
   let updateSidebar = null;
   const controller = {

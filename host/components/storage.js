@@ -89,7 +89,7 @@ export class Storage {
     this.matrix = new Map(Object.entries(readState().matrix ?? {})) // agentId -> { userId, password, homeserver }
     this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
     this.agentList = readAgentList() // agentId -> { cwd, model }
-    this.sidebarVisible = readState().sidebarVisible ?? false // 治理拓扑侧边栏入口显示/隐藏
+    this.sidebarVisible = readState().sidebarVisible ?? true // 治理拓扑侧边栏入口显示/隐藏
     this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
   }
 

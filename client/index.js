@@ -29,7 +29,7 @@ function GovPage({ renderPanel, renderSlot, SessionProvider }) {
 
 // 注册侧边栏入口 + 主面板，sidebarVisible 控制侧边栏入口是否显示。
 // main 槽声明一个 session 域子槽 dsh-governance.chat，供编辑器右侧嵌入 dsh 聊天（renderSlot + SessionProvider）。
-function installGovPage(ctx, { renderPanel, sidebarVisible = false }) {
+function installGovPage(ctx, { renderPanel, sidebarVisible = true }) {
   let visible = sidebarVisible;
   let updateSidebar = null;
   const controller = {
@@ -122,7 +122,7 @@ export function apply(ctx) {
       const data = await resp.json();
       if (!disposed) pluginPage.setSidebarVisible(!!data.visible);
     } catch {
-      // 读失败保持默认（隐藏）。
+      // 读失败保持默认（显示）。
     }
   })();
   ctx.effect(() => () => { disposed = true; }, 'dsh-governance-client: visibility');
