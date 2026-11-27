@@ -53,7 +53,7 @@ export class EditorMcp {
   }
 
   async start(ctx) {
-    const mcpPort = Number(process.env.DSH_OPC_EDITOR_MCP_PORT ?? 18793);
+    const mcpPort = Number(process.env.DSH_OPC_EDITOR_MCP_PORT ?? 18796);
     const host = process.env.DSH_OPC_EDITOR_MCP_HOST ?? '127.0.0.1';
 
     const mcpServer = createServer((req, res) => {
@@ -154,7 +154,7 @@ export class EditorMcp {
     }
   }
 
-  // MCP 路由（18793）：stateless——每个请求新建 McpServer + transport，initialize 可重复。
+  // MCP 路由（18796）：stateless——每个请求新建 McpServer + transport，initialize 可重复。
   async routeMcp(req, res) {
     const url = new URL(req.url ?? '/', 'http://localhost');
     if (req.method === 'OPTIONS') {

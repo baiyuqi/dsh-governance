@@ -19,9 +19,9 @@ export class EditorPreset {
     this.disposer = null
   }
 
-  // 编辑器 MCP 的 streamable-http 端点（EditorMcp 组件，18793）。
+  // 编辑器 MCP 的 streamable-http 端点（EditorMcp 组件，18796）。
   editorMcpUrl() {
-    const port = process.env.DSH_OPC_EDITOR_MCP_PORT ?? 18793
+    const port = process.env.DSH_OPC_EDITOR_MCP_PORT ?? 18796
     const host = process.env.DSH_OPC_EDITOR_MCP_HOST ?? '127.0.0.1'
     return `http://${host}:${port}/mcp`
   }

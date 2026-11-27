@@ -60,7 +60,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
     let ref = null;
     (async () => {
       try {
-        const sid = await sessionService.create({ agentPreset: 'opc-editor' });
+        const sid = await sessionService.create({ sessionId: 'editor-assistant', agentPreset: 'opc-editor' });
         if (disposed) return;
         ref = sessionService.retain(sid, { source: 'dsh-governance' });
         if (!disposed) setChatRef(ref);
