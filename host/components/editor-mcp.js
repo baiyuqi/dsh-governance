@@ -151,6 +151,33 @@ export class EditorMcp {
       }, async () => ({
         content: [{ type: 'text', text: JSON.stringify(this.catalog.categories()) }],
       }));
+
+      mcp.registerTool('coremodel.add_mcp', {
+        description: '把 AI 发现/验证过的 MCP 服务加入目录（kind 标记为 ai，与内置 curated 数据区分）。name/url 必填，其余可选。',
+        inputSchema: {
+          name: z.string(),
+          url: z.string(),
+          transport: z.string().optional(),
+          description: z.string().optional(),
+          descriptionZh: z.string().optional(),
+          category: z.string().optional(),
+          authType: z.string().optional(),
+          signupUrl: z.string().optional(),
+          docsUrl: z.string().optional(),
+          official: z.boolean().optional(),
+          stars: z.number().optional(),
+        },
+      }, async (args) => {
+        try {
+          const rec = this.catalog.addEntry(args);
+          return { content: [{ type: 'text', text: JSON.stringify({ ok: true, mcp: rec }) }] };
+        } catch (e) {
+          return {
+            content: [{ type: 'text', text: JSON.stringify({ ok: false, error: e?.message ?? String(e) }) }],
+            isError: true,
+          };
+        }
+      });
     }
   }
 

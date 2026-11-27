@@ -2,13 +2,15 @@
 // 找不到 db 就 fallback 到打包进去的 json 快照。两种数据格式都支持，共用同一套字段形状。
 // 独立组件：node:sqlite 只读 + 内存 JSON 检索，不碰 Storage / ContextService。
 import { DatabaseSync } from 'node:sqlite';
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
+import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const DB_PATH = process.env.DSH_OPC_CATALOG_DB ?? join(DATA_DIR, 'curated-catalog.db');
 const JSON_PATH = join(DATA_DIR, 'mcp-catalog.json');
+const AI_JSON_PATH = join(DATA_DIR, 'ai-mcps.json');
 
 // 归一化（Unicode 保留）：去除非字母数字，用于 JSON 内存匹配（common-paper ↔ commonpaper）。
 function norm(v) {
@@ -39,6 +41,13 @@ export class McpCatalog {
         this.records = JSON.parse(readFileSync(JSON_PATH, 'utf8'));
       } catch {
         this.records = null;
+      }
+      // 合并 AI 新增的条目（ai-mcps.json，kind='ai'），让它们也能被搜到。
+      if (this.records && existsSync(AI_JSON_PATH)) {
+        try {
+          const ai = JSON.parse(readFileSync(AI_JSON_PATH, 'utf8'));
+          if (Array.isArray(ai)) this.records = [...this.records, ...ai];
+        } catch { /* 忽略损坏的 sidecar */ }
       }
     }
   }
@@ -143,5 +152,57 @@ export class McpCatalog {
         .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category));
     }
     return [];
+  }
+
+  // 新增一条 MCP 目录条目（AI 发现的 MCP）。kind 固定 'ai'，与内置 curated 数据区分。
+  addEntry(entry) {
+    const rec = {
+      id: entry.id ?? `ai-${randomUUID()}`,
+      name: entry.name,
+      kind: 'ai',
+      url: entry.url ?? '',
+      transport: entry.transport ?? 'streamable-http',
+      remotes: null,
+      description: entry.description ?? '',
+      descriptionZh: entry.descriptionZh ?? '',
+      category: entry.category ?? 'AI 发现',
+      scenes: '[]',
+      authType: entry.authType ?? 'none',
+      signupUrl: entry.signupUrl ?? '',
+      docsUrl: entry.docsUrl ?? '',
+      official: entry.official ?? false,
+      stars: entry.stars ?? 0,
+      toolCount: entry.toolCount ?? 0,
+      probeStatus: 'unknown',
+    };
+    if (this.db) {
+      try {
+        const w = new DatabaseSync(DB_PATH);
+        try {
+          w.prepare(`INSERT OR REPLACE INTO mcp_catalog
+            (id, name, kind, url, transport, remotes, description, description_zh, category, scenes, auth_type, signup_url, docs_url, official, stars, tool_count, probe_status)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`).run(
+            rec.id, rec.name, rec.kind, rec.url, rec.transport, rec.remotes, rec.description, rec.descriptionZh,
+            rec.category, rec.scenes, rec.authType, rec.signupUrl, rec.docsUrl, rec.official ? 1 : 0, rec.stars, rec.toolCount, rec.probeStatus,
+          );
+        } finally {
+          w.close();
+        }
+      } catch (e) {
+        console.error('[dsh-governance] 写入 MCP 目录 DB 失败:', e?.message ?? e);
+      }
+      return rec;
+    }
+    if (this.records) {
+      this.records.push(rec);
+      try {
+        const existing = existsSync(AI_JSON_PATH) ? JSON.parse(readFileSync(AI_JSON_PATH, 'utf8')) : [];
+        writeFileSync(AI_JSON_PATH, JSON.stringify([...(Array.isArray(existing) ? existing : []), rec], null, 2), 'utf8');
+      } catch (e) {
+        console.error('[dsh-governance] 写 ai-mcps.json 失败:', e?.message ?? e);
+      }
+      return rec;
+    }
+    throw new Error('MCP 目录未加载（无 db 也无 json）');
   }
 }
