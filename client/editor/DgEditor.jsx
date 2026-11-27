@@ -198,29 +198,27 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
             )}
           </div>
 
-          {chatOpen && (
-            <>
-              <div className="cme-chat-resizer" onMouseDown={startChatResize} />
-              <div className="cme-editor__chat" style={{ width: chatWidth }}>
-                <div className="cme-chat-head">
-                  <span className="cme-chat-title">{t('editor.assistant')}</span>
-                  <button className="cme-chat-collapse" onClick={() => setChatOpen(false)} title={t('editor.collapseChat')}>≫</button>
-                </div>
-                <div className="cme-chat-body">
-                  {chatRef && SessionProvider && renderSlot ? (
-                    <SessionProvider session={chatRef}>
-                      {renderSlot('dsh-governance.chat', {})}
-                    </SessionProvider>
-                  ) : (
-                    <div className="cme-state"><span className="cme-muted">{t('editor.loadingChat')}</span></div>
-                  )}
-                </div>
-              </div>
-            </>
-          )}
-          {!chatOpen && (
-            <button className="cme-chat-expand" onClick={() => setChatOpen(true)} title={t('editor.expandChat')}>≪</button>
-          )}
+          <div className={`cme-chat-resizer${chatOpen ? '' : ' is-hidden'}`} onMouseDown={startChatResize} />
+          <div className="cme-editor__chat" style={{ width: chatOpen ? chatWidth : 0 }}>
+            <div className="cme-chat-head">
+              <span className="cme-chat-title">{t('editor.assistant')}</span>
+              <button className="cme-chat-collapse" onClick={() => setChatOpen(false)} title={t('editor.collapseChat')} aria-label={t('editor.collapseChat')}>
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h-11A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 17.5 3Zm-1.5 1.5v15H7a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1h9Z"/></svg>
+              </button>
+            </div>
+            <div className="cme-chat-body">
+              {chatRef && SessionProvider && renderSlot ? (
+                <SessionProvider session={chatRef}>
+                  {renderSlot('dsh-governance.chat', {})}
+                </SessionProvider>
+              ) : (
+                <div className="cme-state"><span className="cme-muted">{t('editor.loadingChat')}</span></div>
+              )}
+            </div>
+          </div>
+          <button className={`cme-chat-expand${chatOpen ? ' is-hidden' : ''}`} onClick={() => setChatOpen(true)} title={t('editor.expandChat')} aria-label={t('editor.expandChat')}>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.5 3h-11A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 17.5 3Zm-1.5 1.5v15H7a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1h9Z"/></svg>
+          </button>
         </div>
 
         {editingNode && <PropertyDialog node={editingNode} onClose={() => setEditingNode(null)} />}
