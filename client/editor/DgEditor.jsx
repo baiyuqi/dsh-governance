@@ -60,12 +60,11 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
     let ref = null;
     (async () => {
       try {
-        const sid = await sessionService.create({ sessionId: 'editor-assistant', agentPreset: 'opc-editor' });
-        if (disposed) return;
-        ref = sessionService.retain(sid, { source: 'dsh-governance' });
+        // host 端已用固定 id 建好 editor-assistant 会话，这里直接 retain 复用（自动带历史）。
+        ref = sessionService.retain('editor-assistant', { source: 'dsh-governance' });
         if (!disposed) setChatRef(ref);
       } catch (e) {
-        console.error('[dg] create editor assistant session failed', e);
+        console.error('[dg] open editor assistant session failed', e);
       }
     })();
     return () => {

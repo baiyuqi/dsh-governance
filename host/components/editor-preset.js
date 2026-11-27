@@ -5,6 +5,7 @@ import * as mcpClient from '@deepseek-ai/dsh-mcp-client'
 import { presetPlugins, mcpConfig } from './context-service.js'
 
 export const EDITOR_PRESET_ID = 'opc-editor'
+export const EDITOR_SESSION_ID = 'editor-assistant'
 
 const EDITOR_PERSONA = [
   '你是「组织编辑器助手」，用 coremodel.* 工具（mcp__opc-editor__*）编辑组织拓扑。',
@@ -29,6 +30,7 @@ export class EditorPreset {
   async start() {
     await this.mountMcp('opc-editor', { transport: 'streamable-http', url: this.editorMcpUrl() })
     await this.registerPreset()
+    await this.ensureSession()
   }
 
   async mountMcp(name, server) {
@@ -51,5 +53,21 @@ export class EditorPreset {
       description: '用 coremodel MCP（编辑 + 内置目录搜索）自然语言编辑组织拓扑',
       plugins: presetPlugins(EDITOR_PRESET_ID, [], [], EDITOR_PERSONA),
     })
+  }
+
+  // 复用固定 id 的 editor-assistant 会话：存在就复用（保留历史），不存在才 create。
+  async ensureSession() {
+    try {
+      if (this.ctx.agents.get(EDITOR_SESSION_ID)) return
+      await this.ctx.agents.create({
+        sessionId: EDITOR_SESSION_ID,
+        meta: { agentPreset: EDITOR_PRESET_ID },
+        setup: async (agentCtx) => {
+          await this.ctx.agentPresets.mount(agentCtx, EDITOR_PRESET_ID)
+        },
+      })
+    } catch (e) {
+      console.error('[dsh-governance] 建 editor-assistant 会话失败:', e?.message ?? e)
+    }
   }
 }

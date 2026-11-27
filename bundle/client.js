@@ -104327,12 +104327,10 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
     let ref = null;
     (async () => {
       try {
-        const sid = await sessionService.create({ sessionId: "editor-assistant", agentPreset: "opc-editor" });
-        if (disposed) return;
-        ref = sessionService.retain(sid, { source: "dsh-governance" });
+        ref = sessionService.retain("editor-assistant", { source: "dsh-governance" });
         if (!disposed) setChatRef(ref);
       } catch (e) {
-        console.error("[dg] create editor assistant session failed", e);
+        console.error("[dg] open editor assistant session failed", e);
       }
     })();
     return () => {
