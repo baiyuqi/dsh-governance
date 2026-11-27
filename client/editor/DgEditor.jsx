@@ -33,7 +33,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
   const [chatRef, setChatRef] = useState(null);
   const [chatOpen, setChatOpen] = useState(true);
   const [chatWidth, setChatWidth] = useState(380);
-  const { lang, theme, toggleLang, toggleTheme } = useUi();
+  const { lang, toggleLang } = useUi();
 
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
@@ -117,7 +117,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
   return (
     <>
       <div className="cme-backdrop" onClick={onClose} />
-      <div className="cme-dialog cme-dialog--main" data-theme={theme}>
+      <div className="cme-dialog cme-dialog--main">
         <div className="cme-modal-head">
           <h3 className="cme-modal-title">{t('editor.title')}</h3>
           <button className="cme-modal-close" onClick={onClose} aria-label={t('editor.close')}>✕</button>
@@ -183,7 +183,6 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
                   </select>
                   <div style={{ flex: 1 }} />
                   <button className="cme-toolbtn" onClick={toggleLang} title="语言 / Language">{lang === 'zh' ? 'EN' : '中'}</button>
-                  <button className="cme-toolbtn" onClick={toggleTheme} title="主题 / Theme">{theme === 'light' ? '🌙' : '☀️'}</button>
                   {commitMsg && <span className="cme-small cme-muted">{commitMsg}</span>}
                   <button className="cme-btn-primary" onClick={doCommit} disabled={committing}>
                     {committing ? t('editor.committing') : t('editor.commit')}

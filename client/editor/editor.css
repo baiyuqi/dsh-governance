@@ -1,34 +1,34 @@
-/* dg 编辑器样式：复刻 claw-opc coremodel 编辑器的 zinc 主题（浅色 token）。
-   token 值照搬 claw-opc App.css 的浅色档，节点色用 oklch。 */
+/* dg 编辑器样式：复用 dsh 设计 token（--dsw-*），颜色/圆角跟随宿主主题（light/dark）。
+   节点色（--cme-*）是 dg 自己的语义色，保留 oklch。 */
 
-:root {
-  --bg: oklch(1 0 0);
-  --bg-elevated: oklch(1 0 0);
-  --bg-hover: oklch(0.97 0 0);
-  --card: oklch(1 0 0);
-  --panel: oklch(1 0 0);
-  --panel-strong: oklch(0.97 0 0);
-  --text: oklch(0.145 0 0);
-  --text-strong: oklch(0.09 0 0);
-  --muted: oklch(0.556 0 0);
-  --muted-strong: oklch(0.439 0 0);
-  --border: oklch(0.922 0 0);
-  --border-strong: oklch(0.871 0 0);
-  --ring: oklch(0.708 0 0);
-  --accent: oklch(0.97 0 0);
-  --primary: oklch(0.37 0 0);
-  --primary-foreground: oklch(0.985 0 0);
-  --primary-hover: oklch(0.44 0 0);
+body {
+  --bg: var(--dsw-alias-bg-base);
+  --bg-elevated: var(--dsw-alias-bg-layer-1);
+  --bg-hover: var(--dsw-alias-interactive-bg-hover);
+  --card: var(--dsw-alias-bg-layer-1);
+  --panel: var(--dsw-alias-bg-layer-1);
+  --panel-strong: var(--dsw-alias-bg-layer-2);
+  --text: var(--dsw-alias-label-primary);
+  --text-strong: var(--dsw-alias-label-primary);
+  --muted: var(--dsw-alias-label-secondary);
+  --muted-strong: var(--dsw-alias-label-dimmed);
+  --border: var(--dsw-alias-border-l1);
+  --border-strong: var(--dsw-alias-border-l3);
+  --ring: var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));
+  --accent: var(--dsw-alias-bg-layer-2);
+  --primary: var(--dsw-alias-label-primary);
+  --primary-foreground: var(--dsw-alias-label-primary-inverted);
+  --primary-hover: var(--dsw-alias-interactive-bg-hover-solid);
   --danger: #dc2626;
   --danger-subtle: rgba(220, 38, 38, 0.12);
   --ok: #16a34a;
-  --radius-sm: 6px;
-  --radius-md: 8px;
-  --radius-lg: 10px;
-  --radius-xl: 12px;
+  --radius-sm: var(--dsw-radius-xs);
+  --radius-md: var(--dsw-radius-sm);
+  --radius-lg: var(--dsw-radius-sm);
+  --radius-xl: var(--dsw-radius-md);
   --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.06);
   --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
-  --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+  --mono: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);
 
   --cme-agent: oklch(55% 0.09 230);
   --cme-capability: oklch(60% 0.07 85.875);
@@ -38,31 +38,6 @@
   --cme-capability-selected: oklch(72% 0.18 85.875);
   --cme-skill-selected: oklch(72% 0.18 160);
   --cme-cron-selected: oklch(72% 0.18 60);
-}
-
-[data-theme="dark"] {
-  --bg: oklch(0.145 0 0);
-  --bg-elevated: oklch(0.18 0 0);
-  --bg-hover: oklch(0.269 0 0);
-  --card: oklch(0.205 0 0);
-  --panel: oklch(0.205 0 0);
-  --panel-strong: oklch(0.269 0 0);
-  --text: oklch(0.922 0 0);
-  --text-strong: oklch(0.985 0 0);
-  --muted: oklch(0.556 0 0);
-  --muted-strong: oklch(0.708 0 0);
-  --border: oklch(0.269 0 0);
-  --border-strong: oklch(0.371 0 0);
-  --ring: oklch(0.556 0 0);
-  --accent: oklch(0.269 0 0);
-  --primary: oklch(0.985 0 0);
-  --primary-foreground: oklch(0.145 0 0);
-  --primary-hover: oklch(0.922 0 0);
-  --danger: #f87171;
-  --danger-subtle: rgba(248, 113, 113, 0.15);
-  --ok: #22c55e;
-  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.5);
 }
 
 .cme-flow { width: 100%; height: 100%; }
