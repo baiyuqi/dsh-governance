@@ -13,7 +13,8 @@
     "cordis.patch.yml",
     "host",
     "bundle",
-    "README.md"
+    "README.md",
+    "!host/data/localmcp.db"
   ],
   "dsh": {
     "bundle": {

@@ -56,6 +56,7 @@ export function coremodelToFlow(state) {
         transport: server?.transport ?? (server?.command ? 'stdio' : 'streamable-http'),
         command: server?.command ?? null,
         args: server?.args ?? [],
+        env: server?.env ?? {},
         cwd: server?.cwd ?? null,
       },
     });
@@ -150,6 +151,7 @@ export function flowToCoremodel(nodes, edges, base = {}) {
       url: d.url ?? null,
       command: d.command ?? null,
       args: d.args ?? [],
+      env: d.env ?? {},
       cwd: d.cwd ?? null,
     };
   }

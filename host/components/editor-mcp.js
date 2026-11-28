@@ -91,8 +91,8 @@ export class EditorMcp {
 
     edit('coremodel.add_agent', 'addAgent', '新增一个 agent（id 由调用方显式提供，确定性），并可一次性写入 persona md 文件（AGENTS.md 第一行写 `# 名字`，如 `# 龙飘飘`）。',
       { id: z.string(), name: z.string(), files: z.array(z.object({ name: z.string(), content: z.string() })).optional() });
-    edit('coremodel.add_capability', 'addCapability', '新增一个 MCP capability。远程服务填 url + transport（streamable-http / sse），本地进程填 command + args + cwd（stdio）。',
-      { name: z.string(), url: z.string().optional(), transport: z.string().optional(), command: z.string().optional(), args: z.array(z.string()).optional(), cwd: z.string().optional() });
+    edit('coremodel.add_capability', 'addCapability', '新增一个 MCP capability。远程服务填 url + transport（streamable-http / sse），本地进程填 command + args + env + cwd（stdio）。',
+      { name: z.string(), url: z.string().optional(), transport: z.string().optional(), command: z.string().optional(), args: z.array(z.string()).optional(), env: z.record(z.string()).optional(), cwd: z.string().optional() });
     edit('coremodel.add_skill', 'addSkill', '新增一个 skill（id 即名称），可带 SKILL.md 正文。',
       { name: z.string(), content: z.string().optional() });
     edit('coremodel.remove_node', 'removeNode', '删除一个节点（agent/skill/capability/cron），并清理所有相关引用。id 语义：capability 用名称、cron 用 declarationKey，其余用自身 id。',
@@ -150,6 +150,13 @@ export class EditorMcp {
         inputSchema: {},
       }, async () => ({
         content: [{ type: 'text', text: JSON.stringify(this.catalog.categories()) }],
+      }));
+
+      mcp.registerTool('coremodel.list_local', {
+        description: '列出本机已安装的本地 stdio/HTTP MCP（来自 localmcp.db，只列不搜，不参与远程目录搜索）。',
+        inputSchema: {},
+      }, async () => ({
+        content: [{ type: 'text', text: JSON.stringify(this.catalog.listLocal()) }],
       }));
 
       mcp.registerTool('coremodel.add_mcp', {

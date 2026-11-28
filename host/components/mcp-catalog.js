@@ -11,6 +11,8 @@ const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
 const DB_PATH = process.env.DSH_OPC_CATALOG_DB ?? join(DATA_DIR, 'curated-catalog.db');
 const JSON_PATH = join(DATA_DIR, 'mcp-catalog.json');
 const AI_JSON_PATH = join(DATA_DIR, 'ai-mcps.json');
+const LOCAL_DB_PATH = process.env.DSH_OPC_LOCAL_DB ?? join(DATA_DIR, 'localmcp.db');
+const LOCAL_JSON_PATH = join(DATA_DIR, 'localmcp.json');
 
 // 归一化（Unicode 保留）：去除非字母数字，用于 JSON 内存匹配（common-paper ↔ commonpaper）。
 function norm(v) {
@@ -48,6 +50,24 @@ export class McpCatalog {
           const ai = JSON.parse(readFileSync(AI_JSON_PATH, 'utf8'));
           if (Array.isArray(ai)) this.records = [...this.records, ...ai];
         } catch { /* 忽略损坏的 sidecar */ }
+      }
+    }
+
+    // 本地 stdio MCP（localmcp.db → localmcp.json），不参与 curated 搜索。
+    this.localDb = null;
+    this.localRecords = null;
+    if (existsSync(LOCAL_DB_PATH)) {
+      try {
+        this.localDb = new DatabaseSync(LOCAL_DB_PATH, { readOnly: true });
+      } catch {
+        this.localDb = null;
+      }
+    }
+    if (!this.localDb && existsSync(LOCAL_JSON_PATH)) {
+      try {
+        this.localRecords = JSON.parse(readFileSync(LOCAL_JSON_PATH, 'utf8'));
+      } catch {
+        this.localRecords = null;
       }
     }
   }
@@ -151,6 +171,37 @@ export class McpCatalog {
         .map(([category, count]) => ({ category, count }))
         .sort((a, b) => b.count - a.count || a.category.localeCompare(b.category));
     }
+    return [];
+  }
+
+  // 本地 stdio MCP：args/env 的 JSON 字符串还原成对象，返回干净列表。
+  mapLocalRow(r) {
+    const parseJson = (v) => {
+      if (v == null || v === '') return null;
+      try { return JSON.parse(v); } catch { return v; }
+    };
+    return {
+      id: r.id,
+      name: r.name,
+      kind: r.kind,
+      transport: r.transport,
+      command: r.command,
+      args: parseJson(r.args),
+      env: parseJson(r.env),
+      cwd: r.cwd,
+      url: r.url,
+      description: r.description,
+      descriptionZh: r.description_zh,
+      category: r.category,
+    };
+  }
+
+  // 本地 MCP 列表（只列不搜，不参与 curated search）。
+  listLocal() {
+    if (this.localDb) {
+      return this.localDb.prepare('SELECT * FROM local_mcp ORDER BY category, name').all().map((r) => this.mapLocalRow(r));
+    }
+    if (this.localRecords) return this.localRecords;
     return [];
   }
 

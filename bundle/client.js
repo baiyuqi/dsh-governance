@@ -101919,6 +101919,7 @@ var zh = {
   "pd.args": "\u53C2\u6570",
   "pd.argsPlaceholder": "\u9017\u53F7\u5206\u9694",
   "pd.cwd": "\u5DE5\u4F5C\u76EE\u5F55",
+  "pd.env": "\u73AF\u5883\u53D8\u91CF",
   "pd.id": "id",
   "pd.description": "\u63CF\u8FF0",
   "pd.skillMd": "SKILL.md",
@@ -102026,6 +102027,7 @@ var en = {
   "pd.args": "Args",
   "pd.argsPlaceholder": "comma-separated",
   "pd.cwd": "Working directory",
+  "pd.env": "Environment",
   "pd.id": "id",
   "pd.description": "Description",
   "pd.skillMd": "SKILL.md",
@@ -102133,6 +102135,7 @@ var ja = {
   "pd.args": "\u5F15\u6570",
   "pd.argsPlaceholder": "\u30AB\u30F3\u30DE\u533A\u5207\u308A",
   "pd.cwd": "\u4F5C\u696D\u30C7\u30A3\u30EC\u30AF\u30C8\u30EA",
+  "pd.env": "\u74B0\u5883\u5909\u6570",
   "pd.id": "id",
   "pd.description": "\u8AAC\u660E",
   "pd.skillMd": "SKILL.md",
@@ -102240,6 +102243,7 @@ var es = {
   "pd.args": "Argumentos",
   "pd.argsPlaceholder": "separados por comas",
   "pd.cwd": "Directorio de trabajo",
+  "pd.env": "Variables de entorno",
   "pd.id": "id",
   "pd.description": "Descripci\xF3n",
   "pd.skillMd": "SKILL.md",
@@ -102347,6 +102351,7 @@ var fr = {
   "pd.args": "Arguments",
   "pd.argsPlaceholder": "s\xE9par\xE9s par des virgules",
   "pd.cwd": "R\xE9pertoire de travail",
+  "pd.env": "Variables d'environnement",
   "pd.id": "id",
   "pd.description": "Description",
   "pd.skillMd": "SKILL.md",
@@ -102454,6 +102459,7 @@ var de = {
   "pd.args": "Argumente",
   "pd.argsPlaceholder": "kommagetrennt",
   "pd.cwd": "Arbeitsverzeichnis",
+  "pd.env": "Umgebungsvariablen",
   "pd.id": "id",
   "pd.description": "Beschreibung",
   "pd.skillMd": "SKILL.md",
@@ -102561,6 +102567,7 @@ var ru = {
   "pd.args": "\u0410\u0440\u0433\u0443\u043C\u0435\u043D\u0442\u044B",
   "pd.argsPlaceholder": "\u0447\u0435\u0440\u0435\u0437 \u0437\u0430\u043F\u044F\u0442\u0443\u044E",
   "pd.cwd": "\u0420\u0430\u0431\u043E\u0447\u0438\u0439 \u043A\u0430\u0442\u0430\u043B\u043E\u0433",
+  "pd.env": "\u041F\u0435\u0440\u0435\u043C\u0435\u043D\u043D\u044B\u0435 \u043E\u043A\u0440\u0443\u0436\u0435\u043D\u0438\u044F",
   "pd.id": "id",
   "pd.description": "\u041E\u043F\u0438\u0441\u0430\u043D\u0438\u0435",
   "pd.skillMd": "SKILL.md",
@@ -102668,6 +102675,7 @@ var pt = {
   "pd.args": "Argumentos",
   "pd.argsPlaceholder": "separados por v\xEDrgula",
   "pd.cwd": "Diret\xF3rio de trabalho",
+  "pd.env": "Vari\xE1veis de ambiente",
   "pd.id": "id",
   "pd.description": "Descri\xE7\xE3o",
   "pd.skillMd": "SKILL.md",
@@ -102838,6 +102846,7 @@ function coremodelToFlow2(state) {
         transport: server?.transport ?? (server?.command ? "stdio" : "streamable-http"),
         command: server?.command ?? null,
         args: server?.args ?? [],
+        env: server?.env ?? {},
         cwd: server?.cwd ?? null
       }
     });
@@ -102927,6 +102936,7 @@ function flowToCoremodel(nodes, edges, base = {}) {
       url: d.url ?? null,
       command: d.command ?? null,
       args: d.args ?? [],
+      env: d.env ?? {},
       cwd: d.cwd ?? null
     };
   }
@@ -103315,7 +103325,7 @@ var useEditorStore = create2((set3, get3) => ({
         id: nodeId,
         type,
         position: { x: 0, y: 0 },
-        data: { name: rawId, kind: "mcp", url: null, transport: "streamable-http", command: null, args: [], cwd: null }
+        data: { name: rawId, kind: "mcp", url: null, transport: "streamable-http", command: null, args: [], env: {}, cwd: null }
       };
     } else if (type === "skill") {
       node = {
@@ -103851,6 +103861,7 @@ function PropertyDialog({ node, onClose }) {
   const [command, setCommand] = (0, import_react13.useState)(d0.command ?? "");
   const [args, setArgs] = (0, import_react13.useState)((d0.args ?? []).join(", "));
   const [cwd, setCwd] = (0, import_react13.useState)(d0.cwd ?? "");
+  const [envText, setEnvText] = (0, import_react13.useState)(() => Object.entries(d0.env ?? {}).map(([k, v]) => `${k}=${v}`).join(", "));
   const [skillId, setSkillId] = (0, import_react13.useState)(d0.id ?? "");
   const [skillContent, setSkillContent] = (0, import_react13.useState)(d0.content ?? "");
   const [skillDesc, setSkillDesc] = (0, import_react13.useState)(d0.description ?? "");
@@ -103973,8 +103984,9 @@ function PropertyDialog({ node, onClose }) {
             } else {
               setCommand("");
               setArgs("");
+              setEnvText("");
               setCwd("");
-              updateNodeData(node.id, { transport: v, command: null, args: [], cwd: null });
+              updateNodeData(node.id, { transport: v, command: null, args: [], env: {}, cwd: null });
             }
           }, children: [
             /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "stdio", children: t("pd.stdioLocal") }),
@@ -103993,6 +104005,15 @@ function PropertyDialog({ node, onClose }) {
             row(t("pd.args"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: args, placeholder: t("pd.argsPlaceholder"), onChange: (e) => {
               setArgs(e.target.value);
               updateNodeData(node.id, { args: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) });
+            } })),
+            row(t("pd.env"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: envText, placeholder: "KEY=value, ...", onChange: (e) => {
+              setEnvText(e.target.value);
+              const env = {};
+              for (const p of e.target.value.split(",")) {
+                const eq = p.indexOf("=");
+                if (eq > 0) env[p.slice(0, eq).trim()] = p.slice(eq + 1).trim();
+              }
+              updateNodeData(node.id, { env });
             } })),
             row(t("pd.cwd"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cwd, onChange: (e) => {
               setCwd(e.target.value);
@@ -104083,6 +104104,7 @@ function applyEditToStore(edit) {
         transport: v.transport ?? null,
         command: v.command ?? null,
         args: Array.isArray(v.args) ? v.args : [],
+        env: v.env && typeof v.env === "object" && !Array.isArray(v.env) ? v.env : {},
         cwd: v.cwd ?? null
       });
       return null;

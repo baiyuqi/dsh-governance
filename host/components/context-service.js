@@ -9,13 +9,13 @@ import { readState, writeState } from './storage.js'
 // server 会挂住 `await connection.ready`，restorePresets 卡住、openSession 跟着卡。
 export function mcpConfig(name, server) {
   const base = { serverName: name, toolCallTimeoutMs: 60000, failOnStartupError: false, startupTimeoutMs: 5000 }
-  if (server?.transport === 'stdio' || server?.command) {
+  if (server?.transport === 'stdio') {
     return {
       ...base,
       transport: 'stdio',
       command: server?.command ?? '',
       args: server?.args ?? [],
-      env: {},
+      env: server?.env ?? {},
       cwd: server?.cwd ?? process.cwd(),
     }
   }
@@ -183,19 +183,21 @@ export class ContextService {
   applyVisibility(agentCtx, sessionId, agentId) {
     const old = this.storage.restrictDisposers.get(sessionId)
     if (old) old()
-    const disposer = agentCtx.tools.restrict({ allow: this.allowedTools(agentId) })
+    const disposer = agentCtx.tools.restrict({ deny: this.deniedTools(agentId) })
     this.storage.restrictDisposers.set(sessionId, disposer)
   }
 
-  // allow 白名单：授权 mcp 工具（mcp__<server>__<tool>）按白名单，其余（内置/subagent）一律 allow。
-  allowedTools(id) {
+  // deny 黑名单：deny = OPC 管理的 mcp 全集 − 这个 agent 的 allow，用精确工具名（restrict 不接受通配符）。
+  // 只管我们注册的 mcp（storage.mcps），opc-editor / dsh 内置 / 别的插件不碰。
+  deniedTools(id) {
     const vis = this.storage.visibility.get(id) ?? { mcp: [] }
     const allowedMcp = new Set(vis.mcp)
+    const managed = new Set(this.storage.mcps.keys())
     const view = this.ctx.tools.view(undefined)
-    const all = [...(view.restrictableNames ?? [])]
-    return all.filter((t) => {
-      if (t.startsWith('mcp__')) return allowedMcp.has(t.split('__')[1]) // mcp 按白名单
-      return true // 内置工具一律 allow
+    return [...(view.knownNames ?? [])].filter((t) => {
+      if (!t.startsWith('mcp__')) return false
+      const server = t.split('__')[1]
+      return managed.has(server) && !allowedMcp.has(server)
     })
   }
 

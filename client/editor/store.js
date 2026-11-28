@@ -165,7 +165,7 @@ export const useEditorStore = create((set, get) => ({
     } else if (type === 'capability') {
       node = {
         id: nodeId, type, position: { x: 0, y: 0 },
-        data: { name: rawId, kind: 'mcp', url: null, transport: 'streamable-http', command: null, args: [], cwd: null },
+        data: { name: rawId, kind: 'mcp', url: null, transport: 'streamable-http', command: null, args: [], env: {}, cwd: null },
       };
     } else if (type === 'skill') {
       node = {

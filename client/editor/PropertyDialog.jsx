@@ -40,6 +40,7 @@ export function PropertyDialog({ node, onClose }) {
   const [command, setCommand] = useState(d0.command ?? '');
   const [args, setArgs] = useState((d0.args ?? []).join(', '));
   const [cwd, setCwd] = useState(d0.cwd ?? '');
+  const [envText, setEnvText] = useState(() => Object.entries(d0.env ?? {}).map(([k, v]) => `${k}=${v}`).join(', '));
   const [skillId, setSkillId] = useState(d0.id ?? '');
   const [skillContent, setSkillContent] = useState(d0.content ?? '');
   const [skillDesc, setSkillDesc] = useState(d0.description ?? '');
@@ -156,7 +157,7 @@ export function PropertyDialog({ node, onClose }) {
                     const v = e.target.value;
                     setTransport(v);
                     if (v === 'stdio') { setUrl(''); updateNodeData(node.id, { transport: v, url: null }); }
-                    else { setCommand(''); setArgs(''); setCwd(''); updateNodeData(node.id, { transport: v, command: null, args: [], cwd: null }); }
+                    else { setCommand(''); setArgs(''); setEnvText(''); setCwd(''); updateNodeData(node.id, { transport: v, command: null, args: [], env: {}, cwd: null }); }
                   }}>
                     <option value="stdio">{t('pd.stdioLocal')}</option>
                     <option value="streamable-http">{t('pd.httpRemote')}</option>
@@ -168,6 +169,7 @@ export function PropertyDialog({ node, onClose }) {
                   <>
                     {row(t('pd.command'), <input value={command} onChange={(e) => { setCommand(e.target.value); updateNodeData(node.id, { command: e.target.value || null }); }} />)}
                     {row(t('pd.args'), <input value={args} placeholder={t('pd.argsPlaceholder')} onChange={(e) => { setArgs(e.target.value); updateNodeData(node.id, { args: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) }); }} />)}
+                    {row(t('pd.env'), <input value={envText} placeholder="KEY=value, ..." onChange={(e) => { setEnvText(e.target.value); const env = {}; for (const p of e.target.value.split(',')) { const eq = p.indexOf('='); if (eq > 0) env[p.slice(0, eq).trim()] = p.slice(eq + 1).trim(); } updateNodeData(node.id, { env }); }} />)}
                     {row(t('pd.cwd'), <input value={cwd} onChange={(e) => { setCwd(e.target.value); updateNodeData(node.id, { cwd: e.target.value || null }); }} />)}
                   </>
                 )}

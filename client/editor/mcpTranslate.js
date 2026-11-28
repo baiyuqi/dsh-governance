@@ -49,6 +49,7 @@ export function applyEditToStore(edit) {
         transport: v.transport ?? null,
         command: v.command ?? null,
         args: Array.isArray(v.args) ? v.args : [],
+        env: (v.env && typeof v.env === 'object' && !Array.isArray(v.env)) ? v.env : {},
         cwd: v.cwd ?? null,
       });
       return null;
