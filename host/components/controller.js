@@ -259,17 +259,17 @@ export class Controller {
   }
 
   async createAgent(body) {
-    const { id, model } = body ?? {}
+    const { id, model, sandbox } = body ?? {}
     if (!id) throw Object.assign(new Error('missing id'), { status: 400 })
     if (this.storage.agentList[id]) return { code: 'already_exists', id }
 
+    // 先存 agent 清单（sandbox 要先落盘，registerPreset 读它决定工具面）
+    this.storage.agentList[id] = { model: model ?? 'deepseek-flash', sandbox: sandbox ?? true }
+    writeAgentList(this.storage.agentList)
     // 建 preset（persona 完整内容进 persona 插件 prefix）
     await this.context.registerPreset(id)
     // 授权可见性（初始无授权 mcp/skill）
     this.storage.visibility.set(id, { mcp: [], skills: [], tools: [] })
-    // 存 agent 清单（model 真相源；cwd 不存，由 dsh 自己定）
-    this.storage.agentList[id] = { model: model ?? 'deepseek-flash' }
-    writeAgentList(this.storage.agentList)
     this.context.emitTopology()
     return { code: 'created', id }
   }
@@ -317,11 +317,16 @@ export class Controller {
   async updateAgent(id, body) {
     const info = this.storage.agentList[id]
     if (!info) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
+    const sandboxChanged = body?.sandbox !== undefined && body.sandbox !== (info.sandbox ?? true)
     info.model = body?.model ?? info.model
+    if (body?.sandbox !== undefined) info.sandbox = body.sandbox
     this.storage.agentList[id] = info
     writeAgentList(this.storage.agentList)
-    // 改的是创建时参数，只对下次开 session 生效（已开的 session 保留旧参数）。
-    return { id, model: info.model }
+    // sandbox 决定 preset 工具面，变了要重建 preset（registerPreset 内部先拆旧再建新）。
+    if (sandboxChanged) {
+      await this.context.registerPreset(id)
+    }
+    return { id, model: info.model, sandbox: info.sandbox ?? true }
   }
 
   async deleteAgent(id) {

@@ -25,9 +25,13 @@ export function mcpConfig(name, server) {
 // preset：persona（prefix = 完整 persona 内容，从 provisionStore 拼）+ 基础工具
 // + 私有 skill（skill-register 按 config.skills 名单注册，落在 preset scope）。
 // mcp 全局注册（顶层 insert）不进 preset。
-export function presetPlugins(id, delegation = [], skills = [], persona = '') {
+// sandbox=true（默认）：过滤掉「翻文件 / 执行脚本」的通道（bash/pwsh/fs/fs-search），
+// agent 只能走 MCP 工具 + 任务/skill 工具，不能横冲直撞。
+const SANDBOXED_TOOLS = new Set(['tool-bash', 'tool-pwsh', 'tool-fs', 'tool-fs-search'])
+
+export function presetPlugins(id, delegation = [], skills = [], persona = '', sandbox = true) {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
-  return [
+  const plugins = [
     { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: persona || `你是 ${id}` } },
     { id: 'time-context', name: '@deepseek-ai/dsh-time-context' },
     { id: 'tool-bash', name: '@deepseek-ai/dsh-tool-bash', disabled: process.platform === 'win32' },
@@ -45,6 +49,7 @@ export function presetPlugins(id, delegation = [], skills = [], persona = '') {
     // tool-subagent 不挂 preset：preset scope 拿不到 spawn provider，工具注册不上。
     // 委派工具全局挂（constructor），per-agent 边界由 guardDelegation 拦截 startActivation 硬校验。
   ]
+  return sandbox ? plugins.filter((p) => !SANDBOXED_TOOLS.has(p.id)) : plugins
 }
 
 export class ContextService {
@@ -149,11 +154,12 @@ export class ContextService {
     const skills = skillNames.map((name) => this.storage.skillStore.get(name)).filter(Boolean)
     // persona 完整内容从 provisionStore 拼成 prefix。
     const persona = this.storage.personaPrefix(id)
+    const sandbox = this.storage.agentList[id]?.sandbox ?? true
     const disposer = await this.ctx.agentPresets.register({
       id,
       ...(meta.name ? { name: meta.name } : {}),
       ...(meta.description ? { description: meta.description } : {}),
-      plugins: presetPlugins(id, this.storage.delegation, skills, persona),
+      plugins: presetPlugins(id, this.storage.delegation, skills, persona, sandbox),
     })
     this.storage.presetDisposers.set(id, disposer)
     // dsh 的 register 激活失败只标记 broken 不抛错，会静默吞掉（下拉看不到、日志也不报）；
