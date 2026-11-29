@@ -19,6 +19,15 @@ function extractName(agentsMd) {
   return m ? m[1].trim() : null;
 }
 
+// 从 SKILL.md frontmatter 提取 description（---\ndescription: xxx\n---）。
+// skill 的 description 唯一可靠来源是 frontmatter，dsh 子代理启动要求非空。
+function extractSkillDescription(content) {
+  const fm = String(content ?? '').match(/^---\s*\n([\s\S]*?)\n---/);
+  if (!fm) return '';
+  const dm = fm[1].match(/^description:\s*(.+)$/m);
+  return dm ? dm[1].trim() : '';
+}
+
 // state → 画布 nodes/edges。
 export function coremodelToFlow(state) {
   const nodes = [];
@@ -134,7 +143,7 @@ export function flowToCoremodel(nodes, edges, base = {}) {
     const allow = [];
     for (const s of d.skills ?? []) {
       if (s?.name && s.content?.trim()) {
-        skills[s.name] = { name: s.name, content: s.content, description: '' };
+        skills[s.name] = { name: s.name, content: s.content, description: extractSkillDescription(s.content) };
         allow.push(s.name);
       }
     }
@@ -160,7 +169,7 @@ export function flowToCoremodel(nodes, edges, base = {}) {
     if (n.type !== 'skill') continue;
     const d = n.data ?? {};
     const id = d.id ?? n.id.slice('skill:'.length);
-    skills[id] = { name: d.name ?? id, content: d.content ?? '', description: d.description ?? '' };
+    skills[id] = { name: d.name ?? id, content: d.content ?? '', description: d.description || extractSkillDescription(d.content) };
   }
 
   const crons = {};

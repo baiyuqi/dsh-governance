@@ -102811,6 +102811,12 @@ function extractName2(agentsMd) {
   const m = agentsMd.match(/^#\s*([^\n（(]+)/);
   return m ? m[1].trim() : null;
 }
+function extractSkillDescription(content) {
+  const fm = String(content ?? "").match(/^---\s*\n([\s\S]*?)\n---/);
+  if (!fm) return "";
+  const dm = fm[1].match(/^description:\s*(.+)$/m);
+  return dm ? dm[1].trim() : "";
+}
 function coremodelToFlow2(state) {
   const nodes = [];
   for (const [id2, info] of Object.entries(state.agents ?? {})) {
@@ -102920,7 +102926,7 @@ function flowToCoremodel(nodes, edges, base = {}) {
     const allow = [];
     for (const s of d.skills ?? []) {
       if (s?.name && s.content?.trim()) {
-        skills[s.name] = { name: s.name, content: s.content, description: "" };
+        skills[s.name] = { name: s.name, content: s.content, description: extractSkillDescription(s.content) };
         allow.push(s.name);
       }
     }
@@ -102944,7 +102950,7 @@ function flowToCoremodel(nodes, edges, base = {}) {
     if (n.type !== "skill") continue;
     const d = n.data ?? {};
     const id2 = d.id ?? n.id.slice("skill:".length);
-    skills[id2] = { name: d.name ?? id2, content: d.content ?? "", description: d.description ?? "" };
+    skills[id2] = { name: d.name ?? id2, content: d.content ?? "", description: d.description || extractSkillDescription(d.content) };
   }
   const crons = {};
   for (const n of nodes) {
