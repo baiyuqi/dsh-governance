@@ -8,11 +8,12 @@ import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/
 import { z } from 'zod';
 
 export class EditorMcp {
-  constructor(catalog = null) {
+  constructor(catalog = null, domainKnowledge = null) {
     this.mirror = null; // 无损 coremodel（state），前端回写
     this.pending = new Map(); // commandId -> { resolve, reject, timer }
     this.sseClients = new Set(); // SSE 连接的 ServerResponse
     this.catalog = catalog; // McpCatalog 组件（内置 MCP 目录搜索）
+    this.domainKnowledge = domainKnowledge; // DomainKnowledge 组件（领域知识索引）
   }
 
   setMirror(state) {
@@ -178,6 +179,45 @@ export class EditorMcp {
         try {
           const rec = this.catalog.addEntry(args);
           return { content: [{ type: 'text', text: JSON.stringify({ ok: true, mcp: rec }) }] };
+        } catch (e) {
+          return {
+            content: [{ type: 'text', text: JSON.stringify({ ok: false, error: e?.message ?? String(e) }) }],
+            isError: true,
+          };
+        }
+      });
+    }
+
+    // 领域知识索引：GitHub 领域知识项目（name/description/github_url），供组织助手发现参考。
+    if (this.domainKnowledge) {
+      mcp.registerTool('coremodel.search_domain_knowledge', {
+        description: '搜索领域知识索引，按关键词匹配 GitHub 领域知识项目（如 skill 仓库、领域工作流）的名称/描述，返回 name/description/githubUrl。组织助手设计组织时可据此发现相关领域实践。',
+        inputSchema: {
+          query: z.string(),
+          limit: z.number().optional(),
+        },
+      }, async (args) => ({
+        content: [{ type: 'text', text: JSON.stringify(this.domainKnowledge.search(args.query, args.limit)) }],
+      }));
+
+      mcp.registerTool('coremodel.list_domain_knowledge', {
+        description: '列出领域知识索引的全部 GitHub 项目（name/description/githubUrl），无关键词，按名称排序。',
+        inputSchema: {},
+      }, async () => ({
+        content: [{ type: 'text', text: JSON.stringify(this.domainKnowledge.list()) }],
+      }));
+
+      mcp.registerTool('coremodel.add_domain_knowledge', {
+        description: '把发现/验证过的 GitHub 领域知识项目加入索引（name/description/github_url，github_url 作为唯一 id）。组织助手搜到好项目可自主入库。',
+        inputSchema: {
+          name: z.string(),
+          description: z.string().optional(),
+          github_url: z.string(),
+        },
+      }, async (args) => {
+        try {
+          const rec = this.domainKnowledge.add(args);
+          return { content: [{ type: 'text', text: JSON.stringify({ ok: true, entry: rec }) }] };
         } catch (e) {
           return {
             content: [{ type: 'text', text: JSON.stringify({ ok: false, error: e?.message ?? String(e) }) }],

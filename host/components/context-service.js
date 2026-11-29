@@ -25,11 +25,11 @@ export function mcpConfig(name, server) {
 // preset：persona（prefix = 完整 persona 内容，从 provisionStore 拼）+ 基础工具
 // + 私有 skill（skill-register 按 config.skills 名单注册，落在 preset scope）。
 // mcp 全局注册（顶层 insert）不进 preset。
-// sandbox=true（默认）：过滤掉「翻文件 / 执行脚本」的通道（bash/pwsh/fs/fs-search），
-// agent 只能走 MCP 工具 + 任务/skill 工具，不能横冲直撞。
+// sandbox=false（默认）：不过滤，全工具。sandbox=true 时才过滤「翻文件 / 执行脚本」的通道
+// （bash/pwsh/fs/fs-search），agent 只能走 MCP 工具 + 任务/skill 工具。
 const SANDBOXED_TOOLS = new Set(['tool-bash', 'tool-pwsh', 'tool-fs', 'tool-fs-search'])
 
-export function presetPlugins(id, delegation = [], skills = [], persona = '', sandbox = true) {
+export function presetPlugins(id, delegation = [], skills = [], persona = '', sandbox = false) {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
   const plugins = [
     { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: persona || `你是 ${id}` } },
@@ -154,7 +154,7 @@ export class ContextService {
     const skills = skillNames.map((name) => this.storage.skillStore.get(name)).filter(Boolean)
     // persona 完整内容从 provisionStore 拼成 prefix。
     const persona = this.storage.personaPrefix(id)
-    const sandbox = this.storage.agentList[id]?.sandbox ?? true
+    const sandbox = this.storage.agentList[id]?.sandbox ?? false
     const disposer = await this.ctx.agentPresets.register({
       id,
       ...(meta.name ? { name: meta.name } : {}),

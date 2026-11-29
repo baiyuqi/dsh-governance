@@ -264,7 +264,7 @@ export class Controller {
     if (this.storage.agentList[id]) return { code: 'already_exists', id }
 
     // 先存 agent 清单（sandbox 要先落盘，registerPreset 读它决定工具面）
-    this.storage.agentList[id] = { model: model ?? 'deepseek-flash', sandbox: sandbox ?? true }
+    this.storage.agentList[id] = { model: model ?? 'deepseek-flash', sandbox: sandbox ?? false }
     writeAgentList(this.storage.agentList)
     // 建 preset（persona 完整内容进 persona 插件 prefix）
     await this.context.registerPreset(id)
@@ -317,7 +317,7 @@ export class Controller {
   async updateAgent(id, body) {
     const info = this.storage.agentList[id]
     if (!info) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
-    const sandboxChanged = body?.sandbox !== undefined && body.sandbox !== (info.sandbox ?? true)
+    const sandboxChanged = body?.sandbox !== undefined && body.sandbox !== (info.sandbox ?? false)
     info.model = body?.model ?? info.model
     if (body?.sandbox !== undefined) info.sandbox = body.sandbox
     this.storage.agentList[id] = info
@@ -326,7 +326,7 @@ export class Controller {
     if (sandboxChanged) {
       await this.context.registerPreset(id)
     }
-    return { id, model: info.model, sandbox: info.sandbox ?? true }
+    return { id, model: info.model, sandbox: info.sandbox ?? false }
   }
 
   async deleteAgent(id) {

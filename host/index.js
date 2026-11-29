@@ -7,6 +7,7 @@ import { BatchService } from './components/batch-service.js'
 import { EditorMcp } from './components/editor-mcp.js'
 import { EditorPreset } from './components/editor-preset.js'
 import { McpCatalog } from './components/mcp-catalog.js'
+import { DomainKnowledge } from './components/domain-knowledge.js'
 import { Controller } from './components/controller.js'
 import { applyNoAuth } from './components/no-auth.js'
 
@@ -24,7 +25,8 @@ export function apply(ctx) {
   // editor MCP server（独立组件）：HTTP MCP（snapshot/edit/目录搜索）+ mirror + SSE 推前端。
   // 目录搜索用内置 curated MCP catalog（McpCatalog），替代外部 mcp-search 依赖。
   const catalog = new McpCatalog()
-  const editorMcp = new EditorMcp(catalog)
+  const domainKnowledge = new DomainKnowledge()
+  const editorMcp = new EditorMcp(catalog, domainKnowledge)
   const controller = new Controller(storage, context, batch, editorMcp)
   // 组织编辑器助手 preset：挂 editor MCP，注册专用 preset 供编辑器右侧聊天驱动。
   const editorPreset = new EditorPreset(ctx)
