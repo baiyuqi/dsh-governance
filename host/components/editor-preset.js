@@ -55,10 +55,9 @@ export class EditorPreset {
     })
   }
 
-  // 复用固定 id 的 editor-assistant 会话：存在就复用（保留历史），不存在才 create。
+  // 复用固定 id 的 editor-assistant 会话：约定 id，create 若 already exists 即视为已存在、直接复用。
   async ensureSession() {
     try {
-      if (this.ctx.agents.get(EDITOR_SESSION_ID)) return
       await this.ctx.agents.create({
         sessionId: EDITOR_SESSION_ID,
         meta: { agentPreset: EDITOR_PRESET_ID },
@@ -67,6 +66,7 @@ export class EditorPreset {
         },
       })
     } catch (e) {
+      if (/already exists/i.test(e?.message ?? '')) return
       console.error('[dsh-governance] 建 editor-assistant 会话失败:', e?.message ?? e)
     }
   }
