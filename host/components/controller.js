@@ -276,7 +276,7 @@ export class Controller {
 
   // 开 session：用 preset + 工作目录创建 agent 实例。一个 agent（清单）可开多个 session。
   async openSession(id, sessionId) {
-    await this.context.restorePromise // 等 mcp 工具全部同步完再开 session
+    await this.context.restoreRuntimePromise // 等 mcp 工具全部同步完再开 session
     const info = this.storage.agentList[id]
     if (!info) throw Object.assign(new Error(`agent ${id} not found`), { status: 404 })
     const sid = sessionId ?? `${id}-${randomUUID()}`

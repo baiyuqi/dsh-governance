@@ -6,7 +6,7 @@ import * as toolSubagent from '@deepseek-ai/dsh-tool-subagent'
 import { readState, writeState } from './storage.js'
 
 // mcp-client 连接配置。startupTimeoutMs：一次连接 + 初始工具同步的预算。不设的话连不上的
-// server 会挂住 `await connection.ready`，restorePresets 卡住、openSession 跟着卡。
+// server 会挂住 `await connection.ready`，restoreRuntime 卡住、openSession 跟着卡。
 export function mcpConfig(name, server) {
   const base = { serverName: name, toolCallTimeoutMs: 60000, failOnStartupError: false, startupTimeoutMs: 5000 }
   if (server?.transport === 'stdio') {
@@ -58,10 +58,8 @@ export class ContextService {
     this.storage = storage
     this.dshIm = null // dsh-im Service（ctx.inject(['dshIm']) 就绪后填充）
     this.ctx.plugin(skillRegistry) // 全局挂 skill 注册表（一次，preset 里只挂 provider + tool）
-    // 委派工具全局挂（preset scope 挂 tool-subagent 拿不到 spawn provider，只有全局挂能注册 subagent 工具）。
-    // allowedAgentPresets = 全部 agent（模型可选白名单），真正的 per-agent 边界在 guardDelegation 里
-    // 拦截 startActivation 做硬校验（parent 只能委派给它 delegation 里的 to）。
-    this.ctx.plugin(toolSubagent, { provider: 'spawn', toolName: 'subagent', allowedAgentPresets: Object.keys(this.storage.agentList) })
+    // 委派工具在 restoreRuntime 里统一挂/重挂（allowedAgentPresets 要跟 agentList 实时同步，提交后枚举刷新）。
+    this.subagentFiber = null
     this.guardDelegation()
     // 拦截监听：dsh 事件 → 装配，全部在内部注册，index.js 不散着挂。
     this.ctx.on('agent/error', (payload) => {
@@ -88,8 +86,8 @@ export class ContextService {
         console.warn('[dsh-governance] dshIm 不可用，跳过矩阵 bot 部署:', e?.message ?? e)
       }
     }
-    // 启动时恢复失败只日志，不阻断插件；commit 路径（construct 里再次调 restorePresets）才会把错误抛给前端。
-    this.restorePromise = this.restorePresets().catch((e) => {
+    // 启动时恢复失败只日志，不阻断插件；commit 路径（construct 里再次调 restoreRuntime）才会把错误抛给前端。
+    this.restoreRuntimePromise = this.restoreRuntime().catch((e) => {
       console.error('[dsh-governance] 启动恢复 preset 失败:', e?.message ?? e)
     })
   }
@@ -107,7 +105,10 @@ export class ContextService {
   // 重启恢复：mcp-client 是 ctx.plugin 挂的、preset 是内存 register 的，重启都丢；读清单重建。
   // await mcp-client 的 fiber：mcp-client apply 里 `await connection.ready`（初始连接 + 工具同步），
   // 所以 await 到这里等于等该 server 的工具全部注册完，openSession 时 allow 快照才不会漏。
-  async restorePresets() {
+  async restoreRuntime() {
+    // 重挂委派工具：allowedAgentPresets 用当前 agentList 重算（提交后枚举刷新，不用重启）
+    this.subagentFiber?.dispose?.()
+    this.subagentFiber = await this.ctx.plugin(toolSubagent, { provider: 'spawn', toolName: 'subagent', allowedAgentPresets: Object.keys(this.storage.agentList) })
     // 并行挂 mcp-client：串行 await 会把每个 server 的 startup 超时累加（连不上的各等 5s）。
     await Promise.all([...this.storage.mcps].map(async ([name, server]) => {
       try {
@@ -163,7 +164,7 @@ export class ContextService {
     })
     this.storage.presetDisposers.set(id, disposer)
     // dsh 的 register 激活失败只标记 broken 不抛错，会静默吞掉（下拉看不到、日志也不报）；
-    // 这里主动查 broken 并抛出，让调用方（restorePresets）打印出真实原因。
+    // 这里主动查 broken 并抛出，让调用方（restoreRuntime）打印出真实原因。
     const list = await this.ctx.agentPresets.list().catch(() => [])
     const mine = list.find((p) => p.id === id)
     if (mine?.broken) throw new Error(`preset ${id} 激活失败: ${mine.broken}`)
@@ -245,7 +246,7 @@ export class ContextService {
   // agent/created hook：不管 agent 从哪条路建出来（dsh web 旁路 or claw-opc openSession），
   // 在这里统一触发装配。agent id = 它挂的 preset（composedPreset），不靠 cwd 推断。
   async onAgentCreated(agent) {
-    await this.restorePromise
+    await this.restoreRuntimePromise
     let id = null
     try {
       id = this.ctx.agentPresets.composedPreset?.(agent.ctx) ?? null
@@ -258,7 +259,7 @@ export class ContextService {
 
   // 捕获 blank 阶段切换 preset（agent-preset/selected）：可见性 + 委派跟着新 preset 走。
   async onPresetSelected(session, agentPreset) {
-    await this.restorePromise
+    await this.restoreRuntimePromise
     if (!agentPreset || !this.storage.agentList[agentPreset]) return
     const sid = session?.header?.id
     const agent = sid ? this.ctx.agents.get(sid) : null

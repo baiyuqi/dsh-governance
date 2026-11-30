@@ -64,7 +64,7 @@ export class BatchService {
     this.storage.a2a = readState().a2a ?? { inbound: [], outbound: {}, sendTargets: {} }
     this.storage.crons = new Map(Object.entries(readState().crons ?? {}))
     // 2. 接线：mcp-client + preset + visibility
-    await this.context.restorePresets()
+    await this.context.restoreRuntime()
     // 3. dsh-im inject（不开户，账号来自 state.matrix，由 claw-opc 开户后写入）。
     // session 已存在就直接 inject；不存在才 open（dsh 重启后 session 丢失的场景）。无 di 就跳过。
     if (this.context.hasDshIm()) {
