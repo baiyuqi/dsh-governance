@@ -1,13 +1,13 @@
-// 领域知识索引组件：读 domainknowledge.db（GitHub 领域知识项目索引，三字段 name/description/github_url），
-// 找不到 db 就 fallback 到 json 快照。只做「发现」，真正的知识留在 GitHub 项目里。
-// 独立组件：node:sqlite 只读 + 内存检索，不碰 Storage / ContextService / McpCatalog。
+// 领域知识索引组件：读 domainknowledge.db（领域知识来源索引，三字段 name/description/url，
+// url 不限 GitHub，可以是任意高价值来源：仓库/文章/文档），找不到 db 就 fallback 到 json 快照。
+// 只做「发现」，真正的知识留在来源里。独立组件：node:sqlite 只读 + 内存检索，不碰 Storage / ContextService / McpCatalog。
 import { DatabaseSync } from 'node:sqlite';
 import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
-const DB_PATH = process.env.DSH_OPC_DOMAIN_DB ?? join(DATA_DIR, 'domainknowledge.db');
+const DATA_DIR = process.env.DSH_OPC_DATA_DIR ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
+const DB_PATH = join(DATA_DIR, 'domainknowledge.db');
 const JSON_PATH = join(DATA_DIR, 'domainknowledge.json');
 
 // LIKE 通配版：非字母数字替换成 %，用于 SQLite LIKE（kebab-case ↔ 带空格原名）。
@@ -39,7 +39,7 @@ export class DomainKnowledge {
     return {
       name: r.name,
       description: r.description,
-      githubUrl: r.github_url,
+      url: r.url,
     };
   }
 
@@ -49,7 +49,7 @@ export class DomainKnowledge {
     if (this.db) {
       const like = normLike(query);
       const rows = this.db.prepare(
-        'SELECT name, description, github_url FROM domain_knowledge WHERE name LIKE ? OR description LIKE ? ORDER BY name LIMIT ?',
+        'SELECT name, description, url FROM domain_knowledge WHERE name LIKE ? OR description LIKE ? ORDER BY name LIMIT ?',
       ).all(like, like, n);
       return rows.map((r) => this.mapRow(r));
     }
@@ -64,35 +64,35 @@ export class DomainKnowledge {
   // 列全部条目（无关键词），按 name 排序。
   list() {
     if (this.db) {
-      return this.db.prepare('SELECT name, description, github_url FROM domain_knowledge ORDER BY name').all().map((r) => this.mapRow(r));
+      return this.db.prepare('SELECT name, description, url FROM domain_knowledge ORDER BY name').all().map((r) => this.mapRow(r));
     }
     if (this.records) return this.records.slice().sort((a, b) => (a.name || '').localeCompare(b.name || ''));
     return [];
   }
 
-  // 新增一条领域知识条目（组织助手发现的好项目）。用 github_url 作为唯一 id。
+  // 新增一条领域知识条目（组织助手发现的好来源）。用 url 作为唯一 id。
   add(entry) {
-    const githubUrl = entry.github_url ?? entry.githubUrl ?? '';
+    const url = entry.url ?? '';
     const name = entry.name ?? '';
     const description = entry.description ?? '';
-    if (!name || !githubUrl) throw new Error('name 和 github_url 必填');
+    if (!name || !url) throw new Error('name 和 url 必填');
     if (this.db) {
       try {
         const w = new DatabaseSync(DB_PATH);
         try {
-          w.prepare('INSERT OR REPLACE INTO domain_knowledge (id, name, description, github_url) VALUES (?, ?, ?, ?)')
-            .run(githubUrl, name, description, githubUrl);
+          w.prepare('INSERT OR REPLACE INTO domain_knowledge (id, name, description, url) VALUES (?, ?, ?, ?)')
+            .run(url, name, description, url);
         } finally {
           w.close();
         }
       } catch (e) {
         console.error('[dsh-governance] 写入领域知识 DB 失败:', e?.message ?? e);
       }
-      return { name, description, githubUrl };
+      return { name, description, url };
     }
     if (this.records) {
-      const rec = { name, description, githubUrl };
-      this.records = this.records.filter((r) => (r.githubUrl ?? r.github_url) !== githubUrl);
+      const rec = { name, description, url };
+      this.records = this.records.filter((r) => (r.url ?? r.github_url) !== url);
       this.records.push(rec);
       try {
         writeFileSync(JSON_PATH, JSON.stringify(this.records, null, 2), 'utf8');

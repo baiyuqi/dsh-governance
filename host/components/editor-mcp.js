@@ -188,10 +188,10 @@ export class EditorMcp {
       });
     }
 
-    // 领域知识索引：GitHub 领域知识项目（name/description/github_url），供组织助手发现参考。
+    // 领域知识索引：领域知识来源（name/description/url），供组织助手发现参考。
     if (this.domainKnowledge) {
       mcp.registerTool('coremodel.search_domain_knowledge', {
-        description: '搜索领域知识索引，按关键词匹配 GitHub 领域知识项目（如 skill 仓库、领域工作流）的名称/描述，返回 name/description/githubUrl。组织助手设计组织时可据此发现相关领域实践。',
+        description: '搜索领域知识索引，按关键词匹配 领域知识来源（如 skill 仓库、领域工作流）的名称/描述，返回 name/description/url。组织助手设计组织时可据此发现相关领域实践。',
         inputSchema: {
           query: z.string(),
           limit: z.number().optional(),
@@ -201,18 +201,18 @@ export class EditorMcp {
       }));
 
       mcp.registerTool('coremodel.list_domain_knowledge', {
-        description: '列出领域知识索引的全部 GitHub 项目（name/description/githubUrl），无关键词，按名称排序。',
+        description: '列出领域知识索引的全部来源（name/description/url），无关键词，按名称排序。',
         inputSchema: {},
       }, async () => ({
         content: [{ type: 'text', text: JSON.stringify(this.domainKnowledge.list()) }],
       }));
 
       mcp.registerTool('coremodel.add_domain_knowledge', {
-        description: '把发现/验证过的 GitHub 领域知识项目加入索引（name/description/github_url，github_url 作为唯一 id）。组织助手搜到好项目可自主入库。',
+        description: '把发现/验证过的 领域知识来源加入索引（name/description/url，url 作为唯一 id）。组织助手搜到好项目可自主入库。',
         inputSchema: {
           name: z.string(),
           description: z.string().optional(),
-          github_url: z.string(),
+          url: z.string(),
         },
       }, async (args) => {
         try {

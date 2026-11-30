@@ -1,4 +1,4 @@
-// MCP 目录组件：优先读 db（DSH_OPC_CATALOG_DB 指向 catalog ui 正在编辑的 db，实时反映加工），
+// MCP 目录组件：优先读 db（DSH_OPC_DATA_DIR 指向 catalog ui 正在编辑的数据目录，实时反映加工），
 // 找不到 db 就 fallback 到打包进去的 json 快照。两种数据格式都支持，共用同一套字段形状。
 // 独立组件：node:sqlite 只读 + 内存 JSON 检索，不碰 Storage / ContextService。
 import { DatabaseSync } from 'node:sqlite';
@@ -7,11 +7,11 @@ import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-const DATA_DIR = join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
-const DB_PATH = process.env.DSH_OPC_CATALOG_DB ?? join(DATA_DIR, 'curated-catalog.db');
+const DATA_DIR = process.env.DSH_OPC_DATA_DIR ?? join(dirname(fileURLToPath(import.meta.url)), '..', 'data');
+const DB_PATH = join(DATA_DIR, 'curated-catalog.db');
 const JSON_PATH = join(DATA_DIR, 'mcp-catalog.json');
 const AI_JSON_PATH = join(DATA_DIR, 'ai-mcps.json');
-const LOCAL_DB_PATH = process.env.DSH_OPC_LOCAL_DB ?? join(DATA_DIR, 'localmcp.db');
+const LOCAL_DB_PATH = join(DATA_DIR, 'localmcp.db');
 const LOCAL_JSON_PATH = join(DATA_DIR, 'localmcp.json');
 
 // 归一化（Unicode 保留）：去除非字母数字，用于 JSON 内存匹配（common-paper ↔ commonpaper）。
