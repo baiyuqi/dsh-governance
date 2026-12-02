@@ -6,6 +6,7 @@ import { useCallback, useEffect, useState } from 'react';
 const h = React.createElement;
 const OM_URL = 'http://127.0.0.1:18795/om';
 const OM_AUTHORIZE_URL = 'http://127.0.0.1:18795/om/authorize';
+const OM_CLEAR_URL = 'http://127.0.0.1:18795/om/clear';
 
 const omCss = `
 .gov-om { flex: 1; min-height: 0; display: flex; flex-direction: column; }
@@ -71,6 +72,19 @@ export function OmPanel() {
     }
   }, []);
 
+  const clearAuth = useCallback(async (name) => {
+    try {
+      await fetch(OM_CLEAR_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name }),
+      });
+      load();
+    } catch {
+      // 忽略。
+    }
+  }, [load]);
+
   return h('div', { className: 'gov-om' },
     h('div', { className: 'gov-om__head' },
       h('span', { className: 'gov-om__title' }, 'OAuth MCP 授权'),
@@ -87,6 +101,7 @@ export function OmPanel() {
           h('span', { className: 'gov-om-item__name', title: om.url ?? '' }, om.name),
           h('span', { className: 'gov-om-item__phase' }, label),
           needAuth && h('button', { className: 'gov-om-item__btn', onClick: () => authorize(om.name) }, '授权'),
+          h('button', { className: 'gov-om-item__btn', onClick: () => clearAuth(om.name) }, '清空'),
         );
       }),
     ),

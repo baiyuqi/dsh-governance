@@ -79,12 +79,22 @@ export class OmLifecycle {
   async authorize(name) {
     const server = this.storage.mcps.get(name)
     if (!server || server.transport !== 'oauth') {
-      throw Object.assign(new Error(`OM ${name} not found`), { status: 404 })
+      throw Object.assign(new Error(`OAuth MCP ${name} not found`), { status: 404 })
     }
     const s = await this.status(name)
     if (s.authorized && s.phase === 'expired') {
       await this.mcpOauth.clear(name)
     }
     return this.mcpOauth.connect(name, server.url)
+  }
+
+  // 清空授权（删 token，回到未授权，便于重新授权/测试）。
+  async clear(name) {
+    const server = this.storage.mcps.get(name)
+    if (!server || server.transport !== 'oauth') {
+      throw Object.assign(new Error(`OAuth MCP ${name} not found`), { status: 404 })
+    }
+    await this.mcpOauth.clear(name)
+    return { name, cleared: true }
   }
 }

@@ -257,6 +257,9 @@ export class Controller {
     if (pathname === '/om/authorize') {
       if (method === 'POST') return this.send(res, 200, await this.omLifecycle.authorize((await this.readJson(req))?.name))
     }
+    if (pathname === '/om/clear') {
+      if (method === 'POST') return this.send(res, 200, await this.omLifecycle.clear((await this.readJson(req))?.name))
+    }
 
     this.send(res, 404, { error: 'not found' })
   }

@@ -104688,6 +104688,7 @@ var import_react16 = require("react");
 var h2 = React3.createElement;
 var OM_URL2 = "http://127.0.0.1:18795/om";
 var OM_AUTHORIZE_URL2 = "http://127.0.0.1:18795/om/authorize";
+var OM_CLEAR_URL = "http://127.0.0.1:18795/om/clear";
 var omCss = `
 .gov-om { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .gov-om__head { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--border); }
@@ -104743,6 +104744,17 @@ function OmPanel() {
     } catch {
     }
   }, []);
+  const clearAuth = (0, import_react16.useCallback)(async (name2) => {
+    try {
+      await fetch(OM_CLEAR_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name2 })
+      });
+      load();
+    } catch {
+    }
+  }, [load]);
   return h2(
     "div",
     { className: "gov-om" },
@@ -104766,7 +104778,8 @@ function OmPanel() {
           h2("span", { className: `gov-om-item__dot ${dotCls}` }),
           h2("span", { className: "gov-om-item__name", title: om.url ?? "" }, om.name),
           h2("span", { className: "gov-om-item__phase" }, label),
-          needAuth && h2("button", { className: "gov-om-item__btn", onClick: () => authorize(om.name) }, "\u6388\u6743")
+          needAuth && h2("button", { className: "gov-om-item__btn", onClick: () => authorize(om.name) }, "\u6388\u6743"),
+          h2("button", { className: "gov-om-item__btn", onClick: () => clearAuth(om.name) }, "\u6E05\u7A7A")
         );
       })
     )
