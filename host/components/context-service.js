@@ -235,7 +235,6 @@ export class ContextService {
       const name = exec.name
       if (!name.startsWith('mcp__')) return undefined
       const server = name.split('__')[1]
-      if (!this.storage.mcps.has(server)) return undefined
       const sid = exec.agent?.session?.header?.id
       const agentId = sid ? this.storage.sessionAgent.get(sid) : undefined
       if (!agentId) return undefined
