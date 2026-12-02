@@ -206,6 +206,8 @@ export class McpOauth {
     const session = this.sessions.get(name)
     if (!session) throw new Error(`mcp-oauth: no session for ${name}`)
     const stored = (await this.load(name)) ?? {}
+    // 静默恢复无 token：不走授权、不生成 code_verifier、不覆盖 session.provider，等用户手动授权。
+    if (silent && !stored.tokens?.access_token) return { status: 'unauthorized' }
     const redirectUrl = `http://${HOST}:${PORT}/callback/${encodeURIComponent(name)}`
     const provider = this.makeProvider(name, redirectUrl, stored, session)
     session.provider = provider
@@ -361,11 +363,10 @@ export class McpOauth {
       tokens() { return stored.tokens },
       saveTokens(tokens) { stored.tokens = tokens; persist() },
       redirectToAuthorization(url) { session.pendingUrl = url.href },
-      saveCodeVerifier(v) { verifier.value = v; stored.codeVerifier = v; persist() },
+      saveCodeVerifier(v) { verifier.value = v },
       codeVerifier() {
-        const v = verifier.value ?? stored.codeVerifier
-        if (!v) throw new Error('mcp-oauth: no code verifier')
-        return v
+        if (!verifier.value) throw new Error('mcp-oauth: no code verifier')
+        return verifier.value
       },
       saveDiscoveryState(v) { discovery.value = v; stored.discovery = v; persist() },
       discoveryState() { return discovery.value },
