@@ -63,6 +63,7 @@ export class ContextService {
     // 委派工具在 restoreRuntime 里统一挂/重挂（allowedAgentPresets 要跟 agentList 实时同步，提交后枚举刷新）。
     this.subagentFiber = null
     this.guardDelegation()
+    this.guardToolVisibility()
     // 拦截监听：dsh 事件 → 装配，全部在内部注册，index.js 不散着挂。
     this.ctx.on('agent/error', (payload) => {
       const err = payload?.error
@@ -225,6 +226,23 @@ export class ContextService {
   mcpToolNames(mcpName) {
     const view = this.ctx.tools.view(undefined)
     return [...(view.knownNames ?? [])].filter((t) => t.startsWith(`mcp__${mcpName}__`))
+  }
+
+  // 第二层防护：工具调用时按 visibility 动态拦截，兜底 restrict deny 快照的 fail-open。
+  // 拦所有 managed mcp 工具（不只 OM）：agent 没 allow 的 server，调用时拒绝。
+  guardToolVisibility() {
+    this.ctx.tools.guard((exec) => {
+      const name = exec.name
+      if (!name.startsWith('mcp__')) return undefined
+      const server = name.split('__')[1]
+      if (!this.storage.mcps.has(server)) return undefined
+      const sid = exec.agent?.session?.header?.id
+      const agentId = sid ? this.storage.sessionAgent.get(sid) : undefined
+      if (!agentId) return undefined
+      const vis = this.storage.visibility.get(agentId) ?? { mcp: [] }
+      if ((vis.mcp ?? []).includes(server)) return undefined
+      return `无权访问 MCP "${server}"`
+    })
   }
 
   // deny 黑名单：deny = OPC 管理的 mcp 全集 − 这个 agent 的 allow，用精确工具名（restrict 不接受通配符）。
