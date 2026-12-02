@@ -6,6 +6,7 @@ import { PropertyDialog } from './PropertyDialog.jsx';
 import { useEditorStore } from './store.js';
 import { startEditorMcpSync } from './mcp.js';
 import { t } from './i18n.js';
+import { OmWizard } from '../om/OmWizard.jsx';
 
 const LAYER_ITEMS = [
   { layer: 'agent', label: 'Agent' },
@@ -29,6 +30,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
   const [layoutAlgo, setLayoutAlgo] = useState('layered-right');
   const [committing, setCommitting] = useState(false);
   const [commitMsg, setCommitMsg] = useState(null);
+  const [wizardOms, setWizardOms] = useState(null);
   const [chatRef, setChatRef] = useState(null);
   const [chatOpen, setChatOpen] = useState(true);
   const [chatWidth, setChatWidth] = useState(380);
@@ -75,7 +77,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
 
   const selected = nodes.find((n) => n.id === selectedId) ?? null;
 
-  const doCommit = async () => {
+  const doCommitNow = async () => {
     setCommitting(true);
     setCommitMsg(null);
     try {
@@ -85,6 +87,18 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
       setCommitMsg(t('editor.commitFailed', { msg: e?.message ?? e }));
     } finally {
       setCommitting(false);
+    }
+  };
+
+  // 提交：取组织用到的 om（oauth 类型 capability），有则弹向导（进池→授权→commitmodel），无则直接提交。
+  const doCommit = () => {
+    const oms = nodes
+      .filter((n) => n.type === 'capability' && n.data?.transport === 'oauth')
+      .map((n) => ({ name: n.data.name, url: n.data.url }));
+    if (oms.length > 0) {
+      setWizardOms(oms);
+    } else {
+      doCommitNow();
     }
   };
 
@@ -217,6 +231,7 @@ export function DgEditor({ onClose, sessionService, renderSlot, SessionProvider 
         </div>
 
         {editingNode && <PropertyDialog node={editingNode} onClose={() => setEditingNode(null)} />}
+        {wizardOms && <OmWizard oms={wizardOms} commitModel={commitModel} onClose={() => setWizardOms(null)} onDone={() => { setWizardOms(null); setCommitMsg(t('editor.committed')); }} />}
       </div>
     </>
   );

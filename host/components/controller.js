@@ -7,11 +7,12 @@ import {
 } from './storage.js'
 
 export class Controller {
-  constructor(storage, context, batch, editorMcp) {
+  constructor(storage, context, batch, editorMcp, omLifecycle) {
     this.storage = storage
     this.context = context
     this.batch = batch
     this.editorMcp = editorMcp
+    this.omLifecycle = omLifecycle
   }
 
   // 起 HTTP server 并监听。ctx 只用于生命周期（卸载时关 server）+ 日志。
@@ -244,6 +245,17 @@ export class Controller {
     if (pathname === '/mcp') {
       if (method === 'GET') return this.send(res, 200, { mcps: Object.fromEntries(this.storage.mcps) })
       if (method === 'PUT') return this.send(res, 200, await this.setMcp(await this.readJson(req)))
+    }
+
+    // OM（OAuth MCP）生命周期：部署进池 + 状态列表 + 授权触发。只管理当前组织的 OAuth MCP。
+    if (pathname === '/om/deploy') {
+      if (method === 'POST') return this.send(res, 200, await this.omLifecycle.deploy((await this.readJson(req))?.oms))
+    }
+    if (pathname === '/om') {
+      if (method === 'GET') return this.send(res, 200, { oms: await this.omLifecycle.list() })
+    }
+    if (pathname === '/om/authorize') {
+      if (method === 'POST') return this.send(res, 200, await this.omLifecycle.authorize((await this.readJson(req))?.name))
     }
 
     this.send(res, 404, { error: 'not found' })

@@ -43,7 +43,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       function useSyncExternalStore$2(subscribe, getSnapshot) {
-        didWarnOld18Alpha || void 0 === React4.startTransition || (didWarnOld18Alpha = true, console.error(
+        didWarnOld18Alpha || void 0 === React6.startTransition || (didWarnOld18Alpha = true, console.error(
           "You are using an outdated, pre-release alpha of React 18 that does not support useSyncExternalStore. The use-sync-external-store shim will not work correctly. Upgrade to a newer pre-release."
         ));
         var value2 = getSnapshot();
@@ -53,7 +53,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
             "The result of getSnapshot should be cached to avoid an infinite loop"
           ), didWarnUncachedGetSnapshot = true);
         }
-        cachedValue = useState7({
+        cachedValue = useState9({
           inst: { value: value2, getSnapshot }
         });
         var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
@@ -65,7 +65,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
           },
           [subscribe, value2, getSnapshot]
         );
-        useEffect6(
+        useEffect8(
           function() {
             checkIfSnapshotChanged(inst) && forceUpdate({ inst });
             return subscribe(function() {
@@ -91,8 +91,8 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return getSnapshot();
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React4 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState7 = React4.useState, useEffect6 = React4.useEffect, useLayoutEffect2 = React4.useLayoutEffect, useDebugValue2 = React4.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
-      exports.useSyncExternalStore = void 0 !== React4.useSyncExternalStore ? React4.useSyncExternalStore : shim;
+      var React6 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState9 = React6.useState, useEffect8 = React6.useEffect, useLayoutEffect2 = React6.useLayoutEffect, useDebugValue2 = React6.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+      exports.useSyncExternalStore = void 0 !== React6.useSyncExternalStore ? React6.useSyncExternalStore : shim;
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
     })();
   }
@@ -119,7 +119,7 @@ var require_with_selector_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React4 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React4.useRef, useEffect6 = React4.useEffect, useMemo5 = React4.useMemo, useDebugValue2 = React4.useDebugValue;
+      var React6 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React6.useRef, useEffect8 = React6.useEffect, useMemo5 = React6.useMemo, useDebugValue2 = React6.useDebugValue;
       exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector2, isEqual) {
         var instRef = useRef4(null);
         if (null === instRef.current) {
@@ -162,7 +162,7 @@ var require_with_selector_development = __commonJS({
           [getSnapshot, getServerSnapshot, selector2, isEqual]
         );
         var value2 = useSyncExternalStore(subscribe, instRef[0], instRef[1]);
-        useEffect6(
+        useEffect8(
           function() {
             inst.hasValue = true;
             inst.value = value2;
@@ -38144,7 +38144,7 @@ var require_elk_bundled = __commonJS({
               this.f = new Tsb();
               HId(l3, new Igd(), new Kgd());
               HId(k3, new ehd(), new ghd());
-              HId(h3, new ihd(), new khd());
+              HId(h32, new ihd(), new khd());
               HId(i3, new mhd(), new ohd());
               HId(l4, new qhd(), new shd());
               HId(VJ, new Mgd(), new Ogd());
@@ -72711,7 +72711,7 @@ var require_elk_bundled = __commonJS({
             _.d = 0;
             var m3 = sfb(_Ae, "Spacing", 214);
             feb(140, 214, aBe, P2b, Q2b, R2b, S2b);
-            var h3 = sfb(_Ae, "ElkMargin", 140);
+            var h32 = sfb(_Ae, "ElkMargin", 140);
             feb(660, 140, aBe, T2b);
             var gR = sfb(RAe, "LMargin", 660);
             feb(10, 404, { 3: 1, 305: 1, 10: 1, 404: 1, 96: 1, 137: 1 }, j3b);
@@ -78905,7 +78905,7 @@ var require_elk_bundled = __commonJS({
               Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), aEe), ""), "Comment Box"), "Whether the node should be regarded as a comment box instead of a regular node. In that case its placement should be similar to how labels are handled. Any edges incident to a comment box specify to which graph elements the comment is related."), false), cid), QI), xsb(Vhd))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), bEe), ""), "Hypernode"), "Whether the node should be handled as a hypernode."), false), cid), QI), xsb(Vhd))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Khd(Ohd(Lhd(Mhd(new Shd(), RGe), ""), "Label Manager"), "Label managers can shorten labels upon a layout algorithm's request."), hid), g3), ysb(Whd, cD(WC(d3, 1), jwe, 170, 0, [Uhd])))));
-              Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), gEe), ""), "Margins"), "Margins define additional space around the actual bounds of a graph element. For instance, ports or labels being placed on the outside of a node's border might introduce such a margin. The margin is used to guarantee non-overlap of other graph elements with those ports or labels."), fld), hid), h3), xsb(Vhd))));
+              Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), gEe), ""), "Margins"), "Margins define additional space around the actual bounds of a graph element. For instance, ports or labels being placed on the outside of a node's border might introduce such a margin. The margin is used to guarantee non-overlap of other graph elements with those ports or labels."), fld), hid), h32), xsb(Vhd))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), JDe), ""), "No Layout"), "No layout is done for the associated element. This is used to mark parts of a diagram to avoid their inclusion in the layout graph, or to mark parts of the layout graph to prevent layout engines from processing them. If you wish to exclude the contents of a compound node from automatic layout, while the node itself is still considered on its own layer, use the 'Fixed Layout' algorithm for that node."), false), cid), QI), ysb(Vhd, cD(WC(d3, 1), jwe, 170, 0, [Thd, Xhd, Uhd])))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), SGe), ""), "Scale Factor"), "The scaling factor to be applied to the corresponding node in recursive layout. It causes the corresponding node's size to be adjusted, and its ports and labels to be sized and placed accordingly after the layout of that node has been determined (and before the node itself and its siblings are arranged). The scaling is not reverted afterwards, so the resulting layout graph contains the adjusted size and position data. This option is currently not supported if 'Layout Hierarchy' is set."), 1), did), VI), xsb(Vhd))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Khd(Ohd(Lhd(Mhd(new Shd(), TGe), ""), "Child Area Width"), "The width of the area occupied by the laid out children of a node."), did), VI), xsb(Whd))));
@@ -78936,7 +78936,7 @@ var require_elk_bundled = __commonJS({
               Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), FDe), lDe), "Node Self Loop Spacing"), "Spacing to be preserved between a node and its self loops."), 10), did), VI), xsb(Whd))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), GDe), lDe), "Port Spacing"), "Spacing between pairs of ports of the same node."), 10), did), VI), ysb(Whd, cD(WC(d3, 1), jwe, 170, 0, [Vhd])))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Khd(Ohd(Lhd(Mhd(new Shd(), HDe), lDe), "Individual Spacing"), "Allows to specify individual spacing values for graph elements that shall be different from the value specified for the element's parent."), hid), l4), ysb(Vhd, cD(WC(d3, 1), jwe, 170, 0, [Thd, Xhd, Uhd])))));
-              Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), hEe), lDe), "Additional Port Space"), "Additional space around the sets of ports on each node side. For each side of a node, this option can reserve additional space before and after the ports on each side. For example, a top spacing of 20 makes sure that the first port on the western and eastern side is 20 units away from the northern border."), imd), hid), h3), xsb(Whd))));
+              Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), hEe), lDe), "Additional Port Space"), "Additional space around the sets of ports on each node side. For each side of a node, this option can reserve additional space before and after the ports on each side. For example, a top spacing of 20 makes sure that the first port on the western and eastern side is 20 units away from the northern border."), imd), hid), h32), xsb(Whd))));
               Egd(a, new Ahd(Qhd(Phd(Rhd(Khd(Ohd(Lhd(Mhd(new Shd(), eEe), hHe), "Layout Partition"), "Partition to which the node belongs. This requires Layout Partitioning to be active. Nodes with lower partition IDs will appear to the left of nodes with higher partition IDs (assuming a left-to-right layout direction)."), gid), bJ), ysb(Whd, cD(WC(d3, 1), jwe, 170, 0, [Vhd])))));
               zgd(a, eEe, dEe, yld);
               Egd(a, new Ahd(Qhd(Phd(Rhd(Jhd(Khd(Ohd(Lhd(Mhd(new Shd(), dEe), hHe), "Layout Partitioning"), "Whether to activate partitioned layout. This will allow to group nodes through the Layout Partition option. a pair of nodes with different partition indices is then placed such that the node with lower index is placed to the left of the other node (with left-to-right layout direction). Depending on the layout algorithm, this may only be guaranteed to work if all nodes have a layout partition configured, or at least if edges that cross partitions are not part of a partition-crossing cycle."), wld), cid), QI), xsb(Whd))));
@@ -79350,7 +79350,7 @@ var require_elk_bundled = __commonJS({
               return this.a + " (exclusive)";
             };
             _.a = 0;
-            var h4 = sfb(jEe, "ExclusiveBounds/ExclusiveLowerBound", 325);
+            var h42 = sfb(jEe, "ExclusiveBounds/ExclusiveLowerBound", 325);
             feb(1119, 205, oze, btd);
             _.rf = function ctd(a, b) {
               var c, d, e, f, g10, h10, i10, j, k, l, m, n, o10, p, q, r, s, t10, u, v, w, A10, B10;
@@ -92437,11 +92437,11 @@ __export(index_exports, {
   name: () => name
 });
 module.exports = __toCommonJS(index_exports);
-var React3 = __toESM(require("react"), 1);
+var React5 = __toESM(require("react"), 1);
 
 // client/GovernanceFlow.jsx
-var React2 = __toESM(require("react"), 1);
-var import_react15 = require("react");
+var React4 = __toESM(require("react"), 1);
+var import_react17 = require("react");
 
 // node_modules/.pnpm/@xyflow+react@12.12.1_react_1a3eb35a4ff1289294e28786af769adb/node_modules/@xyflow/react/dist/esm/index.js
 var import_jsx_runtime = require("react/jsx-runtime");
@@ -93760,11 +93760,11 @@ function hex(value2) {
   value2 = clampi(value2);
   return (value2 < 16 ? "0" : "") + value2.toString(16);
 }
-function hsla(h3, s, l, a) {
-  if (a <= 0) h3 = s = l = NaN;
-  else if (l <= 0 || l >= 1) h3 = s = NaN;
-  else if (s <= 0) h3 = NaN;
-  return new Hsl(h3, s, l, a);
+function hsla(h5, s, l, a) {
+  if (a <= 0) h5 = s = l = NaN;
+  else if (l <= 0 || l >= 1) h5 = s = NaN;
+  else if (s <= 0) h5 = NaN;
+  return new Hsl(h5, s, l, a);
 }
 function hslConvert(o) {
   if (o instanceof Hsl) return new Hsl(o.h, o.s, o.l, o.opacity);
@@ -93772,23 +93772,23 @@ function hslConvert(o) {
   if (!o) return new Hsl();
   if (o instanceof Hsl) return o;
   o = o.rgb();
-  var r = o.r / 255, g = o.g / 255, b = o.b / 255, min = Math.min(r, g, b), max = Math.max(r, g, b), h3 = NaN, s = max - min, l = (max + min) / 2;
+  var r = o.r / 255, g = o.g / 255, b = o.b / 255, min = Math.min(r, g, b), max = Math.max(r, g, b), h5 = NaN, s = max - min, l = (max + min) / 2;
   if (s) {
-    if (r === max) h3 = (g - b) / s + (g < b) * 6;
-    else if (g === max) h3 = (b - r) / s + 2;
-    else h3 = (r - g) / s + 4;
+    if (r === max) h5 = (g - b) / s + (g < b) * 6;
+    else if (g === max) h5 = (b - r) / s + 2;
+    else h5 = (r - g) / s + 4;
     s /= l < 0.5 ? max + min : 2 - max - min;
-    h3 *= 60;
+    h5 *= 60;
   } else {
-    s = l > 0 && l < 1 ? 0 : h3;
+    s = l > 0 && l < 1 ? 0 : h5;
   }
-  return new Hsl(h3, s, l, o.opacity);
+  return new Hsl(h5, s, l, o.opacity);
 }
-function hsl(h3, s, l, opacity) {
-  return arguments.length === 1 ? hslConvert(h3) : new Hsl(h3, s, l, opacity == null ? 1 : opacity);
+function hsl(h5, s, l, opacity) {
+  return arguments.length === 1 ? hslConvert(h5) : new Hsl(h5, s, l, opacity == null ? 1 : opacity);
 }
-function Hsl(h3, s, l, opacity) {
-  this.h = +h3;
+function Hsl(h5, s, l, opacity) {
+  this.h = +h5;
   this.s = +s;
   this.l = +l;
   this.opacity = +opacity;
@@ -93803,11 +93803,11 @@ define2(Hsl, hsl, extend(Color, {
     return new Hsl(this.h, this.s, this.l * k, this.opacity);
   },
   rgb() {
-    var h3 = this.h % 360 + (this.h < 0) * 360, s = isNaN(h3) || isNaN(this.s) ? 0 : this.s, l = this.l, m2 = l + (l < 0.5 ? l : 1 - l) * s, m1 = 2 * l - m2;
+    var h5 = this.h % 360 + (this.h < 0) * 360, s = isNaN(h5) || isNaN(this.s) ? 0 : this.s, l = this.l, m2 = l + (l < 0.5 ? l : 1 - l) * s, m1 = 2 * l - m2;
     return new Rgb(
-      hsl2rgb(h3 >= 240 ? h3 - 240 : h3 + 120, m1, m2),
-      hsl2rgb(h3, m1, m2),
-      hsl2rgb(h3 < 120 ? h3 + 240 : h3 - 120, m1, m2),
+      hsl2rgb(h5 >= 240 ? h5 - 240 : h5 + 120, m1, m2),
+      hsl2rgb(h5, m1, m2),
+      hsl2rgb(h5 < 120 ? h5 + 240 : h5 - 120, m1, m2),
       this.opacity
     );
   },
@@ -93829,8 +93829,8 @@ function clamph(value2) {
 function clampt(value2) {
   return Math.max(0, Math.min(1, value2 || 0));
 }
-function hsl2rgb(h3, m1, m2) {
-  return (h3 < 60 ? m1 + (m2 - m1) * h3 / 60 : h3 < 180 ? m2 : h3 < 240 ? m1 + (m2 - m1) * (240 - h3) / 60 : m1) * 255;
+function hsl2rgb(h5, m1, m2) {
+  return (h5 < 60 ? m1 + (m2 - m1) * h5 / 60 : h5 < 180 ? m2 : h5 < 240 ? m1 + (m2 - m1) * (240 - h5) / 60 : m1) * 255;
 }
 var radians = Math.PI / 180;
 var degrees = 180 / Math.PI;
@@ -93899,22 +93899,22 @@ function hclConvert(o) {
   if (o instanceof Hcl) return new Hcl(o.h, o.c, o.l, o.opacity);
   if (!(o instanceof Lab)) o = labConvert(o);
   if (o.a === 0 && o.b === 0) return new Hcl(NaN, 0 < o.l && o.l < 100 ? 0 : NaN, o.l, o.opacity);
-  var h3 = Math.atan2(o.b, o.a) * degrees;
-  return new Hcl(h3 < 0 ? h3 + 360 : h3, Math.sqrt(o.a * o.a + o.b * o.b), o.l, o.opacity);
+  var h5 = Math.atan2(o.b, o.a) * degrees;
+  return new Hcl(h5 < 0 ? h5 + 360 : h5, Math.sqrt(o.a * o.a + o.b * o.b), o.l, o.opacity);
 }
-function hcl(h3, c, l, opacity) {
-  return arguments.length === 1 ? hclConvert(h3) : new Hcl(h3, c, l, opacity == null ? 1 : opacity);
+function hcl(h5, c, l, opacity) {
+  return arguments.length === 1 ? hclConvert(h5) : new Hcl(h5, c, l, opacity == null ? 1 : opacity);
 }
-function Hcl(h3, c, l, opacity) {
-  this.h = +h3;
+function Hcl(h5, c, l, opacity) {
+  this.h = +h5;
   this.c = +c;
   this.l = +l;
   this.opacity = +opacity;
 }
 function hcl2lab(o) {
   if (isNaN(o.h)) return new Lab(o.l, 0, 0, o.opacity);
-  var h3 = o.h * radians;
-  return new Lab(o.l, Math.cos(h3) * o.c, Math.sin(h3) * o.c, o.opacity);
+  var h5 = o.h * radians;
+  return new Lab(o.l, Math.cos(h5) * o.c, Math.sin(h5) * o.c, o.opacity);
 }
 define2(Hcl, hcl, extend(Color, {
   brighter(k) {
@@ -93938,14 +93938,14 @@ var BC_DA = B * C - D * A;
 function cubehelixConvert(o) {
   if (o instanceof Cubehelix) return new Cubehelix(o.h, o.s, o.l, o.opacity);
   if (!(o instanceof Rgb)) o = rgbConvert(o);
-  var r = o.r / 255, g = o.g / 255, b = o.b / 255, l = (BC_DA * b + ED * r - EB * g) / (BC_DA + ED - EB), bl = b - l, k = (E * (g - l) - C * bl) / D, s = Math.sqrt(k * k + bl * bl) / (E * l * (1 - l)), h3 = s ? Math.atan2(k, bl) * degrees - 120 : NaN;
-  return new Cubehelix(h3 < 0 ? h3 + 360 : h3, s, l, o.opacity);
+  var r = o.r / 255, g = o.g / 255, b = o.b / 255, l = (BC_DA * b + ED * r - EB * g) / (BC_DA + ED - EB), bl = b - l, k = (E * (g - l) - C * bl) / D, s = Math.sqrt(k * k + bl * bl) / (E * l * (1 - l)), h5 = s ? Math.atan2(k, bl) * degrees - 120 : NaN;
+  return new Cubehelix(h5 < 0 ? h5 + 360 : h5, s, l, o.opacity);
 }
-function cubehelix(h3, s, l, opacity) {
-  return arguments.length === 1 ? cubehelixConvert(h3) : new Cubehelix(h3, s, l, opacity == null ? 1 : opacity);
+function cubehelix(h5, s, l, opacity) {
+  return arguments.length === 1 ? cubehelixConvert(h5) : new Cubehelix(h5, s, l, opacity == null ? 1 : opacity);
 }
-function Cubehelix(h3, s, l, opacity) {
-  this.h = +h3;
+function Cubehelix(h5, s, l, opacity) {
+  this.h = +h5;
   this.s = +s;
   this.l = +l;
   this.opacity = +opacity;
@@ -93960,7 +93960,7 @@ define2(Cubehelix, cubehelix, extend(Color, {
     return new Cubehelix(this.h, this.s, this.l * k, this.opacity);
   },
   rgb() {
-    var h3 = isNaN(this.h) ? 0 : (this.h + 120) * radians, l = +this.l, a = isNaN(this.s) ? 0 : this.s * l * (1 - l), cosh2 = Math.cos(h3), sinh2 = Math.sin(h3);
+    var h5 = isNaN(this.h) ? 0 : (this.h + 120) * radians, l = +this.l, a = isNaN(this.s) ? 0 : this.s * l * (1 - l), cosh2 = Math.cos(h5), sinh2 = Math.sin(h5);
     return new Rgb(
       255 * (l + a * (A * cosh2 + B * sinh2)),
       255 * (l + a * (C * cosh2 + D * sinh2)),
@@ -94277,9 +94277,9 @@ var zoom = (function zoomRho(rho, rho2, rho4) {
 })(Math.SQRT2, 2, 4);
 function hsl2(hue) {
   return function(start2, end) {
-    var h3 = hue((start2 = hsl(start2)).h, (end = hsl(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
+    var h5 = hue((start2 = hsl(start2)).h, (end = hsl(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
     return function(t4) {
-      start2.h = h3(t4);
+      start2.h = h5(t4);
       start2.s = s(t4);
       start2.l = l(t4);
       start2.opacity = opacity(t4);
@@ -94291,9 +94291,9 @@ var hsl_default = hsl2(hue$1);
 var hslLong = hsl2(nogamma);
 function hcl2(hue) {
   return function(start2, end) {
-    var h3 = hue((start2 = hcl(start2)).h, (end = hcl(end)).h), c = nogamma(start2.c, end.c), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
+    var h5 = hue((start2 = hcl(start2)).h, (end = hcl(end)).h), c = nogamma(start2.c, end.c), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
     return function(t4) {
-      start2.h = h3(t4);
+      start2.h = h5(t4);
       start2.c = c(t4);
       start2.l = l(t4);
       start2.opacity = opacity(t4);
@@ -94307,9 +94307,9 @@ function cubehelix2(hue) {
   return (function cubehelixGamma(y) {
     y = +y;
     function cubehelix3(start2, end) {
-      var h3 = hue((start2 = cubehelix(start2)).h, (end = cubehelix(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
+      var h5 = hue((start2 = cubehelix(start2)).h, (end = cubehelix(end)).h), s = nogamma(start2.s, end.s), l = nogamma(start2.l, end.l), opacity = nogamma(start2.opacity, end.opacity);
       return function(t4) {
-        start2.h = h3(t4);
+        start2.h = h5(t4);
         start2.s = s(t4);
         start2.l = l(Math.pow(t4, y));
         start2.opacity = opacity(t4);
@@ -97256,7 +97256,7 @@ function getHandle(nodeId, handleType, handleId, nodeLookup, connectionMode, wit
     return null;
   }
   const handles = connectionMode === "strict" ? node.internals.handleBounds?.[handleType] : [...node.internals.handleBounds?.source ?? [], ...node.internals.handleBounds?.target ?? []];
-  const handle = (handleId ? handles?.find((h3) => h3.id === handleId) : handles?.[0]) ?? null;
+  const handle = (handleId ? handles?.find((h5) => h5.id === handleId) : handles?.[0]) ?? null;
   return handle && withAbsolutePosition ? { ...handle, ...getHandlePosition(node, handle, handle.position, true) } : handle;
 }
 function getHandleType(edgeUpdaterType, handleDomNode) {
@@ -101795,7 +101795,7 @@ var useDgStore = create2((set3, get3) => ({
 }));
 
 // client/editor/DgEditor.jsx
-var import_react14 = require("react");
+var import_react15 = require("react");
 
 // client/editor/FlowCanvas.jsx
 var import_react9 = require("react");
@@ -103438,12 +103438,12 @@ var useEditorStore = create2((set3, get3) => ({
     set3((s) => ({ nodes: next, edges: nextEdges, history: commit(s.history, snapshot(next, nextEdges)) }));
   },
   undo() {
-    const h3 = undo(get3().history);
-    set3({ history: h3, nodes: h3.present.nodes, edges: h3.present.edges });
+    const h5 = undo(get3().history);
+    set3({ history: h5, nodes: h5.present.nodes, edges: h5.present.edges });
   },
   redo() {
-    const h3 = redo(get3().history);
-    set3({ history: h3, nodes: h3.present.nodes, edges: h3.present.edges });
+    const h5 = redo(get3().history);
+    set3({ history: h5, nodes: h5.present.nodes, edges: h5.present.edges });
   },
   async autoLayout(algorithm) {
     const { nodes, edges, layers } = get3();
@@ -103776,7 +103776,7 @@ function CronScheduleEditor({ value: value2, onChange }) {
       /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("label", { className: "cme-field", children: [
         /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { children: t("cron.timeField") }),
         /* @__PURE__ */ (0, import_jsx_runtime6.jsxs)("span", { className: "cme-cron__time", children: [
-          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.hour, onChange: (e) => set3({ hour: Number(e.target.value) }), children: HOURS.map((h3) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: h3, children: h3 }, h3)) }),
+          /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.hour, onChange: (e) => set3({ hour: Number(e.target.value) }), children: HOURS.map((h5) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: h5, children: h5 }, h5)) }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("span", { className: "cme-cron__colon", children: ":" }),
           /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("select", { value: s.minute, onChange: (e) => set3({ minute: Number(e.target.value) }), children: MINUTES.map((m) => /* @__PURE__ */ (0, import_jsx_runtime6.jsx)("option", { value: m, children: m < 10 ? `0${m}` : m }, m)) })
         ] })
@@ -104309,6 +104309,184 @@ function startEditorMcpSync() {
   };
 }
 
+// client/om/OmWizard.jsx
+var React2 = __toESM(require("react"), 1);
+var import_react14 = require("react");
+var h = React2.createElement;
+var OM_DEPLOY_URL = "http://127.0.0.1:18795/om/deploy";
+var OM_URL = "http://127.0.0.1:18795/om";
+var OM_AUTHORIZE_URL = "http://127.0.0.1:18795/om/authorize";
+var wizardCss = `
+.gov-om-wizard { position: fixed; inset: 0; z-index: 100; display: flex; align-items: center; justify-content: center; background: rgba(0,0,0,.5); }
+.gov-om-wizard__box { width: 460px; max-width: 90vw; background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg); box-shadow: var(--shadow-md); overflow: hidden; }
+.gov-om-wizard__head { display: flex; align-items: center; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--border); }
+.gov-om-wizard__title { font-size: 15px; font-weight: 600; color: var(--text-strong); }
+.gov-om-wizard__close { width: 24px; height: 24px; border: none; border-radius: var(--radius-sm); background: var(--bg-hover); color: var(--muted); font-size: 15px; line-height: 1; cursor: pointer; }
+.gov-om-wizard__body { padding: 16px; }
+.gov-om-wizard__step { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+.gov-om-wizard__list { display: flex; flex-direction: column; gap: 6px; margin-bottom: 12px; }
+.gov-om-wizard__row { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); }
+.gov-om-wizard__row-name { flex: 1; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-om-wizard__row-state { flex: none; font-size: 12px; color: var(--muted); }
+.gov-om-wizard__row-btn { flex: none; padding: 3px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); font-size: 13px; cursor: pointer; }
+.gov-om-wizard__row-btn:hover:not(:disabled) { background: var(--bg-hover); }
+.gov-om-wizard__row-btn:disabled { opacity: .5; cursor: default; }
+.gov-om-wizard__err { padding: 8px 10px; margin-bottom: 12px; border-radius: var(--radius-sm); background: rgba(248,113,113,.12); color: var(--danger); font-size: 13px; }
+.gov-om-wizard__actions { display: flex; justify-content: flex-end; gap: 8px; padding: 12px 16px; border-top: 1px solid var(--border); }
+.gov-om-wizard__btn { padding: 6px 14px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer; }
+.gov-om-wizard__btn:hover:not(:disabled) { background: var(--bg-hover); }
+.gov-om-wizard__btn--primary { background: var(--alias-button-primary-fill, #111); color: var(--alias-label-primary-foreground, #fff); border-color: transparent; }
+.gov-om-wizard__btn--primary:hover:not(:disabled) { opacity: .85; }
+.gov-om-wizard__btn:disabled { opacity: .5; cursor: default; }
+`;
+function injectWizardCss() {
+  if (document.getElementById("dsh-gov-om-wizard")) return;
+  const style2 = document.createElement("style");
+  style2.id = "dsh-gov-om-wizard";
+  style2.textContent = wizardCss;
+  document.head.appendChild(style2);
+}
+function OmWizard({ oms, commitModel, onClose, onDone }) {
+  const [step, setStep] = (0, import_react14.useState)(0);
+  const [states, setStates] = (0, import_react14.useState)({});
+  const [err, setErr] = (0, import_react14.useState)(null);
+  const [busy, setBusy] = (0, import_react14.useState)(false);
+  (0, import_react14.useEffect)(() => {
+    injectWizardCss();
+  }, []);
+  const omNames = (oms ?? []).map((o) => o.name);
+  const register = (0, import_react14.useCallback)(async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      const resp = await fetch(OM_DEPLOY_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ oms: oms ?? [] })
+      });
+      const data = await resp.json();
+      if (!resp.ok) throw new Error(data?.error ?? `HTTP ${resp.status}`);
+      setStep(1);
+    } catch (e) {
+      setErr(String(e?.message ?? e));
+    } finally {
+      setBusy(false);
+    }
+  }, [oms]);
+  const loadStates = (0, import_react14.useCallback)(async () => {
+    try {
+      const resp = await fetch(OM_URL);
+      const data = await resp.json();
+      const map = {};
+      for (const om of data.oms ?? []) {
+        map[om.name] = { authorized: om.authorized, phase: om.phase };
+      }
+      setStates(map);
+    } catch {
+    }
+  }, []);
+  (0, import_react14.useEffect)(() => {
+    if (step !== 1) return;
+    loadStates();
+    const timer2 = setInterval(loadStates, 2e3);
+    return () => clearInterval(timer2);
+  }, [step, loadStates]);
+  const authorize = (0, import_react14.useCallback)(async (name2) => {
+    setErr(null);
+    try {
+      const resp = await fetch(OM_AUTHORIZE_URL, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name2 })
+      });
+      const data = await resp.json();
+      if (data.authorizationUrl) window.open(data.authorizationUrl, "_blank");
+    } catch (e) {
+      setErr(String(e?.message ?? e));
+    }
+  }, []);
+  const allAuthorized = omNames.length > 0 && omNames.every((n) => states[n]?.authorized);
+  const deploy = (0, import_react14.useCallback)(async () => {
+    setBusy(true);
+    setErr(null);
+    try {
+      await commitModel();
+      onDone?.();
+    } catch (e) {
+      setErr(String(e?.message ?? e));
+    } finally {
+      setBusy(false);
+    }
+  }, [commitModel, onDone]);
+  return h(
+    "div",
+    { className: "gov-om-wizard", onClick: (e) => {
+      if (e.target === e.currentTarget) onClose?.();
+    } },
+    h(
+      "div",
+      { className: "gov-om-wizard__box" },
+      h(
+        "div",
+        { className: "gov-om-wizard__head" },
+        h("span", { className: "gov-om-wizard__title" }, "\u90E8\u7F72 OAuth MCP"),
+        h("button", { className: "gov-om-wizard__close", onClick: onClose }, "\xD7")
+      ),
+      h(
+        "div",
+        { className: "gov-om-wizard__body" },
+        h("div", { className: "gov-om-wizard__step" }, `\u7B2C ${step + 1} \u6B65 / \u5171 3 \u6B65`),
+        step === 0 && h(
+          "div",
+          {},
+          h(
+            "div",
+            { className: "gov-om-wizard__list" },
+            (oms ?? []).map((om) => h(
+              "div",
+              { key: om.name, className: "gov-om-wizard__row" },
+              h("span", { className: "gov-om-wizard__row-name", title: om.url ?? "" }, om.name)
+            ))
+          ),
+          h("div", { className: "gov-om-wizard__step" }, "\u628A\u8FD9\u4E9B OM \u6CE8\u518C\u8FDB om \u6C60\uFF08\u7B49\u5F85\u6388\u6743\uFF09\u3002")
+        ),
+        step === 1 && h(
+          "div",
+          {},
+          h(
+            "div",
+            { className: "gov-om-wizard__list" },
+            (oms ?? []).map((om) => {
+              const st = states[om.name];
+              const authed = !!st?.authorized;
+              return h(
+                "div",
+                { key: om.name, className: "gov-om-wizard__row" },
+                h("span", { className: "gov-om-wizard__row-name", title: om.url ?? "" }, om.name),
+                h("span", { className: "gov-om-wizard__row-state" }, authed ? "\u5DF2\u6388\u6743" : "\u672A\u6388\u6743"),
+                !authed && h("button", { className: "gov-om-wizard__row-btn", onClick: () => authorize(om.name) }, "\u6388\u6743")
+              );
+            })
+          )
+        ),
+        step === 2 && h(
+          "div",
+          {},
+          h("div", { className: "gov-om-wizard__step" }, "\u8C03\u7528 commitmodel \u90E8\u7F72\u7EC4\u7EC7\u3002")
+        ),
+        err && h("div", { className: "gov-om-wizard__err" }, err)
+      ),
+      h(
+        "div",
+        { className: "gov-om-wizard__actions" },
+        step === 0 && h("button", { className: "gov-om-wizard__btn gov-om-wizard__btn--primary", disabled: busy, onClick: register }, busy ? "\u90E8\u7F72\u4E2D\u2026" : "\u90E8\u7F72\u8FDB\u6C60"),
+        step === 1 && h("button", { className: "gov-om-wizard__btn gov-om-wizard__btn--primary", disabled: !allAuthorized, onClick: () => setStep(2) }, "\u4E0B\u4E00\u6B65"),
+        step === 2 && h("button", { className: "gov-om-wizard__btn gov-om-wizard__btn--primary", disabled: busy, onClick: deploy }, busy ? "\u90E8\u7F72\u4E2D\u2026" : "\u90E8\u7F72")
+      )
+    )
+  );
+}
+
 // client/editor/DgEditor.jsx
 var import_jsx_runtime8 = require("react/jsx-runtime");
 var LAYER_ITEMS = [
@@ -104325,15 +104503,16 @@ var ADD_ITEMS = [
   { type: "cron", icon: "\u23F0", label: "Cron" }
 ];
 function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
-  const canvasRef = (0, import_react14.useRef)(null);
-  const [selectedId, setSelectedId] = (0, import_react14.useState)(null);
-  const [editingNode, setEditingNode] = (0, import_react14.useState)(null);
-  const [layoutAlgo, setLayoutAlgo] = (0, import_react14.useState)("layered-right");
-  const [committing, setCommitting] = (0, import_react14.useState)(false);
-  const [commitMsg, setCommitMsg] = (0, import_react14.useState)(null);
-  const [chatRef, setChatRef] = (0, import_react14.useState)(null);
-  const [chatOpen, setChatOpen] = (0, import_react14.useState)(true);
-  const [chatWidth, setChatWidth] = (0, import_react14.useState)(380);
+  const canvasRef = (0, import_react15.useRef)(null);
+  const [selectedId, setSelectedId] = (0, import_react15.useState)(null);
+  const [editingNode, setEditingNode] = (0, import_react15.useState)(null);
+  const [layoutAlgo, setLayoutAlgo] = (0, import_react15.useState)("layered-right");
+  const [committing, setCommitting] = (0, import_react15.useState)(false);
+  const [commitMsg, setCommitMsg] = (0, import_react15.useState)(null);
+  const [wizardOms, setWizardOms] = (0, import_react15.useState)(null);
+  const [chatRef, setChatRef] = (0, import_react15.useState)(null);
+  const [chatOpen, setChatOpen] = (0, import_react15.useState)(true);
+  const [chatWidth, setChatWidth] = (0, import_react15.useState)(380);
   const nodes = useEditorStore((s) => s.nodes);
   const loading = useEditorStore((s) => s.loading);
   const error = useEditorStore((s) => s.error);
@@ -104345,14 +104524,14 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
   const autoLayout = useEditorStore((s) => s.autoLayout);
   const addNode = useEditorStore((s) => s.addNode);
   const toggleLayer = useEditorStore((s) => s.toggleLayer);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     load();
   }, [load]);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     const stop = startEditorMcpSync();
     return stop;
   }, []);
-  (0, import_react14.useEffect)(() => {
+  (0, import_react15.useEffect)(() => {
     if (!sessionService) return void 0;
     let disposed = false;
     let ref = null;
@@ -104370,7 +104549,7 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
     };
   }, [sessionService]);
   const selected2 = nodes.find((n) => n.id === selectedId) ?? null;
-  const doCommit = async () => {
+  const doCommitNow = async () => {
     setCommitting(true);
     setCommitMsg(null);
     try {
@@ -104380,6 +104559,14 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
       setCommitMsg(t("editor.commitFailed", { msg: e?.message ?? e }));
     } finally {
       setCommitting(false);
+    }
+  };
+  const doCommit = () => {
+    const oms = nodes.filter((n) => n.type === "capability" && n.data?.transport === "oauth").map((n) => ({ name: n.data.name, url: n.data.url }));
+    if (oms.length > 0) {
+      setWizardOms(oms);
+    } else {
+      doCommitNow();
     }
   };
   const doAutoLayout = async (algo) => {
@@ -104483,7 +104670,11 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("button", { className: `cme-chat-expand${chatOpen ? " is-hidden" : ""}`, onClick: () => setChatOpen(true), title: t("editor.expandChat"), "aria-label": t("editor.expandChat"), children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("svg", { width: "16", height: "16", viewBox: "0 0 24 24", fill: "currentColor", "aria-hidden": "true", children: /* @__PURE__ */ (0, import_jsx_runtime8.jsx)("path", { d: "M17.5 3h-11A2.5 2.5 0 0 0 4 5.5v13A2.5 2.5 0 0 0 6.5 21h11a2.5 2.5 0 0 0 2.5-2.5v-13A2.5 2.5 0 0 0 17.5 3Zm-1.5 1.5v15H7a1 1 0 0 1-1-1v-13a1 1 0 0 1 1-1h9Z" }) }) })
       ] }),
-      editingNode && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(PropertyDialog, { node: editingNode, onClose: () => setEditingNode(null) })
+      editingNode && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(PropertyDialog, { node: editingNode, onClose: () => setEditingNode(null) }),
+      wizardOms && /* @__PURE__ */ (0, import_jsx_runtime8.jsx)(OmWizard, { oms: wizardOms, commitModel, onClose: () => setWizardOms(null), onDone: () => {
+        setWizardOms(null);
+        setCommitMsg(t("editor.committed"));
+      } })
     ] })
   ] });
 }
@@ -104491,9 +104682,100 @@ function DgEditor({ onClose, sessionService, renderSlot, SessionProvider }) {
 // client/editor/editor.css
 var editor_default = '/* dg \u7F16\u8F91\u5668\u6837\u5F0F\uFF1A\u590D\u7528 dsh \u8BBE\u8BA1 token\uFF08--dsw-*\uFF09\uFF0C\u989C\u8272/\u5706\u89D2\u8DDF\u968F\u5BBF\u4E3B\u4E3B\u9898\uFF08light/dark\uFF09\u3002\r\n   \u8282\u70B9\u8272\uFF08--cme-*\uFF09\u662F dg \u81EA\u5DF1\u7684\u8BED\u4E49\u8272\uFF0C\u4FDD\u7559 oklch\u3002 */\r\n\r\nbody {\r\n  --bg: var(--dsw-alias-bg-base);\r\n  --bg-elevated: var(--dsw-alias-bg-layer-1);\r\n  --bg-hover: var(--dsw-alias-interactive-bg-hover);\r\n  --card: var(--dsw-alias-bg-layer-1);\r\n  --panel: var(--dsw-alias-bg-layer-1);\r\n  --panel-strong: var(--dsw-alias-bg-layer-2);\r\n  --text: var(--dsw-alias-label-primary);\r\n  --text-strong: var(--dsw-alias-label-primary);\r\n  --muted: var(--dsw-alias-label-secondary);\r\n  --muted-strong: var(--dsw-alias-label-dimmed);\r\n  --border: var(--dsw-alias-border-l1);\r\n  --border-strong: var(--dsw-alias-border-l3);\r\n  --ring: var(--dsw-focus-ring-color, var(--dsw-alias-state-business-primary));\r\n  --accent: var(--dsw-alias-bg-layer-2);\r\n  --primary: var(--dsw-alias-button-primary-fill);\r\n  --primary-foreground: var(--dsw-alias-label-primary-foreground);\r\n  --primary-hover: var(--dsw-alias-button-primary-hover);\r\n  --danger: #dc2626;\r\n  --danger-subtle: rgba(220, 38, 38, 0.12);\r\n  --ok: #16a34a;\r\n  --radius-sm: var(--dsw-radius-sm);\r\n  --radius-md: var(--dsw-radius-md);\r\n  --radius-lg: var(--dsw-radius-lg);\r\n  --radius-xl: var(--dsw-radius-xl);\r\n  --radius-panel: var(--dsw-radius-panel);\r\n  --shadow-sm: var(--dsw-shadow-lv2);\r\n  --shadow-md: var(--dsw-elevation-prominent);\r\n  --mono: var(--ds-font-family-code, ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace);\r\n\r\n  --cme-agent: oklch(55% 0.09 230);\r\n  --cme-capability: oklch(60% 0.07 85.875);\r\n  --cme-skill: oklch(60% 0.12 160);\r\n  --cme-cron: oklch(60% 0.13 60);\r\n  --cme-agent-selected: oklch(70% 0.2 230);\r\n  --cme-capability-selected: oklch(72% 0.18 85.875);\r\n  --cme-skill-selected: oklch(72% 0.18 160);\r\n  --cme-cron-selected: oklch(72% 0.18 60);\r\n}\r\n\r\n.cme-flow { width: 100%; height: 100%; }\r\n.cme-flow .react-flow { background: var(--bg); }\r\n.cme-flow .react-flow__background { color: var(--border); }\r\n.cme-flow .react-flow__controls {\r\n  background: var(--panel-strong); border: 1px solid var(--border); box-shadow: none;\r\n  border-radius: var(--radius-md); overflow: hidden;\r\n}\r\n.cme-flow .react-flow__controls button {\r\n  background: var(--panel); color: var(--text); border-bottom: 1px solid var(--border);\r\n}\r\n.cme-flow .react-flow__controls button:hover { background: var(--bg-hover); }\r\n\r\n.cme-node {\r\n  min-width: 150px; max-width: 220px; padding: 4px 12px; border-radius: 8px;\r\n  border: 1px solid var(--border-strong); background: var(--panel-strong); color: var(--text); font-size: 12px;\r\n  box-shadow: var(--shadow-md);\r\n}\r\n.cme-node--agent { border-color: var(--cme-agent); }\r\n.cme-node--capability { border-color: var(--cme-capability); }\r\n.cme-node--skill { border-color: var(--cme-skill); }\r\n.cme-node--cron { border-color: var(--cme-cron); }\r\n.cme-node--agent.is-selected { border-color: var(--cme-agent-selected); box-shadow: 0 0 0 1px var(--cme-agent-selected); }\r\n.cme-node--capability.is-selected { border-color: var(--cme-capability-selected); box-shadow: 0 0 0 1px var(--cme-capability-selected); }\r\n.cme-node--skill.is-selected { border-color: var(--cme-skill-selected); box-shadow: 0 0 0 1px var(--cme-skill-selected); }\r\n.cme-node--cron.is-selected { border-color: var(--cme-cron-selected); box-shadow: 0 0 0 1px var(--cme-cron-selected); }\r\n.cme-node__head { display: flex; align-items: center; gap: 6px; height: 24px; }\r\n.cme-node__icon { display: inline-flex; align-items: center; justify-content: center; width: 20px; height: 20px; border-radius: 6px; flex: none; font-size: 12px; line-height: 1; }\r\n.cme-node--agent .cme-node__icon { background: var(--cme-agent); }\r\n.cme-node--capability .cme-node__icon { background: var(--cme-capability); }\r\n.cme-node--skill .cme-node__icon { background: var(--cme-skill); }\r\n.cme-node--cron .cme-node__icon { background: var(--cme-cron); }\r\n.cme-node__title { flex: 1; min-width: 0; font-size: 12px; font-weight: 500; line-height: 1; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node__sub { font-size: 10px; font-style: italic; color: var(--muted); padding-left: 26px; margin-top: 2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }\r\n.cme-node--group { box-sizing: border-box; min-width: 0; max-width: none; padding: 0; display: flex; flex-direction: column; }\r\n.cme-node--group .cme-node__head { flex: none; height: 32px; padding: 0 12px; border-bottom: 1px dashed var(--border-strong); }\r\n\r\n.cme-flow .react-flow__handle.cme-port { width: 6px; height: 6px; border-radius: 999px; border: none; background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--in { background: var(--muted); }\r\n.cme-flow .react-flow__handle.cme-port--out { background: var(--muted-strong); }\r\n.cme-flow .react-flow__edge-path { stroke: var(--muted); }\r\n.cme-flow .react-flow__arrowhead path, .cme-flow .react-flow__arrowhead polyline { stroke: var(--muted); fill: var(--muted); }\r\n.cme-flow .react-flow__edge.selected .react-flow__edge-path { stroke: var(--text-strong); }\r\n\r\n.cme-edge-del {\r\n  width: 18px; height: 18px; border: 1px solid var(--border-strong); border-radius: 50%;\r\n  background: var(--panel-strong); color: var(--muted-strong); font-size: 14px; line-height: 1; cursor: pointer;\r\n  transition: opacity .1s;\r\n}\r\n\r\n.cme-backdrop { position: fixed; inset: 0; background: rgba(0,0,0,.35); z-index: 50; }\r\n.cme-dialog {\r\n  position: fixed; inset: 0; margin: auto; z-index: 51; background: var(--panel-strong); border: 0;\r\n  border-radius: var(--radius-panel); box-shadow: var(--shadow-md); display: flex; flex-direction: column; overflow: hidden;\r\n}\r\n.cme-dialog--main { width: 100vw; height: 100vh; border-radius: 0; box-shadow: none; }\r\n.cme-modal-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-modal-title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-modal-close { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; }\r\n.cme-modal-close:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-modal-actions { display: flex; align-items: center; justify-content: center; gap: 10px; padding: 10px 16px; border-top: 1px solid var(--border); }\r\n.cme-btn-primary { display: inline-flex; align-items: center; justify-content: center; gap: 4px; height: 36px; padding: 0 14px; border: none; border-radius: var(--radius-md); background: var(--primary); color: var(--primary-foreground); font-size: 14px; line-height: 22px; cursor: pointer; }\r\n.cme-btn-primary:hover { background: var(--primary-hover); }\r\n.cme-btn-primary:disabled { opacity: .4; cursor: not-allowed; }\r\n\r\n.cme-editor { flex: 1; display: flex; min-height: 0; position: relative; }\r\n.cme-editor__side { width: 240px; flex: none; border-right: 1px solid var(--border); overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-editor__canvas { flex: 1; position: relative; min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-editor__chat { flex: none; border-left: 1px solid var(--border); min-width: 0; min-height: 0; display: flex; flex-direction: column; overflow: hidden; background: var(--bg); transition: width .2s ease; }\r\n.cme-chat-resizer { width: 4px; flex: none; cursor: col-resize; background: transparent; transition: background .12s, opacity .2s ease; }\r\n.cme-chat-resizer:hover { background: var(--ring); }\r\n.cme-chat-resizer.is-hidden { opacity: 0; pointer-events: none; }\r\n.cme-chat-head { display: flex; align-items: center; justify-content: space-between; padding: 10px 12px; border-bottom: 1px solid var(--border); flex: none; }\r\n.cme-chat-title { font-size: 14px; font-weight: 600; color: var(--text-strong); }\r\n.cme-chat-collapse { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; }\r\n.cme-chat-collapse:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-chat-body { flex: 1; min-height: 0; display: flex; flex-direction: column; overflow: hidden; }\r\n.cme-chat-expand { position: absolute; top: 10px; right: 8px; z-index: 6; display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 16px; line-height: 1; box-shadow: none; transition: opacity .2s ease; }\r\n.cme-chat-expand:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-chat-expand.is-hidden { opacity: 0; pointer-events: none; }\r\n\r\n.cme-panel { background: var(--panel); border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--radius-lg); padding: 12px 16px; }\r\n.cme-panel__title { font-size: 12px; font-weight: 600; color: var(--muted); margin-bottom: 8px; text-transform: uppercase; letter-spacing: .04em; }\r\n.cme-panel__rows { display: flex; flex-direction: column; gap: 8px; }\r\n.cme-panel__subtitle { font-size: 12px; color: var(--muted); margin: 6px 0 2px; }\r\n\r\n.cme-field { display: flex; flex-direction: column; gap: 4px; }\r\n.cme-field > span { font-size: 12px; color: var(--muted); }\r\n.cme-field input, .cme-field textarea, .cme-field select {\r\n  background: var(--dsw-alias-bg-layer-3); border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 13px; line-height: 1.5; padding: 0 12px; height: 34px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-field textarea { resize: vertical; min-height: 56px; height: auto; padding: 10px 12px; }\r\n.cme-field input:focus, .cme-field textarea:focus, .cme-field select:focus { outline: none; border-color: var(--ring); }\r\n.cme-check { display: inline-flex; align-items: center; gap: 6px; font-size: 14px; line-height: 20px; color: var(--text); cursor: pointer; }\r\n.cme-check input[type="checkbox"] { width: 16px; height: 16px; margin: 0; flex: none; accent-color: var(--dsw-alias-brand-primary); cursor: inherit; }\r\n.cme-check--inline { padding: 0; }\r\n\r\n.cme-cron__row { display: flex; gap: 8px; flex-wrap: wrap; }\r\n.cme-cron__grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; }\r\n.cme-cron__time { display: inline-flex; align-items: center; gap: 4px; }\r\n.cme-cron__colon { color: var(--muted); }\r\n.cme-cron__desc { margin-top: 8px; font-size: 12px; color: oklch(60% 0.13 60); }\r\n\r\n.cme-add { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }\r\n.cme-add__item {\r\n  display: flex; align-items: center; gap: 6px; padding: 7px 8px; border: 0.5px solid var(--dsw-alias-border-l2);\r\n  border-radius: var(--radius-md); background: var(--panel); color: var(--text); font-size: 14px; cursor: pointer;\r\n}\r\n.cme-add__item:hover { background: var(--bg-hover); border-color: var(--dsw-alias-border-l3); }\r\n.cme-add__icon { flex: none; }\r\n.cme-add__label { overflow: hidden; text-overflow: ellipsis; }\r\n\r\n.cme-layer { display: flex; align-items: center; gap: 8px; padding: 6px 8px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--text); font-size: 14px; cursor: pointer; width: 100%; }\r\n.cme-layer:hover { background: var(--bg-hover); }\r\n.cme-layer.is-off { color: var(--muted); }\r\n.cme-layer__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }\r\n.cme-layer__dot--agent { background: var(--cme-agent); }\r\n.cme-layer__dot--capability { background: var(--cme-capability); }\r\n.cme-layer__dot--skill { background: var(--cme-skill); }\r\n.cme-layer__dot--cron { background: var(--cme-cron); }\r\n.cme-layer__dot--delegation { background: var(--muted); }\r\n.cme-layer__name { flex: 1; text-align: left; }\r\n.cme-layer__toggle { flex: none; font-size: 12px; }\r\n\r\n.cme-canvasbar { position: absolute; top: 10px; left: 10px; z-index: 5; display: flex; align-items: center; gap: 6px; padding: 6px 10px; border: 0.5px solid var(--dsw-alias-border-l2); border-radius: var(--radius-lg); background: var(--panel-strong); box-shadow: var(--shadow-sm); }\r\n.cme-toolbtn { display: inline-flex; align-items: center; justify-content: center; width: 28px; height: 28px; border: none; border-radius: var(--radius-sm); background: transparent; color: var(--muted); cursor: pointer; font-size: 14px; }\r\n.cme-toolbtn:hover { background: var(--bg-hover); color: var(--text); }\r\n.cme-layout-select { background: transparent; border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-sm); color: var(--text); font-size: 13px; height: 28px; padding: 0 8px; cursor: pointer; }\r\n.cme-layout-select:hover { background: var(--bg-hover); }\r\n\r\n.cme-property-dialog {\r\n  width: min(560px, 94vw);\r\n  max-height: min(640px, 90vh);\r\n  margin: 0;\r\n  top: 50%;\r\n  left: 50%;\r\n  right: auto;\r\n  bottom: auto;\r\n  transform: translate(-50%, -50%);\r\n}\r\n.cme-property-head { display: flex; align-items: center; gap: 10px; padding: 12px 16px; border-bottom: 1px solid var(--border); }\r\n.cme-property-head__icon { font-size: 16px; }\r\n.cme-property-head__title { font-size: 16px; font-weight: 600; color: var(--text-strong); flex: 1; }\r\n.cme-badge { display: inline-flex; align-items: center; font-size: 11px; line-height: 17px; font-weight: 500; color: var(--muted); background: transparent; border: 0.5px solid var(--dsw-alias-border-l4); border-radius: 999px; padding: 1px 8px; white-space: nowrap; }\r\n.cme-property-body { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }\r\n.cme-property-dialog .cme-panel { flex: 1 1 auto; min-height: 0; overflow-y: auto; }\r\n.cme-property-row { display: flex; align-items: flex-start; gap: 10px; }\r\n.cme-property-row__label { width: 90px; flex: none; font-size: 14px; color: var(--muted); padding-top: 6px; }\r\n.cme-property-row__control { flex: 1; }\r\n.cme-property-row__control input, .cme-property-row__control textarea, .cme-property-row__control select {\r\n  background: var(--dsw-alias-bg-layer-3); border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-md); color: var(--text);\r\n  font-size: 13px; line-height: 1.5; padding: 0 12px; height: 34px; width: 100%; box-sizing: border-box;\r\n}\r\n.cme-property-row__control textarea { resize: vertical; height: auto; padding: 10px 12px; }\r\n.cme-property-row__control input:focus, .cme-property-row__control textarea:focus, .cme-property-row__control select:focus { outline: none; border-color: var(--ring); }\r\n\r\n.cme-section-title { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; margin-top: 4px; }\r\n.cme-tabs { display: flex; gap: 4px; flex-wrap: wrap; }\r\n.cme-tab { height: 28px; padding: 0 16px; border: 0; border-radius: var(--radius-sm); background: transparent; color: var(--muted); font-size: 13px; line-height: 20px; font-weight: 500; cursor: pointer; }\r\n.cme-tab.is-active { color: var(--text-strong); }\r\n.cme-tab-panel textarea { width: 100%; box-sizing: border-box; min-height: 180px; background: var(--dsw-alias-bg-layer-3); border: 0.5px solid var(--dsw-alias-border-l4); border-radius: var(--radius-md); color: var(--text); font-size: 13px; padding: 10px 12px; font-family: var(--mono); resize: vertical; }\r\n.cme-tab-panel textarea:focus { outline: none; border-color: var(--ring); }\r\n\r\n.cme-state { display: flex; align-items: center; justify-content: center; gap: 10px; height: 100%; }\r\n.cme-spinner { width: 16px; height: 16px; border: 2px solid var(--border); border-top-color: var(--ring); border-radius: 50%; animation: cme-spin .8s linear infinite; }\r\n@keyframes cme-spin { to { transform: rotate(360deg); } }\r\n.cme-muted { color: var(--muted); }\r\n.cme-small { font-size: 12px; }\r\n.cme-err { padding: 16px; color: var(--danger); }\r\n';
 
+// client/om/OmPanel.jsx
+var React3 = __toESM(require("react"), 1);
+var import_react16 = require("react");
+var h2 = React3.createElement;
+var OM_URL2 = "http://127.0.0.1:18795/om";
+var OM_AUTHORIZE_URL2 = "http://127.0.0.1:18795/om/authorize";
+var omCss = `
+.gov-om { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.gov-om__head { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--border); }
+.gov-om__title { font-size: 13px; font-weight: 600; color: var(--text-strong); }
+.gov-om__list { flex: 1; overflow-y: auto; padding: 6px; }
+.gov-om__msg { padding: 12px; font-size: 13px; color: var(--muted); }
+.gov-om-item { display: flex; align-items: center; gap: 8px; padding: 8px 10px; margin-bottom: 4px; border: 1px solid var(--border); border-radius: var(--radius-md); background: var(--panel); }
+.gov-om-item__dot { width: 8px; height: 8px; border-radius: 50%; flex: none; }
+.gov-om-item__dot--ok { background: oklch(70% 0.14 160); }
+.gov-om-item__dot--expiring { background: oklch(80% 0.14 85); }
+.gov-om-item__dot--no { background: var(--danger); }
+.gov-om-item__name { flex: 1; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-om-item__phase { flex: none; font-size: 12px; color: var(--muted); }
+.gov-om-item__btn { flex: none; padding: 3px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); font-size: 13px; cursor: pointer; }
+.gov-om-item__btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+`;
+function injectOmCss() {
+  if (document.getElementById("dsh-gov-om")) return;
+  const style2 = document.createElement("style");
+  style2.id = "dsh-gov-om";
+  style2.textContent = omCss;
+  document.head.appendChild(style2);
+}
+function OmPanel() {
+  const [oms, setOms] = (0, import_react16.useState)([]);
+  const [loading, setLoading] = (0, import_react16.useState)(true);
+  const load = (0, import_react16.useCallback)(async () => {
+    try {
+      const resp = await fetch(OM_URL2);
+      if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+      const data = await resp.json();
+      setOms(data.oms ?? []);
+    } catch {
+    } finally {
+      setLoading(false);
+    }
+  }, []);
+  (0, import_react16.useEffect)(() => {
+    injectOmCss();
+    load();
+    const timer2 = setInterval(load, 5e3);
+    return () => clearInterval(timer2);
+  }, [load]);
+  const authorize = (0, import_react16.useCallback)(async (name2) => {
+    try {
+      const resp = await fetch(OM_AUTHORIZE_URL2, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ name: name2 })
+      });
+      const data = await resp.json();
+      if (data.authorizationUrl) window.open(data.authorizationUrl, "_blank");
+    } catch {
+    }
+  }, []);
+  return h2(
+    "div",
+    { className: "gov-om" },
+    h2(
+      "div",
+      { className: "gov-om__head" },
+      h2("span", { className: "gov-om__title" }, "OM \u6388\u6743")
+    ),
+    loading && h2("div", { className: "gov-om__msg" }, "\u52A0\u8F7D\u4E2D\u2026"),
+    !loading && oms.length === 0 && h2("div", { className: "gov-om__msg" }, "\u65E0 OAuth MCP"),
+    h2(
+      "div",
+      { className: "gov-om__list" },
+      oms.map((om) => {
+        const dotCls = om.phase === "valid" ? "gov-om-item__dot--ok" : om.phase === "expiring" ? "gov-om-item__dot--expiring" : "gov-om-item__dot--no";
+        const label = om.phase === "valid" ? "\u6709\u6548" : om.phase === "expiring" ? "\u4E34\u671F" : "\u5931\u6548";
+        const needAuth = om.phase === "expired" || om.phase === "unauthorized";
+        return h2(
+          "div",
+          { key: om.name, className: "gov-om-item" },
+          h2("span", { className: `gov-om-item__dot ${dotCls}` }),
+          h2("span", { className: "gov-om-item__name", title: om.url ?? "" }, om.name),
+          h2("span", { className: "gov-om-item__phase" }, label),
+          needAuth && h2("button", { className: "gov-om-item__btn", onClick: () => authorize(om.name) }, "\u6388\u6743")
+        );
+      })
+    )
+  );
+}
+
 // client/GovernanceFlow.jsx
 var elk2 = new import_elk_bundled2.default();
-var h = React2.createElement;
+var h3 = React4.createElement;
 var AGENT_SESSIONS_URL = (id2) => `http://127.0.0.1:18795/agents/${encodeURIComponent(id2)}/sessions`;
 var govCss = `
 .gov-flow {
@@ -104547,11 +104829,21 @@ var govCss = `
 .gov-commit__btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
 .gov-commit__btn:disabled { opacity: .5; cursor: default; }
 .gov-commit__msg { font-size: 14px; color: var(--muted); }
-.gov-sessions {
+.gov-right {
   position: absolute; top: 12px; right: 12px; bottom: 12px; width: 280px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 5;
+}
+.gov-right__upper { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.gov-right__lower {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); overflow: hidden;
+}
+.gov-sessions {
+  flex: 1; min-height: 0;
   display: flex; flex-direction: column;
   background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md); overflow: hidden; z-index: 5;
+  box-shadow: var(--shadow-md); overflow: hidden;
 }
 .gov-sessions__head {
   display: flex; align-items: center; justify-content: space-between;
@@ -104575,48 +104867,48 @@ var govCss = `
 .gov-session__time { display: block; font-size: 12px; color: var(--muted); margin-top: 3px; }
 `;
 function AgentNode3({ data }) {
-  return h(
+  return h3(
     "div",
     { className: "gov-node gov-node--agent", title: data.model ?? "" },
-    h(Handle, { type: "target", position: Position.Left, id: "in-left" }),
-    h(Handle, { type: "source", position: Position.Right, id: "out-right" }),
-    h(
+    h3(Handle, { type: "target", position: Position.Left, id: "in-left" }),
+    h3(Handle, { type: "source", position: Position.Right, id: "out-right" }),
+    h3(
       "div",
       { className: "gov-node__head" },
-      h("span", { className: "gov-node__dot" }),
-      h("span", { className: "gov-node__title" }, data.label)
+      h3("span", { className: "gov-node__dot" }),
+      h3("span", { className: "gov-node__title" }, data.label)
     ),
-    h("div", { className: "gov-node__sub" }, data.model ?? "")
+    h3("div", { className: "gov-node__sub" }, data.model ?? "")
   );
 }
 function CapabilityNode3({ data }) {
-  return h(
+  return h3(
     "div",
     { className: "gov-node gov-node--cap", title: data.label },
-    h(Handle, { type: "target", position: Position.Left, id: "in-left" }),
-    h(Handle, { type: "source", position: Position.Right, id: "out-right" }),
-    h(
+    h3(Handle, { type: "target", position: Position.Left, id: "in-left" }),
+    h3(Handle, { type: "source", position: Position.Right, id: "out-right" }),
+    h3(
       "div",
       { className: "gov-node__head" },
-      h("span", { className: "gov-node__dot" }),
-      h("span", { className: "gov-node__title" }, data.label)
+      h3("span", { className: "gov-node__dot" }),
+      h3("span", { className: "gov-node__title" }, data.label)
     ),
-    h("div", { className: "gov-node__sub" }, "mcp")
+    h3("div", { className: "gov-node__sub" }, "mcp")
   );
 }
 function SkillNode3({ data }) {
-  return h(
+  return h3(
     "div",
     { className: "gov-node gov-node--skill", title: data.label },
-    h(Handle, { type: "target", position: Position.Left, id: "in-left" }),
-    h(Handle, { type: "source", position: Position.Right, id: "out-right" }),
-    h(
+    h3(Handle, { type: "target", position: Position.Left, id: "in-left" }),
+    h3(Handle, { type: "source", position: Position.Right, id: "out-right" }),
+    h3(
       "div",
       { className: "gov-node__head" },
-      h("span", { className: "gov-node__dot" }),
-      h("span", { className: "gov-node__title" }, data.label)
+      h3("span", { className: "gov-node__dot" }),
+      h3("span", { className: "gov-node__title" }, data.label)
     ),
-    h("div", { className: "gov-node__sub" }, "skill")
+    h3("div", { className: "gov-node__sub" }, "skill")
   );
 }
 var nodeTypes2 = { agent: AgentNode3, capability: CapabilityNode3, skill: SkillNode3 };
@@ -104646,13 +104938,13 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
   const edges = useDgStore((s) => s.edges);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
-  const [laidNodes, setLaidNodes] = (0, import_react15.useState)([]);
-  const [selectedAgent, setSelectedAgent] = (0, import_react15.useState)(null);
-  const [sessions, setSessions] = (0, import_react15.useState)([]);
-  const [sessionsLoading, setSessionsLoading] = (0, import_react15.useState)(false);
-  const [sessionsError, setSessionsError] = (0, import_react15.useState)(null);
-  const [editing, setEditing] = (0, import_react15.useState)(false);
-  (0, import_react15.useEffect)(() => {
+  const [laidNodes, setLaidNodes] = (0, import_react17.useState)([]);
+  const [selectedAgent, setSelectedAgent] = (0, import_react17.useState)(null);
+  const [sessions, setSessions] = (0, import_react17.useState)([]);
+  const [sessionsLoading, setSessionsLoading] = (0, import_react17.useState)(false);
+  const [sessionsError, setSessionsError] = (0, import_react17.useState)(null);
+  const [editing, setEditing] = (0, import_react17.useState)(false);
+  (0, import_react17.useEffect)(() => {
     for (const [id2, css] of [["dsh-gov-flow", style_default], ["dsh-gov-theme", govCss], ["dsh-gov-editor", editor_default]]) {
       if (document.getElementById(id2)) continue;
       const style2 = document.createElement("style");
@@ -104661,7 +104953,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       document.head.appendChild(style2);
     }
   }, []);
-  (0, import_react15.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     let cancelled = false;
     layout(nodes, edges).then(({ nodes: ns }) => {
       if (!cancelled) setLaidNodes(ns);
@@ -104670,7 +104962,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       cancelled = true;
     };
   }, [nodes, edges]);
-  const openSessions = (0, import_react15.useCallback)(async (agentId) => {
+  const openSessions = (0, import_react17.useCallback)(async (agentId) => {
     setSelectedAgent(agentId);
     setSessions([]);
     setSessionsLoading(true);
@@ -104686,12 +104978,12 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       setSessionsLoading(false);
     }
   }, []);
-  const onNodeClick = (0, import_react15.useCallback)((_event, node) => {
+  const onNodeClick = (0, import_react17.useCallback)((_event, node) => {
     if (node.type !== "agent") return;
     const agentId = node.id.replace(/^agent:/, "");
     openSessions(agentId);
   }, [openSessions]);
-  (0, import_react15.useEffect)(() => {
+  (0, import_react17.useEffect)(() => {
     load();
     const onChanged = () => load();
     window.addEventListener("dsh-governance:topology-changed", onChanged);
@@ -104702,16 +104994,16 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     };
   }, [load, editing]);
   if (error) {
-    return h(
+    return h3(
       "div",
       { className: "gov-flow gov-flow--error", style: { padding: 16, color: "#f87171" } },
       t("flow.loadFailed", { msg: error })
     );
   }
-  return h(
+  return h3(
     "div",
     { className: "gov-flow" },
-    h(
+    h3(
       index,
       {
         nodes: laidNodes,
@@ -104721,50 +105013,59 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
         onNodeClick,
         defaultEdgeOptions: { markerEnd: { type: MarkerType.ArrowClosed, width: 12, height: 12 } }
       },
-      h(Background, { variant: "dots", gap: 20, size: 1 }),
-      h(Controls)
+      h3(Background, { variant: "dots", gap: 20, size: 1 }),
+      h3(Controls)
     ),
-    h(
+    h3(
       "div",
       { className: "gov-commit" },
-      h("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, t("flow.edit"))
+      h3("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, t("flow.edit"))
     ),
-    selectedAgent && h(
+    h3(
       "div",
-      { className: "gov-sessions" },
-      h(
+      { className: "gov-right" },
+      h3(
         "div",
-        { className: "gov-sessions__head" },
-        h("span", { className: "gov-sessions__title" }, t("flow.sessionsOf", { agent: selectedAgent })),
-        h("button", { className: "gov-sessions__close", onClick: () => setSelectedAgent(null) }, "\xD7")
+        { className: "gov-right__upper" },
+        selectedAgent && h3(
+          "div",
+          { className: "gov-sessions" },
+          h3(
+            "div",
+            { className: "gov-sessions__head" },
+            h3("span", { className: "gov-sessions__title" }, t("flow.sessionsOf", { agent: selectedAgent })),
+            h3("button", { className: "gov-sessions__close", onClick: () => setSelectedAgent(null) }, "\xD7")
+          ),
+          sessionsLoading && h3("div", { className: "gov-sessions__msg" }, t("flow.loading")),
+          sessionsError && h3("div", { className: "gov-sessions__msg gov-sessions__msg--err" }, sessionsError),
+          !sessionsLoading && !sessionsError && sessions.length === 0 && h3("div", { className: "gov-sessions__msg" }, t("flow.noSessions")),
+          h3(
+            "div",
+            { className: "gov-sessions__list" },
+            sessions.map((s) => h3(
+              "button",
+              {
+                key: s.id,
+                className: "gov-session",
+                onClick: () => openSession?.(s.id)
+              },
+              h3("span", { className: "gov-session__title" }, s.title ?? s.id),
+              h3("span", { className: "gov-session__time" }, s.createdAt ? new Date(s.createdAt).toLocaleString() : "")
+            ))
+          )
+        )
       ),
-      sessionsLoading && h("div", { className: "gov-sessions__msg" }, t("flow.loading")),
-      sessionsError && h("div", { className: "gov-sessions__msg gov-sessions__msg--err" }, sessionsError),
-      !sessionsLoading && !sessionsError && sessions.length === 0 && h("div", { className: "gov-sessions__msg" }, t("flow.noSessions")),
-      h(
-        "div",
-        { className: "gov-sessions__list" },
-        sessions.map((s) => h(
-          "button",
-          {
-            key: s.id,
-            className: "gov-session",
-            onClick: () => openSession?.(s.id)
-          },
-          h("span", { className: "gov-session__title" }, s.title ?? s.id),
-          h("span", { className: "gov-session__time" }, s.createdAt ? new Date(s.createdAt).toLocaleString() : "")
-        ))
-      )
+      h3("div", { className: "gov-right__lower" }, h3(OmPanel))
     ),
-    editing && h(DgEditor, { onClose: () => setEditing(false), sessionService, renderSlot, SessionProvider })
+    editing && h3(DgEditor, { onClose: () => setEditing(false), sessionService, renderSlot, SessionProvider })
   );
 }
 
 // client/editor/EditorChat.jsx
-var import_react17 = require("react");
+var import_react19 = require("react");
 var import_jsx_runtime9 = require("react/jsx-runtime");
 function FixedChatConversationView(props) {
-  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_react17.Fragment, { children: props.renderSlot("conversation.session", { view: "chat" }) });
+  return /* @__PURE__ */ (0, import_jsx_runtime9.jsx)(import_react19.Fragment, { children: props.renderSlot("conversation.session", { view: "chat" }) });
 }
 function EditorChatPanel({ renderFactorySlot }) {
   return renderFactorySlot(
@@ -104777,11 +105078,11 @@ function EditorChatPanel({ renderFactorySlot }) {
 // client/index.js
 var name = "dsh-governance-client";
 var inject = ["slots", "connection", "locale", "sessions"];
-var h2 = React3.createElement;
+var h4 = React5.createElement;
 var GOV_MAIN_PANEL_ID = "dsh-governance";
 var VISIBILITY_URL = "http://127.0.0.1:18795/sidebar-visibility";
 function GovIcon() {
-  return h2(
+  return h4(
     "svg",
     {
       className: "gov-sidebarIcon",
@@ -104794,14 +105095,14 @@ function GovIcon() {
       strokeLinecap: "round",
       strokeLinejoin: "round"
     },
-    h2("circle", { cx: 4, cy: 4, r: 2 }),
-    h2("circle", { cx: 12, cy: 4, r: 2 }),
-    h2("circle", { cx: 8, cy: 12, r: 2 }),
-    h2("path", { d: "M5.8 5l4.4 5M6.2 4.4l4.4-0M10.2 4.4l-1 2.6" })
+    h4("circle", { cx: 4, cy: 4, r: 2 }),
+    h4("circle", { cx: 12, cy: 4, r: 2 }),
+    h4("circle", { cx: 8, cy: 12, r: 2 }),
+    h4("path", { d: "M5.8 5l4.4 5M6.2 4.4l4.4-0M10.2 4.4l-1 2.6" })
   );
 }
 function GovPage({ renderPanel, renderSlot, SessionProvider }) {
-  return h2("div", { className: "gov-page" }, renderPanel({ renderSlot, SessionProvider }));
+  return h4("div", { className: "gov-page" }, renderPanel({ renderSlot, SessionProvider }));
 }
 function installGovPage(ctx, { renderPanel, sidebarVisible = true }) {
   let visible = sidebarVisible;
@@ -104863,7 +105164,7 @@ function apply(ctx) {
     uiWorkspace?.openSession?.(sessionId);
   };
   const sessionService = ctx.sessions;
-  const renderPanel = (chatProps) => h2(GovernanceFlow, { openSession, sessionService, ...chatProps });
+  const renderPanel = (chatProps) => h4(GovernanceFlow, { openSession, sessionService, ...chatProps });
   const pluginPage = installGovPage(ctx, { renderPanel });
   ctx.slots.inject("dsh-governance.chat", () => ctx.slots.register({ name: "dsh-governance.chat" }, EditorChatPanel));
   ctx.on("dsh-governance:topology-changed", () => {
@@ -104892,8 +105193,8 @@ function apply(ctx) {
     disposed = true;
   }, "dsh-governance-client: visibility");
   function SidebarVisibilitySection() {
-    const [visible, setVisible] = React3.useState(false);
-    React3.useEffect(() => {
+    const [visible, setVisible] = React5.useState(false);
+    React5.useEffect(() => {
       fetch(VISIBILITY_URL).then((r) => r.json()).then((d) => setVisible(!!d.visible)).catch(() => {
       });
     }, []);
@@ -104910,21 +105211,21 @@ function apply(ctx) {
       } catch {
       }
     };
-    return h2(
+    return h4(
       "section",
       { className: "gov-section", "aria-label": t("plugin.name") },
-      h2(
+      h4(
         "div",
         { className: "gov-head" },
-        h2("h2", { className: "gov-title" }, t("plugin.name")),
-        h2(
+        h4("h2", { className: "gov-title" }, t("plugin.name")),
+        h4(
           "label",
           { className: "gov-toggle" },
-          h2("input", { type: "checkbox", checked: visible, onChange: toggle }),
-          h2("span", { className: "gov-toggle__text" }, visible ? t("plugin.sidebarShow") : t("plugin.sidebarHide"))
+          h4("input", { type: "checkbox", checked: visible, onChange: toggle }),
+          h4("span", { className: "gov-toggle__text" }, visible ? t("plugin.sidebarShow") : t("plugin.sidebarHide"))
         )
       ),
-      h2("div", { style: { height: 480 } }, h2(GovernanceFlow))
+      h4("div", { style: { height: 480 } }, h4(GovernanceFlow))
     );
   }
 }

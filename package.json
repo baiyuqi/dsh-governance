@@ -37,9 +37,11 @@
     "@deepseek-ai/dsh-skill": "0.2.2-rc.5",
     "@deepseek-ai/dsh-subagent-spawn-in-process": "0.2.2-rc.5",
     "@deepseek-ai/dsh-tool-subagent": "0.2.2-rc.5",
-    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
+    "@modelcontextprotocol/client": "2.2.0",
+    "@modelcontextprotocol/server": "2.2.0",
     "yaml": "^2",
-    "zod": "^4.6.7"
+    "zod": "4.6.6"
   },
   "devDependencies": {
     "@xyflow/react": "^12.8.0",

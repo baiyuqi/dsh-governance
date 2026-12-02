@@ -8,7 +8,9 @@ import { readState, writeState } from './storage.js'
 // mcp-client 连接配置。startupTimeoutMs：一次连接 + 初始工具同步的预算。不设的话连不上的
 // server 会挂住 `await connection.ready`，restoreRuntime 卡住、openSession 跟着卡。
 export function mcpConfig(name, server) {
-  const base = { serverName: name, toolCallTimeoutMs: 60000, failOnStartupError: false, startupTimeoutMs: 5000 }
+  // OAuth 类型（transport='oauth'）：dsh-mcp-client 无感，不挂它，交给 mcp-oauth 组件连接。
+  if (server?.transport === 'oauth') return undefined
+  const base = { serverName: name, toolCallTimeoutMs: 60000, failOnStartupError: false, startupTimeoutMs: server?.startupTimeoutMs ?? 30000 }
   if (server?.transport === 'stdio') {
     return {
       ...base,
@@ -111,8 +113,12 @@ export class ContextService {
     this.subagentFiber = await this.ctx.plugin(toolSubagent, { provider: 'spawn', toolName: 'subagent', allowedAgentPresets: Object.keys(this.storage.agentList) })
     // 并行挂 mcp-client：串行 await 会把每个 server 的 startup 超时累加（连不上的各等 5s）。
     await Promise.all([...this.storage.mcps].map(async ([name, server]) => {
+      const config = mcpConfig(name, server)
+      if (!config) return // OAuth 类型：dsh-mcp-client 不挂，交给 mcp-oauth
       try {
-        const fiber = await this.ctx.plugin(mcpClient, mcpConfig(name, server))
+        const old = this.storage.mcpFibers.get(name)
+        if (old) await old.dispose?.().catch(() => {})
+        const fiber = await this.ctx.plugin(mcpClient, config)
         this.storage.mcpFibers.set(name, fiber)
       } catch (e) {
         console.error(`[dsh-governance] 恢复 mcp ${name} 失败:`, e?.message ?? e)
@@ -138,7 +144,9 @@ export class ContextService {
 
   // 挂 mcp-client（ctx.plugin 程序化，不写 cordis.patch.yml）。返回 fiber（可能是 Promise）。
   mountMcpClient(name, server) {
-    return this.ctx.plugin(mcpClient, mcpConfig(name, server))
+    const config = mcpConfig(name, server)
+    if (!config) return undefined // OAuth 类型：不挂 dsh-mcp-client
+    return this.ctx.plugin(mcpClient, config)
   }
 
   // 注册 preset。preset 已存在时 register 会抛 Duplicate，直接忽略会导致定义（含 tool-subagent

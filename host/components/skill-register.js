@@ -21,6 +21,9 @@ export function apply(ctx, config = {}) {
     const description = valid
       ? (skill.description ?? '')
       : [skill.name, skill.description].filter(Boolean).join(' — ')
-    ctx.skills.register({ ...skill, name, description })
+    // dsh-skill 的 loaded skill（validateDefinition）要求 source/provider/content 都是字符串。
+    // store 里的 skill 只有 { name, content, description }，缺 source；provider 由 register 默认 "runtime"。
+    // source 用 slug 兜上，description 空则用 name 兜底（避免 "requires a description"）。
+    ctx.skills.register({ ...skill, name, description: description || name, source: name })
   }
 }

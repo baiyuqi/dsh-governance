@@ -9,6 +9,7 @@ import { useDgStore } from './store';
 import { DgEditor } from './editor/DgEditor.jsx';
 import editorCss from './editor/editor.css';
 import { t } from './editor/i18n.js';
+import { OmPanel } from './om/OmPanel.jsx';
 
 const elk = new ELK();
 const h = React.createElement;
@@ -66,11 +67,21 @@ const govCss = `
 .gov-commit__btn:hover:not(:disabled) { background: var(--bg-hover); border-color: var(--border-strong); }
 .gov-commit__btn:disabled { opacity: .5; cursor: default; }
 .gov-commit__msg { font-size: 14px; color: var(--muted); }
-.gov-sessions {
+.gov-right {
   position: absolute; top: 12px; right: 12px; bottom: 12px; width: 280px;
+  display: flex; flex-direction: column; gap: 8px; z-index: 5;
+}
+.gov-right__upper { flex: 1; min-height: 0; display: flex; flex-direction: column; }
+.gov-right__lower {
+  flex: 1; min-height: 0; display: flex; flex-direction: column;
+  background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md); overflow: hidden;
+}
+.gov-sessions {
+  flex: 1; min-height: 0;
   display: flex; flex-direction: column;
   background: var(--panel-strong); border: 1px solid var(--border); border-radius: var(--radius-lg);
-  box-shadow: var(--shadow-md); overflow: hidden; z-index: 5;
+  box-shadow: var(--shadow-md); overflow: hidden;
 }
 .gov-sessions__head {
   display: flex; align-items: center; justify-content: space-between;
@@ -238,24 +249,29 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     h('div', { className: 'gov-commit' },
       h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, t('flow.edit')),
     ),
-    selectedAgent && h('div', { className: 'gov-sessions' },
-      h('div', { className: 'gov-sessions__head' },
-        h('span', { className: 'gov-sessions__title' }, t('flow.sessionsOf', { agent: selectedAgent })),
-        h('button', { className: 'gov-sessions__close', onClick: () => setSelectedAgent(null) }, '×'),
+    h('div', { className: 'gov-right' },
+      h('div', { className: 'gov-right__upper' },
+        selectedAgent && h('div', { className: 'gov-sessions' },
+          h('div', { className: 'gov-sessions__head' },
+            h('span', { className: 'gov-sessions__title' }, t('flow.sessionsOf', { agent: selectedAgent })),
+            h('button', { className: 'gov-sessions__close', onClick: () => setSelectedAgent(null) }, '×'),
+          ),
+          sessionsLoading && h('div', { className: 'gov-sessions__msg' }, t('flow.loading')),
+          sessionsError && h('div', { className: 'gov-sessions__msg gov-sessions__msg--err' }, sessionsError),
+          !sessionsLoading && !sessionsError && sessions.length === 0 && h('div', { className: 'gov-sessions__msg' }, t('flow.noSessions')),
+          h('div', { className: 'gov-sessions__list' },
+            sessions.map((s) => h('button', {
+              key: s.id,
+              className: 'gov-session',
+              onClick: () => openSession?.(s.id),
+            },
+              h('span', { className: 'gov-session__title' }, s.title ?? s.id),
+              h('span', { className: 'gov-session__time' }, s.createdAt ? new Date(s.createdAt).toLocaleString() : ''),
+            )),
+          ),
+        ),
       ),
-      sessionsLoading && h('div', { className: 'gov-sessions__msg' }, t('flow.loading')),
-      sessionsError && h('div', { className: 'gov-sessions__msg gov-sessions__msg--err' }, sessionsError),
-      !sessionsLoading && !sessionsError && sessions.length === 0 && h('div', { className: 'gov-sessions__msg' }, t('flow.noSessions')),
-      h('div', { className: 'gov-sessions__list' },
-        sessions.map((s) => h('button', {
-          key: s.id,
-          className: 'gov-session',
-          onClick: () => openSession?.(s.id),
-        },
-          h('span', { className: 'gov-session__title' }, s.title ?? s.id),
-          h('span', { className: 'gov-session__time' }, s.createdAt ? new Date(s.createdAt).toLocaleString() : ''),
-        )),
-      ),
+      h('div', { className: 'gov-right__lower' }, h(OmPanel)),
     ),
     editing && h(DgEditor, { onClose: () => setEditing(false), sessionService, renderSlot, SessionProvider }),
   );

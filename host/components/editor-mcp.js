@@ -3,8 +3,7 @@
 // 独立组件，不碰 Storage / ContextService，只自持 mirror + pending + SSE 连接。
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
-import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
-import { StreamableHTTPServerTransport } from '@modelcontextprotocol/sdk/server/streamableHttp.js';
+import { McpServer, createMcpHandler } from '@modelcontextprotocol/server';
 import { z } from 'zod';
 
 export class EditorMcp {
@@ -57,13 +56,23 @@ export class EditorMcp {
     const mcpPort = Number(process.env.DSH_OPC_EDITOR_MCP_PORT ?? 18796);
     const host = process.env.DSH_OPC_EDITOR_MCP_HOST ?? '127.0.0.1';
 
+    // 每个请求新建一个 McpServer（stateless），工具注册一次、两代协议共用。
+    this.handler = createMcpHandler(() => {
+      const mcp = new McpServer({ name: 'dg-editor', version: '1.0.0' });
+      this.registerTools(mcp);
+      return mcp;
+    });
+
     const mcpServer = createServer((req, res) => {
       this.routeMcp(req, res);
     });
     mcpServer.listen(mcpPort, host, () => {
       ctx.logger?.info?.(`[editor-mcp] mcp listening on http://${host}:${mcpPort}`);
     });
-    ctx.effect(() => () => mcpServer.close(), 'editor-mcp: http server');
+    ctx.effect(() => () => {
+      mcpServer.close();
+      void this.handler?.close?.();
+    }, 'editor-mcp: http server');
   }
 
   // 注册工具（每个请求新建 McpServer 时调用）。对齐 claw-opc：每个编辑操作一个工具，
@@ -228,7 +237,7 @@ export class EditorMcp {
     }
   }
 
-  // MCP 路由（18796）：stateless——每个请求新建 McpServer + transport，initialize 可重复。
+  // MCP 路由（18796）：stateless——每个请求经 createMcpHandler 新建 McpServer，initialize 可重复。
   async routeMcp(req, res) {
     const url = new URL(req.url ?? '/', 'http://localhost');
     if (req.method === 'OPTIONS') {
@@ -238,11 +247,7 @@ export class EditorMcp {
     }
     if (url.pathname === '/mcp') {
       try {
-        const mcp = new McpServer({ name: 'dg-editor', version: '1.0.0' });
-        this.registerTools(mcp);
-        const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: undefined });
-        await mcp.connect(transport);
-        await this.handleMcp(req, res, transport);
+        await this.handleMcp(req, res);
       } catch (e) {
         this.send(res, 500, { error: String(e?.message ?? e) });
       }
@@ -277,16 +282,40 @@ export class EditorMcp {
     return { ok };
   }
 
-  // MCP streamable-http：parse body 后交给 transport。
-  async handleMcp(req, res, transport) {
+  // MCP streamable-http：Node req → Web Request → handler.fetch → Web Response → Node res。
+  async handleMcp(req, res) {
     const raw = await this.readRaw(req);
-    let body;
+    let parsed;
     try {
-      body = raw ? JSON.parse(raw) : undefined;
+      parsed = raw ? JSON.parse(raw) : undefined;
     } catch {
-      body = undefined;
+      parsed = undefined;
     }
-    await transport.handleRequest(req, res, body);
+    const webReq = this.toWebRequest(req, raw);
+    const response = await this.handler.fetch(webReq, { parsedBody: parsed });
+    await this.sendWebResponse(res, response);
+  }
+
+  // Node http.IncomingMessage → Web Request（body 用已读的原始字节，避免二次消费流）。
+  toWebRequest(req, rawBody) {
+    const headers = new Headers();
+    for (const [k, v] of Object.entries(req.headers ?? {})) {
+      if (v === undefined) continue;
+      headers.set(k, Array.isArray(v) ? v.join(', ') : String(v));
+    }
+    const host = req.headers?.host ?? 'localhost';
+    const url = new URL(req.url ?? '/', `http://${host}`);
+    return new Request(url, { method: req.method ?? 'GET', headers, body: rawBody || undefined });
+  }
+
+  // Web Response → Node http.ServerResponse（复制状态码/头/体）。
+  async sendWebResponse(res, response) {
+    const status = response.status ?? 200;
+    const headers = {};
+    for (const [k, v] of response.headers.entries()) headers[k] = v;
+    res.writeHead(status, headers);
+    const buf = Buffer.from(await response.arrayBuffer());
+    res.end(buf);
   }
 
   readRaw(req) {
