@@ -235,9 +235,10 @@ export class ContextService {
       const name = exec.name
       if (!name.startsWith('mcp__')) return undefined
       const server = name.split('__')[1]
+      if (!this.storage.mcps.has(server)) return undefined // 非 managed mcp（别的插件），dg 不管
       const sid = exec.agent?.session?.header?.id
       const agentId = sid ? this.storage.sessionAgent.get(sid) : undefined
-      if (!agentId) return undefined
+      if (!agentId) return `无权访问 MCP "${server}"` // 非 dg 的 agent，拒绝（我们的工具只给我们的 preset）
       const vis = this.storage.visibility.get(agentId) ?? { mcp: [] }
       if ((vis.mcp ?? []).includes(server)) return undefined
       return `无权访问 MCP "${server}"`
