@@ -363,10 +363,11 @@ export class McpOauth {
       tokens() { return stored.tokens },
       saveTokens(tokens) { stored.tokens = tokens; persist() },
       redirectToAuthorization(url) { session.pendingUrl = url.href },
-      saveCodeVerifier(v) { verifier.value = v },
+      saveCodeVerifier(v) { verifier.value = v; stored.codeVerifier = v; persist() },
       codeVerifier() {
-        if (!verifier.value) throw new Error('mcp-oauth: no code verifier')
-        return verifier.value
+        const v = verifier.value ?? stored.codeVerifier
+        if (!v) throw new Error('mcp-oauth: no code verifier')
+        return v
       },
       saveDiscoveryState(v) { discovery.value = v; stored.discovery = v; persist() },
       discoveryState() { return discovery.value },
