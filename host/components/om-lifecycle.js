@@ -74,6 +74,27 @@ export class OmLifecycle {
     return { authorized: true, refreshValid: !!tokens.refresh_token, phase, remainingMs }
   }
 
+  // 读单个 OM 的完整授权信息（含 token 详情），供维护面板点击展示。
+  async detail(name) {
+    const server = this.storage.mcps.get(name)
+    if (!server || server.transport !== 'oauth') {
+      throw Object.assign(new Error(`OAuth MCP ${name} not found`), { status: 404 })
+    }
+    const stored = await this.mcpOauth.load(name).catch(() => undefined)
+    const tokens = stored?.tokens
+    return {
+      name,
+      url: server?.url ?? null,
+      ...(await this.status(name)),
+      tokenType: tokens?.token_type ?? null,
+      scope: tokens?.scope ?? null,
+      accessToken: tokens?.access_token ?? null,
+      refreshToken: tokens?.refresh_token ?? null,
+      expiresIn: tokens?.expires_in ?? null,
+      updatedAt: tokens?.updated_at ?? null,
+    }
+  }
+
   // 触发授权（向导第②步 / 维护面板重授权共用）。返回 { status, authorizationUrl }。
   // 已失效（token 过期且未刷新成功）时先清旧 token，再走全新授权（弹浏览器）。
   async authorize(name) {

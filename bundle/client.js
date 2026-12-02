@@ -104689,6 +104689,7 @@ var h2 = React3.createElement;
 var OM_URL2 = "http://127.0.0.1:18795/om";
 var OM_AUTHORIZE_URL2 = "http://127.0.0.1:18795/om/authorize";
 var OM_CLEAR_URL = "http://127.0.0.1:18795/om/clear";
+var OM_DETAIL_URL = "http://127.0.0.1:18795/om/detail";
 var omCss = `
 .gov-om { flex: 1; min-height: 0; display: flex; flex-direction: column; }
 .gov-om__head { display: flex; align-items: center; justify-content: space-between; padding: 9px 12px; border-bottom: 1px solid var(--border); }
@@ -104700,10 +104701,14 @@ var omCss = `
 .gov-om-item__dot--ok { background: oklch(70% 0.14 160); }
 .gov-om-item__dot--expiring { background: oklch(80% 0.14 85); }
 .gov-om-item__dot--no { background: var(--danger); }
-.gov-om-item__name { flex: 1; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gov-om-item__name { flex: 1; font-size: 13px; color: var(--text); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; cursor: pointer; }
+.gov-om-item__name:hover { text-decoration: underline; }
 .gov-om-item__phase { flex: none; font-size: 12px; color: var(--muted); }
 .gov-om-item__btn { flex: none; padding: 3px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--panel); color: var(--text); font-size: 13px; cursor: pointer; }
 .gov-om-item__btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
+.gov-om-detail { margin: -2px 0 4px; padding: 8px 10px; border: 1px solid var(--border); border-radius: var(--radius-sm); background: var(--bg); font-size: 12px; color: var(--muted); word-break: break-all; }
+.gov-om-detail__row { margin-bottom: 4px; }
+.gov-om-detail__k { color: var(--text); font-weight: 600; }
 `;
 function injectOmCss() {
   if (document.getElementById("dsh-gov-om")) return;
@@ -104715,6 +104720,8 @@ function injectOmCss() {
 function OmPanel() {
   const [oms, setOms] = (0, import_react16.useState)([]);
   const [loading, setLoading] = (0, import_react16.useState)(true);
+  const [expanded, setExpanded] = (0, import_react16.useState)(null);
+  const [detail, setDetail] = (0, import_react16.useState)(null);
   const load = (0, import_react16.useCallback)(async () => {
     try {
       const resp = await fetch(OM_URL2);
@@ -104755,6 +104762,21 @@ function OmPanel() {
     } catch {
     }
   }, [load]);
+  const toggleDetail = (0, import_react16.useCallback)(async (name2) => {
+    if (expanded === name2) {
+      setExpanded(null);
+      setDetail(null);
+      return;
+    }
+    setExpanded(name2);
+    setDetail(null);
+    try {
+      const resp = await fetch(`${OM_DETAIL_URL}/${encodeURIComponent(name2)}`);
+      const data = await resp.json();
+      if (resp.ok) setDetail(data);
+    } catch {
+    }
+  }, [expanded]);
   return h2(
     "div",
     { className: "gov-om" },
@@ -104772,14 +104794,29 @@ function OmPanel() {
         const dotCls = om.phase === "valid" ? "gov-om-item__dot--ok" : om.phase === "expiring" ? "gov-om-item__dot--expiring" : "gov-om-item__dot--no";
         const label = om.phase === "valid" ? "\u6709\u6548" : om.phase === "expiring" ? "\u4E34\u671F" : "\u5931\u6548";
         const needAuth = om.phase === "expired" || om.phase === "unauthorized";
+        const isOpen = expanded === om.name;
         return h2(
           "div",
-          { key: om.name, className: "gov-om-item" },
-          h2("span", { className: `gov-om-item__dot ${dotCls}` }),
-          h2("span", { className: "gov-om-item__name", title: om.url ?? "" }, om.name),
-          h2("span", { className: "gov-om-item__phase" }, label),
-          needAuth && h2("button", { className: "gov-om-item__btn", onClick: () => authorize(om.name) }, "\u6388\u6743"),
-          h2("button", { className: "gov-om-item__btn", onClick: () => clearAuth(om.name) }, "\u6E05\u7A7A")
+          { key: om.name },
+          h2(
+            "div",
+            { className: "gov-om-item" },
+            h2("span", { className: `gov-om-item__dot ${dotCls}` }),
+            h2("span", { className: "gov-om-item__name", title: om.url ?? "", onClick: () => toggleDetail(om.name) }, om.name),
+            h2("span", { className: "gov-om-item__phase" }, label),
+            needAuth && h2("button", { className: "gov-om-item__btn", onClick: () => authorize(om.name) }, "\u6388\u6743"),
+            h2("button", { className: "gov-om-item__btn", onClick: () => clearAuth(om.name) }, "\u6E05\u7A7A")
+          ),
+          isOpen && detail && h2(
+            "div",
+            { className: "gov-om-detail" },
+            h2("div", { className: "gov-om-detail__row" }, h2("span", { className: "gov-om-detail__k" }, "Access Token: "), detail.accessToken ?? "\u2014"),
+            h2("div", { className: "gov-om-detail__row" }, h2("span", { className: "gov-om-detail__k" }, "Refresh Token: "), detail.refreshToken ?? "\u2014"),
+            h2("div", { className: "gov-om-detail__row" }, h2("span", { className: "gov-om-detail__k" }, "Expires In: "), detail.expiresIn != null ? `${detail.expiresIn}s` : "\u2014"),
+            h2("div", { className: "gov-om-detail__row" }, h2("span", { className: "gov-om-detail__k" }, "Updated At: "), detail.updatedAt ? new Date(detail.updatedAt).toLocaleString() : "\u2014"),
+            h2("div", { className: "gov-om-detail__row" }, h2("span", { className: "gov-om-detail__k" }, "Token Type: "), detail.tokenType ?? "\u2014"),
+            h2("div", { className: "gov-om-detail__row" }, h2("span", { className: "gov-om-detail__k" }, "Scope: "), detail.scope ?? "\u2014")
+          )
         );
       })
     )

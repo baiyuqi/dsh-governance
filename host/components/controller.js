@@ -260,6 +260,10 @@ export class Controller {
     if (pathname === '/om/clear') {
       if (method === 'POST') return this.send(res, 200, await this.omLifecycle.clear((await this.readJson(req))?.name))
     }
+    {
+      const m = pathname.match(/^\/om\/detail\/([^/]+)$/)
+      if (m && method === 'GET') return this.send(res, 200, await this.omLifecycle.detail(decodeURIComponent(m[1])))
+    }
 
     this.send(res, 404, { error: 'not found' })
   }
