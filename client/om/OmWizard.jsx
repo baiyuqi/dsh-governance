@@ -143,7 +143,7 @@ export function OmWizard({ oms, commitModel, onClose, onDone }) {
               h('span', { className: 'gov-om-wizard__row-name', title: om.url ?? '' }, om.name),
             )),
           ),
-          h('div', { className: 'gov-om-wizard__step' }, '把这些 OM 注册进 om 池（等待授权）。'),
+          h('div', { className: 'gov-om-wizard__step' }, '把这些 OAuth MCP 注册进池（等待授权）。'),
         ),
 
         step === 1 && h('div', {},

@@ -73,7 +73,7 @@ export function OmPanel() {
 
   return h('div', { className: 'gov-om' },
     h('div', { className: 'gov-om__head' },
-      h('span', { className: 'gov-om__title' }, 'OM 授权'),
+      h('span', { className: 'gov-om__title' }, 'OAuth MCP 授权'),
     ),
     loading && h('div', { className: 'gov-om__msg' }, '加载中…'),
     !loading && oms.length === 0 && h('div', { className: 'gov-om__msg' }, '无 OAuth MCP'),

@@ -104448,7 +104448,7 @@ function OmWizard({ oms, commitModel, onClose, onDone }) {
               h("span", { className: "gov-om-wizard__row-name", title: om.url ?? "" }, om.name)
             ))
           ),
-          h("div", { className: "gov-om-wizard__step" }, "\u628A\u8FD9\u4E9B OM \u6CE8\u518C\u8FDB om \u6C60\uFF08\u7B49\u5F85\u6388\u6743\uFF09\u3002")
+          h("div", { className: "gov-om-wizard__step" }, "\u628A\u8FD9\u4E9B OAuth MCP \u6CE8\u518C\u8FDB\u6C60\uFF08\u7B49\u5F85\u6388\u6743\uFF09\u3002")
         ),
         step === 1 && h(
           "div",
@@ -104749,7 +104749,7 @@ function OmPanel() {
     h2(
       "div",
       { className: "gov-om__head" },
-      h2("span", { className: "gov-om__title" }, "OM \u6388\u6743")
+      h2("span", { className: "gov-om__title" }, "OAuth MCP \u6388\u6743")
     ),
     loading && h2("div", { className: "gov-om__msg" }, "\u52A0\u8F7D\u4E2D\u2026"),
     !loading && oms.length === 0 && h2("div", { className: "gov-om__msg" }, "\u65E0 OAuth MCP"),
