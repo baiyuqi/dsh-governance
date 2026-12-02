@@ -79,7 +79,7 @@ export class Storage {
     this.handles = new Map() // sessionId -> AgentHandle（编程式 create 持有，保持常驻）
     this.sessionAgent = new Map() // sessionId -> agentId（session 归属哪个 agent）
     this.presetDisposers = new Map() // agentId -> preset disposer（register 的返回值）
-    this.restrictDisposers = new Map() // sessionId -> tools.restrict disposer（可见性）
+    this.restrictDisposers = new Map() // sessionId -> tools.restrict disposer[]（可见性：apply 替换 + 追加 deny 都记录）
     this.visibility = new Map(Object.entries(readVisibility())) // agentId -> { mcp, skills }
     this.delegation = readState().delegation ?? [] // 委派目标态 [{ from, to }]
     this.a2a = readState().a2a ?? { inbound: [], outbound: {}, sendTargets: {} } // A2A 目标态

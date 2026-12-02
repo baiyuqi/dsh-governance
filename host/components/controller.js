@@ -352,8 +352,8 @@ export class Controller {
       const handle = this.storage.handles.get(sid)
       if (handle) await handle.dispose()
       this.storage.handles.delete(sid)
-      const r = this.storage.restrictDisposers.get(sid)
-      if (r) r()
+      const rs = this.storage.restrictDisposers.get(sid) ?? []
+      for (const r of rs) { try { r() } catch { /* noop */ } }
       this.storage.restrictDisposers.delete(sid)
       this.storage.sessionAgent.delete(sid)
     }

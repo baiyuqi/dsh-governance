@@ -336,6 +336,8 @@ export class McpOauth {
       throw error
     }
     session.disposers = disposers
+    // 工具注册回来（重授权后），通知 ContextService 对没 allow 它的 agent 追加 deny（fail-closed）。
+    this.ctx.emit('dsh-governance:mcp-tools-registered', { name })
   }
 
   // OAuthClientProvider：tokens/client/discovery 持久化到 credentials，授权 URL 透传。

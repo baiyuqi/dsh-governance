@@ -71,6 +71,10 @@ export class ContextService {
     this.ctx.on('agent/created', ({ agent }) => {
       this.onAgentCreated(agent)
     })
+    // OM 工具注册回来（重授权）→ 对没 allow 它的 agent 追加 deny。r5 由 mcp-oauth 触发，0.2.3 换 dsh 事件，逻辑不变。
+    this.ctx.on('dsh-governance:mcp-tools-registered', ({ name }) => {
+      this.denyMcpForSessions(name)
+    })
     this.ctx.on('session/event', (session, event) => {
       if (event?.type === 'agent-preset/selected') {
         this.onPresetSelected(session, event.data?.agentPreset)
@@ -191,15 +195,36 @@ export class ContextService {
     })
   }
 
-  // 应用可见性：用 allow 白名单（fail-closed），不是 deny 黑名单（fail-open）。
-  // mcp 工具是 mcp-client 异步连接 server 后「陆续注册」的：deny 快照会漏掉后来才注册的
-  // 未授权 mcp，agent 就能看到它们（竞态）；allow 快照则把「不在白名单里」的后注册工具
-  // 自动排除，天然 fail-closed。
+  // 应用可见性：dispose 旧 restrict，按当前 allow 重算完整 deny 快照（替换语义）。
+  // 追加（deny 并集）走 denyMcpForSessions，两者都记录 disposer，重新 apply 时一起清。
   applyVisibility(agentCtx, sessionId, agentId) {
-    const old = this.storage.restrictDisposers.get(sessionId)
-    if (old) old()
+    const olds = this.storage.restrictDisposers.get(sessionId) ?? []
+    for (const d of olds) { try { d() } catch { /* noop */ } }
     const disposer = agentCtx.tools.restrict({ deny: this.deniedTools(agentId) })
-    this.storage.restrictDisposers.set(sessionId, disposer)
+    this.storage.restrictDisposers.set(sessionId, [disposer])
+  }
+
+  // 追加 deny（并集，不 dispose 旧的）：重授权后 OM 工具注册回来，对没 allow 它的 agent 追加一次 deny，fail-closed。
+  // 版本无关：r5 靠 mcp-oauth registerTools 触发，0.2.3 靠 dsh 工具恢复事件触发，逻辑同一份。
+  denyMcpForSessions(mcpName) {
+    const tools = this.mcpToolNames(mcpName)
+    if (tools.length === 0) return
+    for (const [sid, aid] of this.storage.sessionAgent) {
+      const vis = this.storage.visibility.get(aid) ?? { mcp: [] }
+      if ((vis.mcp ?? []).includes(mcpName)) continue
+      const handle = this.storage.handles.get(sid)
+      if (!handle?.agent?.ctx) continue
+      const disposer = handle.agent.ctx.tools.restrict({ deny: tools })
+      const arr = this.storage.restrictDisposers.get(sid) ?? []
+      arr.push(disposer)
+      this.storage.restrictDisposers.set(sid, arr)
+    }
+  }
+
+  // 某个 mcp 的已注册工具名（mcp__<mcpName>__<tool>）。
+  mcpToolNames(mcpName) {
+    const view = this.ctx.tools.view(undefined)
+    return [...(view.knownNames ?? [])].filter((t) => t.startsWith(`mcp__${mcpName}__`))
   }
 
   // deny 黑名单：deny = OPC 管理的 mcp 全集 − 这个 agent 的 allow，用精确工具名（restrict 不接受通配符）。
