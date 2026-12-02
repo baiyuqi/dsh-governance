@@ -1,13 +1,13 @@
 {
   "format": 1,
-  "title": { "en": "Solens Plugins", "zh": "索伦斯插件" },
-  "description": { "en": "Solens dsh plugins", "zh": "索伦斯 dsh 插件" },
+  "title": { "en": "dsh agent governance", "zh": "dsh agent 设计治理" },
+  "description": { "en": "dsh agent design & governance plugins", "zh": "dsh agent 设计治理插件" },
   "metadata": { "categories": {}, "labels": {}, "sortKeys": {} },
   "plugins": [
     {
       "name": "dsh-governance",
-      "title": { "en": "dsh-governance", "zh": "dsh 治理" },
-      "description": { "en": "Governance API plugin: agent / mcp / delegation management", "zh": "治理 API 插件：建 agent / agent↔mcp / 委派关系管理" },
+      "title": { "en": "dsh-governance", "zh": "dsh agent 设计治理插件" },
+      "description": { "en": "Design and govern dsh agents: agents, mcp, delegation", "zh": "设计治理 dsh agent：agent / mcp / 委派关系" },
       "author": "byq8888",
       "homepage": "https://gitee.com/baiyuqi_1_0/dsh-governance",
       "repository": { "url": "https://gitee.com/baiyuqi_1_0/dsh-governance" },
