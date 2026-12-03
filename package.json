@@ -34,7 +34,9 @@
       "dshReleases": {
         "0.2.2-rc.5": "compatible"
       },
-      "profiles": ["web"]
+      "profiles": [
+        "web"
+      ]
     }
   },
   "dependencies": {
@@ -45,6 +47,7 @@
     "@deepseek-ai/dsh-tool-subagent": "0.2.2-rc.5",
     "@deepseek-ai/dsh-tools": "0.2.2-rc.5",
     "@modelcontextprotocol/client": "2.2.0",
+    "@modelcontextprotocol/node": "2.1.2",
     "@modelcontextprotocol/server": "2.2.0",
     "yaml": "^2",
     "zod": "4.6.6"

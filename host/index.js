@@ -16,7 +16,7 @@ import { OmLifecycle } from './components/om-lifecycle.js'
 export const name = 'dsh-governance'
 export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQuery', 'agentPresets', 'connection', 'workingDirectory', 'subagents']
 
-export function apply(ctx) {
+export async function apply(ctx) {
   applyNoAuth(ctx)
   const mcpOauth = new McpOauth(ctx)
   mcpOauth.start(ctx)
@@ -38,7 +38,7 @@ export function apply(ctx) {
   const editorPreset = new EditorPreset(ctx)
 
   controller.start(ctx)
-  editorMcp.start(ctx)
-  editorPreset.start()
+  await editorMcp.start(ctx)
+  await editorPreset.start()
   omLifecycle.start(ctx)
 }

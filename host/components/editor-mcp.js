@@ -4,6 +4,7 @@
 import { randomUUID } from 'node:crypto';
 import { createServer } from 'node:http';
 import { McpServer, createMcpHandler } from '@modelcontextprotocol/server';
+import { toNodeHandler } from '@modelcontextprotocol/node';
 import { z } from 'zod';
 
 export class EditorMcp {
@@ -62,12 +63,20 @@ export class EditorMcp {
       this.registerTools(mcp);
       return mcp;
     });
+    // SDK 提供的 Node http 适配器：内部完成 Node req → Web Request → handler.fetch → Web Response → Node res，
+    // 含 subscriptions/listen 的 SSE 流式（背压/abort/keep-alive），应用层不碰流式。
+    this.nodeHandler = toNodeHandler(this.handler);
 
     const mcpServer = createServer((req, res) => {
       this.routeMcp(req, res);
     });
-    mcpServer.listen(mcpPort, host, () => {
-      ctx.logger?.info?.(`[editor-mcp] mcp listening on http://${host}:${mcpPort}`);
+    // 等 listen 完成再返回，保证 await start() 之后 18796 已可连（否则 editor-preset 紧接着连会 ECONNREFUSED）。
+    await new Promise((resolve, reject) => {
+      mcpServer.once('error', reject);
+      mcpServer.listen(mcpPort, host, () => {
+        ctx.logger?.info?.(`[editor-mcp] mcp listening on http://${host}:${mcpPort}`);
+        resolve();
+      });
     });
     ctx.effect(() => () => {
       mcpServer.close();
@@ -247,7 +256,7 @@ export class EditorMcp {
     }
     if (url.pathname === '/mcp') {
       try {
-        await this.handleMcp(req, res);
+        await this.nodeHandler(req, res);
       } catch (e) {
         this.send(res, 500, { error: String(e?.message ?? e) });
       }
@@ -280,58 +289,6 @@ export class EditorMcp {
   completeFromJson(body) {
     const ok = this.completeEdit(body?.commandId, body?.snapshot, body?.error);
     return { ok };
-  }
-
-  // MCP streamable-http：Node req → Web Request → handler.fetch → Web Response → Node res。
-  async handleMcp(req, res) {
-    const raw = await this.readRaw(req);
-    let parsed;
-    try {
-      parsed = raw ? JSON.parse(raw) : undefined;
-    } catch {
-      parsed = undefined;
-    }
-    const webReq = this.toWebRequest(req, raw);
-    const response = await this.handler.fetch(webReq, { parsedBody: parsed });
-    await this.sendWebResponse(res, response);
-  }
-
-  // Node http.IncomingMessage → Web Request（body 用已读的原始字节，避免二次消费流）。
-  toWebRequest(req, rawBody) {
-    const headers = new Headers();
-    for (const [k, v] of Object.entries(req.headers ?? {})) {
-      if (v === undefined) continue;
-      headers.set(k, Array.isArray(v) ? v.join(', ') : String(v));
-    }
-    const host = req.headers?.host ?? 'localhost';
-    const url = new URL(req.url ?? '/', `http://${host}`);
-    return new Request(url, { method: req.method ?? 'GET', headers, body: rawBody || undefined });
-  }
-
-  // Web Response → Node http.ServerResponse（复制状态码/头/体）。
-  async sendWebResponse(res, response) {
-    const status = response.status ?? 200;
-    const headers = {};
-    for (const [k, v] of response.headers.entries()) headers[k] = v;
-    res.writeHead(status, headers);
-    const buf = Buffer.from(await response.arrayBuffer());
-    res.end(buf);
-  }
-
-  readRaw(req) {
-    return new Promise((resolve, reject) => {
-      let raw = '';
-      req.setEncoding('utf8');
-      req.on('data', (c) => { raw += c; });
-      req.on('end', () => resolve(raw));
-      req.on('error', reject);
-    });
-  }
-
-  async readJson(req) {
-    const raw = await this.readRaw(req);
-    if (!raw) return {};
-    return JSON.parse(raw);
   }
 
   send(res, code, body) {
