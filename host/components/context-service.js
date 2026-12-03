@@ -27,11 +27,11 @@ export function mcpConfig(name, server) {
 // preset：persona（prefix = 完整 persona 内容，从 provisionStore 拼）+ 基础工具
 // + 私有 skill（skill-register 按 config.skills 名单注册，落在 preset scope）。
 // mcp 全局注册（顶层 insert）不进 preset。
-// sandbox=false（默认）：不过滤，全工具。sandbox=true 时才过滤「翻文件 / 执行脚本」的通道
-// （bash/pwsh/fs/fs-search），agent 只能走 MCP 工具 + 任务/skill 工具。
-const SANDBOXED_TOOLS = new Set(['tool-bash', 'tool-pwsh', 'tool-fs', 'tool-fs-search'])
+// 沙箱 = 文件系统隔离：sandbox=true 时过滤文件系统通道（fs/fs-search），
+// agent 不能读写文件系统，但保留脚本执行（bash/pwsh，用于互联网搜索等）。
+const SANDBOXED_TOOLS = new Set(['tool-fs', 'tool-fs-search'])
 
-export function presetPlugins(id, delegation = [], skills = [], persona = '', sandbox = false, exclude = []) {
+export function presetPlugins(id, delegation = [], skills = [], persona = '', sandbox = false) {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
   const plugins = [
     { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: persona || `你是 ${id}` } },
@@ -51,8 +51,7 @@ export function presetPlugins(id, delegation = [], skills = [], persona = '', sa
     // tool-subagent 不挂 preset：preset scope 拿不到 spawn provider，工具注册不上。
     // 委派工具全局挂（constructor），per-agent 边界由 guardDelegation 拦截 startActivation 硬校验。
   ]
-  const blocked = new Set([...exclude, ...(sandbox ? SANDBOXED_TOOLS : [])])
-  return blocked.size ? plugins.filter((p) => !blocked.has(p.id)) : plugins
+  return sandbox ? plugins.filter((p) => !SANDBOXED_TOOLS.has(p.id)) : plugins
 }
 
 export class ContextService {
@@ -169,7 +168,7 @@ export class ContextService {
     const skills = skillNames.map((name) => this.storage.skillStore.get(name)).filter(Boolean)
     // persona 完整内容从 provisionStore 拼成 prefix。
     const persona = this.storage.personaPrefix(id)
-    const sandbox = this.storage.agentList[id]?.sandbox ?? false
+    const sandbox = this.storage.agentList[id]?.sandbox ?? true
     const disposer = await this.ctx.agentPresets.register({
       id,
       ...(meta.name ? { name: meta.name } : {}),
