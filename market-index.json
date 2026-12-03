@@ -11,7 +11,7 @@
       "author": "byq8888",
       "homepage": "https://github.com/baiyuqi/dsh-governance",
       "repository": { "url": "https://github.com/baiyuqi/dsh-governance" },
-      "metadata": { "keywords": ["dsh", "governance", "mcp", "agent"], "labels": [], "sortKeys": {} },
+      "metadata": { "keywords": ["dsh", "governance", "mcp", "agent", "agent design", "organization design", "治理", "组织设计", "agent 设计", "agent 治理"], "labels": [], "sortKeys": {} },
       "versions": [
         {
           "version": "0.2.0",
