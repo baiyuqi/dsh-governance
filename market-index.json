@@ -9,8 +9,8 @@
       "title": { "en": "dsh-governance", "zh": "dsh agent 设计治理插件" },
       "description": { "en": "Design and govern dsh agents: agents, mcp, delegation", "zh": "设计治理 dsh agent：agent / mcp / 委派关系" },
       "author": "byq8888",
-      "homepage": "https://gitee.com/baiyuqi_1_0/dsh-governance",
-      "repository": { "url": "https://gitee.com/baiyuqi_1_0/dsh-governance" },
+      "homepage": "https://github.com/baiyuqi/dsh-governance",
+      "repository": { "url": "https://github.com/baiyuqi/dsh-governance" },
       "metadata": { "keywords": ["dsh", "governance", "mcp", "agent"], "labels": [], "sortKeys": {} },
       "versions": [
         {
@@ -18,8 +18,8 @@
           "publishTimestamp": 1796254626,
           "source": {
             "type": "git",
-            "url": "https://gitee.com/baiyuqi_1_0/dsh-governance.git",
-            "commit": "54ba6a50078244004d5e35e0a4dd21fb34f21ccd"
+            "url": "https://github.com/baiyuqi/dsh-governance.git",
+            "commit": "b39607e1222391aac1911deaeb483713d014026f"
           },
           "engines": { "dsh": "0.2.2-rc.5" }
         }
