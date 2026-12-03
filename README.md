@@ -1,202 +1,205 @@
 # dsh-governance
-
 **Agent Organization Design & Governance for DSH**
 
-dsh-governance 是一个更大项目中的独立子项目。它与父项目的其他部分没有运行时依赖，但具有完整、独立的产品功能，因此作为独立项目发布。
+dsh-governance is an independent subproject within a larger project. It has no runtime dependencies on other components of the parent project, while providing a complete and self-contained set of product capabilities. It is therefore developed and released as a standalone project.
 
-## 1. 项目定位
+## 1. Project Overview
 
-dsh-governance 是一款面向 DSH Agent 运行时的 Agent 组织设计与治理工具。
+dsh-governance is an Agent organization design and governance tool built for the DSH Agent runtime.
 
-Agent 运行时负责执行智能体，而组织设计与治理关注的是如何将多个智能体及其能力组织起来，使其能够按照预先设计的职责分工、能力配置和协作关系开展工作。
+While an Agent runtime is responsible for executing individual agents, organization design and governance focus on how multiple agents and their capabilities can be structured to work together through predefined responsibilities, capability assignments, and collaboration relationships.
 
-这并不是 Agent 运行时的本位能力，但对于具有一定复杂度的应用场景，却是不可或缺的。
+These are not native responsibilities of an Agent runtime. However, they become essential when dealing with applications of any significant complexity.
 
-dsh-governance 将 Agent 组织视为一个需要持续规划、设计、实施和演进的系统，提供从组织原型设计到运行时部署的完整工具链。
+dsh-governance treats an Agent organization as a system that requires continuous planning, design, implementation, and evolution. It provides an integrated toolchain covering the entire process, from initial organization prototyping to runtime deployment.
 
-它主要提供三个方面的能力：
+Its core capabilities fall into three areas:
 
-1. **组织助手驱动的设计器**：通过自然语言描述业务目标和组织需求，由 AI 助手辅助规划组织结构，快速生成组织原型。
-2. **图形化组织编辑器**：通过可视化画布编辑 Agent、Capability、Skill 及其关系，直观地设计和调整组织拓扑。
-3. **DSH 运行时实施**：将设计完成的组织映射到 DSH Agent 运行时，生成和配置相应的 Preset，使设计态的组织成为可以实际运行的 Agent 组织。
+1. **AI-Assisted Organization Designer** — Describe business objectives and organizational requirements in natural language, and let an AI assistant help plan the organization and rapidly generate an initial organizational prototype.
+2. **Visual Organization Editor** — Design and refine organizational topology through a graphical canvas, editing Agents, Capabilities, Skills, and the relationships between them.
+3. **DSH Runtime Deployment** — Map the designed organization to the DSH Agent runtime, generate and configure the corresponding Presets, and turn the design into a working Agent organization.
 
-dsh-governance 不试图替代 DSH，也不重新实现 Agent 运行时。它专注于运行时之上的组织设计、能力配置和组织治理。
+dsh-governance does not aim to replace DSH or reimplement its Agent runtime. Instead, it focuses on organization design, capability configuration, and governance at the layer above the runtime.
 
-## 2. 组织模型
+## 2. Organization Model
 
-dsh-governance 将 Agent 组织抽象为一个由节点和关系构成的拓扑结构。
+dsh-governance models an Agent organization as a topology consisting of nodes and relationships.
 
-### 2.1 组织元素
+### 2.1 Organizational Elements
 
-组织由以下四类基本元素构成：
+An organization consists of four fundamental elements:
 
-**Agent（智能体）**
+**Agent**
 
-组织中的基本执行单元。每个 Agent 拥有自己的身份、角色、行为指令和工作职责，可以承担组织中的特定任务。
+The basic execution unit within an organization. Each Agent has its own identity, role, behavioral instructions, and responsibilities, enabling it to perform specific functions within the organization.
 
-**Capability（能力）**
+**Capability**
 
-Agent 可以使用的外部能力，主要通过 MCP 工具提供。Capability 描述组织可以调用的工具和服务，例如文件操作、数据库访问、搜索、业务系统接口等。
+External capabilities available to Agents, primarily provided through MCP tools. A Capability represents tools and services that an organization can access, such as file operations, database access, search, and business system integrations.
 
-**Skill（技能）**
+**Skill**
 
-封装特定领域知识、工作方法和操作流程的技能，为 Agent 提供可复用的专业能力指导。
+Reusable packages of domain knowledge, working methodologies, and operational procedures that provide Agents with specialized guidance and expertise.
 
-**Relationship（关系）**
+**Relationship**
 
-描述组织元素之间的结构和协作关系，是组织拓扑的核心。
+Defines the structural and collaborative connections between organizational elements. Relationships form the foundation of organizational topology.
 
-### 2.2 能力关系
+### 2.2 Capability Relationships
 
-能力关系描述 Agent 与 Capability、Skill 之间的关联。
+Capability relationships describe the associations between Agents and Capabilities or Skills.
 
-它回答的是：
+They answer questions such as:
 
-- 哪个 Agent 拥有哪些工具？
-- 哪个 Agent 可以使用哪些 Skill？
-- 哪些能力对特定 Agent 可见？
-- 组织中的能力如何分配？
+- Which tools are available to each Agent?
+- Which Skills can each Agent use?
+- Which capabilities are visible to a particular Agent?
+- How are capabilities distributed across the organization?
 
-能力关系决定了 Agent 在组织中能够使用什么。
+Capability relationships determine what an Agent can access and use within the organization.
 
-### 2.3 委派关系
+### 2.3 Delegation Relationships
 
-委派关系描述 Agent 之间的任务委派与协作关系。
+Delegation relationships describe task delegation and collaboration between Agents.
 
-它回答的是：
+They answer questions such as:
 
-- 哪个 Agent 可以向哪个 Agent 委派工作？
-- 组织中存在哪些上下级或协作关系？
-- Agent 之间如何建立工作协作通道？
+- Which Agent can delegate work to another Agent?
+- What hierarchical or collaborative relationships exist within the organization?
+- How can Agents establish communication and collaboration channels?
 
-能力关系与委派关系是两种不同的治理维度：前者管理能力的分配与使用，后者管理 Agent 之间的协作权限。
+Capability relationships and delegation relationships represent two distinct dimensions of governance: the former governs capability allocation and access, while the latter governs collaboration permissions between Agents.
 
-## 3. 核心功能
+## 3. Core Features
 
-### 3.1 AI 组织助手
+### 3.1 AI Organization Assistant
 
-组织助手是创建 Agent 组织的入口。
+The Organization Assistant is the entry point for creating an Agent organization.
 
-用户不必从空白画布开始，可以直接描述业务目标、工作场景和组织需求，由 AI 助手协助完成：
+Instead of starting with a blank canvas, users can describe their business objectives, operational scenarios, and organizational requirements in natural language. The AI assistant then helps with:
 
-- 分析业务场景和工作流程。
-- 识别所需的 Agent 角色。
-- 规划组织结构和职责分工。
-- 从能力库中选择合适的 MCP 和 Skill。
-- 建立 Agent 之间的能力关系与委派关系。
-- 生成初始组织拓扑。
+- Analyzing business scenarios and workflows.
+- Identifying the required Agent roles.
+- Planning organizational structures and defining responsibilities.
+- Selecting appropriate MCPs and Skills from the capability catalog.
+- Establishing capability and delegation relationships between Agents.
+- Generating an initial organizational topology.
 
-组织助手的目标不是简单地生成一组 Agent 提示词，而是生成一个具有明确结构、职责和能力配置的组织设计方案。
+The goal is not simply to generate a collection of Agent prompts, but to produce a structured organizational design with clearly defined roles, responsibilities, and capability assignments.
 
-### 3.2 图形化组织编辑器
+### 3.2 Visual Organization Editor
 
-组织编辑器提供可视化的拓扑设计环境。
+The Organization Editor provides a graphical environment for designing organizational topology.
 
-用户可以通过画布直接创建、连接和编辑组织元素，将组织结构及其治理关系直观地呈现出来。
+Users can create, connect, and configure organizational elements directly on the canvas, making the structure and governance relationships of an organization visible and easy to manage.
 
-主要操作包括：
+Key operations include:
 
-- 创建、删除和编辑 Agent。
-- 添加和配置 MCP Capability。
-- 添加和配置 Skill。
-- 建立和调整能力关系。
-- 建立和调整委派关系。
-- 查看和调整组织拓扑。
-- 对组织设计进行检查和验证。
+- Creating, deleting, and editing Agents.
+- Adding and configuring MCP Capabilities.
+- Adding and configuring Skills.
+- Establishing and modifying capability relationships.
+- Establishing and modifying delegation relationships.
+- Viewing and adjusting organizational topology.
+- Inspecting and validating organization designs.
 
-**组织编辑器**
+**Organization Editor**
 
-![dsh-governance 组织编辑器完整界面](docs/user-guide/images/editor.jpg)
+![dsh-governance Organization Editor](docs/user-guide/images/editor.jpg)
 
-*图：dsh-governance 图形化组织设计器。建议使用完整画布截图，展示节点、连接关系、工具栏和属性编辑区域。*
+*Figure: The dsh-governance visual organization designer, showing the complete editor interface, including the canvas, nodes, connections, toolbar, and property editing panel.*
 
-### 3.3 组织实施
+### 3.3 Organization Deployment
 
-组织设计完成后，可以将其实施到 DSH Agent 运行时。
+Once the organization design is complete, it can be deployed to the DSH Agent runtime.
 
-实施过程将抽象的组织模型映射为 DSH 能够识别和运行的配置。
+The deployment process maps the abstract organizational model to configurations understood and supported by DSH.
 
-主要包括：
+Key operations include:
 
-- 将组织中的 Agent 映射为 DSH Preset。
-- 配置 Agent 的身份、角色和行为指令。
-- 将 Capability 映射为相应的 MCP 工具配置。
-- 将 Skill 配置到相应的 Agent。
-- 将组织关系转换为运行时支持的能力授权和协作配置。
-- 将组织设计部署到 DSH 运行环境。
+- Mapping organizational Agents to DSH Presets.
+- Configuring Agent identities, roles, and behavioral instructions.
+- Mapping Capabilities to the corresponding MCP tool configurations.
+- Configuring Skills for individual Agents.
+- Translating organizational relationships into runtime-supported capability authorization and collaboration configurations.
+- Deploying the organization to the DSH runtime environment.
 
-最终，原本存在于设计器中的组织拓扑，将转化为 DSH 中可以实际使用的 Agent 组织。
+The result is that an organizational topology originally defined in the designer becomes a functional Agent organization that can actually operate within DSH.
 
-## 4. 工作流程
+## 4. Workflow
 
-dsh-governance 覆盖 Agent 组织从设计到运行的主要生命周期。
+dsh-governance covers the major stages of the Agent organization's lifecycle, from initial design to runtime operation and continuous evolution.
 
-**第一步：组织规划**
+**Step 1: Organization Planning**
 
-通过组织助手描述业务目标和需求，生成组织结构原型。
+Describe business objectives and requirements through the Organization Assistant to generate an initial organizational prototype.
 
-**第二步：组织设计**
+**Step 2: Organization Design**
 
-在图形化编辑器中调整 Agent 角色、能力分配及协作关系，形成完整的组织拓扑。
+Refine Agent roles, capability assignments, and collaboration relationships in the visual editor to establish a complete organizational topology.
 
-**第三步：组织验证**
+**Step 3: Organization Validation**
 
-检查组织结构、能力配置和关系定义，确保设计满足预期要求。
+Inspect the organizational structure, capability configurations, and relationship definitions to ensure that the design meets the intended requirements.
 
-**第四步：组织实施**
+**Step 4: Organization Deployment**
 
-将组织模型映射到 DSH 运行时，生成相应的 Preset 和运行时配置。
+Map the organization model to the DSH runtime and generate the corresponding Presets and runtime configurations.
 
-**第五步：组织演进**
+**Step 5: Organization Evolution**
 
-随着业务需求和运行环境变化，继续通过组织助手和图形化编辑器调整组织结构，并将变更实施到运行时。
+As business requirements and runtime environments change, continue refining the organization through the Organization Assistant and visual editor, then deploy the resulting changes to the runtime.
 
-## 5. 安装与启动
+## 5. Installation and Startup
 
-dsh-governance 作为 DSH 的扩展工具使用，需要先安装并启动 DSH。
+dsh-governance is an extension tool for DSH. DSH must be installed and running before dsh-governance can be used.
 
-### 5.1 准备运行环境
+### 5.1 Prerequisites
 
-确保已经安装 DSH，并能够正常启动以下任意一种客户端：
+Ensure that DSH is installed and that at least one of the following clients can be started successfully:
 
 - DSH Web
 - DSH Desktop
 
-### 5.2 安装 dsh-governance
+### 5.2 Install dsh-governance
 
-方式一（通过插件市场）：在 DSH 设置 → 插件市场里添加索引源 `https://raw.githubusercontent.com/baiyuqi/dsh-governance/master/market-index.json`，然后搜索「dsh-governance」安装。
+**Option 1: Install through the Plugin Marketplace**
 
-方式二（手动安装 git 版）：
+In DSH, navigate to **Settings → Plugin Marketplace**, add the following index source, and then search for and install `dsh-governance`.
+
+`https://raw.githubusercontent.com/baiyuqi/dsh-governance/master/market-index.json`
+
+**Option 2: Install the Git version manually**
 
 ```bash
 cd ~/.dsh/profiles/web
 pnpm add -w 'git+https://github.com/baiyuqi/dsh-governance.git'
 ```
 
-### 5.3 启动组织设计器
+### 5.3 Launch the Organization Designer
 
-安装完成后，在 DSH 中打开 dsh-governance，即可进入 Agent 组织设计环境。
+After installation, open dsh-governance from within DSH to enter the Agent organization design environment.
 
-用户可以从空白画布开始设计，也可以通过组织助手快速生成一个组织原型。
+You can start with a blank canvas or use the Organization Assistant to quickly generate an initial organizational prototype.
 
-## 6. 项目特点
+## 6. Key Characteristics
 
-**独立的组织治理层**
+**An Independent Organization Governance Layer**
 
-dsh-governance 不依赖 DSH 运行时内部的组织管理能力，而是通过独立的组织模型管理 Agent 组织。
+dsh-governance manages Agent organizations through its own independent organization model, without relying on built-in organizational management capabilities within the DSH runtime.
 
-**设计与运行分离**
+**Separation of Design and Execution**
 
-组织设计不等于运行时配置。用户可以先设计、调整和验证组织，再将其实施到运行环境。
+Organization design is distinct from runtime configuration. Users can design, refine, and validate an organization before implementing it in the runtime environment.
 
-**拓扑化的组织表达**
+**Topology-Based Organizational Modeling**
 
-通过节点和关系表达 Agent、Capability、Skill 以及它们之间的关系，使复杂的 Agent 组织具有直观、可编辑的结构。
+Agents, Capabilities, Skills, and their relationships are represented as interconnected nodes and edges, making complex Agent organizations intuitive to visualize, edit, and manage.
 
-**面向持续演进**
+**Designed for Continuous Evolution**
 
-组织不是一次性生成的 Agent 集合，而是一个可以持续调整和演进的系统。dsh-governance 为组织的长期设计和治理提供统一入口。
+An organization is not merely a one-time collection of generated Agents. It is a system that can be continuously refined and evolved. dsh-governance provides a unified environment for its ongoing design and governance.
 
 ---
 
-**dsh-governance：让 Agent 不再只是孤立的智能体，而是成为具有结构、分工和协作关系的组织。**
+**dsh-governance: Transforming isolated Agents into organized teams with structure, clearly defined responsibilities, and collaborative relationships.**
