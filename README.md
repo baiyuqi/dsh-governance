@@ -164,11 +164,14 @@ dsh-governance 作为 DSH 的扩展工具使用，需要先安装并启动 DSH�
 
 ### 5.2 安装 dsh-governance
 
-1. 启动 DSH Web 或 DSH Desktop。
-2. 进入 DSH 的设置界面。
-3. 找到扩展 / 插件管理入口。
-4. 安装 dsh-governance。
-5. 按照界面提示完成安装和初始化。
+方式一（通过插件市场）：在 DSH 设置 → 插件市场里添加索引源 `https://raw.githubusercontent.com/baiyuqi/dsh-governance/master/market-index.json`，然后搜索「dsh-governance」安装。
+
+方式二（手动安装 git 版）：
+
+```bash
+cd ~/.dsh/profiles/web
+pnpm add -w 'git+https://github.com/baiyuqi/dsh-governance.git'
+```
 
 ### 5.3 启动组织设计器
 
