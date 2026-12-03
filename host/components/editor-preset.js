@@ -52,7 +52,7 @@ export class EditorPreset {
       id: EDITOR_PRESET_ID,
       name: '组织编辑器助手',
       description: '用 coremodel MCP（编辑 + 内置目录搜索）自然语言编辑组织拓扑',
-      plugins: presetPlugins(EDITOR_PRESET_ID, [], [], EDITOR_PERSONA, false),
+      plugins: presetPlugins(EDITOR_PRESET_ID, [], [], EDITOR_PERSONA, false, ['tool-fs', 'tool-fs-search']),
     })
   }
 

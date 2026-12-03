@@ -31,7 +31,7 @@ export function mcpConfig(name, server) {
 // （bash/pwsh/fs/fs-search），agent 只能走 MCP 工具 + 任务/skill 工具。
 const SANDBOXED_TOOLS = new Set(['tool-bash', 'tool-pwsh', 'tool-fs', 'tool-fs-search'])
 
-export function presetPlugins(id, delegation = [], skills = [], persona = '', sandbox = false) {
+export function presetPlugins(id, delegation = [], skills = [], persona = '', sandbox = false, exclude = []) {
   const allow = delegation.filter((d) => d && d.from === id).map((d) => d.to).filter(Boolean)
   const plugins = [
     { id: 'persona', name: '@deepseek-ai/dsh-persona', config: { prefix: persona || `你是 ${id}` } },
@@ -51,7 +51,8 @@ export function presetPlugins(id, delegation = [], skills = [], persona = '', sa
     // tool-subagent 不挂 preset：preset scope 拿不到 spawn provider，工具注册不上。
     // 委派工具全局挂（constructor），per-agent 边界由 guardDelegation 拦截 startActivation 硬校验。
   ]
-  return sandbox ? plugins.filter((p) => !SANDBOXED_TOOLS.has(p.id)) : plugins
+  const blocked = new Set([...exclude, ...(sandbox ? SANDBOXED_TOOLS : [])])
+  return blocked.size ? plugins.filter((p) => !blocked.has(p.id)) : plugins
 }
 
 export class ContextService {
