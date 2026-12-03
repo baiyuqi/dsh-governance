@@ -173,6 +173,8 @@ cd ~/.dsh/profiles/web
 pnpm add -w 'git+https://github.com/baiyuqi/dsh-governance.git'
 ```
 
+安装完成后，开启新会话，在模式下拉中选择设计好的 preset。
+
 ### 5.3 启动组织设计器
 
 安装完成后，在 DSH 中打开 dsh-governance，即可进入 Agent 组织设计环境。

@@ -176,6 +176,8 @@ cd ~/.dsh/profiles/web
 pnpm add -w 'git+https://github.com/baiyuqi/dsh-governance.git'
 ```
 
+After installation, start a new session and select the designed preset from the mode dropdown.
+
 ### 5.3 Launch the Organization Designer
 
 After installation, open dsh-governance from within DSH to enter the Agent organization design environment.
