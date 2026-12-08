@@ -48,6 +48,12 @@ export function presetPlugins(id, delegation = [], skills = [], persona = '', sa
     { id: 'tool-todo', name: '@deepseek-ai/dsh-tool-todo', config: { allowParallelInProgress: true } },
     { id: 'tool-skill', name: '@deepseek-ai/dsh-tool-skill' },
     { id: 'skill-register', name: 'dsh-governance/skill-register', config: { skills } },
+    // 压缩：isolate 组里挂 compaction-basic + command-compact，compaction 服务 realm 内私有。
+    // 直接平铺挂会泄漏到 root（"Preset services require isolate realms: compaction"）。
+    { id: 'compaction', name: 'cordis:group', group: true, isolate: { compaction: true }, config: [
+      { id: 'compaction-basic', name: '@deepseek-ai/dsh-compaction-basic' },
+      { id: 'command-compact', name: '@deepseek-ai/dsh-command-compact' },
+    ] },
     // tool-subagent 不挂 preset：preset scope 拿不到 spawn provider，工具注册不上。
     // 委派工具全局挂（constructor），per-agent 边界由 guardDelegation 拦截 startActivation 硬校验。
   ]

@@ -1,11 +1,17 @@
 // 组织编辑器助手 preset：把 editor MCP（coremodel.*，含内置目录搜索）装进一个专用 preset，
 // 供 dg editor 右侧聊天窗口用自然语言驱动组织编辑（加 agent / capability / skill / cron / 关系）。
 // 独立模块：MCP 全局挂（复用 context-service 的 mcpConfig），preset 用标准工具 + persona。
+import { mkdirSync } from 'node:fs'
+import { join } from 'node:path'
 import * as mcpClient from '@deepseek-ai/dsh-mcp-client'
 import { presetPlugins, mcpConfig } from './context-service.js'
+import { DSH_HOME } from './storage.js'
 
 export const EDITOR_PRESET_ID = 'opc-editor'
 export const EDITOR_SESSION_ID = 'editor-assistant'
+
+// 组织助手固定工作区：放 dsh 家目录下，不依赖 claw-opc 项目路径，也不靠启动目录。
+const EDITOR_CWD = join(DSH_HOME, 'workspaces', 'editor')
 
 const EDITOR_PERSONA = [
   '你是「组织编辑器助手」，用 coremodel.* 工具（mcp__opc-editor__*）编辑组织拓扑。',
@@ -59,9 +65,15 @@ export class EditorPreset {
   // 复用固定 id 的 editor-assistant 会话：约定 id，create 若 already exists 即视为已存在、直接复用。
   async ensureSession() {
     try {
+      mkdirSync(EDITOR_CWD, { recursive: true })
+      const sel = this.ctx.get?.('agentDefaultModel')?.currentSelection?.() ?? {}
       await this.ctx.agents.create({
         sessionId: EDITOR_SESSION_ID,
-        meta: { agentPreset: EDITOR_PRESET_ID },
+        meta: { agentPreset: EDITOR_PRESET_ID, cwd: EDITOR_CWD },
+        agentOptions: {
+          provider: 'deepseek-account',
+          model: sel.model ?? 'deepseek-flash',
+        },
         setup: async (agentCtx) => {
           await this.ctx.agentPresets.mount(agentCtx, EDITOR_PRESET_ID)
         },
