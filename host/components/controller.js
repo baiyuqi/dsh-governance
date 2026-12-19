@@ -2,8 +2,10 @@
 // 只碰 HTTP + 协调 Storage（数据）+ ContextService（dsh），不直接碰 ctx。
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
+import { copyFileSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 import {
-  readState, writeState, readMcpDefs, writeMcpDefs, writeAgentList, writeVisibility,
+  readState, writeState, readMcpDefs, writeMcpDefs, writeAgentList, writeVisibility, DSH_HOME,
 } from './storage.js'
 
 export class Controller {
@@ -87,9 +89,28 @@ export class Controller {
   // commitmodel：reset（拆线+清空）→ 存储 cm → construct（接线）。
   async commitmodel(body) {
     await this.batch.reset()
-    writeState(body)
+    writeState(body, this.storage.currentStatePath)
     await this.batch.construct()
     return { ok: true }
+  }
+
+  // 另存为：把当前 state 文件复制到 ~/.dsh/<name>（改名字存个备份）。
+  async saveAsProfile(body) {
+    const name = body?.name?.trim()
+    if (!name) throw Object.assign(new Error('missing name'), { status: 400 })
+    const target = join(DSH_HOME, name.endsWith('.json') ? name : `${name}.json`)
+    copyFileSync(this.storage.currentStatePath, target)
+    return { ok: true, path: target }
+  }
+
+  // 加载：读指定 json → 切换到它（setStatePath）→ commitmodel 卸载旧 + 写 state + 重建。
+  async loadProfile(body) {
+    const name = body?.name?.trim()
+    if (!name) throw Object.assign(new Error('missing name'), { status: 400 })
+    const file = join(DSH_HOME, name.endsWith('.json') ? name : `${name}.json`)
+    const cm = JSON.parse(readFileSync(file, 'utf8'))
+    this.storage.setStatePath(file)
+    return this.commitmodel(cm)
   }
 
   // 侧边栏入口可见性（client 插件读/写）。
@@ -99,9 +120,9 @@ export class Controller {
 
   setSidebarVisible(body) {
     this.storage.sidebarVisible = !!body?.visible
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.sidebarVisible = this.storage.sidebarVisible
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
     return { visible: this.storage.sidebarVisible }
   }
 
@@ -114,12 +135,22 @@ export class Controller {
 
     // 原样读 opc-state.json 交给前端，coremodel 缩减版由前端构建。
     if (pathname === '/getmodel') {
-      if (method === 'GET') return this.send(res, 200, readState())
+      if (method === 'GET') return this.send(res, 200, readState(this.storage.currentStatePath))
     }
 
     // commitmodel：reset → 存储 cm → construct。
     if (pathname === '/commitmodel') {
       if (method === 'POST') return this.send(res, 200, await this.commitmodel(await this.readJson(req)))
+    }
+
+    // saveas：复制当前 state 文件备份。
+    if (pathname === '/saveas') {
+      if (method === 'POST') return this.send(res, 200, await this.saveAsProfile(await this.readJson(req)))
+    }
+
+    // load：读指定 json 加载组织（切换当前 state 文件 + 重建）。
+    if (pathname === '/load') {
+      if (method === 'POST') return this.send(res, 200, await this.loadProfile(await this.readJson(req)))
     }
 
     // editor MCP 前端同步（复用 18795）：SSE 收 edit 命令 + mirror 回写 + 回执。
@@ -321,9 +352,9 @@ export class Controller {
       console.error(`[dsh-governance] provision matrix ${agentId} 失败:`, e?.message ?? e)
     }
     this.storage.matrix.set(agentId, acct)
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.matrix = Object.fromEntries(this.storage.matrix)
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
     this.context.emitTopology()
     return { agentId, sessionId: sid, ...acct }
   }
@@ -377,9 +408,9 @@ export class Controller {
       writeAgentList(this.storage.agentList)
     }
     this.storage.provisionStore.delete(id)
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.provision = Object.fromEntries(this.storage.provisionStore)
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
     this.context.emitTopology()
     return { id }
   }
@@ -434,9 +465,9 @@ export class Controller {
     if (!slug) throw Object.assign(new Error('missing slug'), { status: 400 })
     this.storage.skillStore.set(slug, { name: slug, content: content ?? '', description: description ?? '' })
     // 持久化 skill 内容库（独立 JSON）。
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.skills = Object.fromEntries(this.storage.skillStore)
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
     return { slug }
   }
 
@@ -474,9 +505,9 @@ export class Controller {
 
   async setDelegation(body) {
     this.storage.delegation = body?.delegation ?? []
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.delegation = this.storage.delegation
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
     // 委派白名单变了，重建所有 preset（tool-subagent 的 allowedAgentPresets 跟着变）。
     for (const id of Object.keys(this.storage.agentList)) {
       await this.context.registerPreset(id)
@@ -491,18 +522,18 @@ export class Controller {
       outbound: body?.outbound ?? {},
       sendTargets: body?.sendTargets ?? {},
     }
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.a2a = this.storage.a2a
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
     return this.storage.a2a
   }
 
   // ---- cron（存储，dsh 侧执行后续接入）----
 
   persistCrons() {
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.crons = Object.fromEntries(this.storage.crons)
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
   }
 
   async createCron(body) {
@@ -530,7 +561,7 @@ export class Controller {
   async setMcp(body) {
     const { name, server, remove } = body ?? {}
     if (!name) throw Object.assign(new Error('missing name'), { status: 400 })
-    const servers = readMcpDefs()
+    const servers = readMcpDefs(this.storage.currentStatePath)
     if (remove) {
       delete servers[name]
       // 卸载 mcp-client（ctx.plugin 的 fiber dispose）
@@ -545,7 +576,7 @@ export class Controller {
       const fiber = this.context.mountMcpClient(name, server)
       this.storage.mcpFibers.set(name, fiber)
     }
-    writeMcpDefs(servers)
+    writeMcpDefs(servers, this.storage.currentStatePath)
     this.storage.mcps = new Map(Object.entries(servers))
     // mcp 增删后，所有已开 session 的可见性白名单重算。
     for (const [sid, aid] of this.storage.sessionAgent) {

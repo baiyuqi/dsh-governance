@@ -4,6 +4,7 @@ import { create } from 'zustand';
 
 const GETMODEL_URL = 'http://127.0.0.1:18795/getmodel';
 const COMMITMODEL_URL = 'http://127.0.0.1:18795/commitmodel';
+const SAVEAS_URL = 'http://127.0.0.1:18795/saveas';
 
 // 从 AGENTS.md 第一行标题提取中文名。
 function extractName(agentsMd) {
@@ -97,5 +98,15 @@ export const useDgStore = create((set, get) => ({
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     await get().load();
+  },
+  // 另存为：复制 opc-state.json 到新名字（备份）。
+  async saveAs(name) {
+    const resp = await fetch(SAVEAS_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name }),
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
   },
 }));

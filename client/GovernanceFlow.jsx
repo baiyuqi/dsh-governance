@@ -167,6 +167,7 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
   const edges = useDgStore((s) => s.edges);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
+  const saveAs = useDgStore((s) => s.saveAs);
 
   const [laidNodes, setLaidNodes] = useState([]);
   const [selectedAgent, setSelectedAgent] = useState(null);
@@ -219,6 +220,17 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     openSessions(agentId);
   }, [openSessions]);
 
+  const doSaveAs = useCallback(async () => {
+    const name = window.prompt(t('flow.saveAsName'));
+    if (!name || !name.trim()) return;
+    try {
+      await saveAs(name.trim());
+      window.alert(t('flow.savedAs', { name: name.trim() }));
+    } catch (e) {
+      window.alert(t('flow.saveAsFailed', { msg: String(e?.message ?? e) }));
+    }
+  }, [saveAs]);
+
   useEffect(() => {
     load();
     const onChanged = () => load();
@@ -248,6 +260,7 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     ),
     h('div', { className: 'gov-commit' },
       h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, t('flow.edit')),
+      h('button', { className: 'gov-commit__btn', onClick: () => void doSaveAs() }, t('flow.saveAs')),
     ),
     h('div', { className: 'gov-right' },
       h('div', { className: 'gov-right__upper' },

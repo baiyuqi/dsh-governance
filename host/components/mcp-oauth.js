@@ -3,7 +3,7 @@
 // authProvider（token() / onUnauthorized()），不再依赖有 zod bug 的 @modelcontextprotocol/sdk 1.x。
 import { createServer } from 'node:http'
 import { spawn } from 'node:child_process'
-import { readMcpDefs } from './storage.js'
+import { readMcpDefs, readState, writeState } from './storage.js'
 import { assertSupportedJsonSchema } from '@deepseek-ai/dsh-tools'
 
 // 懒加载 @modelcontextprotocol/client：体积大，首次 connect 才 import，避免拖慢 dsh 启动。
@@ -15,7 +15,6 @@ function loadClient() {
 
 const PORT = Number(process.env.DSH_OPC_OAUTH_PORT ?? 18797)
 const HOST = process.env.DSH_OPC_OAUTH_HOST ?? '127.0.0.1'
-const CRED_SCOPE = 'mcp-client'
 const TOOL_CALL_TIMEOUT = 60000
 
 function publicToolName(serverName, rawName) {
@@ -26,7 +25,7 @@ function extractText(content) {
   return (content ?? []).map((c) => (c?.type === 'text' ? c.text : '')).join('')
 }
 
-// credentials 存储只接受 JSON 可表示值（dsh assertJsonValue 拒绝 undefined / 类实例 / 循环引用）。
+// state 文件只接受 JSON 可表示值（undefined / 类实例 / 循环引用会破坏 JSON 序列化）。
 // discovery 状态在未走 RFC 9728 时含 undefined 字段，这里递归清洗后再落盘。
 function jsonSafe(value) {
   if (value === null || typeof value === 'string' || typeof value === 'boolean') return value
@@ -131,8 +130,9 @@ function html(res, code, body) {
 let oauthServerStarted = false
 
 export class McpOauth {
-  constructor(ctx) {
+  constructor(ctx, storage) {
     this.ctx = ctx
+    this.storage = storage
     this.sessions = new Map() // name -> { serverUrl, transport, client, provider, stored, pendingUrl, disposers }
   }
 
@@ -165,7 +165,7 @@ export class McpOauth {
   }
 
   async autoRecover(ctx) {
-    const mcps = readMcpDefs()
+    const mcps = readMcpDefs(this.storage.currentStatePath)
     for (const [name, server] of Object.entries(mcps)) {
       if (server?.transport !== 'oauth') continue
       try {
@@ -176,19 +176,17 @@ export class McpOauth {
     }
   }
 
-  credentials() {
-    const c = this.ctx.get('credentials')
-    if (!c) throw new Error('mcp-oauth: credentials provider unavailable')
-    return c
-  }
-
+  // oauth 的 token/client/discovery 并入 state 数据文件（state.oauth[name]），不再单独存 credentials。
   async load(name) {
-    const rec = await this.credentials().readRecord(`${CRED_SCOPE}/${name}`)
-    return rec?.kind === 'grant' ? rec.payload : undefined
+    const state = readState(this.storage.currentStatePath)
+    return state.oauth?.[name]
   }
 
   async save(name, payload) {
-    await this.credentials().modifyRecord(`${CRED_SCOPE}/${name}`, () => ({ kind: 'grant', payload: jsonSafe(payload) }))
+    const state = readState(this.storage.currentStatePath)
+    state.oauth = state.oauth ?? {}
+    state.oauth[name] = jsonSafe(payload)
+    writeState(state, this.storage.currentStatePath)
   }
 
   async connect(name, serverUrl, silent = false) {
@@ -342,7 +340,7 @@ export class McpOauth {
     this.ctx.emit('dsh-governance:mcp-tools-registered', { name })
   }
 
-  // OAuthClientProvider：tokens/client/discovery 持久化到 credentials，授权 URL 透传。
+  // OAuthClientProvider：tokens/client/discovery 持久化到 state.oauth，授权 URL 透传。
   makeProvider(name, redirectUrl, stored, session) {
     const persist = () => { void this.save(name, stored) }
     const verifier = { value: undefined }

@@ -380,9 +380,9 @@ export class ContextService {
     // persona 内容写 provisionStore（store），不写 workspace/cwd。
     const files = { ...(this.storage.provisionStore.get(id) ?? {}), [name]: body?.content ?? '' }
     this.storage.provisionStore.set(id, files)
-    const state = readState()
+    const state = readState(this.storage.currentStatePath)
     state.provision = Object.fromEntries(this.storage.provisionStore)
-    writeState(state)
+    writeState(state, this.storage.currentStatePath)
     // 任何 provision 调用都刷新 preset（persona 内容进 persona 插件 prefix）。
     await this.registerPreset(id)
     return { id, name }

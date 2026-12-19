@@ -38,12 +38,12 @@ export class OmLifecycle {
     if (!Array.isArray(oms) || oms.length === 0) {
       throw Object.assign(new Error('missing oms'), { status: 400 })
     }
-    const servers = readMcpDefs()
+    const servers = readMcpDefs(this.storage.currentStatePath)
     for (const om of oms) {
       if (!om?.name) continue
       servers[om.name] = { transport: 'oauth', url: om?.url ?? null, command: null, args: [], env: {}, cwd: null }
     }
-    writeMcpDefs(servers)
+    writeMcpDefs(servers, this.storage.currentStatePath)
     this.storage.mcps = new Map(Object.entries(servers))
     return { deployed: oms.map((o) => o.name) }
   }

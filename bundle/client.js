@@ -101696,6 +101696,7 @@ var create2 = ((createState) => createState ? createImpl(createState) : createIm
 // client/store.js
 var GETMODEL_URL = "http://127.0.0.1:18795/getmodel";
 var COMMITMODEL_URL = "http://127.0.0.1:18795/commitmodel";
+var SAVEAS_URL = "http://127.0.0.1:18795/saveas";
 function extractName(agentsMd) {
   if (!agentsMd) return null;
   const m = agentsMd.match(/^#\s*([^\n（(]+)/);
@@ -101791,6 +101792,16 @@ var useDgStore = create2((set3, get3) => ({
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
     await get3().load();
+  },
+  // 另存为：复制 opc-state.json 到新名字（备份）。
+  async saveAs(name2) {
+    const resp = await fetch(SAVEAS_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name2 })
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
   }
 }));
 
@@ -101985,6 +101996,10 @@ var zh = {
   "plugin.sidebarShow": "\u4FA7\u8FB9\u680F\u663E\u793A",
   "plugin.sidebarHide": "\u4FA7\u8FB9\u680F\u9690\u85CF",
   "flow.edit": "\u7F16\u8F91",
+  "flow.saveAs": "\u53E6\u5B58\u4E3A",
+  "flow.saveAsName": "\u5907\u4EFD\u6587\u4EF6\u540D\uFF08\u81EA\u52A8\u8865 .json\uFF09",
+  "flow.savedAs": "\u5DF2\u5907\u4EFD\u5230\uFF1A{name}",
+  "flow.saveAsFailed": "\u5907\u4EFD\u5931\u8D25\uFF1A{msg}",
   "flow.loadFailed": "\u52A0\u8F7D\u5931\u8D25\uFF1A{msg}",
   "flow.loading": "\u52A0\u8F7D\u4E2D\u2026",
   "flow.noSessions": "\u65E0\u4F1A\u8BDD",
@@ -102093,6 +102108,10 @@ var en = {
   "plugin.sidebarShow": "Show sidebar",
   "plugin.sidebarHide": "Hide sidebar",
   "flow.edit": "Edit",
+  "flow.saveAs": "Save As",
+  "flow.saveAsName": "Backup file name (.json auto)",
+  "flow.savedAs": "Backed up to: {name}",
+  "flow.saveAsFailed": "Backup failed: {msg}",
   "flow.loadFailed": "Failed to load: {msg}",
   "flow.loading": "Loading\u2026",
   "flow.noSessions": "No sessions",
@@ -104988,6 +105007,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
   const edges = useDgStore((s) => s.edges);
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
+  const saveAs = useDgStore((s) => s.saveAs);
   const [laidNodes, setLaidNodes] = (0, import_react17.useState)([]);
   const [selectedAgent, setSelectedAgent] = (0, import_react17.useState)(null);
   const [sessions, setSessions] = (0, import_react17.useState)([]);
@@ -105033,6 +105053,16 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     const agentId = node.id.replace(/^agent:/, "");
     openSessions(agentId);
   }, [openSessions]);
+  const doSaveAs = (0, import_react17.useCallback)(async () => {
+    const name2 = window.prompt(t("flow.saveAsName"));
+    if (!name2 || !name2.trim()) return;
+    try {
+      await saveAs(name2.trim());
+      window.alert(t("flow.savedAs", { name: name2.trim() }));
+    } catch (e) {
+      window.alert(t("flow.saveAsFailed", { msg: String(e?.message ?? e) }));
+    }
+  }, [saveAs]);
   (0, import_react17.useEffect)(() => {
     load();
     const onChanged = () => load();
@@ -105069,7 +105099,8 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     h3(
       "div",
       { className: "gov-commit" },
-      h3("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, t("flow.edit"))
+      h3("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, t("flow.edit")),
+      h3("button", { className: "gov-commit__btn", onClick: () => void doSaveAs() }, t("flow.saveAs"))
     ),
     h3(
       "div",

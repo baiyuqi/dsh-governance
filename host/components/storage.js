@@ -9,7 +9,7 @@ const PROFILE = process.env.DSH_PROFILE ?? 'web'
 const PATCH_PATH = join(DSH_HOME, 'profiles', PROFILE, 'cordis.patch.yml')
 // opc 自己的持久化数据（mcp 定义 / agent 清单 / 授权可见性 / 委派）存独立 JSON，
 // 不混进 cordis.patch.yml（那里 `- id: X` 是 cordis 的「覆盖已有 entry」语义，会报 entry not found）。
-const STATE_PATH = join(DSH_HOME, 'opc-state.json')
+export const STATE_PATH = join(DSH_HOME, 'opc-state.json')
 
 // dsh/cordis 用 `!!js` 作为 loader 表达式（如 disabled: !!js process.platform === 'win32'）。
 // yaml 库默认不认识这个 tag，会把它降级成普通字符串、序列化时丢掉 `!!js`。这里注册一个
@@ -30,67 +30,73 @@ export function writePatch(patch) {
   writeFileSync(PATCH_PATH, YAML.stringify(patch, YAML_OPTS), 'utf8')
 }
 
-export function readState() {
-  if (!existsSync(STATE_PATH)) return {}
+export function readState(path = STATE_PATH) {
+  if (!existsSync(path)) return {}
   try {
-    return JSON.parse(readFileSync(STATE_PATH, 'utf8'))
+    return JSON.parse(readFileSync(path, 'utf8'))
   } catch {
     return {}
   }
 }
 
-export function writeState(state) {
-  writeFileSync(STATE_PATH, JSON.stringify(state, null, 2), 'utf8')
+export function writeState(state, path = STATE_PATH) {
+  writeFileSync(path, JSON.stringify(state, null, 2), 'utf8')
 }
 
-export function readMcpDefs() {
-  return readState().mcps ?? {}
+export function readMcpDefs(path = STATE_PATH) {
+  return readState(path).mcps ?? {}
 }
 
-export function writeMcpDefs(servers) {
-  const state = readState()
+export function writeMcpDefs(servers, path = STATE_PATH) {
+  const state = readState(path)
   state.mcps = servers
-  writeState(state)
+  writeState(state, path)
 }
 
-export function readAgentList() {
-  return readState().agents ?? {}
+export function readAgentList(path = STATE_PATH) {
+  return readState(path).agents ?? {}
 }
 
-export function writeAgentList(agents) {
-  const state = readState()
+export function writeAgentList(agents, path = STATE_PATH) {
+  const state = readState(path)
   state.agents = agents
-  writeState(state)
+  writeState(state, path)
 }
 
-export function readVisibility() {
-  return readState().visibility ?? {}
+export function readVisibility(path = STATE_PATH) {
+  return readState(path).visibility ?? {}
 }
 
-export function writeVisibility(vis) {
-  const state = readState()
+export function writeVisibility(vis, path = STATE_PATH) {
+  const state = readState(path)
   state.visibility = Object.fromEntries(vis)
-  writeState(state)
+  writeState(state, path)
 }
 
 // 治理状态 + 运行时映射的唯一持有者。constructor 从文件恢复持久化数据。
 export class Storage {
   constructor() {
+    this.currentStatePath = STATE_PATH // 当前 state 文件（save/load 可切换）
     this.handles = new Map() // sessionId -> AgentHandle（编程式 create 持有，保持常驻）
     this.sessionAgent = new Map() // sessionId -> agentId（session 归属哪个 agent）
     this.presetDisposers = new Map() // agentId -> preset disposer（register 的返回值）
     this.restrictDisposers = new Map() // sessionId -> tools.restrict disposer[]（可见性：apply 替换 + 追加 deny 都记录）
-    this.visibility = new Map(Object.entries(readVisibility())) // agentId -> { mcp, skills }
-    this.delegation = readState().delegation ?? [] // 委派目标态 [{ from, to }]
-    this.a2a = readState().a2a ?? { inbound: [], outbound: {}, sendTargets: {} } // A2A 目标态
-    this.crons = new Map(Object.entries(readState().crons ?? {})) // id -> cron 定义
-    this.skillStore = new Map(Object.entries(readState().skills ?? {})) // slug -> { name, content, description }
-    this.provisionStore = new Map(Object.entries(readState().provision ?? {})) // agentId -> { 'AGENTS.md': content, 'SOUL.md': content, ... }
-    this.matrix = new Map(Object.entries(readState().matrix ?? {})) // agentId -> { userId, password, homeserver }
-    this.mcps = new Map(Object.entries(readMcpDefs())) // name -> McpServer 定义
-    this.agentList = readAgentList() // agentId -> { cwd, model }
-    this.sidebarVisible = readState().sidebarVisible ?? true // 治理拓扑侧边栏入口显示/隐藏
+    this.visibility = new Map(Object.entries(readVisibility(this.currentStatePath))) // agentId -> { mcp, skills }
+    this.delegation = readState(this.currentStatePath).delegation ?? [] // 委派目标态 [{ from, to }]
+    this.a2a = readState(this.currentStatePath).a2a ?? { inbound: [], outbound: {}, sendTargets: {} } // A2A 目标态
+    this.crons = new Map(Object.entries(readState(this.currentStatePath).crons ?? {})) // id -> cron 定义
+    this.skillStore = new Map(Object.entries(readState(this.currentStatePath).skills ?? {})) // slug -> { name, content, description }
+    this.provisionStore = new Map(Object.entries(readState(this.currentStatePath).provision ?? {})) // agentId -> { 'AGENTS.md': content, 'SOUL.md': content, ... }
+    this.matrix = new Map(Object.entries(readState(this.currentStatePath).matrix ?? {})) // agentId -> { userId, password, homeserver }
+    this.mcps = new Map(Object.entries(readMcpDefs(this.currentStatePath))) // name -> McpServer 定义
+    this.agentList = readAgentList(this.currentStatePath) // agentId -> { cwd, model }
+    this.sidebarVisible = readState(this.currentStatePath).sidebarVisible ?? true // 治理拓扑侧边栏入口显示/隐藏
     this.mcpFibers = new Map() // name -> mcp-client fiber（ctx.plugin 挂载，dispose 卸载）
+  }
+
+  // 切换当前 state 文件（多文件支持：save/load 指定任意 json）。
+  setStatePath(path) {
+    this.currentStatePath = path
   }
 
   // 从 provisionStore 的 AGENTS.md 提取 name（第一行标题中文名）和 description（## 职责 摘要），

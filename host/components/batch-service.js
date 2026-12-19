@@ -48,21 +48,22 @@ export class BatchService {
     this.storage.matrix.clear()
     this.storage.a2a = { inbound: [], outbound: {}, sendTargets: {} }
     this.storage.crons.clear()
-    writeState({})
+    writeState({}, this.storage.currentStatePath)
   }
 
   // 从 state 文件重读数据，重建 dsh 运行时。
   async construct() {
     // 1. 重读 state 填充 storage 内存态
-    this.storage.mcps = new Map(Object.entries(readMcpDefs()))
-    this.storage.agentList = readAgentList()
-    this.storage.visibility = new Map(Object.entries(readVisibility()))
-    this.storage.delegation = readState().delegation ?? []
-    this.storage.skillStore = new Map(Object.entries(readState().skills ?? {}))
-    this.storage.provisionStore = new Map(Object.entries(readState().provision ?? {}))
-    this.storage.matrix = new Map(Object.entries(readState().matrix ?? {}))
-    this.storage.a2a = readState().a2a ?? { inbound: [], outbound: {}, sendTargets: {} }
-    this.storage.crons = new Map(Object.entries(readState().crons ?? {}))
+    const p = this.storage.currentStatePath
+    this.storage.mcps = new Map(Object.entries(readMcpDefs(p)))
+    this.storage.agentList = readAgentList(p)
+    this.storage.visibility = new Map(Object.entries(readVisibility(p)))
+    this.storage.delegation = readState(p).delegation ?? []
+    this.storage.skillStore = new Map(Object.entries(readState(p).skills ?? {}))
+    this.storage.provisionStore = new Map(Object.entries(readState(p).provision ?? {}))
+    this.storage.matrix = new Map(Object.entries(readState(p).matrix ?? {}))
+    this.storage.a2a = readState(p).a2a ?? { inbound: [], outbound: {}, sendTargets: {} }
+    this.storage.crons = new Map(Object.entries(readState(p).crons ?? {}))
     // 2. 接线：mcp-client + preset + visibility
     await this.context.restoreRuntime()
     // 3. dsh-im inject（不开户，账号来自 state.matrix，由 claw-opc 开户后写入）。

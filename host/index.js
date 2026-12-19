@@ -18,12 +18,12 @@ export const inject = ['agents', 'tools', 'skills', 'sessions', 'fs', 'sessionQu
 
 export async function apply(ctx) {
   applyNoAuth(ctx)
-  const mcpOauth = new McpOauth(ctx)
+  const storage = new Storage()
+  const mcpOauth = new McpOauth(ctx, storage)
   mcpOauth.start(ctx)
 
   // 组装：Storage（数据）→ ContextService（dsh 交互/拦截监听，持有 ctx）→
   // BatchService（拆线/接线）→ Controller（HTTP）。拦截监听由 ContextService 内部注册。
-  const storage = new Storage()
   const context = new ContextService(ctx, storage)
   const batch = new BatchService(storage, context)
   // editor MCP server（独立组件）：HTTP MCP（snapshot/edit/目录搜索）+ mirror + SSE 推前端。
