@@ -202,6 +202,12 @@ Agents, Capabilities, Skills, and their relationships are represented as interco
 
 An organization is not merely a one-time collection of generated Agents. It is a system that can be continuously refined and evolved. dsh-governance provides a unified environment for its ongoing design and governance.
 
+## 7. Documentation
+
+- [Organization Editor User Guide](docs/user-guide/组织编辑器说明.md) (in Chinese): UI overview, node and relationship editing, layers, undo/redo, auto-layout, and deployment.
+- [Organization Assistant Guide](docs/user-guide/组织助手介绍.md) (in Chinese): Capabilities, tools, architecture, and best practices for conversational organization design.
+- [Project Optimization Plan](docs/development/project-optimization-plan.md) (in Chinese): Codebase audit and phased optimization roadmap.
+
 ---
 
 **dsh-governance: Transforming isolated Agents into organized teams with structure, clearly defined responsibilities, and collaborative relationships.**

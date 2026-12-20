@@ -108,8 +108,6 @@ Agent 可以使用的外部能力，主要通过 MCP 工具提供。Capability �
 
 ![dsh-governance 组织编辑器完整界面](docs/user-guide/images/editor.jpg)
 
-*图：dsh-governance 图形化组织设计器。建议使用完整画布截图，展示节点、连接关系、工具栏和属性编辑区域。*
-
 ### 3.3 组织实施
 
 组织设计完成后，可以将其实施到 DSH Agent 运行时。
@@ -198,6 +196,12 @@ dsh-governance 不依赖 DSH 运行时内部的组织管理能力，而是通过
 **面向持续演进**
 
 组织不是一次性生成的 Agent 集合，而是一个可以持续调整和演进的系统。dsh-governance 为组织的长期设计和治理提供统一入口。
+
+## 7. 文档导航
+
+- [组织编辑器操作说明](docs/user-guide/组织编辑器说明.md)：界面总览、节点与关系编辑、图层、撤销重做、自动布局及提交部署指南。
+- [组织助手介绍](docs/user-guide/组织助手介绍.md)：AI 组织助手的能力范围、工具清单、工作原理与对话式搭建实践。
+- [项目优化方案](docs/development/project-optimization-plan.md)：项目现状审计与分阶段优化计划。
 
 ---
 

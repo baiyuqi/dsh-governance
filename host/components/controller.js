@@ -2,11 +2,47 @@
 // 只碰 HTTP + 协调 Storage（数据）+ ContextService（dsh），不直接碰 ctx。
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
-import { copyFileSync, readFileSync } from 'node:fs'
-import { join } from 'node:path'
+import { copyFileSync } from 'node:fs'
+import { isAbsolute, relative, resolve } from 'node:path'
 import {
   readState, writeState, readMcpDefs, writeMcpDefs, writeAgentList, writeVisibility, DSH_HOME,
 } from './storage.js'
+
+// 校验 profile 名称，防止路径穿越，限定在 DSH_HOME 下的 .json 文件。
+function resolveProfilePath(rawName) {
+  if (typeof rawName !== 'string') {
+    throw Object.assign(new Error('missing name'), { status: 400 })
+  }
+  const name = rawName.trim()
+  if (!name) throw Object.assign(new Error('missing name'), { status: 400 })
+  if (
+    name.includes('/') ||
+    name.includes('\\') ||
+    name.includes('..') ||
+    name.includes('\0') ||
+    isAbsolute(name) ||
+    /^[a-zA-Z]:/.test(name)
+  ) {
+    throw Object.assign(new Error('invalid profile name'), { status: 400 })
+  }
+  const fileName = name.endsWith('.json') ? name : `${name}.json`
+  const baseDir = resolve(DSH_HOME)
+  const target = resolve(baseDir, fileName)
+  const rel = relative(baseDir, target)
+  if (!rel || rel.startsWith('..') || isAbsolute(rel) || !target.endsWith('.json')) {
+    throw Object.assign(new Error('invalid profile name'), { status: 400 })
+  }
+  return target
+}
+
+// 安全卸载 MCP fiber（兼容 Fiber 对象与 Promise<Fiber>）。
+async function disposeMcpFiber(fiber) {
+  if (!fiber) return
+  try {
+    const target = typeof fiber.dispose === 'function' ? fiber : await fiber
+    await target?.dispose?.()
+  } catch { /* noop */ }
+}
 
 export class Controller {
   constructor(storage, context, batch, editorMcp, omLifecycle) {
@@ -96,21 +132,18 @@ export class Controller {
 
   // 另存为：把当前 state 文件复制到 ~/.dsh/<name>（改名字存个备份）。
   async saveAsProfile(body) {
-    const name = body?.name?.trim()
-    if (!name) throw Object.assign(new Error('missing name'), { status: 400 })
-    const target = join(DSH_HOME, name.endsWith('.json') ? name : `${name}.json`)
+    const target = resolveProfilePath(body?.name)
     copyFileSync(this.storage.currentStatePath, target)
     return { ok: true, path: target }
   }
 
-  // 加载：读指定 json → 切换到它（setStatePath）→ commitmodel 卸载旧 + 写 state + 重建。
+  // 加载：切换到指定 state 文件 → reset（拆旧清内存，不写文件）→ construct（从它读重建）。
   async loadProfile(body) {
-    const name = body?.name?.trim()
-    if (!name) throw Object.assign(new Error('missing name'), { status: 400 })
-    const file = join(DSH_HOME, name.endsWith('.json') ? name : `${name}.json`)
-    const cm = JSON.parse(readFileSync(file, 'utf8'))
+    const file = resolveProfilePath(body?.name)
     this.storage.setStatePath(file)
-    return this.commitmodel(cm)
+    await this.batch.reset()
+    await this.batch.construct()
+    return { ok: true, path: file }
   }
 
   // 侧边栏入口可见性（client 插件读/写）。
@@ -315,7 +348,7 @@ export class Controller {
 
     // 先存 agent 清单（sandbox 要先落盘，registerPreset 读它决定工具面）
     this.storage.agentList[id] = { model: model ?? 'deepseek-flash', sandbox: sandbox ?? true }
-    writeAgentList(this.storage.agentList)
+    writeAgentList(this.storage.agentList, this.storage.currentStatePath)
     // 建 preset（persona 完整内容进 persona 插件 prefix）
     await this.context.registerPreset(id)
     // 授权可见性（初始无授权 mcp/skill）
@@ -371,7 +404,7 @@ export class Controller {
     info.model = body?.model ?? info.model
     if (body?.sandbox !== undefined) info.sandbox = body.sandbox
     this.storage.agentList[id] = info
-    writeAgentList(this.storage.agentList)
+    writeAgentList(this.storage.agentList, this.storage.currentStatePath)
     // sandbox 决定 preset 工具面，变了要重建 preset（registerPreset 内部先拆旧再建新）。
     if (sandboxChanged) {
       await this.context.registerPreset(id)
@@ -400,16 +433,22 @@ export class Controller {
       await pd().catch(() => {})
       this.storage.presetDisposers.delete(id)
     }
-    // 3. 删可见性 + agent 清单 + persona 内容（provisionStore）
+    // 3. 删可见性 + agent 清单 + persona 内容（provisionStore）+ matrix 账号 + 归属 cron
     this.storage.visibility.delete(id)
-    writeVisibility(this.storage.visibility)
+    writeVisibility(this.storage.visibility, this.storage.currentStatePath)
     if (info) {
       delete this.storage.agentList[id]
-      writeAgentList(this.storage.agentList)
+      writeAgentList(this.storage.agentList, this.storage.currentStatePath)
     }
     this.storage.provisionStore.delete(id)
+    this.storage.matrix.delete(id)
+    for (const [cid, cron] of [...this.storage.crons]) {
+      if (cron?.agentId === id) this.storage.crons.delete(cid)
+    }
     const state = readState(this.storage.currentStatePath)
     state.provision = Object.fromEntries(this.storage.provisionStore)
+    state.matrix = Object.fromEntries(this.storage.matrix)
+    state.crons = Object.fromEntries(this.storage.crons)
     writeState(state, this.storage.currentStatePath)
     this.context.emitTopology()
     return { id }
@@ -438,7 +477,7 @@ export class Controller {
     const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [], tools: [] }
     vis.mcp = names
     this.storage.visibility.set(id, vis)
-    writeVisibility(this.storage.visibility)
+    writeVisibility(this.storage.visibility, this.storage.currentStatePath)
     this.restrictAgentSessions(id)
     this.context.emitTopology()
     return { id, mcp: names }
@@ -478,7 +517,7 @@ export class Controller {
     const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [], tools: [] }
     vis.skills = list
     this.storage.visibility.set(id, vis)
-    writeVisibility(this.storage.visibility)
+    writeVisibility(this.storage.visibility, this.storage.currentStatePath)
     // skill 名单变了，刷新 preset（skill-register 的 config.skills 跟着变）。
     await this.context.registerPreset(id)
     return { id, skills: list }
@@ -496,7 +535,7 @@ export class Controller {
     const vis = this.storage.visibility.get(id) ?? { mcp: [], skills: [], tools: [] }
     vis.tools = list
     this.storage.visibility.set(id, vis)
-    writeVisibility(this.storage.visibility)
+    writeVisibility(this.storage.visibility, this.storage.currentStatePath)
     this.restrictAgentSessions(id)
     return { id, tools: list }
   }
@@ -567,14 +606,20 @@ export class Controller {
       // 卸载 mcp-client（ctx.plugin 的 fiber dispose）
       const fiber = this.storage.mcpFibers.get(name)
       if (fiber) {
-        fiber.dispose()
+        await disposeMcpFiber(fiber)
         this.storage.mcpFibers.delete(name)
       }
     } else {
+      // 更新同名 MCP 时先释放旧 fiber，防止连接泄漏
+      const old = this.storage.mcpFibers.get(name)
+      if (old) {
+        await disposeMcpFiber(old)
+        this.storage.mcpFibers.delete(name)
+      }
       servers[name] = server ?? {}
       // 挂 mcp-client（ctx.plugin 程序化，不写 cordis.patch.yml）
       const fiber = this.context.mountMcpClient(name, server)
-      this.storage.mcpFibers.set(name, fiber)
+      if (fiber) this.storage.mcpFibers.set(name, fiber)
     }
     writeMcpDefs(servers, this.storage.currentStatePath)
     this.storage.mcps = new Map(Object.entries(servers))

@@ -3,6 +3,8 @@
 import { useEditorStore } from './store.js';
 import { edgeLayerVisible, edgeTypeFor, skillNodeId } from './mapping.js';
 
+const PERSONA_FILES = ['AGENTS.md', 'IDENTITY.md', 'SOUL.md', 'USER.md'];
+
 // 把一条 MCP 编辑命令（单 key 对象）翻译成 store 动作。返回 null 表示成功，否则返回错误文本。
 export function applyEditToStore(edit) {
   const st = useEditorStore.getState();
@@ -33,7 +35,14 @@ export function applyEditToStore(edit) {
       if (nodes.some((n) => n.type === 'agent' && n.data?.id === id)) return `agent id 已存在：${id}`;
       const nid = st.addNode('agent', { id });
       if (!nid) return '无法新建 agent';
-      st.updateNodeData(nid, { name, model: v.model ?? 'deepseek-flash', files: (v.files ?? []) });
+      const files = PERSONA_FILES.map((fname) => ({ name: fname, content: '' }));
+      for (const f of Array.isArray(v.files) ? v.files : []) {
+        if (!f?.name) continue;
+        const slot = files.find((b) => b.name === f.name);
+        if (slot) slot.content = f.content ?? '';
+        else files.push({ name: f.name, content: f.content ?? '' });
+      }
+      st.updateNodeData(nid, { name, model: v.model ?? 'deepseek-flash', files });
       return null;
     }
 
@@ -43,11 +52,12 @@ export function applyEditToStore(edit) {
       if (nodes.some((n) => n.type === 'capability' && n.data?.name === name)) return `capability 已存在：${name}`;
       const id = st.addNode('capability', { id: name });
       if (!id) return 'capability 层未开启';
+      const command = v.command ?? null;
       st.updateNodeData(id, {
         name,
         url: v.url ?? null,
-        transport: v.transport ?? null,
-        command: v.command ?? null,
+        transport: v.transport ?? (command ? 'stdio' : 'streamable-http'),
+        command,
         args: Array.isArray(v.args) ? v.args : [],
         env: (v.env && typeof v.env === 'object' && !Array.isArray(v.env)) ? v.env : {},
         cwd: v.cwd ?? null,

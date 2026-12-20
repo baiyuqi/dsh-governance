@@ -53,7 +53,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
             "The result of getSnapshot should be cached to avoid an infinite loop"
           ), didWarnUncachedGetSnapshot = true);
         }
-        cachedValue = useState9({
+        cachedValue = useState10({
           inst: { value: value2, getSnapshot }
         });
         var inst = cachedValue[0].inst, forceUpdate = cachedValue[1];
@@ -65,7 +65,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
           },
           [subscribe, value2, getSnapshot]
         );
-        useEffect8(
+        useEffect10(
           function() {
             checkIfSnapshotChanged(inst) && forceUpdate({ inst });
             return subscribe(function() {
@@ -91,7 +91,7 @@ var require_use_sync_external_store_shim_development = __commonJS({
         return getSnapshot();
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React6 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState9 = React6.useState, useEffect8 = React6.useEffect, useLayoutEffect2 = React6.useLayoutEffect, useDebugValue2 = React6.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
+      var React6 = require("react"), objectIs = "function" === typeof Object.is ? Object.is : is, useState10 = React6.useState, useEffect10 = React6.useEffect, useLayoutEffect2 = React6.useLayoutEffect, useDebugValue2 = React6.useDebugValue, didWarnOld18Alpha = false, didWarnUncachedGetSnapshot = false, shim = "undefined" === typeof window || "undefined" === typeof window.document || "undefined" === typeof window.document.createElement ? useSyncExternalStore$1 : useSyncExternalStore$2;
       exports.useSyncExternalStore = void 0 !== React6.useSyncExternalStore ? React6.useSyncExternalStore : shim;
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStop(Error());
     })();
@@ -119,7 +119,7 @@ var require_with_selector_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React6 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React6.useRef, useEffect8 = React6.useEffect, useMemo5 = React6.useMemo, useDebugValue2 = React6.useDebugValue;
+      var React6 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React6.useRef, useEffect10 = React6.useEffect, useMemo5 = React6.useMemo, useDebugValue2 = React6.useDebugValue;
       exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector2, isEqual) {
         var instRef = useRef4(null);
         if (null === instRef.current) {
@@ -162,7 +162,7 @@ var require_with_selector_development = __commonJS({
           [getSnapshot, getServerSnapshot, selector2, isEqual]
         );
         var value2 = useSyncExternalStore(subscribe, instRef[0], instRef[1]);
-        useEffect8(
+        useEffect10(
           function() {
             inst.hasValue = true;
             inst.value = value2;
@@ -102854,6 +102854,7 @@ function coremodelToFlow2(state) {
         id: id2,
         name: info?.name || extractName2(provision["AGENTS.md"]) || id2,
         model: info?.model ?? null,
+        ...info?.sandbox !== void 0 ? { sandbox: info.sandbox } : {},
         files,
         skills
       }
@@ -102936,7 +102937,14 @@ function flowToCoremodel(nodes, edges, base = {}) {
     if (n.type !== "agent") continue;
     const d = n.data ?? {};
     const id2 = d.id ?? n.id.slice("agent:".length);
-    agents[id2] = { name: d.name?.trim() || null, model: d.model ?? null };
+    const baseAgent = base.agents?.[id2] ?? {};
+    const sandbox = d.sandbox !== void 0 ? d.sandbox : baseAgent.sandbox;
+    agents[id2] = {
+      ...baseAgent,
+      name: d.name?.trim() || null,
+      model: d.model ?? null,
+      ...sandbox !== void 0 ? { sandbox } : {}
+    };
     const files = {};
     for (const f of d.files ?? []) {
       if (f?.name && f.content?.trim()) files[f.name] = f.content;
@@ -102957,7 +102965,7 @@ function flowToCoremodel(nodes, edges, base = {}) {
     const d = n.data ?? {};
     const name2 = d.name ?? n.id.slice("capability:mcp:".length);
     mcps[name2] = {
-      transport: d.transport ?? "streamable-http",
+      transport: d.transport ?? (d.command ? "stdio" : "streamable-http"),
       url: d.url ?? null,
       command: d.command ?? null,
       args: d.args ?? [],
@@ -102991,7 +102999,11 @@ function flowToCoremodel(nodes, edges, base = {}) {
   for (const n of nodes) {
     if (n.type !== "agent") continue;
     const id2 = n.data?.id ?? n.id.slice("agent:".length);
-    visibility[id2] = { mcp: [], skills: [...agentSkillAllow[id2] ?? []], tools: [] };
+    visibility[id2] = {
+      mcp: [],
+      skills: [...agentSkillAllow[id2] ?? []],
+      tools: [...base.visibility?.[id2]?.tools ?? []]
+    };
   }
   for (const e of edges) {
     if (e.type === "capabilityAllow") {
@@ -103013,6 +103025,7 @@ function flowToCoremodel(nodes, edges, base = {}) {
     mcps,
     crons,
     matrix: base.matrix ?? {},
+    oauth: base.oauth ?? {},
     a2a: base.a2a ?? { inbound: [], outbound: {}, sendTargets: {} },
     sidebarVisible: base.sidebarVisible ?? false
   };
@@ -103380,6 +103393,15 @@ var useEditorStore = create2((set3, get3) => ({
     if (layer === "agent") return;
     set3((s) => ({ layers: { ...s.layers, [layer]: !s.layers[layer] } }));
   },
+  setNodePosition(id2, x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const { nodes } = get3();
+    if (!nodes.some((n) => n.id === id2)) return;
+    const next = nodes.map(
+      (n) => n.id === id2 ? { ...n, position: { x, y } } : n
+    );
+    set3((s) => ({ nodes: next, history: commit(s.history, snapshot(next, s.edges)) }));
+  },
   updateNodeData(id2, patch) {
     const next = get3().nodes.map(
       (n) => n.id === id2 ? { ...n, data: { ...n.data, ...patch } } : n
@@ -103580,6 +103602,11 @@ function PropertyPanel({ selected: selected2 }) {
   const nodes = useEditorStore((s) => s.nodes);
   const updateNodeData = useEditorStore((s) => s.updateNodeData);
   const setCronAgent = useEditorStore((s) => s.setCronAgent);
+  const renameCapability = useEditorStore((s) => s.renameCapability);
+  const [capName, setCapName] = (0, import_react11.useState)(selected2?.type === "capability" ? selected2.data?.name ?? "" : "");
+  (0, import_react11.useEffect)(() => {
+    setCapName(selected2?.type === "capability" ? selected2.data?.name ?? "" : "");
+  }, [selected2?.id, selected2?.type, selected2?.data?.name]);
   const agents = (0, import_react11.useMemo)(() => nodes.filter((n) => n.type === "agent"), [nodes]);
   if (!selected2) {
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
@@ -103605,11 +103632,33 @@ function PropertyPanel({ selected: selected2 }) {
   }
   if (selected2.type === "capability") {
     const d = selected2.data ?? {};
+    const commitCapName = () => {
+      const nextName = capName.trim();
+      if (!nextName || nextName === d.name) {
+        setCapName(d.name ?? "");
+        return;
+      }
+      renameCapability(selected2.id, nextName);
+      if (useEditorStore.getState().nodes.some((n) => n.id === selected2.id)) {
+        setCapName(d.name ?? "");
+      }
+    };
     return /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("div", { className: "cme-panel", children: [
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__title", children: "Capability" }),
       /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("div", { className: "cme-panel__rows", children: /* @__PURE__ */ (0, import_jsx_runtime5.jsxs)("label", { className: "cme-field", children: [
         /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("span", { children: t("pd.name") }),
-        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)("input", { value: d.name ?? "", onChange: (e) => updateNodeData(selected2.id, { name: e.target.value }) })
+        /* @__PURE__ */ (0, import_jsx_runtime5.jsx)(
+          "input",
+          {
+            value: capName,
+            onChange: (e) => setCapName(e.target.value),
+            onBlur: commitCapName,
+            onKeyDown: (e) => {
+              if (e.key === "Enter") e.target.blur();
+              else if (e.key === "Escape") setCapName(d.name ?? "");
+            }
+          }
+        )
       ] }) })
     ] });
   }
@@ -103861,9 +103910,20 @@ function PropertyDialog({ node, onClose }) {
   const updateNodeData = useEditorStore((s) => s.updateNodeData);
   const setCronAgent = useEditorStore((s) => s.setCronAgent);
   const renameSkill = useEditorStore((s) => s.renameSkill);
+  const renameCapability = useEditorStore((s) => s.renameCapability);
+  const [activeNodeId, setActiveNodeId] = (0, import_react13.useState)(node.id);
+  (0, import_react13.useEffect)(() => {
+    setActiveNodeId(node.id);
+  }, [node.id]);
+  const liveNode = nodes.find((n) => n.id === activeNodeId) ?? node;
   const agents = (0, import_react13.useMemo)(() => nodes.filter((n) => n.type === "agent"), [nodes]);
-  const d0 = node.data ?? {};
+  const d0 = liveNode.data ?? {};
   const [name2, setName] = (0, import_react13.useState)(d0.name ?? "");
+  (0, import_react13.useEffect)(() => {
+    if (liveNode.type === "capability") {
+      setName(d0.name ?? "");
+    }
+  }, [liveNode.id, liveNode.type, d0.name]);
   const [model, setModel] = (0, import_react13.useState)(d0.model ?? "");
   const [files, setFiles] = (0, import_react13.useState)(() => {
     const base = PERSONA_FILES3.map((fname) => ({ name: fname, content: "" }));
@@ -103878,8 +103938,8 @@ function PropertyDialog({ node, onClose }) {
   const [skills, setSkills] = (0, import_react13.useState)(() => [...d0.skills ?? []]);
   const [kind, setKind] = (0, import_react13.useState)(d0.kind ?? "mcp");
   const [transport, setTransport] = (0, import_react13.useState)(() => {
-    const t4 = d0.transport;
-    if (t4 === "stdio" || t4 === "streamable-http" || t4 === "sse") return t4;
+    const tr = d0.transport;
+    if (tr === "stdio" || tr === "streamable-http" || tr === "sse" || tr === "oauth") return tr;
     return d0.command ? "stdio" : "streamable-http";
   });
   const [url, setUrl] = (0, import_react13.useState)(d0.url ?? "");
@@ -103907,7 +103967,7 @@ function PropertyDialog({ node, onClose }) {
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("h3", { className: "cme-property-head__title", children: TITLES[node.type] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("span", { className: "cme-badge", children: [
           "ID: ",
-          node.id
+          liveNode.id
         ] }),
         /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("button", { className: "cme-modal-close", onClick: onClose, "aria-label": t("editor.close"), children: "\u2715" })
       ] }),
@@ -103995,57 +104055,85 @@ function PropertyDialog({ node, onClose }) {
             }
           )
         ] }),
-        node.type === "capability" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-          row(t("pd.name"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: name2, autoFocus: true, onChange: (e) => {
-            setName(e.target.value);
-            updateNodeData(node.id, { name: e.target.value });
-          } })),
-          row(t("pd.transport"), /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: transport, onChange: (e) => {
-            const v = e.target.value;
-            setTransport(v);
-            if (v === "stdio") {
-              setUrl("");
-              updateNodeData(node.id, { transport: v, url: null });
-            } else {
-              setCommand("");
-              setArgs("");
-              setEnvText("");
-              setCwd("");
-              updateNodeData(node.id, { transport: v, command: null, args: [], env: {}, cwd: null });
+        node.type === "capability" && (() => {
+          const commitCapabilityName = () => {
+            const nextName = name2.trim();
+            if (!nextName || nextName === d0.name) {
+              setName(d0.name ?? "");
+              return;
             }
-          }, children: [
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "stdio", children: t("pd.stdioLocal") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "streamable-http", children: t("pd.httpRemote") }),
-            /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "sse", children: t("pd.sseRemote") })
-          ] })),
-          transport !== "stdio" && row("URL", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: url, onChange: (e) => {
-            setUrl(e.target.value);
-            updateNodeData(node.id, { url: e.target.value || null });
-          } })),
-          transport === "stdio" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
-            row(t("pd.command"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: command, onChange: (e) => {
-              setCommand(e.target.value);
-              updateNodeData(node.id, { command: e.target.value || null });
-            } })),
-            row(t("pd.args"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: args, placeholder: t("pd.argsPlaceholder"), onChange: (e) => {
-              setArgs(e.target.value);
-              updateNodeData(node.id, { args: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) });
-            } })),
-            row(t("pd.env"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: envText, placeholder: "KEY=value, ...", onChange: (e) => {
-              setEnvText(e.target.value);
-              const env = {};
-              for (const p of e.target.value.split(",")) {
-                const eq = p.indexOf("=");
-                if (eq > 0) env[p.slice(0, eq).trim()] = p.slice(eq + 1).trim();
+            const oldId = liveNode.id;
+            const newId2 = capabilityNodeId(nextName);
+            renameCapability(oldId, nextName);
+            const afterNodes = useEditorStore.getState().nodes;
+            if (!afterNodes.some((n) => n.id === oldId) && afterNodes.some((n) => n.id === newId2)) {
+              setActiveNodeId(newId2);
+            } else {
+              setName(d0.name ?? "");
+            }
+          };
+          return /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+            row(t("pd.name"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)(
+              "input",
+              {
+                value: name2,
+                autoFocus: true,
+                onChange: (e) => setName(e.target.value),
+                onBlur: commitCapabilityName,
+                onKeyDown: (e) => {
+                  if (e.key === "Enter") e.target.blur();
+                  else if (e.key === "Escape") setName(d0.name ?? "");
+                }
               }
-              updateNodeData(node.id, { env });
+            )),
+            row(t("pd.transport"), /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)("select", { value: transport, onChange: (e) => {
+              const v = e.target.value;
+              setTransport(v);
+              if (v === "stdio") {
+                setUrl("");
+                updateNodeData(liveNode.id, { transport: v, url: null });
+              } else {
+                setCommand("");
+                setArgs("");
+                setEnvText("");
+                setCwd("");
+                updateNodeData(liveNode.id, { transport: v, command: null, args: [], env: {}, cwd: null });
+              }
+            }, children: [
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "stdio", children: t("pd.stdioLocal") }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "streamable-http", children: t("pd.httpRemote") }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "sse", children: t("pd.sseRemote") }),
+              /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("option", { value: "oauth", children: "oauth" })
+            ] })),
+            transport !== "stdio" && row("URL", /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: url, onChange: (e) => {
+              setUrl(e.target.value);
+              updateNodeData(liveNode.id, { url: e.target.value || null });
             } })),
-            row(t("pd.cwd"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cwd, onChange: (e) => {
-              setCwd(e.target.value);
-              updateNodeData(node.id, { cwd: e.target.value || null });
-            } }))
-          ] })
-        ] }),
+            transport === "stdio" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
+              row(t("pd.command"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: command, onChange: (e) => {
+                setCommand(e.target.value);
+                updateNodeData(liveNode.id, { command: e.target.value || null });
+              } })),
+              row(t("pd.args"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: args, placeholder: t("pd.argsPlaceholder"), onChange: (e) => {
+                setArgs(e.target.value);
+                updateNodeData(liveNode.id, { args: e.target.value.split(",").map((s) => s.trim()).filter(Boolean) });
+              } })),
+              row(t("pd.env"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: envText, placeholder: "KEY=value, ...", onChange: (e) => {
+                setEnvText(e.target.value);
+                const env = {};
+                for (const p of e.target.value.split(",")) {
+                  const eq = p.indexOf("=");
+                  if (eq > 0) env[p.slice(0, eq).trim()] = p.slice(eq + 1).trim();
+                }
+                updateNodeData(liveNode.id, { env });
+              } })),
+              row(t("pd.cwd"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: cwd, onChange: (e) => {
+                setCwd(e.target.value);
+                updateNodeData(liveNode.id, { cwd: e.target.value || null });
+              } }))
+            ] })
+          ] });
+        })(),
         node.type === "skill" && /* @__PURE__ */ (0, import_jsx_runtime7.jsxs)(import_jsx_runtime7.Fragment, { children: [
           row(t("pd.id"), /* @__PURE__ */ (0, import_jsx_runtime7.jsx)("input", { value: skillId, autoFocus: true, onChange: (e) => setSkillId(e.target.value), onBlur: () => renameSkill(node.id, skillId), onKeyDown: (e) => {
             if (e.key === "Enter") e.target.blur();
@@ -104095,6 +104183,7 @@ function PropertyDialog({ node, onClose }) {
 }
 
 // client/editor/mcpTranslate.js
+var PERSONA_FILES4 = ["AGENTS.md", "IDENTITY.md", "SOUL.md", "USER.md"];
 function applyEditToStore(edit) {
   const st = useEditorStore.getState();
   const { nodes, edges } = st;
@@ -104114,7 +104203,14 @@ function applyEditToStore(edit) {
       if (nodes.some((n) => n.type === "agent" && n.data?.id === id2)) return `agent id \u5DF2\u5B58\u5728\uFF1A${id2}`;
       const nid = st.addNode("agent", { id: id2 });
       if (!nid) return "\u65E0\u6CD5\u65B0\u5EFA agent";
-      st.updateNodeData(nid, { name: name2, model: v.model ?? "deepseek-flash", files: v.files ?? [] });
+      const files = PERSONA_FILES4.map((fname) => ({ name: fname, content: "" }));
+      for (const f of Array.isArray(v.files) ? v.files : []) {
+        if (!f?.name) continue;
+        const slot = files.find((b) => b.name === f.name);
+        if (slot) slot.content = f.content ?? "";
+        else files.push({ name: f.name, content: f.content ?? "" });
+      }
+      st.updateNodeData(nid, { name: name2, model: v.model ?? "deepseek-flash", files });
       return null;
     }
     case "addCapability": {
@@ -104123,11 +104219,12 @@ function applyEditToStore(edit) {
       if (nodes.some((n) => n.type === "capability" && n.data?.name === name2)) return `capability \u5DF2\u5B58\u5728\uFF1A${name2}`;
       const id2 = st.addNode("capability", { id: name2 });
       if (!id2) return "capability \u5C42\u672A\u5F00\u542F";
+      const command = v.command ?? null;
       st.updateNodeData(id2, {
         name: name2,
         url: v.url ?? null,
-        transport: v.transport ?? null,
-        command: v.command ?? null,
+        transport: v.transport ?? (command ? "stdio" : "streamable-http"),
+        command,
         args: Array.isArray(v.args) ? v.args : [],
         env: v.env && typeof v.env === "object" && !Array.isArray(v.env) ? v.env : {},
         cwd: v.cwd ?? null

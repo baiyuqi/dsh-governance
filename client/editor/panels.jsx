@@ -1,5 +1,5 @@
 // 属性面板：选中节点时的字段编辑，写回 store。
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useEditorStore } from './store.js';
 import { t } from './i18n.js';
 
@@ -7,6 +7,12 @@ export function PropertyPanel({ selected }) {
   const nodes = useEditorStore((s) => s.nodes);
   const updateNodeData = useEditorStore((s) => s.updateNodeData);
   const setCronAgent = useEditorStore((s) => s.setCronAgent);
+  const renameCapability = useEditorStore((s) => s.renameCapability);
+
+  const [capName, setCapName] = useState(selected?.type === 'capability' ? (selected.data?.name ?? '') : '');
+  useEffect(() => {
+    setCapName(selected?.type === 'capability' ? (selected.data?.name ?? '') : '');
+  }, [selected?.id, selected?.type, selected?.data?.name]);
 
   const agents = useMemo(() => nodes.filter((n) => n.type === 'agent'), [nodes]);
 
@@ -35,13 +41,32 @@ export function PropertyPanel({ selected }) {
 
   if (selected.type === 'capability') {
     const d = selected.data ?? {};
+    const commitCapName = () => {
+      const nextName = capName.trim();
+      if (!nextName || nextName === d.name) {
+        setCapName(d.name ?? '');
+        return;
+      }
+      renameCapability(selected.id, nextName);
+      if (useEditorStore.getState().nodes.some((n) => n.id === selected.id)) {
+        setCapName(d.name ?? '');
+      }
+    };
     return (
       <div className="cme-panel">
         <div className="cme-panel__title">Capability</div>
         <div className="cme-panel__rows">
           <label className="cme-field">
             <span>{t('pd.name')}</span>
-            <input value={d.name ?? ''} onChange={(e) => updateNodeData(selected.id, { name: e.target.value })} />
+            <input
+              value={capName}
+              onChange={(e) => setCapName(e.target.value)}
+              onBlur={commitCapName}
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') e.target.blur();
+                else if (e.key === 'Escape') setCapName(d.name ?? '');
+              }}
+            />
           </label>
         </div>
       </div>

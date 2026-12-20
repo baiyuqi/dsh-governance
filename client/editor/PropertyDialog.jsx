@@ -1,6 +1,7 @@
 // 双击节点弹出的属性对话框：agent / capability / skill / cron，写回 store。
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { useEditorStore } from './store.js';
+import { capabilityNodeId } from './mapping.js';
 import { CronScheduleEditor } from './CronScheduleEditor.jsx';
 import { t } from './i18n.js';
 
@@ -13,11 +14,23 @@ export function PropertyDialog({ node, onClose }) {
   const updateNodeData = useEditorStore((s) => s.updateNodeData);
   const setCronAgent = useEditorStore((s) => s.setCronAgent);
   const renameSkill = useEditorStore((s) => s.renameSkill);
+  const renameCapability = useEditorStore((s) => s.renameCapability);
+
+  const [activeNodeId, setActiveNodeId] = useState(node.id);
+  useEffect(() => {
+    setActiveNodeId(node.id);
+  }, [node.id]);
+  const liveNode = nodes.find((n) => n.id === activeNodeId) ?? node;
 
   const agents = useMemo(() => nodes.filter((n) => n.type === 'agent'), [nodes]);
 
-  const d0 = node.data ?? {};
+  const d0 = liveNode.data ?? {};
   const [name, setName] = useState(d0.name ?? '');
+  useEffect(() => {
+    if (liveNode.type === 'capability') {
+      setName(d0.name ?? '');
+    }
+  }, [liveNode.id, liveNode.type, d0.name]);
   const [model, setModel] = useState(d0.model ?? '');
   const [files, setFiles] = useState(() => {
     const base = PERSONA_FILES.map((fname) => ({ name: fname, content: '' }));
@@ -32,8 +45,8 @@ export function PropertyDialog({ node, onClose }) {
   const [skills, setSkills] = useState(() => [...(d0.skills ?? [])]);
   const [kind, setKind] = useState(d0.kind ?? 'mcp');
   const [transport, setTransport] = useState(() => {
-    const t = d0.transport;
-    if (t === 'stdio' || t === 'streamable-http' || t === 'sse') return t;
+    const tr = d0.transport;
+    if (tr === 'stdio' || tr === 'streamable-http' || tr === 'sse' || tr === 'oauth') return tr;
     return d0.command ? 'stdio' : 'streamable-http';
   });
   const [url, setUrl] = useState(d0.url ?? '');
@@ -64,7 +77,7 @@ export function PropertyDialog({ node, onClose }) {
         <div className="cme-property-head">
           <span className={`cme-property-head__icon cme-property-head__icon--${node.type}`}>{ICON[node.type]}</span>
           <h3 className="cme-property-head__title">{TITLES[node.type]}</h3>
-          <span className="cme-badge">ID: {node.id}</span>
+          <span className="cme-badge">ID: {liveNode.id}</span>
           <button className="cme-modal-close" onClick={onClose} aria-label={t('editor.close')}>✕</button>
         </div>
 
@@ -149,32 +162,62 @@ export function PropertyDialog({ node, onClose }) {
               </>
             )}
 
-            {node.type === 'capability' && (
+            {node.type === 'capability' && (() => {
+              const commitCapabilityName = () => {
+                const nextName = name.trim();
+                if (!nextName || nextName === d0.name) {
+                  setName(d0.name ?? '');
+                  return;
+                }
+                const oldId = liveNode.id;
+                const newId = capabilityNodeId(nextName);
+                renameCapability(oldId, nextName);
+                const afterNodes = useEditorStore.getState().nodes;
+                if (!afterNodes.some((n) => n.id === oldId) && afterNodes.some((n) => n.id === newId)) {
+                  setActiveNodeId(newId);
+                } else {
+                  setName(d0.name ?? '');
+                }
+              };
+              return (
               <>
-                {row(t('pd.name'), <input value={name} autoFocus onChange={(e) => { setName(e.target.value); updateNodeData(node.id, { name: e.target.value }); }} />)}
+                {row(t('pd.name'), (
+                  <input
+                    value={name}
+                    autoFocus
+                    onChange={(e) => setName(e.target.value)}
+                    onBlur={commitCapabilityName}
+                    onKeyDown={(e) => {
+                      if (e.key === 'Enter') e.target.blur();
+                      else if (e.key === 'Escape') setName(d0.name ?? '');
+                    }}
+                  />
+                ))}
                 {row(t('pd.transport'), (
                   <select value={transport} onChange={(e) => {
                     const v = e.target.value;
                     setTransport(v);
-                    if (v === 'stdio') { setUrl(''); updateNodeData(node.id, { transport: v, url: null }); }
-                    else { setCommand(''); setArgs(''); setEnvText(''); setCwd(''); updateNodeData(node.id, { transport: v, command: null, args: [], env: {}, cwd: null }); }
+                    if (v === 'stdio') { setUrl(''); updateNodeData(liveNode.id, { transport: v, url: null }); }
+                    else { setCommand(''); setArgs(''); setEnvText(''); setCwd(''); updateNodeData(liveNode.id, { transport: v, command: null, args: [], env: {}, cwd: null }); }
                   }}>
                     <option value="stdio">{t('pd.stdioLocal')}</option>
                     <option value="streamable-http">{t('pd.httpRemote')}</option>
                     <option value="sse">{t('pd.sseRemote')}</option>
+                    <option value="oauth">oauth</option>
                   </select>
                 ))}
-                {transport !== 'stdio' && row('URL', <input value={url} onChange={(e) => { setUrl(e.target.value); updateNodeData(node.id, { url: e.target.value || null }); }} />)}
+                {transport !== 'stdio' && row('URL', <input value={url} onChange={(e) => { setUrl(e.target.value); updateNodeData(liveNode.id, { url: e.target.value || null }); }} />)}
                 {transport === 'stdio' && (
                   <>
-                    {row(t('pd.command'), <input value={command} onChange={(e) => { setCommand(e.target.value); updateNodeData(node.id, { command: e.target.value || null }); }} />)}
-                    {row(t('pd.args'), <input value={args} placeholder={t('pd.argsPlaceholder')} onChange={(e) => { setArgs(e.target.value); updateNodeData(node.id, { args: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) }); }} />)}
-                    {row(t('pd.env'), <input value={envText} placeholder="KEY=value, ..." onChange={(e) => { setEnvText(e.target.value); const env = {}; for (const p of e.target.value.split(',')) { const eq = p.indexOf('='); if (eq > 0) env[p.slice(0, eq).trim()] = p.slice(eq + 1).trim(); } updateNodeData(node.id, { env }); }} />)}
-                    {row(t('pd.cwd'), <input value={cwd} onChange={(e) => { setCwd(e.target.value); updateNodeData(node.id, { cwd: e.target.value || null }); }} />)}
+                    {row(t('pd.command'), <input value={command} onChange={(e) => { setCommand(e.target.value); updateNodeData(liveNode.id, { command: e.target.value || null }); }} />)}
+                    {row(t('pd.args'), <input value={args} placeholder={t('pd.argsPlaceholder')} onChange={(e) => { setArgs(e.target.value); updateNodeData(liveNode.id, { args: e.target.value.split(',').map((s) => s.trim()).filter(Boolean) }); }} />)}
+                    {row(t('pd.env'), <input value={envText} placeholder="KEY=value, ..." onChange={(e) => { setEnvText(e.target.value); const env = {}; for (const p of e.target.value.split(',')) { const eq = p.indexOf('='); if (eq > 0) env[p.slice(0, eq).trim()] = p.slice(eq + 1).trim(); } updateNodeData(liveNode.id, { env }); }} />)}
+                    {row(t('pd.cwd'), <input value={cwd} onChange={(e) => { setCwd(e.target.value); updateNodeData(liveNode.id, { cwd: e.target.value || null }); }} />)}
                   </>
                 )}
               </>
-            )}
+              );
+            })()}
 
             {node.type === 'skill' && (
               <>

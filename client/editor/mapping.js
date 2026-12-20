@@ -48,6 +48,7 @@ export function coremodelToFlow(state) {
         id,
         name: info?.name || extractName(provision['AGENTS.md']) || id,
         model: info?.model ?? null,
+        ...(info?.sandbox !== undefined ? { sandbox: info.sandbox } : {}),
         files,
         skills,
       },
@@ -124,7 +125,7 @@ export function coremodelToFlow(state) {
   return { nodes, edges };
 }
 
-// 画布 nodes/edges → state。matrix/a2a/sidebarVisible 从 base 透传（编辑不碰）。
+// 画布 nodes/edges → state。matrix/oauth/a2a/sidebarVisible 从 base 透传（编辑不碰）。
 export function flowToCoremodel(nodes, edges, base = {}) {
   const agents = {};
   const provision = {};
@@ -134,7 +135,14 @@ export function flowToCoremodel(nodes, edges, base = {}) {
     if (n.type !== 'agent') continue;
     const d = n.data ?? {};
     const id = d.id ?? n.id.slice('agent:'.length);
-    agents[id] = { name: d.name?.trim() || null, model: d.model ?? null };
+    const baseAgent = base.agents?.[id] ?? {};
+    const sandbox = d.sandbox !== undefined ? d.sandbox : baseAgent.sandbox;
+    agents[id] = {
+      ...baseAgent,
+      name: d.name?.trim() || null,
+      model: d.model ?? null,
+      ...(sandbox !== undefined ? { sandbox } : {}),
+    };
     const files = {};
     for (const f of d.files ?? []) {
       if (f?.name && f.content?.trim()) files[f.name] = f.content;
@@ -156,7 +164,7 @@ export function flowToCoremodel(nodes, edges, base = {}) {
     const d = n.data ?? {};
     const name = d.name ?? n.id.slice('capability:mcp:'.length);
     mcps[name] = {
-      transport: d.transport ?? 'streamable-http',
+      transport: d.transport ?? (d.command ? 'stdio' : 'streamable-http'),
       url: d.url ?? null,
       command: d.command ?? null,
       args: d.args ?? [],
@@ -197,7 +205,11 @@ export function flowToCoremodel(nodes, edges, base = {}) {
   for (const n of nodes) {
     if (n.type !== 'agent') continue;
     const id = n.data?.id ?? n.id.slice('agent:'.length);
-    visibility[id] = { mcp: [], skills: [...(agentSkillAllow[id] ?? [])], tools: [] };
+    visibility[id] = {
+      mcp: [],
+      skills: [...(agentSkillAllow[id] ?? [])],
+      tools: [...(base.visibility?.[id]?.tools ?? [])],
+    };
   }
   for (const e of edges) {
     if (e.type === 'capabilityAllow') {
@@ -220,6 +232,7 @@ export function flowToCoremodel(nodes, edges, base = {}) {
     mcps,
     crons,
     matrix: base.matrix ?? {},
+    oauth: base.oauth ?? {},
     a2a: base.a2a ?? { inbound: [], outbound: {}, sendTargets: {} },
     sidebarVisible: base.sidebarVisible ?? false,
   };

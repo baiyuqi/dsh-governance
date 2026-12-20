@@ -3,7 +3,7 @@
 // construct = 从 state 文件重读数据，重建 dsh 运行时（挂 mcp + 注册 preset + dsh-im inject）。
 // 只做组合编排，原子动作（registerPreset / mountMcpClient / deleteMatrix / injectMatrix）仍在 ContextService。
 import {
-  readState, writeState, readMcpDefs, readAgentList, readVisibility,
+  readState, readMcpDefs, readAgentList, readVisibility,
 } from './storage.js'
 
 export class BatchService {
@@ -48,7 +48,6 @@ export class BatchService {
     this.storage.matrix.clear()
     this.storage.a2a = { inbound: [], outbound: {}, sendTargets: {} }
     this.storage.crons.clear()
-    writeState({}, this.storage.currentStatePath)
   }
 
   // 从 state 文件重读数据，重建 dsh 运行时。

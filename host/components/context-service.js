@@ -21,6 +21,9 @@ export function mcpConfig(name, server) {
       cwd: server?.cwd ?? process.cwd(),
     }
   }
+  if (server?.transport === 'sse') {
+    return { ...base, transport: 'sse', url: server?.url ?? '', headers: {} }
+  }
   return { ...base, transport: 'streamable-http', url: server?.url ?? '', headers: {} }
 }
 

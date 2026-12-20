@@ -194,6 +194,16 @@ export const useEditorStore = create((set, get) => ({
     set((s) => ({ layers: { ...s.layers, [layer]: !s.layers[layer] } }));
   },
 
+  setNodePosition(id, x, y) {
+    if (!Number.isFinite(x) || !Number.isFinite(y)) return;
+    const { nodes } = get();
+    if (!nodes.some((n) => n.id === id)) return;
+    const next = nodes.map((n) =>
+      n.id === id ? { ...n, position: { x, y } } : n,
+    );
+    set((s) => ({ nodes: next, history: commit(s.history, snapshot(next, s.edges)) }));
+  },
+
   updateNodeData(id, patch) {
     const next = get().nodes.map((n) =>
       n.id === id ? { ...n, data: { ...n.data, ...patch } } : n,
