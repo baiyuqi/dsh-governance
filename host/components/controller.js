@@ -2,7 +2,7 @@
 // 只碰 HTTP + 协调 Storage（数据）+ ContextService（dsh），不直接碰 ctx。
 import { randomUUID } from 'node:crypto'
 import { createServer } from 'node:http'
-import { copyFileSync } from 'node:fs'
+import { copyFileSync, readdirSync } from 'node:fs'
 import { isAbsolute, relative, resolve } from 'node:path'
 import {
   readState, writeState, readMcpDefs, writeMcpDefs, writeAgentList, writeVisibility, DSH_HOME,
@@ -146,6 +146,15 @@ export class Controller {
     return { ok: true, path: file }
   }
 
+  // 列出 ~/.dsh 下的 .json state 文件（供 load 选择）。
+  async listProfiles() {
+    const names = readdirSync(DSH_HOME, { withFileTypes: true })
+      .filter((d) => d.isFile() && d.name.endsWith('.json'))
+      .map((d) => d.name)
+      .sort()
+    return { profiles: names }
+  }
+
   // 侧边栏入口可见性（client 插件读/写）。
   getSidebarVisible() {
     return { visible: this.storage.sidebarVisible }
@@ -184,6 +193,11 @@ export class Controller {
     // load：读指定 json 加载组织（切换当前 state 文件 + 重建）。
     if (pathname === '/load') {
       if (method === 'POST') return this.send(res, 200, await this.loadProfile(await this.readJson(req)))
+    }
+
+    // profiles：列出 ~/.dsh 下的 json state 文件。
+    if (pathname === '/profiles') {
+      if (method === 'GET') return this.send(res, 200, await this.listProfiles())
     }
 
     // editor MCP 前端同步（复用 18795）：SSE 收 edit 命令 + mirror 回写 + 回执。

@@ -1,7 +1,7 @@
 // 治理拓扑画布：从 store（coremodel 缩减版 + nodes/edges）读数据，用 React Flow + ELK 画
 // agent / capability / skill 节点 + 委派边 / 授权边 / skill 边。zinc 暗色主题。
 import * as React from 'react';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { ReactFlow, Background, Controls, MarkerType, Handle, Position } from '@xyflow/react';
 import flowCss from '@xyflow/react/dist/style.css';
 import ELK from 'elkjs/lib/elk.bundled.js';
@@ -168,6 +168,8 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
   const saveAs = useDgStore((s) => s.saveAs);
+  const loadFile = useDgStore((s) => s.loadFile);
+  const fileInputRef = useRef(null);
 
   const [laidNodes, setLaidNodes] = useState([]);
   const [selectedAgent, setSelectedAgent] = useState(null);
@@ -221,15 +223,30 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
   }, [openSessions]);
 
   const doSaveAs = useCallback(async () => {
-    const name = window.prompt(t('flow.saveAsName'));
-    if (!name || !name.trim()) return;
     try {
-      await saveAs(name.trim());
-      window.alert(t('flow.savedAs', { name: name.trim() }));
+      const handle = await window.showSaveFilePicker({
+        suggestedName: 'opc-state.json',
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }],
+      });
+      const name = handle.name;
+      await saveAs(name);
+      window.alert(t('flow.savedAs', { name }));
     } catch (e) {
+      if (e?.name === 'AbortError') return;
       window.alert(t('flow.saveAsFailed', { msg: String(e?.message ?? e) }));
     }
   }, [saveAs]);
+
+  const handleLoadFile = useCallback(async (file) => {
+    if (!file) return;
+    try {
+      await loadFile(file.name);
+      window.alert(t('flow.loaded', { name: file.name }));
+    } catch (e) {
+      window.alert(t('flow.loadBtnFailed', { msg: String(e?.message ?? e) }));
+    }
+    if (fileInputRef.current) fileInputRef.current.value = '';
+  }, [loadFile]);
 
   useEffect(() => {
     load();
@@ -261,6 +278,14 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     h('div', { className: 'gov-commit' },
       h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, t('flow.edit')),
       h('button', { className: 'gov-commit__btn', onClick: () => void doSaveAs() }, t('flow.saveAs')),
+      h('button', { className: 'gov-commit__btn', onClick: () => fileInputRef.current?.click() }, t('flow.load')),
+      h('input', {
+        ref: fileInputRef,
+        type: 'file',
+        accept: '.json,application/json',
+        style: { display: 'none' },
+        onChange: (e) => void handleLoadFile(e.target.files?.[0]),
+      }),
     ),
     h('div', { className: 'gov-right' },
       h('div', { className: 'gov-right__upper' },

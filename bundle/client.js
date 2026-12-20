@@ -119,9 +119,9 @@ var require_with_selector_development = __commonJS({
         return x === y && (0 !== x || 1 / x === 1 / y) || x !== x && y !== y;
       }
       "undefined" !== typeof __REACT_DEVTOOLS_GLOBAL_HOOK__ && "function" === typeof __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart && __REACT_DEVTOOLS_GLOBAL_HOOK__.registerInternalModuleStart(Error());
-      var React6 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef4 = React6.useRef, useEffect10 = React6.useEffect, useMemo5 = React6.useMemo, useDebugValue2 = React6.useDebugValue;
+      var React6 = require("react"), shim = require_shim(), objectIs = "function" === typeof Object.is ? Object.is : is, useSyncExternalStore = shim.useSyncExternalStore, useRef5 = React6.useRef, useEffect10 = React6.useEffect, useMemo5 = React6.useMemo, useDebugValue2 = React6.useDebugValue;
       exports.useSyncExternalStoreWithSelector = function(subscribe, getSnapshot, getServerSnapshot, selector2, isEqual) {
-        var instRef = useRef4(null);
+        var instRef = useRef5(null);
         if (null === instRef.current) {
           var inst = { hasValue: false, value: null };
           instRef.current = inst;
@@ -101697,6 +101697,7 @@ var create2 = ((createState) => createState ? createImpl(createState) : createIm
 var GETMODEL_URL = "http://127.0.0.1:18795/getmodel";
 var COMMITMODEL_URL = "http://127.0.0.1:18795/commitmodel";
 var SAVEAS_URL = "http://127.0.0.1:18795/saveas";
+var LOAD_URL = "http://127.0.0.1:18795/load";
 function extractName(agentsMd) {
   if (!agentsMd) return null;
   const m = agentsMd.match(/^#\s*([^\n（(]+)/);
@@ -101801,6 +101802,17 @@ var useDgStore = create2((set3, get3) => ({
       body: JSON.stringify({ name: name2 })
     });
     if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    return resp.json();
+  },
+  // 加载：切换到指定 state 文件（host 端 /load），然后刷新画布。
+  async loadFile(name2) {
+    const resp = await fetch(LOAD_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name2 })
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    await get3().load();
     return resp.json();
   }
 }));
@@ -102000,6 +102012,9 @@ var zh = {
   "flow.saveAsName": "\u5907\u4EFD\u6587\u4EF6\u540D\uFF08\u81EA\u52A8\u8865 .json\uFF09",
   "flow.savedAs": "\u5DF2\u5907\u4EFD\u5230\uFF1A{name}",
   "flow.saveAsFailed": "\u5907\u4EFD\u5931\u8D25\uFF1A{msg}",
+  "flow.load": "\u52A0\u8F7D",
+  "flow.loaded": "\u5DF2\u52A0\u8F7D\uFF1A{name}",
+  "flow.loadBtnFailed": "\u52A0\u8F7D\u5931\u8D25\uFF1A{msg}",
   "flow.loadFailed": "\u52A0\u8F7D\u5931\u8D25\uFF1A{msg}",
   "flow.loading": "\u52A0\u8F7D\u4E2D\u2026",
   "flow.noSessions": "\u65E0\u4F1A\u8BDD",
@@ -102112,6 +102127,9 @@ var en = {
   "flow.saveAsName": "Backup file name (.json auto)",
   "flow.savedAs": "Backed up to: {name}",
   "flow.saveAsFailed": "Backup failed: {msg}",
+  "flow.load": "Load",
+  "flow.loaded": "Loaded: {name}",
+  "flow.loadBtnFailed": "Load failed: {msg}",
   "flow.loadFailed": "Failed to load: {msg}",
   "flow.loading": "Loading\u2026",
   "flow.noSessions": "No sessions",
@@ -105105,6 +105123,8 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
   const error = useDgStore((s) => s.error);
   const load = useDgStore((s) => s.load);
   const saveAs = useDgStore((s) => s.saveAs);
+  const loadFile = useDgStore((s) => s.loadFile);
+  const fileInputRef = (0, import_react17.useRef)(null);
   const [laidNodes, setLaidNodes] = (0, import_react17.useState)([]);
   const [selectedAgent, setSelectedAgent] = (0, import_react17.useState)(null);
   const [sessions, setSessions] = (0, import_react17.useState)([]);
@@ -105151,15 +105171,29 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     openSessions(agentId);
   }, [openSessions]);
   const doSaveAs = (0, import_react17.useCallback)(async () => {
-    const name2 = window.prompt(t("flow.saveAsName"));
-    if (!name2 || !name2.trim()) return;
     try {
-      await saveAs(name2.trim());
-      window.alert(t("flow.savedAs", { name: name2.trim() }));
+      const handle = await window.showSaveFilePicker({
+        suggestedName: "opc-state.json",
+        types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+      });
+      const name2 = handle.name;
+      await saveAs(name2);
+      window.alert(t("flow.savedAs", { name: name2 }));
     } catch (e) {
+      if (e?.name === "AbortError") return;
       window.alert(t("flow.saveAsFailed", { msg: String(e?.message ?? e) }));
     }
   }, [saveAs]);
+  const handleLoadFile = (0, import_react17.useCallback)(async (file) => {
+    if (!file) return;
+    try {
+      await loadFile(file.name);
+      window.alert(t("flow.loaded", { name: file.name }));
+    } catch (e) {
+      window.alert(t("flow.loadBtnFailed", { msg: String(e?.message ?? e) }));
+    }
+    if (fileInputRef.current) fileInputRef.current.value = "";
+  }, [loadFile]);
   (0, import_react17.useEffect)(() => {
     load();
     const onChanged = () => load();
@@ -105197,7 +105231,15 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       "div",
       { className: "gov-commit" },
       h3("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, t("flow.edit")),
-      h3("button", { className: "gov-commit__btn", onClick: () => void doSaveAs() }, t("flow.saveAs"))
+      h3("button", { className: "gov-commit__btn", onClick: () => void doSaveAs() }, t("flow.saveAs")),
+      h3("button", { className: "gov-commit__btn", onClick: () => fileInputRef.current?.click() }, t("flow.load")),
+      h3("input", {
+        ref: fileInputRef,
+        type: "file",
+        accept: ".json,application/json",
+        style: { display: "none" },
+        onChange: (e) => void handleLoadFile(e.target.files?.[0])
+      })
     ),
     h3(
       "div",
