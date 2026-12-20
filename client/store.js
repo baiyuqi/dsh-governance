@@ -6,6 +6,7 @@ const GETMODEL_URL = 'http://127.0.0.1:18795/getmodel';
 const COMMITMODEL_URL = 'http://127.0.0.1:18795/commitmodel';
 const SAVEAS_URL = 'http://127.0.0.1:18795/saveas';
 const LOAD_URL = 'http://127.0.0.1:18795/load';
+const NEW_URL = 'http://127.0.0.1:18795/new';
 
 // 从 AGENTS.md 第一行标题提取中文名。
 function extractName(agentsMd) {
@@ -113,6 +114,17 @@ export const useDgStore = create((set, get) => ({
   // 加载：切换到指定 state 文件（host 端 /load），然后刷新画布。
   async loadFile(name) {
     const resp = await fetch(LOAD_URL, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ name }),
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    await get().load();
+    return resp.json();
+  },
+  // 新建：创建空 state 文件并切换（host /new）。
+  async newFile(name) {
+    const resp = await fetch(NEW_URL, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ name }),

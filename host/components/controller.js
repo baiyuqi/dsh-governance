@@ -146,6 +146,16 @@ export class Controller {
     return { ok: true, path: file }
   }
 
+  // 新建：创建空 state 文件（空组织）并切换到它。
+  async newProfile(body) {
+    const file = resolveProfilePath(body?.name)
+    writeState({}, file)
+    this.storage.setStatePath(file)
+    await this.batch.reset()
+    await this.batch.construct()
+    return { ok: true, path: file }
+  }
+
   // 列出 ~/.dsh 下的 .json state 文件（供 load 选择）。
   async listProfiles() {
     const names = readdirSync(DSH_HOME, { withFileTypes: true })
@@ -193,6 +203,11 @@ export class Controller {
     // load：读指定 json 加载组织（切换当前 state 文件 + 重建）。
     if (pathname === '/load') {
       if (method === 'POST') return this.send(res, 200, await this.loadProfile(await this.readJson(req)))
+    }
+
+    // new：创建空 state 文件并切换。
+    if (pathname === '/new') {
+      if (method === 'POST') return this.send(res, 200, await this.newProfile(await this.readJson(req)))
     }
 
     // profiles：列出 ~/.dsh 下的 json state 文件。

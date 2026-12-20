@@ -101698,6 +101698,7 @@ var GETMODEL_URL = "http://127.0.0.1:18795/getmodel";
 var COMMITMODEL_URL = "http://127.0.0.1:18795/commitmodel";
 var SAVEAS_URL = "http://127.0.0.1:18795/saveas";
 var LOAD_URL = "http://127.0.0.1:18795/load";
+var NEW_URL = "http://127.0.0.1:18795/new";
 function extractName(agentsMd) {
   if (!agentsMd) return null;
   const m = agentsMd.match(/^#\s*([^\n（(]+)/);
@@ -101807,6 +101808,17 @@ var useDgStore = create2((set3, get3) => ({
   // 加载：切换到指定 state 文件（host 端 /load），然后刷新画布。
   async loadFile(name2) {
     const resp = await fetch(LOAD_URL, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ name: name2 })
+    });
+    if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+    await get3().load();
+    return resp.json();
+  },
+  // 新建：创建空 state 文件并切换（host /new）。
+  async newFile(name2) {
+    const resp = await fetch(NEW_URL, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ name: name2 })
@@ -102007,6 +102019,9 @@ var zh = {
   "plugin.name": "\u6CBB\u7406\u62D3\u6251",
   "plugin.sidebarShow": "\u4FA7\u8FB9\u680F\u663E\u793A",
   "plugin.sidebarHide": "\u4FA7\u8FB9\u680F\u9690\u85CF",
+  "flow.new": "\u65B0\u5EFA",
+  "flow.created": "\u5DF2\u65B0\u5EFA\uFF1A{name}",
+  "flow.createFailed": "\u65B0\u5EFA\u5931\u8D25\uFF1A{msg}",
   "flow.edit": "\u7F16\u8F91",
   "flow.saveAs": "\u53E6\u5B58\u4E3A",
   "flow.saveAsName": "\u5907\u4EFD\u6587\u4EF6\u540D\uFF08\u81EA\u52A8\u8865 .json\uFF09",
@@ -102122,6 +102137,9 @@ var en = {
   "plugin.name": "Governance Topology",
   "plugin.sidebarShow": "Show sidebar",
   "plugin.sidebarHide": "Hide sidebar",
+  "flow.new": "New",
+  "flow.created": "Created: {name}",
+  "flow.createFailed": "Create failed: {msg}",
   "flow.edit": "Edit",
   "flow.saveAs": "Save As",
   "flow.saveAsName": "Backup file name (.json auto)",
@@ -105124,6 +105142,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
   const load = useDgStore((s) => s.load);
   const saveAs = useDgStore((s) => s.saveAs);
   const loadFile = useDgStore((s) => s.loadFile);
+  const newFile = useDgStore((s) => s.newFile);
   const fileInputRef = (0, import_react17.useRef)(null);
   const [laidNodes, setLaidNodes] = (0, import_react17.useState)([]);
   const [selectedAgent, setSelectedAgent] = (0, import_react17.useState)(null);
@@ -105184,6 +105203,20 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
       window.alert(t("flow.saveAsFailed", { msg: String(e?.message ?? e) }));
     }
   }, [saveAs]);
+  const doNew = (0, import_react17.useCallback)(async () => {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: "new-org.json",
+        types: [{ description: "JSON", accept: { "application/json": [".json"] } }]
+      });
+      const name2 = handle.name;
+      await newFile(name2);
+      window.alert(t("flow.created", { name: name2 }));
+    } catch (e) {
+      if (e?.name === "AbortError") return;
+      window.alert(t("flow.createFailed", { msg: String(e?.message ?? e) }));
+    }
+  }, [newFile]);
   const handleLoadFile = (0, import_react17.useCallback)(async (file) => {
     if (!file) return;
     try {
@@ -105230,6 +105263,7 @@ function GovernanceFlow({ openSession, sessionService, renderSlot, SessionProvid
     h3(
       "div",
       { className: "gov-commit" },
+      h3("button", { className: "gov-commit__btn", onClick: () => void doNew() }, t("flow.new")),
       h3("button", { className: "gov-commit__btn", onClick: () => setEditing(true) }, t("flow.edit")),
       h3("button", { className: "gov-commit__btn", onClick: () => void doSaveAs() }, t("flow.saveAs")),
       h3("button", { className: "gov-commit__btn", onClick: () => fileInputRef.current?.click() }, t("flow.load")),

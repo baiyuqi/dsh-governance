@@ -169,6 +169,7 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
   const load = useDgStore((s) => s.load);
   const saveAs = useDgStore((s) => s.saveAs);
   const loadFile = useDgStore((s) => s.loadFile);
+  const newFile = useDgStore((s) => s.newFile);
   const fileInputRef = useRef(null);
 
   const [laidNodes, setLaidNodes] = useState([]);
@@ -237,6 +238,21 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
     }
   }, [saveAs]);
 
+  const doNew = useCallback(async () => {
+    try {
+      const handle = await window.showSaveFilePicker({
+        suggestedName: 'new-org.json',
+        types: [{ description: 'JSON', accept: { 'application/json': ['.json'] } }],
+      });
+      const name = handle.name;
+      await newFile(name);
+      window.alert(t('flow.created', { name }));
+    } catch (e) {
+      if (e?.name === 'AbortError') return;
+      window.alert(t('flow.createFailed', { msg: String(e?.message ?? e) }));
+    }
+  }, [newFile]);
+
   const handleLoadFile = useCallback(async (file) => {
     if (!file) return;
     try {
@@ -276,6 +292,7 @@ export function GovernanceFlow({ openSession, sessionService, renderSlot, Sessio
       h(Controls),
     ),
     h('div', { className: 'gov-commit' },
+      h('button', { className: 'gov-commit__btn', onClick: () => void doNew() }, t('flow.new')),
       h('button', { className: 'gov-commit__btn', onClick: () => setEditing(true) }, t('flow.edit')),
       h('button', { className: 'gov-commit__btn', onClick: () => void doSaveAs() }, t('flow.saveAs')),
       h('button', { className: 'gov-commit__btn', onClick: () => fileInputRef.current?.click() }, t('flow.load')),
